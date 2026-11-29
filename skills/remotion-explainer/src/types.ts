@@ -38,7 +38,7 @@ export interface WordTimestamp {
   scene_end_ms: number;
 }
 
-export interface ExplainerProps {
+export type ExplainerProps = {
   title: string;
   voice: string;
   fps: number;
@@ -47,4 +47,4 @@ export interface ExplainerProps {
   audioDuration: number;
   scenes: RemotionScene[];
   wordTimestamps: WordTimestamp[];
-}
+};
