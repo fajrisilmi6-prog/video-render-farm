@@ -1,5 +1,7 @@
 {
   "theme": "ink",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
   "footer": "Sumber: SiPongi · BNPB · Reuters",
   "handle": "@mhfajri_silmi",
   "scenes": [
@@ -7,43 +9,50 @@
       "type": "hook",
       "big": "202.004",
       "text": "hektare lahan terbakar di Indonesia",
-      "highlight": "terbakar"
+      "highlight": "terbakar",
+      "vo": "Dua ratus dua ribu empat hektare lahan terbakar di Indonesia."
     },
     {
       "type": "text",
       "text": "Data SiPongi Kemenhut, Januari sampai Juli 2026.",
-      "highlight": "Januari"
+      "highlight": "Januari",
+      "vo": "Data SiPongi Kemenhut, Januari sampai Juli dua ribu dua puluh enam."
     },
     {
       "type": "stat",
       "prefix": "+",
       "value": "69",
       "suffix": "%",
-      "label": "dibanding periode sama tahun 2025"
+      "label": "dibanding periode sama tahun 2025",
+      "vo": "Naik enam puluh sembilan persen dibanding periode sama tahun dua ribu dua puluh lima."
     },
     {
       "type": "stat",
       "prefix": "",
       "value": "95",
       "suffix": " ribu ha",
-      "label": "terbakar hanya di bulan Juli"
+      "label": "terbakar hanya di bulan Juli",
+      "vo": "Hampir sembilan puluh lima ribu hektare terbakar hanya di bulan Juli."
     },
     {
       "type": "item",
       "rank": "01",
       "title": "Fokus BNPB",
-      "text": "72.008 ha di enam provinsi gambut."
+      "text": "72.008 ha di enam provinsi gambut.",
+      "vo": "BNPB mencatat tujuh puluh dua ribu delapan hektare di enam provinsi gambut."
     },
     {
       "type": "item",
       "rank": "02",
       "title": "Estimasi satelit, metode beda",
-      "text": "1,92 juta ha hingga September."
+      "text": "1,92 juta ha hingga September.",
+      "vo": "Estimasi satelit: satu koma sembilan dua juta hektare hingga September. Metodenya berbeda."
     },
     {
       "type": "end",
       "text": "Cek datanya, follow @mhfajri_silmi",
-      "highlight": "@mhfajri_silmi"
+      "highlight": "@mhfajri_silmi",
+      "vo": "Cek datanya, follow Instagram mh fajri silmi."
     }
   ]
 }

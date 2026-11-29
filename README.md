@@ -57,6 +57,22 @@ Wajib tampilkan output dry-run dan minta konfirmasi sebelum menghapus
 `zernio_multipost.py` keluar dengan exit code 0 dan `post_id` IG+FB muncul.
 Jangan pernah mencetak atau mengirim `ZERNIO_API_KEY*`.
 
+## VO WAJIB untuk semua render
+
+Setiap job, baik `cartoon` maupun `remotion` (explainer / shorts-id /
+shorts-skill), wajib lewat tiga tahap ini di GitHub Actions:
+
+1. `edge-tts` dengan `id-ID-ArdiNeural` atau `id-ID-GadisNeural` membuat VO.
+2. Durasi scene disesuaikan dari hasil `ffprobe` VO (cartoon: `generate_vo.py`,
+   explainer: `gen_vo_remotion.py` + `calculateMetadata`, shorts-id:
+   `gen_vo_shorts_id.py`, shorts-skill: `gen_vo_shorts_skill.py`).
+3. `scripts/stitch.sh` mencampur VO ke `work/final.mp4`. Untuk Remotion, audio
+   dari MP4 mentah dibuang dulu agar VO tidak dobel; `stitch.sh` akan menolak
+   job tanpa VO.
+
+Jadi keberadaan stream AAC di MP4 Remotion saja **tidak** berarti ada narasi —
+sebelum perbaikan ini `shorts_skill` hanya punya AAC diam.
+
 ## Format input per job
 
 Deteksi otomatis dari file yang ada di folder job. Boleh lebih dari satu jenis
@@ -64,9 +80,9 @@ segmen dalam satu job; urutannya: cartoon, kinetic-lyric, manim, ascii.
 
 | File di `jobs/<nama>/` | Renderer | Entry point di runner | Input |
 |---|---|---|---|
-| `remotion_job.json` | Remotion explainer | `npx remotion render src/index.ts ExplainerVideo ../../work/final.mp4 --props=public/job_props.json` (dari `skills/remotion-explainer`) | `{"title","voice","gap_seconds","scenes":[...]}` — lihat `jobs/test-remotion/remotion_job.json` |
-| `shorts_id.json` | remotion-shorts-id (81 template) | `npm run render -- <id>` (dari `skills/remotion-shorts-id`) | `{"id","tts","voice","gap_seconds","video":{...video spec...}}` — lihat `jobs/test-shorts-id/shorts_id.json` |
-| `shorts_skill.json` | remotion-shorts-skill | `node render.mjs <json> --out ...` (dari template dir) | props `short.json` langsung (`theme`, `handle`, `footer`, `scenes`) — lihat `jobs/test-shorts-skill/shorts_skill.json` |
+| `remotion_job.json` | Remotion explainer | `npx remotion render src/index.ts ExplainerVideo ../../work/raw/explainer.mp4 --props=public/job_props.json` (dari `skills/remotion-explainer`) | `{"title","voice","gap_seconds","scenes":[...]}` — lihat `jobs/test-remotion/remotion_job.json` |
+| `shorts_id.json` | remotion-shorts-id (81 template) | `npm run render -- <id>` → `work/raw/shorts_id.mp4` (dari `skills/remotion-shorts-id`) | `{"id","tts","voice","gap_seconds","video":{...video spec...}}` — lihat `jobs/test-shorts-id/shorts_id.json` |
+| `shorts_skill.json` | remotion-shorts-skill | `node render.mjs <shorts_skill.vo.json> --out ...` → `work/raw/shorts_skill.mp4` (dari template dir) | props `short.json` + `voice` + `vo` per scene; runner membuat `shorts_skill.vo.json` berisi `seconds` otomatis |
 | `scenes.json` | cartoon + VO | `skills/cartoon-video-maker/scripts/make_video.py render --config ... --out ...` | `{"scenes":[{"kind","dur","vo","sub","hl","bg","badge","lines","ty"}]}` — lihat `jobs/contoh-job/scenes.json` dan `templates/scenes.json` |
 | `vo` (di tiap scene) | edge-tts | `scripts/generate_vo.py --scenes ... --config-out work/scenes.vo.json --out-dir work/vo --voice id-ID-ArdiNeural` | Kalimat narasi 6–8 kata. Jika kosong, pakai `sub`. Durasi scene otomatis jadi `durasi VO + 0,85s` |
 | `*.lrc` + `*.mp3`/`*.wav` | kinetic-lyric | `skills/kinetic-lyric-video/scripts/render_lyric.py --lrc ... --audio ... --output ... --theme ... --font-dir skills/fonts` | LRC bertimestamp; tema opsional lewat `theme.txt` (`whatsapp`, `imessage`, `terminal`, `vscode`, `notes`) |
@@ -173,8 +189,9 @@ Artefak `render-<nama-job>-review` berisi `sheet.jpg`, `cuts.jpg`,
 scripts/generate_vo.py         edge-tts per scene + ukur durasi + susun vo_track.wav
 scripts/gen_vo_remotion.py     edge-tts + WordBoundary + vo.mp3 + job_props.json
 scripts/gen_vo_shorts_id.py    edge-tts + WordBoundary → captions.json shorts-id
+scripts/gen_vo_shorts_skill.py edge-tts + WordBoundary → voice_track.wav + seconds per scene
 scripts/render_segments.sh     deteksi input & panggil renderer (pakai scenes.vo.json)
-scripts/stitch.sh              normalisasi 1080x1920@30, concat, amix VO + BGM 0.17
+scripts/stitch.sh              normalisasi 1080x1920@30, concat, amix VO + BGM 0.17 (WAJIB untuk semua final.mp4)
 skills/                        4 skill video + fonts/ + remotion-explainer/ + 2 repo template
 jobs/contoh-job/               contoh job (cartoon + VO)
 jobs/test-remotion/            contoh job Remotion explainer (4 scene)

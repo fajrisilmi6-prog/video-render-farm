@@ -67,6 +67,12 @@ for f in "$JOB_DIR"/voice.mp3 "$JOB_DIR"/voice.wav "$JOB_DIR"/audio.mp3 "$JOB_DI
   if [ -f "$f" ]; then VOICE="$f"; break; fi
 done
 
+if [ -z "$VO_TRACK" ] && [ -z "$VOICE" ]; then
+  echo "ERROR: stitch.sh wajib menerima VO (argumen ke-4 atau <job>/voice.mp3|wav)." >&2
+  echo "Setiap video video-render-farm harus punya voiceover bahasa Indonesia." >&2
+  exit 1
+fi
+
 if [ -n "$VO_TRACK" ] || [ -n "$VOICE" ]; then
   if [ -n "$VO_TRACK" ]; then
     SRC="$VO_TRACK"
@@ -89,3 +95,7 @@ fi
 echo "== selesai: $OUT =="
 ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate \
   -of default=noprint_wrappers=1 "$OUT"
+
+echo "== cek level audio final =="
+ffmpeg -hide_banner -nostats -i "$OUT" -af volumedetect -f null - 2>&1 \
+  | grep -E 'mean_volume|max_volume' || true

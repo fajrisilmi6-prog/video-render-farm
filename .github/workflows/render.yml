@@ -8,12 +8,12 @@ on:
         required: true
         type: string
       voice:
-        description: 'Suara VO (auto = pakai voice dari file job / default Ardi)'
+        description: 'Suara VO wajib (auto = voice dari file job / default Ardi)'
         required: false
-        default: auto (dari remotion_job.json)
+        default: auto (dari job / default Ardi)
         type: choice
         options:
-          - auto (dari remotion_job.json)
+          - auto (dari job / default Ardi)
           - id-ID-ArdiNeural
           - id-ID-GadisNeural
 
@@ -130,7 +130,9 @@ jobs:
 
       - name: Gabungkan segmen + voiceover (legacy)
         if: env.JOB_KIND == 'legacy'
-        run: bash scripts/stitch.sh "jobs/${{ inputs.job_name }}" work/segments work/final.mp4 work/vo/vo_track.wav
+        run: |
+          bash scripts/stitch.sh "jobs/${{ inputs.job_name }}" work/segments work/final.mp4 work/vo/vo_track.wav
+          echo "FINAL_VOICE=work/vo/vo_track.wav" >> "$GITHUB_ENV"
 
       # ---------------- remotion-explainer ----------------
 
@@ -163,8 +165,8 @@ jobs:
         if: env.JOB_KIND == 'explainer'
         working-directory: skills/remotion-explainer
         run: |
-          mkdir -p ../../work
-          npx remotion render src/index.ts ExplainerVideo ../../work/final.mp4 \
+          mkdir -p ../../work/raw
+          npx remotion render src/index.ts ExplainerVideo ../../work/raw/explainer.mp4 \
             --props=public/job_props.json
 
       # ---------------- remotion-shorts-id ----------------
@@ -201,10 +203,25 @@ jobs:
         working-directory: skills/remotion-shorts-id
         run: |
           npm run render -- "$SHORTS_ID"
-          mkdir -p "$GITHUB_WORKSPACE/work"
-          cp "out/$SHORTS_ID.mp4" "$GITHUB_WORKSPACE/work/final.mp4"
+          mkdir -p "$GITHUB_WORKSPACE/work/raw"
+          cp "out/$SHORTS_ID.mp4" "$GITHUB_WORKSPACE/work/raw/shorts_id.mp4"
 
       # ---------------- remotion-shorts-skill ----------------
+
+      - name: Generate VO + durasi scene (shorts-skill)
+        if: env.JOB_KIND == 'shorts_skill'
+        run: |
+          JOB="${{ inputs.job_name }}"
+          VOICE="${{ inputs.voice }}"
+          EXTRA=""
+          case "$VOICE" in auto*) ;; *) EXTRA="--voice $VOICE" ;; esac
+          python3 scripts/gen_vo_shorts_skill.py \
+            --job "jobs/$JOB/shorts_skill.json" $EXTRA
+          DIR="$GITHUB_WORKSPACE/work/shorts-skill/$JOB"
+          echo "SHORTS_SKILL_VO=$DIR/voice_track.wav" >> "$GITHUB_ENV"
+          echo "SHORTS_SKILL_PROPS=$DIR/shorts_skill.vo.json" >> "$GITHUB_ENV"
+          echo "--- durasi voice_track.wav ---"
+          ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$DIR/voice_track.wav"
 
       - name: Install Remotion (shorts-skill)
         if: env.JOB_KIND == 'shorts_skill'
@@ -215,14 +232,45 @@ jobs:
         if: env.JOB_KIND == 'shorts_skill'
         working-directory: skills/remotion-shorts-skill/skills/remotion-shorts-skill/template
         run: |
-          JSON="$GITHUB_WORKSPACE/jobs/${{ inputs.job_name }}/shorts_skill.json"
+          JSON="$SHORTS_SKILL_PROPS"
           OUT="$GITHUB_WORKSPACE/work/shorts-skill"
           FORCE=""
           if python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("_force") else 1)' "$JSON"; then
             FORCE="--force"
           fi
           node render.mjs "$JSON" --out "$OUT" $FORCE
-          cp "$OUT/shorts_skill.mp4" "$GITHUB_WORKSPACE/work/final.mp4"
+          mkdir -p "$GITHUB_WORKSPACE/work/raw"
+          cp "$OUT"/*.mp4 "$GITHUB_WORKSPACE/work/raw/shorts_skill.mp4"
+
+      - name: Mix VO ke final.mp4 via stitch.sh (semua Remotion)
+        if: env.IS_REMOTION == 'true'
+        run: |
+          set -euo pipefail
+          JOB="${{ inputs.job_name }}"
+          case "$JOB_KIND" in
+            explainer)
+              RAW="work/raw/explainer.mp4"
+              VO="skills/remotion-explainer/public/vo.mp3"
+              ;;
+            shorts_id)
+              RAW="work/raw/shorts_id.mp4"
+              VO="skills/remotion-shorts-id/public/videos/$SHORTS_ID/voice.mp3"
+              ;;
+            shorts_skill)
+              RAW="work/raw/shorts_skill.mp4"
+              VO="work/shorts-skill/$JOB/voice_track.wav"
+              ;;
+            *)
+              echo "::error::JOB_KIND tidak dikenal: $JOB_KIND"
+              exit 1
+              ;;
+          esac
+          test -s "$RAW" || { echo "::error::Video mentah tidak ada: $RAW"; exit 1; }
+          test -s "$VO" || { echo "::error::VO tidak ada: $VO"; exit 1; }
+          mkdir -p work/raw-silent
+          ffmpeg -y -hide_banner -loglevel error -i "$RAW" -map 0:v:0 -c:v copy -an work/raw-silent/video.mp4
+          bash scripts/stitch.sh "jobs/$JOB" work/raw-silent work/final.mp4 "$VO"
+          echo "FINAL_VOICE=$VO" >> "$GITHUB_ENV"
 
       # ---------------- artifacts ----------------
 
@@ -287,6 +335,15 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+      - name: Upload VO & timeline shorts-skill (debug)
+        if: env.JOB_KIND == 'shorts_skill'
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_name }}-vo
+          path: work/shorts-skill/${{ inputs.job_name }}/**
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Upload log saat gagal
         if: failure()
         uses: actions/upload-artifact@v4
@@ -305,6 +362,7 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           REPO: ${{ github.repository }}
           KIND: ${{ env.JOB_KIND }}
+          FINAL_VOICE: ${{ env.FINAL_VOICE }}
         run: |
           export SIZE="$(stat -c%s work/final.mp4 2>/dev/null || echo 0)"
           PAYLOAD="$(python3 - <<'PY'
@@ -312,10 +370,11 @@ jobs:
           import os
 
           size = int(os.environ.get("SIZE", "0"))
+          voice = os.path.basename(os.environ.get("FINAL_VOICE", "-") or "-")
           msg = (
               f"🎬 Render selesai: {os.environ.get('JOB_NAME', '-')}\n"
               f"Jenis: {os.environ.get('KIND', '-')} · Repo: {os.environ.get('REPO', '-')} · run #{os.environ.get('RUN_ID', '-')}\n"
-              f"Ukuran: {size / 1024 / 1024:.1f} MB"
+              f"VO: {voice} · Ukuran: {size / 1024 / 1024:.1f} MB"
           )
           if size > 25_000_000:
               msg += "\nFile > 25 MB, hanya notifikasi (batas lampiran Discord)."
