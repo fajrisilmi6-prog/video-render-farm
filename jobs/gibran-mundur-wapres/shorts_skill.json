@@ -1,0 +1,84 @@
+{
+  "theme": "ink",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.12,
+  "footer": "Sumber: MPR RI · Setneg · Kompas · BBC Indonesia",
+  "handle": "@mhfajri_silmi",
+  "scenes": [
+    {
+      "type": "hook",
+      "big": "12 NOV 2026",
+      "text": "Gibran resmi mundur sebagai Wapres",
+      "highlight": "mundur",
+      "vo": "Dua belas November dua ribu dua puluh enam. Gibran Rakabuming Raka resmi mundur sebagai Wakil Presiden."
+    },
+    {
+      "type": "text",
+      "text": "Suratnya lima paragraf, tanpa alasan spesifik.",
+      "highlight": "tanpa alasan spesifik",
+      "vo": "Surat pengunduran dirinya hanya lima paragraf, tanpa alasan spesifik."
+    },
+    {
+      "type": "quote",
+      "text": "Menyatakan berhenti dari jabatan Wakil Presiden RI atas permintaan sendiri.",
+      "author": "Surat pengunduran diri, 12 November 2026",
+      "vo": "Isinya: menyatakan berhenti dari jabatan Wakil Presiden atas permintaan sendiri."
+    },
+    {
+      "type": "item",
+      "rank": "01",
+      "title": "Kata Gibran",
+      "text": "Bukan karena ijazah.",
+      "vo": "Gibran bilang, ini keputusan pribadi dan tidak berkaitan dengan ijazah."
+    },
+    {
+      "type": "item",
+      "rank": "02",
+      "title": "Kata Prabowo",
+      "text": "Syarat pendidikan tak sesuai aturan.",
+      "vo": "Prabowo menyebut ketidaksesuaian syarat pendidikan dengan sistem konstitusi."
+    },
+    {
+      "type": "item",
+      "rank": "03",
+      "title": "Putusan MK dan MA",
+      "text": "Ijazah dipersoalkan.",
+      "vo": "MK tak temukan bukti ijazah luar negeri. MA membatalkan surat penyetaraan SMA."
+    },
+    {
+      "type": "item",
+      "rank": "04",
+      "title": "Dinamika DPR",
+      "text": "120 anggota ajukan HMP.",
+      "vo": "Seratus dua puluh anggota DPR ajukan hak menyatakan pendapat, jalur pemakzulan."
+    },
+    {
+      "type": "item",
+      "rank": "05",
+      "title": "Kata Yusril",
+      "text": "Alasan pribadi dan suara publik.",
+      "vo": "Yusril menyebut alasan pribadi, sekaligus suara yang berkembang di masyarakat."
+    },
+    {
+      "type": "stat",
+      "prefix": "ke-",
+      "value": "2",
+      "suffix": "",
+      "label": "wapres yang mundur di tengah masa jabatan",
+      "vo": "Dia wapres kedua dalam sejarah Indonesia yang mundur di tengah masa jabatan."
+    },
+    {
+      "type": "text",
+      "text": "Kursi kosong, MPR pilih pengganti 11 Desember.",
+      "highlight": "11 Desember",
+      "vo": "Kursi wapres kosong. MPR memilih pengganti pada sebelas Desember."
+    },
+    {
+      "type": "end",
+      "text": "Follow @mhfajri_silmi",
+      "sub": "Sumber: MPR RI · Setneg · Kompas · BBC Indonesia",
+      "highlight": "@mhfajri_silmi",
+      "vo": "Ikuti kronologinya. Follow mh fajri silmi."
+    }
+  ]
+}
