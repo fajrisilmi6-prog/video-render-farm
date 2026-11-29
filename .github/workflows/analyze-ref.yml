@@ -74,7 +74,7 @@ jobs:
         run: |
           set -euo pipefail
           # Tools-only, offline: OCR/ASR/VLM lokal berat tidak dipakai di runner ini.
-          rea-video decompose work/ref.mp4 -o work/ref --lang en \\
+          rea-video decompose work/ref.mp4 -o work/ref --lang en \
             --no-ocr --no-asr --no-speakers --no-survey --no-moments
           rea-video videomd work/ref || true
           (rea-video videomd work/ref --check || true) 2>&1 | tail -n 20
