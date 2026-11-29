@@ -1,0 +1,22 @@
+{
+  "scenes": [
+    {"kind": "sleepy", "dur": 3.2, "bg": ["#2a1d16", "#3d2b20"], "badge": null,
+     "lines": [["NGANTUK", "white", 84], ["PAS KERJA?", "yellow", 80]], "ty": [175, 285],
+     "sub": "Mata udah 5 watt, kerjaan belum kelar?", "hl": ["5", "watt,"]},
+    {"kind": "drink", "dur": 4.0, "bg": ["#10304c", "#1a4a70"], "badge": "TIP 1",
+     "lines": [["MINUM", "white", 78], ["AIR DULU", "yellow", 78]], "ty": [222, 305],
+     "sub": "Minum air putih dulu, jangan langsung kopi ketiga.", "hl": ["air", "putih"]},
+    {"kind": "stretch", "dur": 4.0, "bg": ["#2f1a4c", "#472a72"], "badge": "TIP 2",
+     "lines": [["BERDIRI &", "white", 78], ["REGANG", "yellow", 78]], "ty": [222, 305],
+     "sub": "Berdiri, regangin badan, tulangmu bakal bilang makasih.", "hl": ["regangin"]},
+    {"kind": "walk", "dur": 4.0, "bg": ["#10402e", "#1a5c42"], "badge": "TIP 3",
+     "lines": [["JALAN", "white", 78], ["5 MENIT", "yellow", 78]], "ty": [222, 305],
+     "sub": "Jalan lima menit aja, otak langsung ke-restart.", "hl": ["ke-restart."]},
+    {"kind": "nap", "dur": 3.8, "bg": ["#4c1a2c", "#702a46"], "badge": "BONUS",
+     "lines": [["POWER NAP", "white", 74], ["15 MENIT", "yellow", 74]], "ty": [222, 305],
+     "sub": "Awas, jangan sampai sejam. Nanti bangun malah linglung.", "hl": ["jangan", "sejam."]},
+    {"kind": "wave", "dur": 3.8, "bg": ["#4c2c12", "#704218"], "badge": null,
+     "lines": [["SIMPAN", "yellow", 90], ["BIAR NGGAK LUPA!", "white", 47]], "ty": [180, 262],
+     "sub": "Kirim ke temen yang tiap siang kepalanya jatuh.", "hl": ["temen", "jatuh."]}
+  ]
+}

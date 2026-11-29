@@ -1,0 +1,104 @@
+name: render-video
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_name:
+        description: 'Nama subfolder di jobs/ yang dirender'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate job
+        run: |
+          JOB="${{ inputs.job_name }}"
+          case "$JOB" in
+            ""|*..*|*/*|.*) echo "::error::job_name tidak valid: $JOB"; exit 1 ;;
+          esac
+          if [ ! -d "jobs/$JOB" ]; then
+            echo "::error::Folder jobs/$JOB tidak ditemukan di repo"
+            exit 1
+          fi
+          ls -la "jobs/$JOB"
+
+      - name: Deteksi kebutuhan job
+        run: |
+          JOB="${{ inputs.job_name }}"
+          if [ -f "jobs/$JOB/script.py" ]; then
+            echo "NEEDS_MANIM=true" >> "$GITHUB_ENV"
+          else
+            echo "NEEDS_MANIM=false" >> "$GITHUB_ENV"
+          fi
+          echo "Job: $JOB | manim=$NEEDS_MANIM"
+
+      - name: Install dependensi sistem
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            ffmpeg \
+            fonts-dejavu-core fonts-liberation fonts-noto-color-emoji \
+            libcairo2 libpango-1.0-0 pkg-config
+          if [ "${NEEDS_MANIM}" = "true" ]; then
+            sudo apt-get install -y -qq \
+              texlive-latex-base texlive-latex-extra \
+              texlive-fonts-recommended texlive-latex-recommended
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependensi Python
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pillow numpy scipy
+          if [ "${NEEDS_MANIM}" = "true" ]; then
+            python -m pip install 'manim>=0.20'
+            manim --version
+          fi
+          # Tidak ada dependensi Node: keempat skill tidak memakai npm/package.json.
+
+      - name: Render segmen
+        run: bash scripts/render_segments.sh "jobs/${{ inputs.job_name }}" work/segments
+
+      - name: Gabungkan segmen + voiceover
+        run: bash scripts/stitch.sh "jobs/${{ inputs.job_name }}" work/segments work/final.mp4
+
+      - name: Upload video akhir
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_name }}
+          path: work/final.mp4
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload segmen (debug)
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_name }}-segments
+          path: work/segments/*.mp4
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload log saat gagal
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_name }}-logs
+          path: |
+            work/**/*.log
+            jobs/${{ inputs.job_name }}/media/**/*.log
+          if-no-files-found: warn
+          retention-days: 7
