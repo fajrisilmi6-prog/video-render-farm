@@ -279,7 +279,13 @@ jobs:
           npx tsc --noEmit
           mkdir -p ../../work/raw
           # Render mentah; work/final.mp4 dibuat stitch.sh setelah audio dibuang.
-          npx remotion render src/index.ts MainComposition ../../work/raw/three.mp4 --gl=angle
+          # GitHub Actions tidak punya GPU, jadi angle dicoba dulu lalu fallback
+          # ke swangle (SwiftShader-on-ANGLE) bila WebGL context gagal.
+          if ! npx remotion render src/index.ts MainComposition ../../work/raw/three.mp4 --gl=angle; then
+            echo "ERROR: --gl=angle gagal (runner tanpa GPU). Fallback ke --gl=swangle."
+            rm -f ../../work/raw/three.mp4
+            npx remotion render src/index.ts MainComposition ../../work/raw/three.mp4 --gl=swangle
+          fi
 
       - name: Mix VO ke final.mp4 via stitch.sh (semua Remotion)
         if: env.IS_REMOTION == 'true'
