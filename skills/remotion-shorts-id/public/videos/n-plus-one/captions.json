@@ -1,0 +1,576 @@
+[
+  {
+    "text": "Hati-hati,",
+    "startMs": 70,
+    "endMs": 790,
+    "timestampMs": 320,
+    "confidence": 0.671785
+  },
+  {
+    "text": " N+1",
+    "startMs": 790,
+    "endMs": 1300,
+    "timestampMs": 1440,
+    "confidence": 0.720986
+  },
+  {
+    "text": " Query",
+    "startMs": 1300,
+    "endMs": 1520,
+    "timestampMs": 1920,
+    "confidence": 0.308308
+  },
+  {
+    "text": " bisa",
+    "startMs": 1520,
+    "endMs": 1860,
+    "timestampMs": 2240,
+    "confidence": 0.994626
+  },
+  {
+    "text": " bikin",
+    "startMs": 1860,
+    "endMs": 2180,
+    "timestampMs": 2440,
+    "confidence": 0.966151
+  },
+  {
+    "text": " api",
+    "startMs": 2180,
+    "endMs": 2400,
+    "timestampMs": 2660,
+    "confidence": 0.659129
+  },
+  {
+    "text": " larafel",
+    "startMs": 2400,
+    "endMs": 2900,
+    "timestampMs": 2840,
+    "confidence": 0.455024
+  },
+  {
+    "text": " kamu",
+    "startMs": 2900,
+    "endMs": 3200,
+    "timestampMs": 3320,
+    "confidence": 0.985056
+  },
+  {
+    "text": " lambat",
+    "startMs": 3200,
+    "endMs": 3640,
+    "timestampMs": 3520,
+    "confidence": 0.977742
+  },
+  {
+    "text": " banget.",
+    "startMs": 3640,
+    "endMs": 4240,
+    "timestampMs": 3900,
+    "confidence": 0.982873
+  },
+  {
+    "text": " Lihat",
+    "startMs": 4240,
+    "endMs": 5370,
+    "timestampMs": 5580,
+    "confidence": 0.956994
+  },
+  {
+    "text": " kode",
+    "startMs": 5370,
+    "endMs": 5930,
+    "timestampMs": 5860,
+    "confidence": 0.960489
+  },
+  {
+    "text": " ini.",
+    "startMs": 5930,
+    "endMs": 6520,
+    "timestampMs": 6180,
+    "confidence": 0.996538
+  },
+  {
+    "text": " Kita",
+    "startMs": 6520,
+    "endMs": 7290,
+    "timestampMs": 7480,
+    "confidence": 0.993517
+  },
+  {
+    "text": " ambil",
+    "startMs": 7290,
+    "endMs": 7510,
+    "timestampMs": 7660,
+    "confidence": 0.995177
+  },
+  {
+    "text": " semua",
+    "startMs": 7510,
+    "endMs": 8090,
+    "timestampMs": 7960,
+    "confidence": 0.99357
+  },
+  {
+    "text": " post,",
+    "startMs": 8090,
+    "endMs": 8680,
+    "timestampMs": 8260,
+    "confidence": 0.603784
+  },
+  {
+    "text": " lalu",
+    "startMs": 8680,
+    "endMs": 8840,
+    "timestampMs": 8820,
+    "confidence": 0.71648
+  },
+  {
+    "text": " di",
+    "startMs": 8840,
+    "endMs": 8950,
+    "timestampMs": 9040,
+    "confidence": 0.822987
+  },
+  {
+    "text": " dalam",
+    "startMs": 8950,
+    "endMs": 9230,
+    "timestampMs": 9180,
+    "confidence": 0.964825
+  },
+  {
+    "text": " 4-Each",
+    "startMs": 9230,
+    "endMs": 9710,
+    "timestampMs": 9460,
+    "confidence": 0.487365
+  },
+  {
+    "text": " kita",
+    "startMs": 9710,
+    "endMs": 9870,
+    "timestampMs": 9860,
+    "confidence": 0.936173
+  },
+  {
+    "text": " panggil",
+    "startMs": 9870,
+    "endMs": 10240,
+    "timestampMs": 10040,
+    "confidence": 0.994634
+  },
+  {
+    "text": " relasi",
+    "startMs": 10240,
+    "endMs": 10560,
+    "timestampMs": 10340,
+    "confidence": 0.956653
+  },
+  {
+    "text": " autor.",
+    "startMs": 10560,
+    "endMs": 11120,
+    "timestampMs": 10780,
+    "confidence": 0.642148
+  },
+  {
+    "text": " Setiap",
+    "startMs": 11120,
+    "endMs": 11870,
+    "timestampMs": 12140,
+    "confidence": 0.982038
+  },
+  {
+    "text": " iterasi",
+    "startMs": 11870,
+    "endMs": 12140,
+    "timestampMs": 12460,
+    "confidence": 0.745104
+  },
+  {
+    "text": " menjalankan",
+    "startMs": 12140,
+    "endMs": 12910,
+    "timestampMs": 12800,
+    "confidence": 0.986884
+  },
+  {
+    "text": " satu",
+    "startMs": 12910,
+    "endMs": 13210,
+    "timestampMs": 13440,
+    "confidence": 0.648914
+  },
+  {
+    "text": " query",
+    "startMs": 13210,
+    "endMs": 13590,
+    "timestampMs": 13660,
+    "confidence": 0.846939
+  },
+  {
+    "text": " baru",
+    "startMs": 13590,
+    "endMs": 13890,
+    "timestampMs": 13960,
+    "confidence": 0.997468
+  },
+  {
+    "text": " ke",
+    "startMs": 13890,
+    "endMs": 14030,
+    "timestampMs": 14140,
+    "confidence": 0.986865
+  },
+  {
+    "text": " data",
+    "startMs": 14030,
+    "endMs": 14340,
+    "timestampMs": 14320,
+    "confidence": 0.806994
+  },
+  {
+    "text": " base.",
+    "startMs": 14340,
+    "endMs": 14960,
+    "timestampMs": 14620,
+    "confidence": 0.698162
+  },
+  {
+    "text": " Solusinya",
+    "startMs": 14960,
+    "endMs": 16160,
+    "timestampMs": 16320,
+    "confidence": 0.537756
+  },
+  {
+    "text": " gampang.",
+    "startMs": 16160,
+    "endMs": 17440,
+    "timestampMs": 16840,
+    "confidence": 0.93456
+  },
+  {
+    "text": " Pakai",
+    "startMs": 17440,
+    "endMs": 18050,
+    "timestampMs": 18340,
+    "confidence": 0.548613
+  },
+  {
+    "text": " airgear",
+    "startMs": 18050,
+    "endMs": 18390,
+    "timestampMs": 18680,
+    "confidence": 0.0676595
+  },
+  {
+    "text": " loading",
+    "startMs": 18390,
+    "endMs": 18890,
+    "timestampMs": 19080,
+    "confidence": 0.956032
+  },
+  {
+    "text": " dengan",
+    "startMs": 18890,
+    "endMs": 19350,
+    "timestampMs": 19380,
+    "confidence": 0.995816
+  },
+  {
+    "text": " method",
+    "startMs": 19350,
+    "endMs": 19810,
+    "timestampMs": 19680,
+    "confidence": 0.716838
+  },
+  {
+    "text": " width.",
+    "startMs": 19810,
+    "endMs": 20240,
+    "timestampMs": 20000,
+    "confidence": 0.506763
+  },
+  {
+    "text": " Sekarang",
+    "startMs": 20240,
+    "endMs": 21120,
+    "timestampMs": 21260,
+    "confidence": 0.997895
+  },
+  {
+    "text": " cukup",
+    "startMs": 21120,
+    "endMs": 21440,
+    "timestampMs": 21600,
+    "confidence": 0.993473
+  },
+  {
+    "text": " dua",
+    "startMs": 21440,
+    "endMs": 21720,
+    "timestampMs": 21860,
+    "confidence": 0.404772
+  },
+  {
+    "text": " query",
+    "startMs": 21720,
+    "endMs": 22190,
+    "timestampMs": 22060,
+    "confidence": 0.792334
+  },
+  {
+    "text": " saja,",
+    "startMs": 22190,
+    "endMs": 22990,
+    "timestampMs": 22480,
+    "confidence": 0.990238
+  },
+  {
+    "text": " berapapun",
+    "startMs": 22990,
+    "endMs": 23350,
+    "timestampMs": 23100,
+    "confidence": 0.899534
+  },
+  {
+    "text": " jumlah",
+    "startMs": 23350,
+    "endMs": 23790,
+    "timestampMs": 23580,
+    "confidence": 0.98923
+  },
+  {
+    "text": " postnya.",
+    "startMs": 23790,
+    "endMs": 24400,
+    "timestampMs": 23980,
+    "confidence": 0.968993
+  },
+  {
+    "text": " Tiga",
+    "startMs": 24400,
+    "endMs": 25620,
+    "timestampMs": 25680,
+    "confidence": 0.862836
+  },
+  {
+    "text": " tips.",
+    "startMs": 25620,
+    "endMs": 26520,
+    "timestampMs": 26120,
+    "confidence": 0.675218
+  },
+  {
+    "text": " Aktifkan",
+    "startMs": 26520,
+    "endMs": 27250,
+    "timestampMs": 27380,
+    "confidence": 0.833675
+  },
+  {
+    "text": " Prevent",
+    "startMs": 27250,
+    "endMs": 27610,
+    "timestampMs": 27860,
+    "confidence": 0.620654
+  },
+  {
+    "text": " Lazy",
+    "startMs": 27610,
+    "endMs": 27940,
+    "timestampMs": 28180,
+    "confidence": 0.579674
+  },
+  {
+    "text": " loading",
+    "startMs": 27940,
+    "endMs": 28420,
+    "timestampMs": 28500,
+    "confidence": 0.530679
+  },
+  {
+    "text": " di",
+    "startMs": 28420,
+    "endMs": 28570,
+    "timestampMs": 28700,
+    "confidence": 0.978496
+  },
+  {
+    "text": " development,",
+    "startMs": 28570,
+    "endMs": 29480,
+    "timestampMs": 29080,
+    "confidence": 0.752785
+  },
+  {
+    "text": " cek",
+    "startMs": 29480,
+    "endMs": 29730,
+    "timestampMs": 29800,
+    "confidence": 0.660986
+  },
+  {
+    "text": " jumlah",
+    "startMs": 29730,
+    "endMs": 30110,
+    "timestampMs": 30000,
+    "confidence": 0.991864
+  },
+  {
+    "text": " query",
+    "startMs": 30110,
+    "endMs": 30500,
+    "timestampMs": 30360,
+    "confidence": 0.988238
+  },
+  {
+    "text": " pakai",
+    "startMs": 30500,
+    "endMs": 30810,
+    "timestampMs": 30620,
+    "confidence": 0.950678
+  },
+  {
+    "text": " debug",
+    "startMs": 30810,
+    "endMs": 31150,
+    "timestampMs": 30840,
+    "confidence": 0.226276
+  },
+  {
+    "text": " bar,",
+    "startMs": 31150,
+    "endMs": 31400,
+    "timestampMs": 31200,
+    "confidence": 0.882162
+  },
+  {
+    "text": " dan",
+    "startMs": 31400,
+    "endMs": 31630,
+    "timestampMs": 31740,
+    "confidence": 0.989859
+  },
+  {
+    "text": " selalu",
+    "startMs": 31630,
+    "endMs": 31880,
+    "timestampMs": 31900,
+    "confidence": 0.995315
+  },
+  {
+    "text": " pakai",
+    "startMs": 31880,
+    "endMs": 32180,
+    "timestampMs": 32200,
+    "confidence": 0.991734
+  },
+  {
+    "text": " width",
+    "startMs": 32180,
+    "endMs": 32420,
+    "timestampMs": 32440,
+    "confidence": 0.971271
+  },
+  {
+    "text": " untuk",
+    "startMs": 32420,
+    "endMs": 32690,
+    "timestampMs": 32660,
+    "confidence": 0.993095
+  },
+  {
+    "text": " relasi",
+    "startMs": 32690,
+    "endMs": 33010,
+    "timestampMs": 32820,
+    "confidence": 0.992053
+  },
+  {
+    "text": " yang",
+    "startMs": 33010,
+    "endMs": 33220,
+    "timestampMs": 33100,
+    "confidence": 0.9979
+  },
+  {
+    "text": " dipakai",
+    "startMs": 33220,
+    "endMs": 33580,
+    "timestampMs": 33220,
+    "confidence": 0.955128
+  },
+  {
+    "text": " di",
+    "startMs": 33580,
+    "endMs": 33680,
+    "timestampMs": 33620,
+    "confidence": 0.872715
+  },
+  {
+    "text": " dalam",
+    "startMs": 33680,
+    "endMs": 33950,
+    "timestampMs": 33840,
+    "confidence": 0.978859
+  },
+  {
+    "text": " log.",
+    "startMs": 33950,
+    "endMs": 34320,
+    "timestampMs": 34040,
+    "confidence": 0.341717
+  },
+  {
+    "text": " Follow",
+    "startMs": 34320,
+    "endMs": 35240,
+    "timestampMs": 35740,
+    "confidence": 0.709459
+  },
+  {
+    "text": " untuk",
+    "startMs": 35240,
+    "endMs": 35570,
+    "timestampMs": 36020,
+    "confidence": 0.996816
+  },
+  {
+    "text": " tips",
+    "startMs": 35570,
+    "endMs": 35590,
+    "timestampMs": 36220,
+    "confidence": 0.793038
+  },
+  {
+    "text": " larafel",
+    "startMs": 35590,
+    "endMs": 36140,
+    "timestampMs": 36440,
+    "confidence": 0.973251
+  },
+  {
+    "text": " dan",
+    "startMs": 36140,
+    "endMs": 36390,
+    "timestampMs": 36960,
+    "confidence": 0.97998
+  },
+  {
+    "text": " backend",
+    "startMs": 36390,
+    "endMs": 36980,
+    "timestampMs": 37240,
+    "confidence": 0.368664
+  },
+  {
+    "text": " berikutnya.",
+    "startMs": 36980,
+    "endMs": 38120,
+    "timestampMs": 37420,
+    "confidence": 0.997101
+  }
+]

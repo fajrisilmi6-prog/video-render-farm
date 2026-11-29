@@ -1,0 +1,37 @@
+{
+  "id": "test-shorts-id",
+  "tts": true,
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "video": {
+    "$schema": "../../../video.schema.json",
+    "title": "Render di Cloud",
+    "voice": "voice.mp3",
+    "scenes": [
+      {
+        "type": "hook",
+        "text": "Render video tanpa *laptop panas*",
+        "narration": "Render video tanpa laptop panas."
+      },
+      {
+        "type": "template",
+        "template": "stat-counter",
+        "narration": "Satu perintah, langsung jadi.",
+        "props": {
+          "value": 1080,
+          "unit": "p",
+          "title": "Video vertikal"
+        }
+      },
+      {
+        "type": "template",
+        "template": "end-card",
+        "narration": "Simpan templatenya, lalu coba.",
+        "props": {
+          "title": "Simpan template ini",
+          "subtitle": "@fajrisilmi"
+        }
+      }
+    ]
+  }
+}

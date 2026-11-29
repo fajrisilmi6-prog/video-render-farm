@@ -1,0 +1,30 @@
+{
+  "theme": "ink",
+  "footer": "Contoh render",
+  "handle": "@fajrisilmi",
+  "scenes": [
+    {
+      "type": "hook",
+      "big": "3",
+      "text": "alasan render tetap di cloud",
+      "highlight": "cloud"
+    },
+    {
+      "type": "item",
+      "rank": "01",
+      "title": " hemat RAM",
+      "text": "Semua frame diproses di GitHub."
+    },
+    {
+      "type": "stat",
+      "value": "30",
+      "suffix": "fps",
+      "label": "video vertikal"
+    },
+    {
+      "type": "end",
+      "text": "Simpan template ini",
+      "highlight": "Simpan"
+    }
+  ]
+}

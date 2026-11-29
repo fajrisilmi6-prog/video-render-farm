@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       voice:
-        description: 'Suara VO (auto = pakai voice dari remotion_job.json / default Ardi)'
+        description: 'Suara VO (auto = pakai voice dari file job / default Ardi)'
         required: false
         default: auto (dari remotion_job.json)
         type: choice
@@ -43,21 +43,33 @@ jobs:
           fi
           ls -la "jobs/$JOB"
 
-      - name: Deteksi kebutuhan job
+      - name: Deteksi jenis job
         run: |
           JOB="${{ inputs.job_name }}"
           if [ -f "jobs/$JOB/remotion_job.json" ]; then
-            echo "IS_REMOTION=true" >> "$GITHUB_ENV"
-            echo "NEEDS_MANIM=false" >> "$GITHUB_ENV"
+            KIND="explainer"
+          elif [ -f "jobs/$JOB/shorts_id.json" ]; then
+            KIND="shorts_id"
+          elif [ -f "jobs/$JOB/shorts_skill.json" ]; then
+            KIND="shorts_skill"
           else
-            echo "IS_REMOTION=false" >> "$GITHUB_ENV"
-            if [ -f "jobs/$JOB/script.py" ]; then
-              echo "NEEDS_MANIM=true" >> "$GITHUB_ENV"
-            else
-              echo "NEEDS_MANIM=false" >> "$GITHUB_ENV"
-            fi
+            KIND="legacy"
           fi
-          echo "Job: $JOB | remotion=$IS_REMOTION | manim=$NEEDS_MANIM"
+
+          echo "JOB_KIND=$KIND" >> "$GITHUB_ENV"
+          if [ "$KIND" = "legacy" ]; then
+            echo "IS_REMOTION=false" >> "$GITHUB_ENV"
+          else
+            echo "IS_REMOTION=true" >> "$GITHUB_ENV"
+          fi
+
+          if [ "$KIND" = "legacy" ] && [ -f "jobs/$JOB/script.py" ]; then
+            echo "NEEDS_MANIM=true" >> "$GITHUB_ENV"
+          else
+            echo "NEEDS_MANIM=false" >> "$GITHUB_ENV"
+          fi
+
+          echo "Job: $JOB | kind=$KIND | remotion=$([ "$KIND" = legacy ] && echo false || echo true)"
 
       - name: Install dependensi sistem
         run: |
@@ -93,8 +105,10 @@ jobs:
             manim --version
           fi
 
-      - name: Generate VO sinkron (edge-tts)
-        if: env.IS_REMOTION != 'true'
+      # ---------------- legacy cartoon / lyric / ascii / manim ----------------
+
+      - name: Generate VO sinkron (legacy)
+        if: env.JOB_KIND == 'legacy'
         run: |
           JOB="${{ inputs.job_name }}"
           VOICE="${{ inputs.voice }}"
@@ -110,8 +124,18 @@ jobs:
             echo "Tidak ada scenes.json, VO dilewati"
           fi
 
-      - name: Generate VO + word timestamps (Remotion)
-        if: env.IS_REMOTION == 'true'
+      - name: Render segmen (legacy)
+        if: env.JOB_KIND == 'legacy'
+        run: bash scripts/render_segments.sh "jobs/${{ inputs.job_name }}" work/segments
+
+      - name: Gabungkan segmen + voiceover (legacy)
+        if: env.JOB_KIND == 'legacy'
+        run: bash scripts/stitch.sh "jobs/${{ inputs.job_name }}" work/segments work/final.mp4 work/vo/vo_track.wav
+
+      # ---------------- remotion-explainer ----------------
+
+      - name: Generate VO + word timestamps (explainer)
+        if: env.JOB_KIND == 'explainer'
         run: |
           JOB="${{ inputs.job_name }}"
           VOICE="${{ inputs.voice }}"
@@ -125,30 +149,82 @@ jobs:
           ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 \
             skills/remotion-explainer/public/vo.mp3
 
-      - name: Install Remotion
-        if: env.IS_REMOTION == 'true'
+      - name: Install Remotion (explainer)
+        if: env.JOB_KIND == 'explainer'
         working-directory: skills/remotion-explainer
         run: npm install --no-audit --no-fund
 
-      - name: Type-check Remotion
-        if: env.IS_REMOTION == 'true'
+      - name: Type-check Remotion (explainer)
+        if: env.JOB_KIND == 'explainer'
         working-directory: skills/remotion-explainer
         run: npx tsc --noEmit
 
-      - name: Render Remotion
-        if: env.IS_REMOTION == 'true'
+      - name: Render Remotion (explainer)
+        if: env.JOB_KIND == 'explainer'
         working-directory: skills/remotion-explainer
         run: |
+          mkdir -p ../../work
           npx remotion render src/index.ts ExplainerVideo ../../work/final.mp4 \
             --props=public/job_props.json
 
-      - name: Render segmen
-        if: env.IS_REMOTION != 'true'
-        run: bash scripts/render_segments.sh "jobs/${{ inputs.job_name }}" work/segments
+      # ---------------- remotion-shorts-id ----------------
 
-      - name: Gabungkan segmen + voiceover
-        if: env.IS_REMOTION != 'true'
-        run: bash scripts/stitch.sh "jobs/${{ inputs.job_name }}" work/segments work/final.mp4 work/vo/vo_track.wav
+      - name: Generate VO + captions (shorts-id)
+        if: env.JOB_KIND == 'shorts_id'
+        run: |
+          JOB="${{ inputs.job_name }}"
+          VOICE="${{ inputs.voice }}"
+          EXTRA=""
+          case "$VOICE" in auto*) ;; *) EXTRA="--voice $VOICE" ;; esac
+          python3 scripts/gen_vo_shorts_id.py \
+            --job "jobs/$JOB/shorts_id.json" $EXTRA
+          ID="$(find work/shorts-id -name id.txt -type f | head -n 1 | xargs cat)"
+          echo "SHORTS_ID=$ID" >> "$GITHUB_ENV"
+          echo "--- video.json ---"
+          cat "skills/remotion-shorts-id/public/videos/$ID/video.json"
+          echo "--- durasi voice ---"
+          ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 \
+            "skills/remotion-shorts-id/public/videos/$ID/voice.mp3"
+
+      - name: Install Remotion (shorts-id)
+        if: env.JOB_KIND == 'shorts_id'
+        working-directory: skills/remotion-shorts-id
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Validate video spec (shorts-id)
+        if: env.JOB_KIND == 'shorts_id'
+        working-directory: skills/remotion-shorts-id
+        run: npm run validate -- "$SHORTS_ID"
+
+      - name: Render Remotion (shorts-id)
+        if: env.JOB_KIND == 'shorts_id'
+        working-directory: skills/remotion-shorts-id
+        run: |
+          npm run render -- "$SHORTS_ID"
+          mkdir -p "$GITHUB_WORKSPACE/work"
+          cp "out/$SHORTS_ID.mp4" "$GITHUB_WORKSPACE/work/final.mp4"
+
+      # ---------------- remotion-shorts-skill ----------------
+
+      - name: Install Remotion (shorts-skill)
+        if: env.JOB_KIND == 'shorts_skill'
+        working-directory: skills/remotion-shorts-skill/skills/remotion-shorts-skill/template
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Render Remotion (shorts-skill)
+        if: env.JOB_KIND == 'shorts_skill'
+        working-directory: skills/remotion-shorts-skill/skills/remotion-shorts-skill/template
+        run: |
+          JSON="$GITHUB_WORKSPACE/jobs/${{ inputs.job_name }}/shorts_skill.json"
+          OUT="$GITHUB_WORKSPACE/work/shorts-skill"
+          FORCE=""
+          if python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("_force") else 1)' "$JSON"; then
+            FORCE="--force"
+          fi
+          node render.mjs "$JSON" --out "$OUT" $FORCE
+          cp "$OUT/shorts_skill.mp4" "$GITHUB_WORKSPACE/work/final.mp4"
+
+      # ---------------- artifacts ----------------
 
       - name: Upload video akhir
         uses: actions/upload-artifact@v4
@@ -159,7 +235,7 @@ jobs:
           retention-days: 14
 
       - name: Upload segmen (debug)
-        if: env.IS_REMOTION != 'true'
+        if: env.JOB_KIND == 'legacy'
         uses: actions/upload-artifact@v4
         with:
           name: render-${{ inputs.job_name }}-segments
@@ -168,7 +244,7 @@ jobs:
           retention-days: 7
 
       - name: Upload VO & timeline (debug)
-        if: env.IS_REMOTION != 'true'
+        if: env.JOB_KIND == 'legacy'
         uses: actions/upload-artifact@v4
         with:
           name: render-${{ inputs.job_name }}-vo
@@ -181,7 +257,7 @@ jobs:
           retention-days: 7
 
       - name: Upload VO & props Remotion (debug)
-        if: env.IS_REMOTION == 'true'
+        if: env.JOB_KIND == 'explainer'
         uses: actions/upload-artifact@v4
         with:
           name: render-${{ inputs.job_name }}-vo
@@ -190,6 +266,24 @@ jobs:
             skills/remotion-explainer/public/word_timestamps.json
             skills/remotion-explainer/public/job_props.json
             work/remotion-vo/timeline.json
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload VO & captions shorts-id (debug)
+        if: env.JOB_KIND == 'shorts_id'
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_name }}-vo
+          path: work/shorts-id/**
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload review sheet shorts-skill (debug)
+        if: env.JOB_KIND == 'shorts_skill'
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_name }}-review
+          path: work/shorts-skill/**
           if-no-files-found: warn
           retention-days: 7
 
@@ -210,6 +304,7 @@ jobs:
           JOB_NAME: ${{ inputs.job_name }}
           RUN_ID: ${{ github.run_id }}
           REPO: ${{ github.repository }}
+          KIND: ${{ env.JOB_KIND }}
         run: |
           export SIZE="$(stat -c%s work/final.mp4 2>/dev/null || echo 0)"
           PAYLOAD="$(python3 - <<'PY'
@@ -219,7 +314,7 @@ jobs:
           size = int(os.environ.get("SIZE", "0"))
           msg = (
               f"🎬 Render selesai: {os.environ.get('JOB_NAME', '-')}\n"
-              f"Repo: {os.environ.get('REPO', '-')} · run #{os.environ.get('RUN_ID', '-')}\n"
+              f"Jenis: {os.environ.get('KIND', '-')} · Repo: {os.environ.get('REPO', '-')} · run #{os.environ.get('RUN_ID', '-')}\n"
               f"Ukuran: {size / 1024 / 1024:.1f} MB"
           )
           if size > 25_000_000:

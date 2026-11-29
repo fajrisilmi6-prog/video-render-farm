@@ -31,7 +31,9 @@ segmen dalam satu job; urutannya: cartoon, kinetic-lyric, manim, ascii.
 
 | File di `jobs/<nama>/` | Renderer | Entry point di runner | Input |
 |---|---|---|---|
-| `remotion_job.json` | Remotion explainer | `npx remotion render src/index.ts ExplainerVideo ../../work/final.mp4 --props=public/job_props.json` (dari `skills/remotion-explainer`) | `{"title","voice","gap_seconds","scenes":[{"type","theme","title","narration","expression","badge","items","lines","status","highlightSafeZone","profile","cta"}]}` — lihat `jobs/test-remotion/remotion_job.json` |
+| `remotion_job.json` | Remotion explainer | `npx remotion render src/index.ts ExplainerVideo ../../work/final.mp4 --props=public/job_props.json` (dari `skills/remotion-explainer`) | `{"title","voice","gap_seconds","scenes":[...]}` — lihat `jobs/test-remotion/remotion_job.json` |
+| `shorts_id.json` | remotion-shorts-id (81 template) | `npm run render -- <id>` (dari `skills/remotion-shorts-id`) | `{"id","tts","voice","gap_seconds","video":{...video spec...}}` — lihat `jobs/test-shorts-id/shorts_id.json` |
+| `shorts_skill.json` | remotion-shorts-skill | `node render.mjs <json> --out ...` (dari template dir) | props `short.json` langsung (`theme`, `handle`, `footer`, `scenes`) — lihat `jobs/test-shorts-skill/shorts_skill.json` |
 | `scenes.json` | cartoon + VO | `skills/cartoon-video-maker/scripts/make_video.py render --config ... --out ...` | `{"scenes":[{"kind","dur","vo","sub","hl","bg","badge","lines","ty"}]}` — lihat `jobs/contoh-job/scenes.json` dan `templates/scenes.json` |
 | `vo` (di tiap scene) | edge-tts | `scripts/generate_vo.py --scenes ... --config-out work/scenes.vo.json --out-dir work/vo --voice id-ID-ArdiNeural` | Kalimat narasi 6–8 kata. Jika kosong, pakai `sub`. Durasi scene otomatis jadi `durasi VO + 0,85s` |
 | `*.lrc` + `*.mp3`/`*.wav` | kinetic-lyric | `skills/kinetic-lyric-video/scripts/render_lyric.py --lrc ... --audio ... --output ... --theme ... --font-dir skills/fonts` | LRC bertimestamp; tema opsional lewat `theme.txt` (`whatsapp`, `imessage`, `terminal`, `vscode`, `notes`) |
@@ -94,17 +96,57 @@ Artefak `render-<nama-job>-vo` berisi `vo.mp3`, `word_timestamps.json`,
 `DISCORD_WEBHOOK_URL` diset, workflow otomatis mengirim `work/final.mp4` ke
 Discord (file dilewati bila > 25 MB).
 
+## remotion-shorts-id (81 template)
+
+Jika ada `shorts_id.json`, workflow memakai proyek `skills/remotion-shorts-id`.
+`scripts/gen_vo_shorts_id.py` membuat `voice.mp3` + `captions.json` dari
+`WordBoundary` edge-tts bila `tts: true`, lalu menyalinnya ke
+`public/videos/<id>/` bersama `video.json`. Runner menjalankan
+`npm run validate -- <id>` lalu `npm run render -- <id>` dan menyalin
+`out/<id>.mp4` ke `work/final.mp4`.
+
+Katalog 81 template ada di `skills/remotion-shorts-id/docs/templates.md`;
+daftar nama ada di `src/templates/names.ts`. Contoh populer: `stat-counter`,
+`animated-list`, `progress-steps`, `logo-stroke-draw`, `ken-burns`,
+`typewriter-subtitle`, `subscribe-reminder`, `end-card`. Tiap scene bertipe
+`hook`, `code`, `points`, `outro`, atau `template` dengan `props`.
+
+Narasi wajib ditulis di field `narration` (ejaan caption). Tambahkan `speech`
+hanya bila pelafalan perlu berbeda, misalnya `narration: "N+1"` dan
+`speech: "N plus one"`. Jika `tts: false`, sertakan `voice.mp3` di folder job.
+
+Artefak `render-<nama-job>-vo` berisi `video.json`, audio, captions, dan
+`timeline.json` untuk audit.
+
+## remotion-shorts-skill (text-first, auto-timed)
+
+Jika ada `shorts_skill.json`, isinya langsung props `short.json` (bukan
+wrapper). Runner masuk ke
+`skills/remotion-shorts-skill/skills/remotion-shorts-skill/template`,
+menjalankan `npm ci`, lalu `node render.mjs <json> --out ...`.
+
+Tipe scene: `hook`, `text`, `stat`, `item`, `quote`, `end`. Renderer sendiri
+yang mengatur ukuran font, line break, durasi baca, dan kotak aman
+(288px atas, 672px bawah, 96px kiri, 192px kanan). Tambahkan `"_force": true`
+di root bila ingin tetap render walau ada warning durasi.
+
+Artefak `render-<nama-job>-review` berisi `sheet.jpg`, `cuts.jpg`,
+`cover.jpg`, dan `report.json` untuk mengecek safe zone sebelum publish.
+
 ## Struktur
 
 ```
 .github/workflows/render.yml   workflow_dispatch + install + VO + render + upload + Discord
 scripts/generate_vo.py         edge-tts per scene + ukur durasi + susun vo_track.wav
 scripts/gen_vo_remotion.py     edge-tts + WordBoundary + vo.mp3 + job_props.json
+scripts/gen_vo_shorts_id.py    edge-tts + WordBoundary → captions.json shorts-id
 scripts/render_segments.sh     deteksi input & panggil renderer (pakai scenes.vo.json)
 scripts/stitch.sh              normalisasi 1080x1920@30, concat, amix VO + BGM 0.17
-skills/                        salinan 4 skill video + fonts/ + remotion-explainer/
+skills/                        4 skill video + fonts/ + remotion-explainer/ + 2 repo template
 jobs/contoh-job/               contoh job (cartoon + VO)
-jobs/test-remotion/            contoh job Remotion (4 scene pendek)
+jobs/test-remotion/            contoh job Remotion explainer (4 scene)
+jobs/test-shorts-id/           contoh job katalog 81 template + VO
+jobs/test-shorts-skill/        contoh job text-first auto-timed
 templates/scenes.json          template naskah 3 scene untuk job baru
 ```
 
