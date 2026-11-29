@@ -1,0 +1,25 @@
+{
+  "title": "So Am I",
+  "artist": "Ava Max",
+  "duration_seconds": 9.024,
+  "lrc_span_seconds": 7.2,
+  "strategy": "lrc_direct",
+  "stt_used": false,
+  "stt_model": "",
+  "reasons": [],
+  "lines": 4,
+  "spelling_sources": [
+    "official"
+  ],
+  "min_match_ratio": 1.0,
+  "verification": {
+    "stt_checked_before_plan": true,
+    "stt_model": "gemini/gemini-2.5-flash",
+    "chunk_texts": {
+      "0.39-3.70": "Oh, but it's all gonna get",
+      "3.70-5.60": "cause baby",
+      "5.60-9.02": "So I might / So I might / So I might"
+    },
+    "note": "Batas baris/urutan diverifikasi STT; ejaan final memakai LRCLIB. Hook dipecah dua baris untuk patuh batas 7 kata; titik 7,20 dtk adalah pembelah visual, bukan klaim word-boundary presisi."
+  }
+}

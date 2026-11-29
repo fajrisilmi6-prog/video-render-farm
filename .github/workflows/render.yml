@@ -46,7 +46,9 @@ jobs:
       - name: Deteksi jenis job
         run: |
           JOB="${{ inputs.job_name }}"
-          if [ -f "jobs/$JOB/cartoon_job.json" ]; then
+          if [ -f "jobs/$JOB/ui_plan.json" ]; then
+            KIND="ui_lyric"
+          elif [ -f "jobs/$JOB/cartoon_job.json" ]; then
             KIND="cartoon_3d_short"
           elif [ -f "jobs/$JOB/narration.json" ] && [ -f "jobs/$JOB/Scene.tsx" ]; then
             KIND="three_dynamic"
@@ -364,8 +366,81 @@ jobs:
             -movflags +faststart work/final.mp4
           echo "FINAL_VOICE=$VO" >> "$GITHUB_ENV"
 
+      # ---------------- ui-lyric-motion (renderer UI 9:16) ----------------
+
+      - name: Pasang plan & assets ui-lyric
+        if: env.JOB_KIND == 'ui_lyric'
+        run: |
+          set -euo pipefail
+          JOB="${{ inputs.job_name }}"
+          ENGINE="skills/ui-lyric-engine"
+          test -s "jobs/$JOB/ui_plan.json" || { echo "::error::ui_plan.json kosong"; exit 1; }
+          mkdir -p "$ENGINE/public/assets"
+          cp "jobs/$JOB/ui_plan.json" "$ENGINE/public/ui_plan.json"
+          if [ -d "jobs/$JOB/assets" ]; then
+            cp -a "jobs/$JOB/assets/." "$ENGINE/public/assets/"
+          fi
+          AUDIO="jobs/$JOB/audio.mp3"
+          test -s "$AUDIO" || { echo "::error::ui-lyric butuh jobs/$JOB/audio.mp3"; exit 1; }
+          DUR="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$AUDIO")"
+          echo "UI_LYRIC_AUDIO=$AUDIO" >> "$GITHUB_ENV"
+          echo "UI_LYRIC_DURATION=$DUR" >> "$GITHUB_ENV"
+          echo "ui_plan + assets siap; audio=$DUR detik"
+
+      - name: Install Remotion (ui-lyric)
+        if: env.JOB_KIND == 'ui_lyric'
+        working-directory: skills/ui-lyric-engine
+        run: npm install --no-audit --no-fund
+
+      - name: Render Remotion ui-lyric (--scale 1 --gl=angle)
+        if: env.JOB_KIND == 'ui_lyric'
+        working-directory: skills/ui-lyric-engine
+        run: |
+          set -euo pipefail
+          mkdir -p ../../work/raw
+          TMPDIR="/tmp/remotion-ui-lyric-${{ github.run_id }}"
+          mkdir -p "$TMPDIR"
+          export TEMP="$TMPDIR" TMP="$TMPDIR"
+          if ! npx remotion render src/index.js UiLyricVideo ../../work/raw/ui_lyric.mp4 \
+            --scale 1 --gl=angle; then
+            echo "::warning::--gl=angle gagal, fallback ke --gl=swangle"
+            rm -f ../../work/raw/ui_lyric.mp4
+            npx remotion render src/index.js UiLyricVideo ../../work/raw/ui_lyric.mp4 \
+              --scale 1 --gl=swangle
+          fi
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=width,height,r_frame_rate \
+            -show_entries format=duration -of default=nw=1 ../../work/raw/ui_lyric.mp4
+
+      - name: Mux audio klip ui-lyric (CTA tidak terpotong)
+        if: env.JOB_KIND == 'ui_lyric'
+        run: |
+          set -euo pipefail
+          RAW="work/raw/ui_lyric.mp4"
+          AUDIO="$UI_LYRIC_AUDIO"
+          VDUR="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$RAW")"
+          ffmpeg -y -hide_banner -loglevel error \
+            -i "$RAW" -i "$AUDIO" \
+            -filter_complex "[1:a]apad=pad_dur=6[a]" \
+            -map 0:v:0 -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 \
+            -t "$VDUR" -movflags +faststart work/final.mp4
+          echo "FINAL_VOICE=$AUDIO" >> "$GITHUB_ENV"
+          echo "final.mp4: $VDUR detik, audio klip + CTA utuh"
+
+      - name: Upload ui-lyric plan & timing (debug)
+        if: env.JOB_KIND == 'ui_lyric'
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_name }}-ui-plan
+          path: |
+            jobs/${{ inputs.job_name }}/ui_plan.json
+            jobs/${{ inputs.job_name }}/lyrics.synced.lrc
+            jobs/${{ inputs.job_name }}/sync_report.json
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Mix VO ke final.mp4 via stitch.sh (Remotion lain)
-        if: env.IS_REMOTION == 'true' && env.JOB_KIND != 'cartoon_3d_short'
+        if: env.IS_REMOTION == 'true' && env.JOB_KIND != 'cartoon_3d_short' && env.JOB_KIND != 'ui_lyric'
         run: |
           set -euo pipefail
           JOB="${{ inputs.job_name }}"

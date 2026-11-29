@@ -1,0 +1,16 @@
+{
+  "name": "ui-lyric-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Renderer ui-lyric-motion 1080x1920 untuk GitHub Actions",
+  "scripts": {
+    "studio": "remotion studio src/index.js",
+    "render": "remotion render src/index.js UiLyricVideo out/ui-lyric.mp4 --scale 1 --gl=angle"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  }
+}

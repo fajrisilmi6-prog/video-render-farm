@@ -104,6 +104,23 @@ Dipakai oleh `remotion-explainer`, `remotion-shorts-id`, `remotion-shorts-skill`
 - Subtitle sorot kuning per kata: kata aktif `#ffd84d`, kata lain `#fffdf4`, maks 7 kata, mengikuti `word_timestamps.json`/`words.json` (bukan perkiraan).
 - Grid isometrik opsional memakai satu theme file; jangan menyebar angka warna/ukuran ke komponen.
 
+### Mode 3 — `ui-lyric-motion` (UI lyric 9:16)
+
+Dipakai untuk video lirik bergaya UI tanpa VO. Skill: `~/.hermes/skills/ui-lyric-motion`
+(auto-fetch lirik LRCLIB + artwork iTunes, sinkron via `9router-stt` bila klip/remix/sped-up).
+
+- Job wajib memuat `ui_plan.json` + `audio.mp3`; `cover.jpg`/`avatar.jpg` disalin workflow
+  ke `public/assets/`. Audio klip dipetakan langsung, TANPA edge-tts/VO.
+- `scenes[]` memuat `start_frame`/`end_frame`, `component` (`spotify_lyrics`, `ig_dm`,
+  `notepad_highlight`, `ios_settings`, `desktop_windows`), `text`, dan `layout` di safe zone.
+  `end_card` wajib berisi CTA `@mhfajri_silmi`.
+- Sorot karaoke maks 7 kata, kata aktif `#ffd84d`; rotasi komponen mengikuti baris/bait.
+- Tag metadata LRC (`[ti:]`, `[ar:]`, `[offset:0]`, ...) BUKAN baris lirik dan dilarang masuk `scenes[]`.
+- Mux final memakai `apad` + `-t <durasi_video>` (BUKAN `-shortest`) agar CTA tidak terpotong
+  saat audio klip lebih pendek dari video.
+- Engine: `skills/ui-lyric-engine/` (JS biasa + `remotion`). Dilarang `Math.random()`,
+  `Date.now()`, logo platform, dan elemen di luar safe zone. Render tetap di Actions.
+
 ## 4. Audio & subtitle — `Audio-First`
 
 Urutan wajib:
@@ -220,6 +237,8 @@ DESIGN.md                                  <- kamu sedang membaca
 .github/workflows/analyze-ref.yml          <- analisis referensi -> VIDEO.md -> patch DESIGN.md
 scripts/gen_cartoon_vo.py                  <- edge-tts -> voice.wav + words.json + scene timing
 scripts/apply_videomd_to_design.py         <- patch aman blok REA-VIDEO-PATCH
+scripts/prep_ui_lyric.py                   <- fetch + STT -> ui_plan.json (Mode 3)
+skills/ui-lyric-engine/                    <- engine Mode 3 (JS + Remotion)
 skills/cartoon-3d-short/                   <- template kloning + engine Mode 1
 skills/remotion-explainer/                 <- Mode 2
 skills/remotion-three-engine/              <- mode 3D dinamis lama (tanpa postprocessing)

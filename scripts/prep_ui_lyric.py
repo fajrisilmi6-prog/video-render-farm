@@ -65,10 +65,15 @@ def parse_lrc(path):
                               "break_before": pending_break, "source": "lrc"})
             pending_break = False
             continue
-        tag = re.match(r"\[(ti|ar|al|length):(.+)\]", raw.strip(), re.IGNORECASE)
+        tag = re.match(r"^\[([a-zA-Z]+):?([^\]]*)\]\s*$", raw.strip())
         if tag:
-            meta[tag.group(1).lower()] = tag.group(2).strip()
-        elif raw.strip():
+            # Tag metadata LRC ([ti:], [ar:], [offset:0], [by:], ...)
+            # bukan baris lirik — jangan sampai masuk ke ui_plan.json.
+            key = tag.group(1).lower()
+            if key in ("ti", "ar", "al", "length", "offset", "by", "re", "ve", "tool"):
+                meta[key] = tag.group(2).strip()
+            continue
+        if raw.strip():
             lines.append({"start": None, "text": raw.strip(),
                           "break_before": pending_break, "source": "untimed"})
             pending_break = False
