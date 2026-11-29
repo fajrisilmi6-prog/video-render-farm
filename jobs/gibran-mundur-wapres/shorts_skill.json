@@ -2,13 +2,14 @@
   "theme": "ink",
   "voice": "id-ID-ArdiNeural",
   "gap_seconds": 0.12,
-  "footer": "Sumber: MPR RI · Setneg · Kompas · BBC Indonesia",
+  "footer": "Sumber: MPR · Kompas · BBC",
+  "_force": true,
   "handle": "@mhfajri_silmi",
   "scenes": [
     {
       "type": "hook",
-      "big": "12 NOV 2026",
-      "text": "Gibran resmi mundur sebagai Wapres",
+      "big": "12 NOV",
+      "text": "2026 · Gibran resmi mundur sebagai Wapres",
       "highlight": "mundur",
       "vo": "Dua belas November dua ribu dua puluh enam. Gibran Rakabuming Raka resmi mundur sebagai Wakil Presiden."
     },
@@ -76,7 +77,6 @@
     {
       "type": "end",
       "text": "Follow @mhfajri_silmi",
-      "sub": "Sumber: MPR RI · Setneg · Kompas · BBC Indonesia",
       "highlight": "@mhfajri_silmi",
       "vo": "Ikuti kronologinya. Follow mh fajri silmi."
     }
