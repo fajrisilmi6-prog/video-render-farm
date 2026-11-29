@@ -46,7 +46,9 @@ jobs:
       - name: Deteksi jenis job
         run: |
           JOB="${{ inputs.job_name }}"
-          if [ -f "jobs/$JOB/remotion_job.json" ]; then
+          if [ -f "jobs/$JOB/narration.json" ] && [ -f "jobs/$JOB/Scene.tsx" ]; then
+            KIND="three_dynamic"
+          elif [ -f "jobs/$JOB/remotion_job.json" ]; then
             KIND="explainer"
           elif [ -f "jobs/$JOB/shorts_id.json" ]; then
             KIND="shorts_id"
@@ -242,6 +244,43 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/work/raw"
           cp "$OUT"/*.mp4 "$GITHUB_WORKSPACE/work/raw/shorts_skill.mp4"
 
+      # ---------------- remotion-three-dynamic ----------------
+
+      - name: Generate VO 3D (narration.json)
+        if: env.JOB_KIND == 'three_dynamic'
+        run: |
+          JOB="${{ inputs.job_name }}"
+          VOICE="${{ inputs.voice }}"
+          EXTRA=""
+          case "$VOICE" in auto*) ;; *) EXTRA="--voice $VOICE" ;; esac
+          python3 scripts/gen_three_vo.py "jobs/$JOB" $EXTRA
+          echo "THREE_VOICE=skills/remotion-three-engine/public/vo.mp3" >> "$GITHUB_ENV"
+          echo "--- durasi vo.mp3 ---"
+          ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 \
+            skills/remotion-three-engine/public/vo.mp3
+
+      - name: Pasang Scene.tsx & assets job (three)
+        if: env.JOB_KIND == 'three_dynamic'
+        run: |
+          JOB="${{ inputs.job_name }}"
+          cp "jobs/$JOB/Scene.tsx" skills/remotion-three-engine/src/ActiveScene.tsx
+          if [ -d "jobs/$JOB/assets" ]; then
+            mkdir -p skills/remotion-three-engine/public/job-assets
+            cp -a "jobs/$JOB/assets/." skills/remotion-three-engine/public/job-assets/
+          fi
+          echo "ActiveScene.tsx diganti dari jobs/$JOB/Scene.tsx"
+
+      - name: Install Remotion + Three & render --gl=angle
+        if: env.JOB_KIND == 'three_dynamic'
+        run: |
+          set -euo pipefail
+          cd skills/remotion-three-engine
+          npm install
+          npx tsc --noEmit
+          mkdir -p ../../work/raw
+          # Render mentah; work/final.mp4 dibuat stitch.sh setelah audio dibuang.
+          npx remotion render src/index.ts MainComposition ../../work/raw/three.mp4 --gl=angle
+
       - name: Mix VO ke final.mp4 via stitch.sh (semua Remotion)
         if: env.IS_REMOTION == 'true'
         run: |
@@ -259,6 +298,10 @@ jobs:
             shorts_skill)
               RAW="work/raw/shorts_skill.mp4"
               VO="work/shorts-skill/$JOB/voice_track.wav"
+              ;;
+            three_dynamic)
+              RAW="work/raw/three.mp4"
+              VO="skills/remotion-three-engine/public/vo.mp3"
               ;;
             *)
               echo "::error::JOB_KIND tidak dikenal: $JOB_KIND"
@@ -341,6 +384,19 @@ jobs:
         with:
           name: render-${{ inputs.job_name }}-vo
           path: work/shorts-skill/${{ inputs.job_name }}/**
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload VO & timing three (debug)
+        if: env.JOB_KIND == 'three_dynamic'
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_name }}-vo
+          path: |
+            work/three-vo/${{ inputs.job_name }}/**
+            skills/remotion-three-engine/public/word_timestamps.json
+            skills/remotion-three-engine/public/scene_timings.json
+            skills/remotion-three-engine/public/audio_duration.json
           if-no-files-found: warn
           retention-days: 7
 

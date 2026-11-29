@@ -1,0 +1,18 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Render 3D di cloud tanpa laptop panas."
+    },
+    {
+      "id": "shape",
+      "text": "Bentuk low poly bergerak mengikuti narasi."
+    },
+    {
+      "id": "cta",
+      "text": "Simpan templatenya, follow di mh fajri silmi."
+    }
+  ]
+}
