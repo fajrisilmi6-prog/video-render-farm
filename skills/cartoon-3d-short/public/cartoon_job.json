@@ -1,0 +1,9 @@
+{
+  "title": "Cartoon 3D Short",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "segments": [
+    {"id": "hook", "text": "Contoh narasi pendek."},
+    {"id": "cta", "text": "Follow di mh fajri silmi."}
+  ]
+}

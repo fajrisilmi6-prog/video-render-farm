@@ -46,7 +46,9 @@ jobs:
       - name: Deteksi jenis job
         run: |
           JOB="${{ inputs.job_name }}"
-          if [ -f "jobs/$JOB/narration.json" ] && [ -f "jobs/$JOB/Scene.tsx" ]; then
+          if [ -f "jobs/$JOB/cartoon_job.json" ]; then
+            KIND="cartoon_3d_short"
+          elif [ -f "jobs/$JOB/narration.json" ] && [ -f "jobs/$JOB/Scene.tsx" ]; then
             KIND="three_dynamic"
           elif [ -f "jobs/$JOB/remotion_job.json" ]; then
             KIND="explainer"
@@ -287,8 +289,83 @@ jobs:
             npx remotion render src/index.ts MainComposition ../../work/raw/three.mp4 --gl=swangle
           fi
 
-      - name: Mix VO ke final.mp4 via stitch.sh (semua Remotion)
-        if: env.IS_REMOTION == 'true'
+      # ---------------- cartoon-3d-short (claude-animated-shorts engine) ----------------
+
+      - name: Generate VO + words.json (cartoon-3d-short)
+        if: env.JOB_KIND == 'cartoon_3d_short'
+        run: |
+          set -euo pipefail
+          JOB="${{ inputs.job_name }}"
+          VOICE="${{ inputs.voice }}"
+          EXTRA=""
+          case "$VOICE" in auto*) ;; *) EXTRA="--voice $VOICE" ;; esac
+          python3 scripts/gen_cartoon_vo.py "jobs/$JOB" $EXTRA
+          echo "--- words.json (head) ---"
+          head -n 12 skills/cartoon-3d-short/public/words.json
+          echo "--- durasi voice.wav ---"
+          ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 \
+            skills/cartoon-3d-short/public/voice.wav
+          echo "--- duration.json ---"
+          cat skills/cartoon-3d-short/src/duration.json
+
+      - name: Pasang Scene.tsx opsional (cartoon)
+        if: env.JOB_KIND == 'cartoon_3d_short'
+        run: |
+          JOB="${{ inputs.job_name }}"
+          if [ -f "jobs/$JOB/Scene.tsx" ]; then
+            cp "jobs/$JOB/Scene.tsx" skills/cartoon-3d-short/src/ActiveScene.tsx
+            echo "ActiveScene.tsx diganti dari jobs/$JOB/Scene.tsx"
+          else
+            echo "Memakai ActiveScene.tsx default engine"
+          fi
+
+      - name: Install Remotion + render cartoon (--scale 1 --gl=angle)
+        if: env.JOB_KIND == 'cartoon_3d_short'
+        working-directory: skills/cartoon-3d-short
+        run: |
+          set -euo pipefail
+          # @react-three/postprocessing DI-PIN 3.0.4 di package.json agar tidak blank di --gl=angle.
+          npm install --no-audit --no-fund
+          npx tsc --noEmit
+          mkdir -p ../../work/raw
+          TMPDIR="/tmp/remotion-cartoon-${{ github.run_id }}"
+          mkdir -p "$TMPDIR"
+          export TEMP="$TMPDIR" TMP="$TMPDIR"
+          if ! npx remotion render src/index.ts Cartoon3DShort ../../work/raw/cartoon.mp4 \
+            --scale 1 --gl=angle; then
+            echo "ERROR: --gl=angle gagal (runner tanpa GPU). Fallback ke --gl=swangle."
+            rm -f ../../work/raw/cartoon.mp4
+            npx remotion render src/index.ts Cartoon3DShort ../../work/raw/cartoon.mp4 \
+              --scale 1 --gl=swangle
+          fi
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate \
+            ../../work/raw/cartoon.mp4
+
+      - name: Mux final cartoon (VO + BGM/SFX ringan, -map 0:v:0 -map 1:a:0)
+        if: env.JOB_KIND == 'cartoon_3d_short'
+        run: |
+          set -euo pipefail
+          RAW="work/raw/cartoon.mp4"
+          VO="skills/cartoon-3d-short/public/voice.wav"
+          test -s "$RAW" || { echo "::error::Video mentah tidak ada: $RAW"; exit 1; }
+          test -s "$VO" || { echo "::error::VO tidak ada: $VO"; exit 1; }
+          DUR="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$VO")"
+          # Bed harmonic ringan: dua sinus + lowpass; SFX implisit dari transisiVO.
+          ffmpeg -y -hide_banner -loglevel error \
+            -f lavfi -i "sine=frequency=196:sample_rate=48000" \
+            -f lavfi -i "sine=frequency=294:sample_rate=48000" \
+            -filter_complex "[0:a][1:a]amix=inputs=2:normalize=0,lowpass=f=700,volume=0.10[bed]" \
+            -map "[bed]" -t "$DUR" -ar 48000 -ac 2 -c:a pcm_s16le work/cartoon-bed.wav
+          ffmpeg -y -hide_banner -loglevel error -i "$VO" -i work/cartoon-bed.wav \
+            -filter_complex "[0:a]volume=1.0[vo];[1:a]volume=1.0[bed];[vo][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]" \
+            -map "[a]" -ar 48000 -ac 2 -c:a pcm_s16le work/cartoon-mix.wav
+          ffmpeg -y -hide_banner -loglevel error -i "$RAW" -i work/cartoon-mix.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 \
+            -movflags +faststart work/final.mp4
+          echo "FINAL_VOICE=$VO" >> "$GITHUB_ENV"
+
+      - name: Mix VO ke final.mp4 via stitch.sh (Remotion lain)
+        if: env.IS_REMOTION == 'true' && env.JOB_KIND != 'cartoon_3d_short'
         run: |
           set -euo pipefail
           JOB="${{ inputs.job_name }}"
@@ -320,6 +397,15 @@ jobs:
           ffmpeg -y -hide_banner -loglevel error -i "$RAW" -map 0:v:0 -c:v copy -an work/raw-silent/video.mp4
           bash scripts/stitch.sh "jobs/$JOB" work/raw-silent work/final.mp4 "$VO"
           echo "FINAL_VOICE=$VO" >> "$GITHUB_ENV"
+
+      # ---------------- cleanup ----------------
+
+      - name: Bersihkan temp Remotion (anti ENOSPC)
+        if: always()
+        run: |
+          rm -rf /tmp/remotion-* "$RUNNER_TEMP"/remotion-webpack-bundle-* \
+            "$RUNNER_TEMP"/puppeteer_dev_chrome_profile-* /tmp/remotion-cartoon-* || true
+          df -h /tmp | tail -n 1
 
       # ---------------- artifacts ----------------
 
@@ -406,6 +492,21 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+      - name: Upload VO & timing cartoon (debug)
+        if: env.JOB_KIND == 'cartoon_3d_short'
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_name }}-vo
+          path: |
+            skills/cartoon-3d-short/public/voice.wav
+            skills/cartoon-3d-short/public/words.json
+            skills/cartoon-3d-short/public/scene_timings.json
+            skills/cartoon-3d-short/public/audio_duration.json
+            skills/cartoon-3d-short/src/duration.json
+            work/cartoon-vo/${{ inputs.job_name }}/**
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Upload log saat gagal
         if: failure()
         uses: actions/upload-artifact@v4
@@ -426,7 +527,26 @@ jobs:
           KIND: ${{ env.JOB_KIND }}
           FINAL_VOICE: ${{ env.FINAL_VOICE }}
         run: |
+          set -euo pipefail
           export SIZE="$(stat -c%s work/final.mp4 2>/dev/null || echo 0)"
+          # DESIGN.md: kompres otomatis sebelum Discord bila > 9,8 MB.
+          if [ "$SIZE" -gt 9800000 ]; then
+            echo "Final ${SIZE} bytes > 9.8 MB — kompres untuk Discord"
+            for CRF in 28 30 32; do
+              ffmpeg -y -hide_banner -loglevel error -i work/final.mp4 \
+                -map 0:v:0 -map '0:a?' -c:v libx264 -preset veryfast -crf "$CRF" \
+                -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart work/final-small.mp4
+              SMALL="$(stat -c%s work/final-small.mp4 2>/dev/null || echo 0)"
+              if [ "$SMALL" -le 9800000 ]; then
+                mv work/final-small.mp4 work/final.mp4
+                SIZE="$SMALL"
+                echo "Kompres berhasil (crf=$CRF): ${SIZE} bytes"
+                break
+              fi
+            done
+            rm -f work/final-small.mp4
+          fi
+          export SIZE
           PAYLOAD="$(python3 - <<'PY'
           import json
           import os

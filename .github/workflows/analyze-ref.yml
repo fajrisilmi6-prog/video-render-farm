@@ -1,0 +1,117 @@
+name: analyze-ref-video
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: 'URL video referensi (https). Kosongkan bila memakai video_path.'
+        required: false
+        type: string
+      video_path:
+        description: 'Path relatif video di repo, mis. jobs/ref-video/ref.mp4'
+        required: false
+        type: string
+      commit:
+        description: 'Commit DESIGN.md ter-update ke branch ref-update/<run_id>'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ inputs.commit && '0' || '1' }}
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -n 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install rea-video (mode ringan, tanpa [ocr,asr])
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/JuneYaooo/rea-video.git "$RUNNER_TEMP/rea-video"
+          python -m pip install --upgrade pip
+          python -m pip install -e "$RUNNER_TEMP/rea-video"
+          rea-video --help | head -n 12
+
+      - name: Ambil video referensi
+        run: |
+          set -euo pipefail
+          URL="${{ inputs.video_url }}"
+          REL="${{ inputs.video_path }}"
+          mkdir -p work
+          if [ -n "$URL" ]; then
+            curl -fL --retry 3 --retry-delay 2 -o work/ref.mp4 "$URL"
+          elif [ -n "$REL" ]; then
+            case "$REL" in
+              /*|*..*|*".."*) echo "::error::video_path harus relatif dan tidak mengandung .."; exit 1 ;;
+            esac
+            test -f "$REL" || { echo "::error::File tidak ditemukan: $REL"; exit 1; }
+            cp "$REL" work/ref.mp4
+          else
+            echo "::error::Berikan video_url atau video_path"
+            exit 1
+          fi
+          test -s work/ref.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 work/ref.mp4
+
+      - name: Decompose + hasilkan VIDEO.md dan report.html
+        run: |
+          set -euo pipefail
+          # Tools-only, offline: OCR/ASR/VLM lokal berat tidak dipakai di runner ini.
+          rea-video decompose work/ref.mp4 -o work/ref --lang en \\
+            --no-ocr --no-asr --no-speakers --no-survey --no-moments
+          rea-video videomd work/ref || true
+          (rea-video videomd work/ref --check || true) 2>&1 | tail -n 20
+          ls -lah work/ref/VIDEO.md work/ref/report.html work/ref/video/rhythm.md
+
+      - name: Patch blok REA-VIDEO-PATCH di DESIGN.md
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_videomd_to_design.py --out work/ref --design DESIGN.md
+          python3 scripts/apply_videomd_to_design.py --design DESIGN.md --check
+          echo "--- blok ter-update ---"
+          sed -n '/REA-VIDEO-PATCH:START/,/REA-VIDEO-PATCH:END/p' DESIGN.md
+
+      - name: Upload artifact analisis
+        uses: actions/upload-artifact@v4
+        with:
+          name: ref-analysis-${{ github.run_id }}
+          path: |
+            work/ref/VIDEO.md
+            work/ref/report.html
+            work/ref/video/timeline.md
+            work/ref/video/rhythm.md
+            work/ref/video/packaging.md
+            work/ref/video/sound.md
+            DESIGN.md
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Commit ke branch ref-update/${{ github.run_id }}
+        if: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          git config user.name "video-render-farm"
+          git config user.email "bot@users.noreply.github.com"
+          BRANCH="ref-update/${{ github.run_id }}"
+          git checkout -b "$BRANCH"
+          git add DESIGN.md work/ref/VIDEO.md work/ref/report.html
+          git commit -m "ref: update DESIGN.md from rea-video run ${{ github.run_id }}" || echo "Tidak ada perubahan untuk di-commit"
+          git push origin HEAD:"$BRANCH"
+          echo "Branch dibuat: $BRANCH"

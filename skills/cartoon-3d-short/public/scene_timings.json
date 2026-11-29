@@ -1,0 +1,4 @@
+[
+  {"id": "hook", "start_frame": 0, "end_frame": 450, "duration_frames": 450},
+  {"id": "cta", "start_frame": 450, "end_frame": 900, "duration_frames": 450}
+]

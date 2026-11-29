@@ -1,0 +1,10 @@
+{
+  "title": "Kenapa Langit Berubah Warna?",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "segments": [
+    {"id": "hook", "text": "Pernah nanya, kenapa langit sore jadi merah?", "character": "kid"},
+    {"id": "fact", "text": "Cahaya matahari melewati lebih banyak udara, warna biru tersebar dulu, yang merah sampai ke mata kita.", "character": "townsfolk"},
+    {"id": "cta", "text": "Simak terus, dan follow di mh fajri silmi.", "character": "kid"}
+  ]
+}

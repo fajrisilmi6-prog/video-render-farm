@@ -1,0 +1,226 @@
+# DESIGN.md — Acuan Induk video-render-farm
+
+**Status:** Single Source of Truth (SSOT). Semua skill creator, penulis job, dan workflow video di repo ini wajib membaca dan mengikuti file ini sebelum menulis `jobs/<nama>/`, `SKILL.md`, atau memicu render. Kalau ada konflik dengan skill lain, file ini yang menang.
+
+Repo: `fajrisilmi6-prog/video-render-farm` · Branch utama: `main` · Renderer: GitHub Actions `ubuntu-latest` · Lokal: Homeserver RAM 1,8 GiB.
+
+## 0. Prinsip keselamatan (tidak bisa dinegosiasi)
+
+- Homeserver **DILARANG** menjalankan `npm install`, `pip install rea-video`, Chromium, `npx remotion render`, atau render video lokal. Semua eksekusi berat terjadi di runner GitHub Actions.
+- Tugas lokal hanya: menulis/menyunting file, `git commit`, `git push`, memicu `gh workflow run`, lalu `gh run watch`/`gh run download`.
+- Jangan ubah `9router.service`, `hermes-gateway.service`, `tailscaled`, atau `ssh`.
+- Referensi visual dari repo pihak ketiga dipakai untuk **gaya**, bukan untuk menyalin naskah, karakter, footage, atau suara orang lain.
+- Setiap video wajib punya voiceover Bahasa Indonesia asli buatan kita sendiri. Tidak ada video tanpa VO.
+
+## 1. Identitas & branding default
+
+| Item | Nilai default |
+|---|---|
+| CTA / follow | `@mhfajri_silmi` |
+| Identitas | `Muhammad Al-Fajri Silmi | AI Engineer` |
+| Situs | `mhfajrisilmi.my.id` |
+| Platform utama | Instagram Reels & Facebook Page (via Zernio) |
+| Resolusi | `1080x1920` (vertikal 9:16) |
+| Frame rate | `30 fps` |
+| Bahasa | Bahasa Indonesia |
+| Watermark | Bebas watermark platform lain. Tidak boleh ada logo TikTok/YouTube/CapCut di dalam frame. |
+
+Teks CTA di end-card memakai `@mhfajri_silmi`, bukan handle generik. Setelah render, publikasi hanya lewat skill `zernio-ig-fb-publish` (dry-run dulu, konfirmasi user, baru posting).
+
+## 2. Tata letak & safe zone
+
+Koordinat dalam piksel pada frame `1080x1920`:
+
+```text
+x aman        : 56 .. 920        (lebar maks 864 px)
+y aman        : 110 .. 1520      (tinggi maks 1410 px)
+kolom kanan   : x > 920 dikosongkan dari teks/kartu penting (tombol like/komentar/share)
+area bawah    : y > 1520 dikosongkan dari elemen penting (caption platform)
+judul/HUD     : mulai y = 110, rata kiri x = 56
+subtitle      : blok di sekitar y = 1260..1520, rata tengah dalam x = 56..920
+CTA end-card  : di dalam x = 56..920, jangan menimpa subtitle aktif
+```
+
+Aturan:
+
+1. Teks, label, callout, dan kartu UI **tidak boleh** keluar dari kotak aman.
+2. Jangan menaruh elemen penting di `x > 920` atau `y > 1520`.
+3. Subtitle maksimal 7 kata terakhir yang terlihat; kata aktif disorot kuning.
+4. Satu hero per frame: 60% dasar, 30% permukaan, 10% aksen. Glow/cahaya hanya untuk satu elemen hero.
+5. Tipografi: hero 80–140px, weight 600–800, `letterSpacing: -0.03em`, `lineHeight: 1.05`; body 28–44px.
+6. Semua animasi deterministik dari `useCurrentFrame()` / `spring()`. Dilarang `Math.random()`, CSS animation, `Date.now()`, dan `useFrame()` pada kode job.
+
+## 3. Standar gaya visual (multi-mode)
+
+Pilih satu mode per job dan cantumkan di `jobs/<nama>/plan.md` atau di field `mode` job JSON.
+
+### Mode 1 — `cartoon-3d-story` (`cartoon-3d-short`)
+
+Berasal dari kontrak `mromidev/claude-animated-shorts` (template disalin ke `skills/cartoon-3d-short/templates/`, laporan gaya di `references/`).
+
+- Karakter: kartun 2D *billboard* ber-outline tinta plum (`#241726`) di dunia 3D *low-poly* berwarna cerah. Kepala bean, proporsi ±3,5 head-height, tanpa blush/catchlight.
+- Gambar karakter memakai `Pen`, `bodyFront`, `townsfolk`, `KID` dari `src/_bridge/toon.ts` ke `CanvasTexture`, lalu dipasang sebagai sprite yang menghadap kamera.
+- Dunia: geometri sederhana, `flatShading`, ≤3 light, tanpa tekstur besar; outline dunia memakai mesh backside hitam (bukan pass ink berat).
+- Kamera: bergerak per segmen (wide → medium → close), *smootherstep* glide 18–40 frame, hard cut hanya pada lompatan tempat/waktu, roll ≤5°, tiap hold ada *creeping push-in*.
+- Depth-of-field ringan aktif lewat `fog` deterministik (`#bcd8ec`, near 18, far 55) di `ActiveScene.tsx`, BUKAN `EffectComposer`/`DepthOfField`. `EffectComposer` dilarang oleh aturan engine 3D dan berisiko frame blank pada `--gl=angle`.
+- **Wajib pin `@react-three/postprocessing` tepat `3.0.4`** di `package.json` skill sesuai kontrak upstream. Versi lain berisiko blank; pin tetap dipertahankan walaupun engine aktif tidak memakai pass-nya.
+- **Dilarang `useFrame`, `Date.now()`, `Math.random()`** di `Scene.tsx`/`ActiveScene.tsx`. Semua motion, termasuk kamera, dihitung dari `useCurrentFrame()` + props timing.
+- `ThreeCanvas` wajib memakai `width`/`height` dari `useVideoConfig()`, bukan angka hardcode. Urutan grade: fog → warna netral → subtitle. Film grain **off** (menggandakan ukuran file).
+
+Kontrak `story.ts` (dipakai template asli sebagai acuan; file job tidak mengubah engine):
+
+```ts
+export const FPS = 30;
+export const TOTAL = <jumlah frame dari audio>;
+export const SHOTS: ShotDef[] = [{id, a, b, light, crowd, tau}]; // a/b = frame in/out
+export const XFADE: Record<number, number> = {};                 // crossfade saat pindah tempat/waktu
+export const FLASH_AT = <frame>;                                 // flash putih singkat setelah hook
+export const CAMS: Record<number, Key[]> = {1: [{f, dur?, cut?, s: f => ({pos, look, fov, roll})}]};
+export const KICKS: number[] = [];                               // impact shake 7 frame
+export const DOF: Dof[] = [];                                    // cInf per beat
+export const FOREGROUND: Fg[] = [];                              // prop dekat lensa
+```
+
+Kontrak engine repo ini (yang benar-benar dirender):
+
+```text
+jobs/<nama>/cartoon_job.json  -> {title?, voice, gap_seconds, segments:[{id,text,character?}]}
+skills/cartoon-3d-short/public/voice.wav          <- generated by edge-tts
+skills/cartoon-3d-short/public/words.json         <- [{text,start_ms,end_ms,scene_id}]
+skills/cartoon-3d-short/public/word_timestamps.json <- alias words.json untuk engine
+skills/cartoon-3d-short/public/scene_timings.json <- [{id,start_frame,end_frame,duration_frames}]
+skills/cartoon-3d-short/src/duration.json         <- {durationInFrames}
+```
+
+Job boleh menyediakan `jobs/<nama>/Scene.tsx` untuk menimpa `src/ActiveScene.tsx` (runner yang menyalin). Wajib menerima props `{sceneTimings: SceneTiming[], segments: JobSegment[]}` dan mengekspor default komponen.
+
+### Mode 2 — `explainer-isometric` & `remotion-2d`
+
+Dipakai oleh `remotion-explainer`, `remotion-shorts-id`, `remotion-shorts-skill`, dan skill 2D lainnya.
+
+- HUD langkah di atas (`x: 56..920`, `y: 110..260`): penanda langkah 1/2/3, progress tipis, tanpa logo platform.
+- Callout label: garis tipis + kartu kecil, menempel ke objek yang dijelaskan, tidak menutup subtitle.
+- Kartu UI bersih: radius konsisten, background solid/translusen, satu aksen warna per kartu, shadow lembut.
+- Subtitle sorot kuning per kata: kata aktif `#ffd84d`, kata lain `#fffdf4`, maks 7 kata, mengikuti `word_timestamps.json`/`words.json` (bukan perkiraan).
+- Grid isometrik opsional memakai satu theme file; jangan menyebar angka warna/ukuran ke komponen.
+
+## 4. Audio & subtitle — `Audio-First`
+
+Urutan wajib:
+
+1. Tulis naskah satu ide per segmen (hook → konteks → eskalasi → poin → CTA).
+2. Pilih voice: `id-ID-ArdiNeural` (default) atau `id-ID-GadisNeural`.
+3. `edge-tts` menghasilkan `voice.wav` (48 kHz stereo) **lebih dulu**, dengan `boundary="WordBoundary"`.
+4. Ekstrak `WordBoundary` menjadi `words.json` berisi `text`, `start_ms`, `end_ms`, `scene_id`. Perbaiki timing manual bila perlu; semua visual mengikuti timing ini.
+5. Durasi scene = durasi VO + lead 0,20 s + pad 0,30 s + gap 0,25 s (tail 0,50 s di scene terakhir). `durationInFrames = ceil((durasi audio + 0,5) * 30)`.
+6. Render video (tanpa audio penting), lalu mux final:
+
+```bash
+# BGM ringan bisa dibuat dulu di runner (contoh): dua pad + lowpass
+ffmpeg -y -f lavfi -i "sine=frequency=196:sample_rate=48000" \
+  -f lavfi -i "sine=frequency=294:sample_rate=48000" \
+  -filter_complex "[0:a][1:a]amix=inputs=2:normalize=0,lowpass=f=700,volume=0.10[bed]" \
+  -map "[bed]" -t <durasi_vo> -ar 48000 -ac 2 -c:a pcm_s16le work/bgm.wav
+
+ffmpeg -y -i public/voice.wav -i work/bgm.wav \
+  -filter_complex "[0:a]volume=1.0[vo];[1:a]volume=1.0[bed];[vo][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[mix]" \
+  -map "[mix]" -ar 48000 -ac 2 -c:a pcm_s16le work/final-audio.wav
+ffmpeg -y -i work/raw/video.mp4 -i work/final-audio.wav \
+  -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 \
+  -movflags +faststart work/final.mp4
+```
+
+Bila ada BGM/SFX dari `templates/audio/`, pakai level relatif: VO 0 dB, music ≈ -16 dB (volume 0,16), SFX ≈ -20 dB (volume 0,10), ducking 4–6 dB saat VO. Hindari clipping; cek `volumedetect`/`ebur128` di log runner.
+
+## 5. Kontrak cloud render GitHub Actions
+
+Workflow: `.github/workflows/render.yml` (`workflow_dispatch` dengan `job_name`, `voice`). Runner `ubuntu-latest`, timeout 120 menit.
+
+Aturan keras:
+
+- Render wajib memakai `--scale 1 --gl=angle`. Fallback `--gl=swangle` hanya bila `angle` gagal di runner tanpa GPU; jangan hapus fallback.
+- `npm install` hanya di runner. Lokal dilarang.
+- Sebelum upload, bersihkan `/tmp/remotion-*` dan bundle sisa di runner agar tidak `ENOSPC`: `rm -rf /tmp/remotion-* "$RUNNER_TEMP"/remotion-webpack-bundle-* "$RUNNER_TEMP"/puppeteer_dev_chrome_profile-*`.
+- Upload artifact: video final (`render-<job>`), VO/timing debug (`render-<job>-vo`), log saat gagal.
+- Kirim Discord Webhook bila secret `DISCORD_WEBHOOK_URL` tersedia. **Kompres otomatis bila file > 9,8 MB** sebelum kirim: turunkan CRF/bitrate (`libx264 -crf 28 -preset veryfast -movflags +faststart`, audio `aac 96k`) sampai ≤ 9,8 MB atau maks 3 percobaan. Bila tetap besar, kirim hanya notifikasi + tautan artifact.
+- Video final tetap `1080x1920`, 30 fps, H.264 `yuv420p`, `+faststart`.
+
+Cara memicu:
+
+```bash
+cd ~/video-render-farm
+git add jobs/<nama> && git commit -m "job: <nama>" && git push
+gh workflow run render.yml -f job_name=<nama>
+gh run watch <run-id>
+gh run download <run-id> -n render-<nama>
+```
+
+## 6. Analisis referensi dengan `rea-video`
+
+Workflow: `.github/workflows/analyze-ref.yml` (`workflow_dispatch`, input `video_url` atau `video_path`, opsi `commit`). Runner meng-clone `JuneYaooo/rea-video`, `pip install -e` mode ringan (**tanpa `[ocr,asr]` lokal berat**), `ffmpeg` dari apt, lalu:
+
+```bash
+rea-video decompose work/ref.mp4 -o work/ref --lang en --no-ocr --no-asr --no-survey --no-moments
+rea-video videomd work/ref
+python3 scripts/apply_videomd_to_design.py --out work/ref --design DESIGN.md
+```
+
+Keluaran `rea-video`: `VIDEO.md` (card + overview + map; format open VIDEO.md), `report.html` (manusia), `video/timeline.md` (satu baris per shot; key dengan `~` = inferensi), `video/rhythm.md` (cut/min, shot length, kurva perubahan, keyframe), `video/packaging.md` (subtitle/caption), `video/sound.md` (VO/BGM/SFX), `breakdown.json` (jangan dibaca agent langsung; terlalu besar).
+
+Skrip `scripts/apply_videomd_to_design.py` hanya mengganti isi antara penanda `REA-VIDEO-PATCH:START/END`; bagian lain DESIGN.md tidak berubah. Hasil di-upload sebagai artifact `ref-analysis-<run_id>` (`VIDEO.md`, `report.html`, `DESIGN.md` ter-update). Bila input `commit=true`, workflow membuat branch `ref-update/<run_id>`.
+
+Cara memicu:
+
+```bash
+gh workflow run analyze-ref.yml -f video_url=https://contoh/ref.mp4
+# atau: gh workflow run analyze-ref.yml -f video_path=jobs/ref-video/ref.mp4 -f commit=true
+```
+
+## 7. Blok patch otomatis dari `rea-video`
+
+Blok di bawah ini satu-satunya bagian DESIGN.md yang boleh ditulis ulang oleh `scripts/apply_videomd_to_design.py`. Agent/skrip boleh memperbarui field ini dari `VIDEO.md` + `video/rhythm.md` + `video/packaging.md` + `video/sound.md` tanpa menyentuh bagian lain.
+
+<!-- REA-VIDEO-PATCH:START -->
+```yaml
+source_video: "-"
+source_sha256: "-"
+analyzed_at: "-"
+pacing_cut_per_min: 24
+avg_shot_seconds: 2.5
+shot_length_range_seconds: "1.4-4.0"
+subtitle_style: "kata per kata, kata aktif kuning #ffd84d, maks 7 kata, font bold tanpa watermark"
+color_scale: "day cerah: sky #8fc9f2, ground #93c96f, aksen #ffd84d; golden opsional #ffc47c/#8a6f8a"
+hook_audio_pattern: "0-2s hook visual + VO langsung, jeda 0.25s antar scene, BGM -16 dB, SFX -20 dB"
+evidence:
+  pacing: "default internal — belum ada referensi"
+  subtitle: "default internal — belum ada referensi"
+  audio: "default internal — belum ada referensi"
+```
+<!-- REA-VIDEO-PATCH:END -->
+
+Nilai default di atas dipakai sampai workflow `analyze-ref.yml` dijalankan dengan video referensi. Setiap pembaruan wajib mencantumkan `source_video`, `analyzed_at`, dan minimal satu baris `evidence`.
+
+## 8. Checklist sebelum push / trigger
+
+- [ ] Sudah baca DESIGN.md ini dan menentukan mode (1 atau 2).
+- [ ] Job JSON valid; `segments[].id` unik; CTA memakai `@mhfajri_silmi`.
+- [ ] Voice dan `gap_seconds` ditentukan lebih dulu; VO akan dibuat di runner.
+- [ ] Semua teks/kartu berada dalam `x: 56..920`, `y: 110..1520`.
+- [ ] Tidak ada `useFrame`, `Math.random()`, `Date.now()`, atau render lokal di Homeserver.
+- [ ] Package cartoon mem-pin `@react-three/postprocessing@3.0.4`.
+- [ ] Workflow memakai `--scale 1 --gl=angle`, cleanup `/tmp/remotion-*`, kompresi >9,8 MB, dan Discord webhook.
+- [ ] Commit & push dulu, baru `gh workflow run ...`.
+
+## 9. Peta file penting
+
+```text
+DESIGN.md                                  <- kamu sedang membaca
+.github/workflows/render.yml               <- render semua mode
+.github/workflows/analyze-ref.yml          <- analisis referensi -> VIDEO.md -> patch DESIGN.md
+scripts/gen_cartoon_vo.py                  <- edge-tts -> voice.wav + words.json + scene timing
+scripts/apply_videomd_to_design.py         <- patch aman blok REA-VIDEO-PATCH
+skills/cartoon-3d-short/                   <- template kloning + engine Mode 1
+skills/remotion-explainer/                 <- Mode 2
+skills/remotion-three-engine/              <- mode 3D dinamis lama (tanpa postprocessing)
+jobs/<nama>/                               <- satu folder = satu job
+```
