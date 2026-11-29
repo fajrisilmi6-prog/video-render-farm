@@ -27,6 +27,11 @@ export const MainComposition: React.FC<ThreeProps> = () => {
   const sceneWords = words.filter((word) => word.scene_id === activeScene?.id);
   const visibleWords = sceneWords.filter((word) => tMs >= word.start_ms);
   const activeIndex = visibleWords.length - 1;
+  // Karaoke ringkas: hanya 7 kata terakhir yang tampil agar tidak terpotong
+  // oleh tombol/caption platform di kanan dan tetap masuk safe zone.
+  const MAX_VISIBLE_WORDS = 7;
+  const recentWords = visibleWords.slice(-MAX_VISIBLE_WORDS);
+  const firstRecentIndex = visibleWords.length - recentWords.length;
 
   return (
     <AbsoluteFill style={{backgroundColor: '#0B1020'}}>
@@ -53,19 +58,24 @@ export const MainComposition: React.FC<ThreeProps> = () => {
           borderRadius: 24,
           background: 'rgba(5, 7, 12, 0.34)',
           boxShadow: '0 18px 50px rgba(0,0,0,0.28)',
+          boxSizing: 'border-box',
+          maxWidth: '100%',
         }}
       >
-        {visibleWords.map((word, index) => {
-          const active = index === activeIndex && tMs <= word.end_ms + 100;
+        {recentWords.map((word, index) => {
+          const active =
+            firstRecentIndex + index === activeIndex && tMs <= word.end_ms + 100;
           return (
             <span
               key={`${word.scene_id}-${word.start_ms}-${word.text}`}
               style={{
-                margin: '0 8px',
+                margin: '0 6px',
                 fontFamily: 'DejaVu Sans, sans-serif',
-                fontSize: active ? 54 : 48,
+                fontSize: active ? 46 : 40,
                 fontWeight: active ? 800 : 700,
-                lineHeight: 1.22,
+                lineHeight: 1.28,
+                whiteSpace: 'normal',
+                wordBreak: 'break-word',
                 color: active ? '#FFD84D' : '#FFFFFF',
                 WebkitTextStroke: '3px #05070C',
                 textShadow: '0 5px 0 #05070C, 0 0 22px rgba(0,0,0,0.95)',
