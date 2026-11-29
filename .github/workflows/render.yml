@@ -8,16 +8,20 @@ on:
         required: true
         type: string
       voice:
-        description: 'Suara VO Bahasa Indonesia'
+        description: 'Suara VO (auto = pakai voice dari remotion_job.json / default Ardi)'
         required: false
-        default: id-ID-ArdiNeural
+        default: auto (dari remotion_job.json)
         type: choice
         options:
+          - auto (dari remotion_job.json)
           - id-ID-ArdiNeural
           - id-ID-GadisNeural
 
 permissions:
   contents: read
+
+env:
+  DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
 jobs:
   render:
@@ -42,12 +46,18 @@ jobs:
       - name: Deteksi kebutuhan job
         run: |
           JOB="${{ inputs.job_name }}"
-          if [ -f "jobs/$JOB/script.py" ]; then
-            echo "NEEDS_MANIM=true" >> "$GITHUB_ENV"
-          else
+          if [ -f "jobs/$JOB/remotion_job.json" ]; then
+            echo "IS_REMOTION=true" >> "$GITHUB_ENV"
             echo "NEEDS_MANIM=false" >> "$GITHUB_ENV"
+          else
+            echo "IS_REMOTION=false" >> "$GITHUB_ENV"
+            if [ -f "jobs/$JOB/script.py" ]; then
+              echo "NEEDS_MANIM=true" >> "$GITHUB_ENV"
+            else
+              echo "NEEDS_MANIM=false" >> "$GITHUB_ENV"
+            fi
           fi
-          echo "Job: $JOB | manim=$NEEDS_MANIM"
+          echo "Job: $JOB | remotion=$IS_REMOTION | manim=$NEEDS_MANIM"
 
       - name: Install dependensi sistem
         run: |
@@ -68,6 +78,12 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Setup Node
+        if: env.IS_REMOTION == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: Install dependensi Python
         run: |
           python -m pip install --upgrade pip
@@ -76,26 +92,62 @@ jobs:
             python -m pip install 'manim>=0.20'
             manim --version
           fi
-          # Tidak ada dependensi Node: keempat skill tidak memakai npm/package.json.
 
       - name: Generate VO sinkron (edge-tts)
+        if: env.IS_REMOTION != 'true'
         run: |
           JOB="${{ inputs.job_name }}"
+          VOICE="${{ inputs.voice }}"
+          case "$VOICE" in auto*) VOICE="id-ID-ArdiNeural" ;; esac
           if [ -f "jobs/$JOB/scenes.json" ]; then
             python3 scripts/generate_vo.py \
               --scenes "jobs/$JOB/scenes.json" \
               --config-out work/scenes.vo.json \
               --out-dir work/vo \
-              --voice "${{ inputs.voice }}"
+              --voice "$VOICE"
             ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 work/vo/vo_track.wav
           else
             echo "Tidak ada scenes.json, VO dilewati"
           fi
 
+      - name: Generate VO + word timestamps (Remotion)
+        if: env.IS_REMOTION == 'true'
+        run: |
+          JOB="${{ inputs.job_name }}"
+          VOICE="${{ inputs.voice }}"
+          EXTRA=""
+          case "$VOICE" in auto*) ;; *) EXTRA="--voice $VOICE" ;; esac
+          python3 scripts/gen_vo_remotion.py \
+            --job "jobs/$JOB/remotion_job.json" $EXTRA
+          echo "--- word_timestamps.json (head) ---"
+          head -n 12 skills/remotion-explainer/public/word_timestamps.json
+          echo "--- durasi vo.mp3 ---"
+          ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 \
+            skills/remotion-explainer/public/vo.mp3
+
+      - name: Install Remotion
+        if: env.IS_REMOTION == 'true'
+        working-directory: skills/remotion-explainer
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check Remotion
+        if: env.IS_REMOTION == 'true'
+        working-directory: skills/remotion-explainer
+        run: npx tsc --noEmit
+
+      - name: Render Remotion
+        if: env.IS_REMOTION == 'true'
+        working-directory: skills/remotion-explainer
+        run: |
+          npx remotion render src/index.ts ExplainerVideo ../../work/final.mp4 \
+            --props=public/job_props.json
+
       - name: Render segmen
+        if: env.IS_REMOTION != 'true'
         run: bash scripts/render_segments.sh "jobs/${{ inputs.job_name }}" work/segments
 
       - name: Gabungkan segmen + voiceover
+        if: env.IS_REMOTION != 'true'
         run: bash scripts/stitch.sh "jobs/${{ inputs.job_name }}" work/segments work/final.mp4 work/vo/vo_track.wav
 
       - name: Upload video akhir
@@ -107,6 +159,7 @@ jobs:
           retention-days: 14
 
       - name: Upload segmen (debug)
+        if: env.IS_REMOTION != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: render-${{ inputs.job_name }}-segments
@@ -115,6 +168,7 @@ jobs:
           retention-days: 7
 
       - name: Upload VO & timeline (debug)
+        if: env.IS_REMOTION != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: render-${{ inputs.job_name }}-vo
@@ -123,6 +177,19 @@ jobs:
             work/vo/vo_track.wav
             work/vo/timeline.json
             work/scenes.vo.json
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload VO & props Remotion (debug)
+        if: env.IS_REMOTION == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_name }}-vo
+          path: |
+            skills/remotion-explainer/public/vo.mp3
+            skills/remotion-explainer/public/word_timestamps.json
+            skills/remotion-explainer/public/job_props.json
+            work/remotion-vo/timeline.json
           if-no-files-found: warn
           retention-days: 7
 
@@ -136,3 +203,32 @@ jobs:
             jobs/${{ inputs.job_name }}/media/**/*.log
           if-no-files-found: warn
           retention-days: 7
+
+      - name: Kirim ke Discord
+        if: env.DISCORD_WEBHOOK_URL != ''
+        env:
+          JOB_NAME: ${{ inputs.job_name }}
+          RUN_ID: ${{ github.run_id }}
+          REPO: ${{ github.repository }}
+        run: |
+          export SIZE="$(stat -c%s work/final.mp4 2>/dev/null || echo 0)"
+          PAYLOAD="$(python3 - <<'PY'
+          import json
+          import os
+
+          size = int(os.environ.get("SIZE", "0"))
+          msg = (
+              f"🎬 Render selesai: {os.environ.get('JOB_NAME', '-')}\n"
+              f"Repo: {os.environ.get('REPO', '-')} · run #{os.environ.get('RUN_ID', '-')}\n"
+              f"Ukuran: {size / 1024 / 1024:.1f} MB"
+          )
+          if size > 25_000_000:
+              msg += "\nFile > 25 MB, hanya notifikasi (batas lampiran Discord)."
+          print(json.dumps({"content": msg, "username": "video-render-farm"}))
+          PY
+          )"
+          if [ "$SIZE" -gt 0 ] && [ "$SIZE" -le 25000000 ]; then
+            curl -fsS -F "payload_json=$PAYLOAD" -F "file=@work/final.mp4" "$DISCORD_WEBHOOK_URL"
+          else
+            curl -fsS -H 'Content-Type: application/json' -d "$PAYLOAD" "$DISCORD_WEBHOOK_URL"
+          fi

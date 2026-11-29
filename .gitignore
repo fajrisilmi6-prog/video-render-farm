@@ -6,3 +6,6 @@ output/*.mp4
 work/
 *.ffmpeg.log
 .DS_Store
+skills/remotion-explainer/public/vo.mp3
+skills/remotion-explainer/public/job_props.json
+skills/remotion-explainer/public/word_timestamps.json

@@ -1,0 +1,22 @@
+{
+  "name": "remotion-explainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Explainer video 1080x1920 audio-first dengan-safe-zone TikTok/Reels",
+  "scripts": {
+    "start": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts ExplainerVideo out/final.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

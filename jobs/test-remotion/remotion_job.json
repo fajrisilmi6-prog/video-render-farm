@@ -1,0 +1,53 @@
+{
+  "title": "Explainer Ringan",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "scenes": [
+    {
+      "type": "checklist_card",
+      "theme": "light",
+      "title": "Hook",
+      "narration": "Buat video explainer tanpa laptop berat.",
+      "badge": "HOOK",
+      "expression": "idle",
+      "items": ["Tulis naskah", "Pilih kartu", "Kirim job"]
+    },
+    {
+      "type": "phone_mockup",
+      "theme": "dark",
+      "title": "Tension",
+      "narration": "Render lokal bikin panas dan lama.",
+      "badge": "MASALAH",
+      "expression": "alert",
+      "status": "fail",
+      "highlightSafeZone": false
+    },
+    {
+      "type": "code_card",
+      "theme": "light",
+      "title": "Solution",
+      "narration": "Job JSON jalan di GitHub Actions.",
+      "badge": "SOLUSI",
+      "expression": "thinking",
+      "lines": [
+        "$ gh workflow run render.yml",
+        "  -f job_name=test-remotion",
+        "# runner: 1080x1920 · 30 fps"
+      ]
+    },
+    {
+      "type": "cta_profile",
+      "theme": "dark",
+      "title": "Result",
+      "narration": "Simpan template ini, lalu coba.",
+      "badge": "HASIL",
+      "expression": "happy",
+      "profile": {
+        "name": "Hermes Agent",
+        "handle": "@hermes_agent",
+        "bio": "Render di cloud, aman di laptop kecil."
+      },
+      "cta": "Simpan & Coba"
+    }
+  ]
+}

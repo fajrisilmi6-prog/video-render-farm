@@ -1,0 +1,354 @@
+import React from 'react';
+import {AbsoluteFill, interpolate} from 'remotion';
+import {jakarta, manrope} from './fonts';
+import {COLORS, SAFE, themeColors} from './theme';
+import type {Expression, RemotionScene} from './types';
+
+export const SafeArea: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <AbsoluteFill
+    style={{
+      left: SAFE.left,
+      top: SAFE.top,
+      width: SAFE.width,
+      height: SAFE.height,
+      right: 'auto',
+      bottom: 'auto',
+      overflow: 'hidden',
+    }}
+  >
+    {children}
+  </AbsoluteFill>
+);
+
+const Card: React.FC<{
+  children: React.ReactNode;
+  theme: RemotionScene['theme'];
+  style?: React.CSSProperties;
+}> = ({children, theme, style}) => {
+  const c = themeColors(theme);
+  return (
+    <div
+      style={{
+        width: '100%',
+        height: '100%',
+        borderRadius: 36,
+        background: c.card,
+        border: `2px solid ${c.border}`,
+        boxShadow: `0 24px 60px ${theme === 'dark' ? 'rgba(0,0,0,0.35)' : 'rgba(31,27,23,0.08)'}`,
+        padding: 40,
+        boxSizing: 'border-box',
+        display: 'flex',
+        flexDirection: 'column',
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
+const Kicker: React.FC<{text?: string; theme: RemotionScene['theme']}> = ({text, theme}) => {
+  const c = themeColors(theme);
+  if (!text) return null;
+  return (
+    <div
+      style={{
+        alignSelf: 'flex-start',
+        background: COLORS.accent,
+        color: '#FFFFFF',
+        fontFamily: manrope,
+        fontSize: 24,
+        fontWeight: 600,
+        padding: '10px 22px',
+        borderRadius: 999,
+        marginBottom: 26,
+      }}
+    >
+      {text}
+    </div>
+  );
+};
+
+export const Mascot: React.FC<{expression: Expression; theme: RemotionScene['theme']; progress: number}> = ({
+  expression,
+  theme,
+  progress,
+}) => {
+  const bob = Math.sin(progress * Math.PI * 6) * 9;
+  const c = themeColors(theme);
+  const eye = (cx: number) => (
+    <circle cx={cx} cy={expression === 'thinking' ? 70 : 74} r={expression === 'alert' ? 10 : 8} fill={COLORS.ink} />
+  );
+  const mouth =
+    expression === 'happy'
+      ? 'M56 100 Q80 124 104 100'
+      : expression === 'alert'
+        ? 'M68 108 Q80 96 92 108'
+        : expression === 'thinking'
+          ? 'M64 106 L92 104'
+          : 'M66 104 L94 104';
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: SAFE.width - 150,
+        top: 880,
+        transform: `translateY(${bob}px)`,
+        filter: 'drop-shadow(0 10px 14px rgba(0,0,0,0.18))',
+      }}
+    >
+      <svg width={140} height={140} viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="72" fill={COLORS.accent} />
+        <circle cx="80" cy="80" r="60" fill={theme === 'dark' ? '#FFE7D6' : '#FFF3E8'} />
+        {eye(60)}
+        {eye(100)}
+        {expression === 'thinking' ? (
+          <path d="M52 56 Q60 48 68 55" stroke={COLORS.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
+        ) : null}
+        {expression === 'alert' ? (
+          <g stroke={COLORS.ink} strokeWidth={5} strokeLinecap="round">
+            <path d="M50 54 L68 58" />
+            <path d="M110 54 L92 58" />
+          </g>
+        ) : null}
+        <path d={mouth} stroke={COLORS.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
+        <circle cx="34" cy="94" r="8" fill={COLORS.fail} opacity={expression === 'alert' ? 0.7 : 0.25} />
+        <circle cx="126" cy="94" r="8" fill={COLORS.success} opacity={expression === 'happy' ? 0.7 : 0.25} />
+      </svg>
+      <div
+        style={{
+          position: 'absolute',
+          top: 146,
+          width: 140,
+          textAlign: 'center',
+          fontFamily: manrope,
+          fontSize: 18,
+          color: c.muted,
+        }}
+      >
+        {expression}
+      </div>
+    </div>
+  );
+};
+
+const ChecklistCard: React.FC<{scene: RemotionScene; progress: number}> = ({scene, progress}) => {
+  const c = themeColors(scene.theme);
+  const items = scene.items ?? [];
+  const done = Math.min(items.length, Math.floor(progress * (items.length + 0.6)));
+  return (
+    <Card theme={scene.theme}>
+      <Kicker text={scene.badge} theme={scene.theme} />
+      {items.map((item, i) => {
+        const checked = i < done;
+        return (
+          <div
+            key={item}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 22,
+              padding: '20px 0',
+              borderBottom: i === items.length - 1 ? 'none' : `2px solid ${c.border}`,
+            }}
+          >
+            <div
+              style={{
+                width: 52,
+                height: 52,
+                borderRadius: 999,
+                background: checked ? COLORS.accent : 'transparent',
+                border: `3px solid ${checked ? COLORS.accent : c.border}`,
+                color: checked ? '#FFFFFF' : c.muted,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontFamily: jakarta,
+                fontSize: 28,
+                fontWeight: 800,
+              }}
+            >
+              {checked ? '✓' : i + 1}
+            </div>
+            <div style={{fontFamily: jakarta, fontSize: 34, color: c.foreground, fontWeight: 600}}>{item}</div>
+          </div>
+        );
+      })}
+      <div style={{marginTop: 'auto', fontFamily: manrope, fontSize: 22, color: c.muted}}>
+        {done}/{items.length} langkah selesai
+      </div>
+    </Card>
+  );
+};
+
+const PhoneMockup: React.FC<{scene: RemotionScene; progress: number}> = ({scene, progress}) => {
+  const c = themeColors(scene.theme);
+  const ok = scene.status !== 'fail';
+  const pulse = 1 + 0.02 * Math.sin(progress * Math.PI * 4);
+  return (
+    <Card theme={scene.theme} style={{alignItems: 'center', justifyContent: 'center'}}>
+      <div
+        style={{
+          width: 330,
+          height: 560,
+          borderRadius: 44,
+          border: `8px solid ${scene.theme === 'dark' ? '#3A3A42' : '#2B2622'}`,
+          background: scene.theme === 'dark' ? '#111114' : '#FFFFFF',
+          boxSizing: 'border-box',
+          padding: 22,
+          transform: `scale(${pulse})`,
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
+        <div style={{height: 16, width: 100, borderRadius: 8, background: c.border, alignSelf: 'center'}} />
+        <div
+          style={{
+            marginTop: 26,
+            fontFamily: jakarta,
+            fontSize: 34,
+            fontWeight: 800,
+            color: c.foreground,
+            textAlign: 'center',
+          }}
+        >
+          {ok ? 'Berhasil' : 'Gagal'}
+        </div>
+        <div
+          style={{
+            marginTop: 14,
+            fontFamily: manrope,
+            fontSize: 22,
+            color: ok ? COLORS.success : COLORS.fail,
+            textAlign: 'center',
+          }}
+        >
+          {ok ? 'Job terkirim ke runner' : 'Cek format job again'}
+        </div>
+        <div
+          style={{
+            marginTop: 28,
+            flex: 1,
+            borderRadius: 22,
+            border: `3px dashed ${scene.highlightSafeZone ? COLORS.accent : c.border}`,
+            background: scene.highlightSafeZone ? 'rgba(224,99,42,0.08)' : 'transparent',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 24,
+            textAlign: 'center',
+            fontFamily: manrope,
+            fontSize: 22,
+            color: c.muted,
+          }}
+        >
+          {scene.highlightSafeZone
+            ? 'Area aman: teks di dalam garis ini'
+            : 'Pratinjau kartu explainer'}
+        </div>
+      </div>
+    </Card>
+  );
+};
+
+const CodeCard: React.FC<{scene: RemotionScene; progress: number}> = ({scene, progress}) => {
+  const lines = scene.lines ?? [];
+  const visibleLines = Math.min(lines.length, Math.floor(progress * (lines.length + 0.4)) + 1);
+  return (
+    <Card theme={scene.theme} style={{background: '#101014'}}>
+      <Kicker text={scene.badge} theme="dark" />
+      <div style={{display: 'flex', gap: 10, marginBottom: 26}}>
+        {['#FF605C', '#FFBD44', '#00CA4E'].map((color) => (
+          <div key={color} style={{width: 18, height: 18, borderRadius: 999, background: color}} />
+        ))}
+      </div>
+      {lines.slice(0, visibleLines).map((line, i) => (
+        <div
+          key={`${i}-${line}`}
+          style={{
+            fontFamily: 'monospace',
+            fontSize: 28,
+            color: i === 0 ? COLORS.accent : '#E8E6E3',
+            marginBottom: 18,
+            lineHeight: 1.35,
+          }}
+        >
+          {line}
+        </div>
+      ))}
+    </Card>
+  );
+};
+
+const CtaProfile: React.FC<{scene: RemotionScene}> = ({scene}) => {
+  const c = themeColors(scene.theme);
+  const profile = scene.profile ?? {name: 'Hermes Agent', handle: '@hermes_agent'};
+  return (
+    <Card theme={scene.theme} style={{alignItems: 'center', justifyContent: 'center'}}>
+      <div
+        style={{
+          width: 170,
+          height: 170,
+          borderRadius: 999,
+          background: COLORS.accent,
+          color: '#FFFFFF',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontFamily: jakarta,
+          fontSize: 72,
+          fontWeight: 800,
+        }}
+      >
+        {profile.name.slice(0, 1).toUpperCase()}
+      </div>
+      <div style={{marginTop: 28, fontFamily: jakarta, fontSize: 46, fontWeight: 800, color: c.foreground}}>
+        {profile.name}
+      </div>
+      <div style={{marginTop: 6, fontFamily: manrope, fontSize: 26, color: COLORS.accent}}>{profile.handle}</div>
+      {profile.bio ? (
+        <div style={{marginTop: 18, fontFamily: manrope, fontSize: 24, color: c.muted, textAlign: 'center'}}>
+          {profile.bio}
+        </div>
+      ) : null}
+      <div
+        style={{
+          marginTop: 36,
+          background: COLORS.accent,
+          color: '#FFFFFF',
+          fontFamily: jakarta,
+          fontSize: 30,
+          fontWeight: 800,
+          padding: '20px 46px',
+          borderRadius: 999,
+        }}
+      >
+        {scene.cta ?? 'Simpan & Follow'}
+      </div>
+    </Card>
+  );
+};
+
+export const SceneCard: React.FC<{scene: RemotionScene; progress: number}> = ({scene, progress}) => {
+  switch (scene.type) {
+    case 'checklist_card':
+      return <ChecklistCard scene={scene} progress={progress} />;
+    case 'phone_mockup':
+      return <PhoneMockup scene={scene} progress={progress} />;
+    case 'code_card':
+      return <CodeCard scene={scene} progress={progress} />;
+    case 'cta_profile':
+      return <CtaProfile scene={scene} />;
+    default:
+      return null;
+  }
+};
+
+export const sceneOpacity = (localMs: number, durationMs: number) =>
+  interpolate(
+    localMs,
+    [0, 220, Math.max(221, durationMs - 220), durationMs],
+    [0, 1, 1, 0],
+    {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'},
+  );
