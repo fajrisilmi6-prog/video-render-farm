@@ -71,23 +71,36 @@ def write_json(path, payload):
 async def synthesize(text, voice, path):
     import edge_tts
 
-    words = []
-    communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary")
-    with path.open("wb") as handle:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                handle.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                start_ms = int(chunk["offset"]) // TICKS_PER_MS
-                duration_ms = int(chunk["duration"]) // TICKS_PER_MS
-                words.append(
-                    {
-                        "text": chunk["text"],
-                        "start_ms": start_ms,
-                        "end_ms": start_ms + duration_ms,
-                    }
-                )
-    return probe_duration(path), words
+    last_error = None
+    for attempt in range(1, 5):
+        words = []
+        try:
+            communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary")
+            with path.open("wb") as handle:
+                async for chunk in communicate.stream():
+                    if chunk["type"] == "audio":
+                        handle.write(chunk["data"])
+                    elif chunk["type"] == "WordBoundary":
+                        start_ms = int(chunk["offset"]) // TICKS_PER_MS
+                        duration_ms = int(chunk["duration"]) // TICKS_PER_MS
+                        words.append(
+                            {
+                                "text": chunk["text"],
+                                "start_ms": start_ms,
+                                "end_ms": start_ms + duration_ms,
+                            }
+                        )
+            return probe_duration(path), words
+        except Exception as exc:  # edge-tts/network flakiness
+            last_error = exc
+            print(
+                f"  edge-tts attempt {attempt}/4 gagal "
+                f"({exc.__class__.__name__}): {exc}"
+            )
+            if attempt < 4:
+                await asyncio.sleep(1.5 * attempt)
+
+    raise last_error
 
 
 def combine_audio(paths, starts, total_duration, wav_path, mp3_path):
