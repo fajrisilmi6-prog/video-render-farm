@@ -16,6 +16,10 @@ on:
         required: false
         default: false
         type: boolean
+      reference_url:
+        description: 'Label sumber asli referensi (opsional), mis. URL TikTok asal'
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -83,7 +87,8 @@ jobs:
       - name: Patch blok REA-VIDEO-PATCH di DESIGN.md
         run: |
           set -euo pipefail
-          python3 scripts/apply_videomd_to_design.py --out work/ref --design DESIGN.md
+          python3 scripts/apply_videomd_to_design.py --out work/ref --design DESIGN.md \
+            --source-url "${{ inputs.reference_url || inputs.video_url || inputs.video_path }}"
           python3 scripts/apply_videomd_to_design.py --design DESIGN.md --check
           echo "--- blok ter-update ---"
           sed -n '/REA-VIDEO-PATCH:START/,/REA-VIDEO-PATCH:END/p' DESIGN.md

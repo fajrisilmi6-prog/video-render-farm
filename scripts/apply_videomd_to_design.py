@@ -57,9 +57,9 @@ def first_lines(text, keywords, limit=3, width=200):
     return " · ".join(picked) if picked else "-"
 
 
-def parse(out_dir):
+def parse(out_dir, source_url=None):
     video_md = read(out_dir / "VIDEO.md")
-    rhythm = read(out_dir / "video" / "rhythm.md")
+    timeline = read(out_dir / "video" / "timeline.md")
     packaging = read(out_dir / "video" / "packaging.md")
     sound = read(out_dir / "video" / "sound.md")
     look = read(out_dir / "video" / "look.md")
@@ -75,28 +75,47 @@ def parse(out_dir):
     if sha:
         values["source_sha256"] = sha.group(1)
 
-    # Durasi shot: format rea-video lazim "1.38s" atau "00:01.375".
-    durations = [float(x) for x in re.findall(r"(?<![\d.])(\d{1,3}\.\d{1,3})\s*s\b", rhythm)]
-    timecodes = re.findall(r"\b(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?", rhythm)
-    secs = [int(m) * 60 + int(s) + float("0." + (ms or "0")) for m, s, ms in timecodes]
-    pair_durations = [round(b - a, 3) for a, b in zip(secs, secs[1:]) if 0.2 < b - a < 30]
-    shots = durations if durations else pair_durations
+    # Batas shot asli ada di video/timeline.md: "#01 0.0-3.0 | ...".
+    # Jangan pakai angka di rhythm.md: di sana ada keyframe "change", bukan durasi shot.
+    spans = re.findall(r"(?m)^#\d+\s+([\d.]+)-([\d.]+)\s*(?:\||$)", timeline)
+    shots = [round(float(b) - float(a), 3) for a, b in spans if float(b) > float(a) >= 0]
     if shots:
-        avg = round(statistics.median(shots), 2)
-        values["avg_shot_seconds"] = f"{avg:.2f}"
+        avg = round(sum(shots) / len(shots), 2)
         ordered = sorted(shots)
-        lo, hi = ordered[max(0, int(len(ordered) * 0.1))], ordered[min(len(ordered) - 1, int(len(ordered) * 0.9))]
-        values["shot_length_range_seconds"] = f"{lo:.2f}-{hi:.2f}"
+        lo = ordered[max(0, int(len(ordered) * 0.1))]
+        hi = ordered[min(len(ordered) - 1, int(len(ordered) * 0.9))]
         total = max(1.0, sum(shots))
+        values["avg_shot_seconds"] = f"{avg:.2f}"
+        values["shot_length_range_seconds"] = f"{lo:.2f}-{hi:.2f}"
         values["pacing_cut_per_min"] = round(60 * len(shots) / total)
-        values["evidence"]["pacing"] = f"video/rhythm.md: {len(shots)} shot terdeteksi, median {avg:.2f}s"
+        values["evidence"]["pacing"] = (
+            f"video/timeline.md: {len(shots)} shot, rata-rata {avg:.2f}s, "
+            f"rentang {lo:.2f}-{hi:.2f}s"
+        )
     else:
-        values["evidence"]["pacing"] = "tidak ada durasi terdetect di video/rhythm.md; pakai default"
+        count_m = re.search(r"(?m)^shots:\s*(\d+)", video_md)
+        dur_m = re.search(r"(?m)^duration:\s*([\d.]+)", video_md)
+        if count_m and dur_m:
+            count, seconds = int(count_m.group(1)), float(dur_m.group(1))
+            if count > 0 and seconds > 0:
+                values["avg_shot_seconds"] = f"{seconds / count:.2f}"
+                values["shot_length_range_seconds"] = "-"
+                values["pacing_cut_per_min"] = round(60 * count / seconds)
+                values["evidence"]["pacing"] = (
+                    f"VIDEO.md: {count} shot / {seconds:.1f}s (perkiraan; timeline.md tidak ada)"
+                )
+            else:
+                values["evidence"]["pacing"] = "metadata shot/durasi tidak valid; pakai default"
+        else:
+            values["evidence"]["pacing"] = "tidak ada timeline.md/VIDEO.md; pakai default"
 
     sub = first_lines(packaging, ["字幕", "subtitle", "caption", "花字", "高亮", "highlight", "描边"])
     if sub != "-":
         values["subtitle_style"] = sub
-    values["evidence"]["subtitle"] = f"video/packaging.md: {sub}"
+    values["evidence"]["subtitle"] = (
+        f"video/packaging.md: {sub}" if packaging.strip()
+        else "packaging.md tidak dihasilkan (mode tools-only); pakai default internal"
+    )
 
     colors = list(dict.fromkeys(re.findall(r"#[0-9a-fA-F]{6}\b", look + "\n" + video_md)))[:6]
     if colors:
@@ -109,10 +128,11 @@ def parse(out_dir):
         values["hook_audio_pattern"] = (hook + " · " if hook != "-" else "") + audio
     values["evidence"]["audio"] = f"VIDEO.md/video/sound.md: {hook} | {audio}"
 
-    values["source_video"] = clean(
-        (re.search(r"source[^\n]*", video_md).group(0) if re.search(r"source[^\n]*", video_md) else "-"),
-        160,
-    )
+    source = source_url or ""
+    if not source:
+        src_m = re.search(r"(?ms)^source:\s*\n\s*file:\s*(.+)", video_md)
+        source = src_m.group(1).strip() if src_m else "-"
+    values["source_video"] = clean(source, 300)
     values["analyzed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return values
 
@@ -154,6 +174,7 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("."), help="Folder hasil rea-video (berisi VIDEO.md)")
     parser.add_argument("--design", type=Path, default=Path("DESIGN.md"))
     parser.add_argument("--check", action="store_true", help="Hanya cek penanda, jangan menulis")
+    parser.add_argument("--source-url", default=None, help="URL/path sumber video referensi (ditulis ke source_video)")
     args = parser.parse_args()
 
     if args.check:
@@ -162,7 +183,7 @@ def main():
         print("OK" if ok else "GAGAL: penanda tidak lengkap")
         raise SystemExit(0 if ok else 1)
 
-    values = parse(args.out)
+    values = parse(args.out, args.source_url)
     updated = apply_patch(args.design, values)
     print(json.dumps({
         "design": str(args.design),

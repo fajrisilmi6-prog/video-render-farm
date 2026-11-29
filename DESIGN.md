@@ -182,19 +182,20 @@ Blok di bawah ini satu-satunya bagian DESIGN.md yang boleh ditulis ulang oleh `s
 
 <!-- REA-VIDEO-PATCH:START -->
 ```yaml
-source_video: "-"
-source_sha256: "-"
-analyzed_at: "-"
-pacing_cut_per_min: 24
-avg_shot_seconds: 2.5
-shot_length_range_seconds: "1.4-4.0"
+source_video: "https://www.tiktok.com/@dhotscliper/video/7707538134728199442?is_from_webapp=1&sender_device=pc"
+source_sha256: "e7feb5002ecd1575df921fa4f413cf66e06f0696c406e881da7609949a543685"
+analyzed_at: "2026-11-29T14:21:10Z"
+pacing_cut_per_min: 12
+avg_shot_seconds: "5.18"
+shot_length_range_seconds: "2.70-9.40"
 subtitle_style: "kata per kata, kata aktif kuning #ffd84d, maks 7 kata, font bold tanpa watermark"
 color_scale: "day cerah: sky #8fc9f2, ground #93c96f, aksen #ffd84d; golden opsional #ffc47c/#8a6f8a"
-hook_audio_pattern: "0-2s hook visual + VO langsung, jeda 0.25s antar scene, BGM -16 dB, SFX -20 dB"
+hook_audio_pattern: "Voice** · Music** · Tempo: 191 BPM; A minor; ending: ends_with_video"
 evidence:
-  pacing: "default internal — belum ada referensi"
-  subtitle: "default internal — belum ada referensi"
-  audio: "default internal — belum ada referensi"
+  pacing: "video/timeline.md: 15 shot, rata-rata 5.18s, rentang 2.70-9.40s"
+  subtitle: "packaging.md tidak dihasilkan (mode tools-only); pakai default internal"
+  audio: "VIDEO.md/video/sound.md: - | Voice** · Music** · Tempo: 191 BPM; A minor; ending: ends_with_video"
+  color: "video/look.md + VIDEO.md: tidak ada hex, pakai default"
 ```
 <!-- REA-VIDEO-PATCH:END -->
 
