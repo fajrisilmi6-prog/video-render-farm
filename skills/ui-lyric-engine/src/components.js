@@ -12,7 +12,7 @@ function assetUrl(assets, name) {
     : null;
 }
 
-function Words({ text, progress, size = 64 }) {
+function Words({ text, progress, size = 64, inactiveColor = '#fffdf4', activeColor = YELLOW, activeBg = 'rgba(255,216,77,0.14)' }) {
   const words = (text || '').split(/\s+/).filter(Boolean).slice(-7);
   if (!words.length) return null;
   const active = Math.min(words.length - 1, Math.max(0, Math.floor(progress * words.length)));
@@ -35,8 +35,8 @@ function Words({ text, progress, size = 64 }) {
         {
           key: index,
           style: {
-            color: index === active ? YELLOW : '#fffdf4',
-            background: index === active ? 'rgba(255,216,77,0.14)' : 'transparent',
+            color: index === active ? activeColor : inactiveColor,
+            background: index === active ? activeBg : 'transparent',
             borderRadius: 10,
             padding: '0 4px',
           },
@@ -117,7 +117,10 @@ function IosSettings({ scene, progress, assets }) {
         'div',
         { style: { flex: 1, fontSize: active ? 34 : 28, fontWeight: active ? 700 : 500, color: '#111827' } },
         active
-          ? h(Words, { text: scene.text, progress, size: 34 })
+          ? h(Words, {
+              text: scene.text, progress, size: 34,
+              inactiveColor: '#111827', activeColor: '#111827', activeBg: YELLOW,
+            })
           : (index === 0 ? 'Bahasa · English' : 'Sinkronisasi lirik')
       ),
       h(
@@ -231,7 +234,10 @@ function NotepadHighlight({ scene, progress }) {
       },
       h('div', { style: { fontSize: 24, letterSpacing: 3, color: '#9a8a72' } }, 'CATATAN HARIAN'),
       h('div', { style: { marginTop: 90, fontSize: 60, fontWeight: 700, lineHeight: 1.25 } },
-        h(Words, { text: scene.text, progress, size: 60 })),
+        h(Words, {
+          text: scene.text, progress, size: 60,
+          inactiveColor: '#2b2118', activeColor: '#2b2118', activeBg: YELLOW,
+        })),
       h('div', { style: { marginTop: 40, width: (progress * 100) + '%', height: 14, borderRadius: 7, background: 'rgba(255,216,77,.75)' } })
     )
   );
@@ -270,9 +276,8 @@ function DesktopWindows({ scene, progress }) {
   );
 }
 
-function EndCard({ scene, assets }) {
+function EndCard({ scene }) {
   const L = scene.layout;
-  const cover = assetUrl(assets, 'cover.jpg');
   return h(
     'div',
     {
@@ -290,7 +295,14 @@ function EndCard({ scene, assets }) {
           justifyContent: 'center', textAlign: 'center',
         },
       },
-      cover ? h('img', { src: cover, style: { width: 220, height: 220, borderRadius: 110, objectFit: 'cover', marginBottom: 46 } }) : null,
+      h('div', {
+        style: {
+          width: 220, height: 220, borderRadius: 110, marginBottom: 46,
+          background: 'linear-gradient(145deg,' + YELLOW + ',#e9a900)',
+          color: '#141414', display: 'flex', alignItems: 'center',
+          justifyContent: 'center', fontSize: 120, fontWeight: 800,
+        },
+      }, 'F'),
       h('div', { style: { fontSize: 84, fontWeight: 800, color: YELLOW } }, scene.cta || '@mhfajri_silmi'),
       h('div', { style: { marginTop: 24, fontSize: 30, color: '#c9d1dc' } }, scene.identity || ''),
       h('div', { style: { marginTop: 16, fontSize: 24, color: '#8b94a3' } }, scene.site || ''),

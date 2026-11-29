@@ -115,6 +115,9 @@ Dipakai untuk video lirik bergaya UI tanpa VO. Skill: `~/.hermes/skills/ui-lyric
   `notepad_highlight`, `ios_settings`, `desktop_windows`), `text`, dan `layout` di safe zone.
   `end_card` wajib berisi CTA `@mhfajri_silmi`.
 - Sorot karaoke maks 7 kata, kata aktif `#ffd84d`; rotasi komponen mengikuti baris/bait.
+- Komponen dengan latar terang (`notepad_highlight`, `ios_settings`) WAJIB memakai teks gelap:
+  kata aktif = teks gelap di atas highlight `#ffd84d`, bukan teks kuning di atas kertas putih.
+- End card memakai monogram, bukan cover/avatar artis, agar tidak tabrakan identitas.
 - Tag metadata LRC (`[ti:]`, `[ar:]`, `[offset:0]`, ...) BUKAN baris lirik dan dilarang masuk `scenes[]`.
 - Mux final memakai `apad` + `-t <durasi_video>` (BUKAN `-shortest`) agar CTA tidak terpotong
   saat audio klip lebih pendek dari video.
