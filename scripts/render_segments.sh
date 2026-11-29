@@ -14,6 +14,11 @@ segment_name() {
   printf '%02d-%s.mp4' "$idx" "$1"
 }
 
+# generate_vo.py menulis config turunan dengan dur = durasi VO + padding.
+CARTOON_CONFIG="$JOB_DIR/scenes.json"
+DERIVED_CONFIG="$(dirname "$SEG_DIR")/scenes.vo.json"
+if [ -f "$DERIVED_CONFIG" ]; then CARTOON_CONFIG="$DERIVED_CONFIG"; fi
+
 # Job boleh membawa job.sh sendiri. Kalau ada, script ini yang dipakai.
 if [ -f "$JOB_DIR/job.sh" ]; then
   echo "== memakai renderer khusus: job.sh =="
@@ -21,11 +26,11 @@ if [ -f "$JOB_DIR/job.sh" ]; then
 else
 
   # ---- 1. Cartoon: scenes.json -> make_video.py render ----
-  if [ -f "$JOB_DIR/scenes.json" ]; then
-    echo "== cartoon: scenes.json =="
+  if [ -f "$CARTOON_CONFIG" ]; then
+    echo "== cartoon: $(basename "$CARTOON_CONFIG") =="
     VIDEO_FONT="${VIDEO_FONT:-$ROOT/skills/fonts/DejaVuSans-Bold.ttf}" \
       python3 "$ROOT/skills/cartoon-video-maker/scripts/make_video.py" render \
-      --config "$JOB_DIR/scenes.json" --out "$SEG_DIR/$(segment_name cartoon)"
+      --config "$CARTOON_CONFIG" --out "$SEG_DIR/$(segment_name cartoon)"
   fi
 
   # ---- 2. Kinetic lyric: *.lrc + audio -> render_lyric.py ----

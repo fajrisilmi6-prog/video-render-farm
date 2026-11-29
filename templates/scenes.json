@@ -1,0 +1,16 @@
+{
+  "scenes": [
+    {"kind": "sleepy", "dur": 4.0, "bg": ["#2a1d16", "#3d2b20"], "badge": null,
+     "lines": [["CAPEK", "white", 88], ["BELUM KELAR", "yellow", 62]], "ty": [175, 285],
+     "vo": "Kalimat masalah, maksimal delapan kata",
+     "sub": "Kalimat masalah, maksimal delapan kata", "hl": ["masalah,"]},
+    {"kind": "stretch", "dur": 4.0, "bg": ["#2f1a4c", "#472a72"], "badge": "TIP 1",
+     "lines": [["BERDIRI", "white", 82], ["REGANGIN", "yellow", 76]], "ty": [222, 305],
+     "vo": "Kalimat solusi, singkat dan natural",
+     "sub": "Kalimat solusi, singkat dan natural", "hl": ["solusi,"]},
+    {"kind": "wave", "dur": 4.0, "bg": ["#4c2c12", "#704218"], "badge": null,
+     "lines": [["SIMPAN", "yellow", 90], ["BAGIKAN!", "white", 80]], "ty": [180, 262],
+     "vo": "Ajakan simpan dan bagikan sekarang",
+     "sub": "Ajakan simpan dan bagikan sekarang", "hl": ["simpan"]}
+  ]
+}

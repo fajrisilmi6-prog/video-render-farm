@@ -1,13 +1,16 @@
 {
   "scenes": [
-    {"kind": "sleepy", "dur": 3.2, "bg": ["#2a1d16", "#3d2b20"], "badge": null,
-     "lines": [["RENDER", "white", 84], ["DI AWAN?", "yellow", 80]], "ty": [175, 285],
-     "sub": "Server kecil, video tetap jadi. Tugas berat pindah ke GitHub.", "hl": ["server", "GitHub."]},
-    {"kind": "stretch", "dur": 3.8, "bg": ["#2f1a4c", "#472a72"], "badge": "TIP 1",
-     "lines": [["SIAPKAN", "white", 78], ["FOLDER JOB", "yellow", 78]], "ty": [222, 305],
-     "sub": "Taruh scenes.json atau lrc plus mp3 di folder jobs.", "hl": ["scenes.json", "mp3"]},
-    {"kind": "wave", "dur": 3.8, "bg": ["#4c2c12", "#704218"], "badge": null,
-     "lines": [["SIMPAN", "yellow", 90], ["BIAR NGGAK LUPA!", "white", 47]], "ty": [180, 262],
-     "sub": "Panggil gh workflow run render.yml lalu gh run watch.", "hl": ["gh", "watch."]}
+    {"kind": "sleepy", "dur": 4.0, "bg": ["#2a1d16", "#3d2b20"], "badge": null,
+     "lines": [["CAPEK", "white", 88], ["BELUM KELAR", "yellow", 62]], "ty": [175, 285],
+     "vo": "Mata udah 5 watt, kerjaan belum kelar",
+     "sub": "Mata udah 5 watt, kerjaan belum kelar", "hl": ["5", "watt,", "kelar"]},
+    {"kind": "stretch", "dur": 4.0, "bg": ["#2f1a4c", "#472a72"], "badge": "TIP 1",
+     "lines": [["BERDIRI", "white", 82], ["REGANGIN", "yellow", 76]], "ty": [222, 305],
+     "vo": "Berdiri, regangin badan, otak langsung segar",
+     "sub": "Berdiri, regangin badan, otak langsung segar", "hl": ["regangin", "segar"]},
+    {"kind": "wave", "dur": 4.0, "bg": ["#4c2c12", "#704218"], "badge": null,
+     "lines": [["SIMPAN", "yellow", 90], ["BAGIKAN!", "white", 80]], "ty": [180, 262],
+     "vo": "Simpan video ini, bagikan ke temanmu",
+     "sub": "Simpan video ini, bagikan ke temanmu", "hl": ["Simpan", "temanmu"]}
   ]
 }
