@@ -53,7 +53,8 @@ python3 /home/fajri/hermes-socmed-multi/zernio_multipost.py \
 ```
 
 Wajib tampilkan output dry-run dan minta konfirmasi sebelum menghapus
-`--dry-run`. Setelah `post_id` IG dan FB muncul, hapus `~/video-output/<job>/*.mp4`.
+`--dry-run`. Hapus `rm -rf ~/video-output/<job>` HANYA bila
+`zernio_multipost.py` keluar dengan exit code 0 dan `post_id` IG+FB muncul.
 Jangan pernah mencetak atau mengirim `ZERNIO_API_KEY*`.
 
 ## Format input per job
