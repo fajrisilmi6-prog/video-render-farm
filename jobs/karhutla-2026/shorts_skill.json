@@ -1,6 +1,6 @@
 {
   "theme": "ink",
-  "footer": "Sumber: SiPongi Kemenhut · BNPB · Reuters · DW",
+  "footer": "Sumber: SiPongi · BNPB · Reuters",
   "handle": "@mhfajri_silmi",
   "scenes": [
     {
@@ -37,8 +37,8 @@
     {
       "type": "item",
       "rank": "02",
-      "title": "Estimasi satelit",
-      "text": "1,92 juta ha sampai September; metode beda."
+      "title": "Estimasi satelit, metode beda",
+      "text": "1,92 juta ha hingga September."
     },
     {
       "type": "end",
