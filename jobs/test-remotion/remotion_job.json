@@ -39,15 +39,15 @@
       "type": "cta_profile",
       "theme": "dark",
       "title": "Result",
-      "narration": "Simpan template ini, lalu coba.",
+      "narration": "Simpan template ini, lalu follow @mhfajri_silmi.",
       "badge": "HASIL",
       "expression": "happy",
       "profile": {
-        "name": "Hermes Agent",
-        "handle": "@hermes_agent",
-        "bio": "Render di cloud, aman di laptop kecil."
+        "name": "Muhammad Al-Fajri Silmi",
+        "handle": "@mhfajri_silmi",
+        "bio": "AI Engineer · mhfajrisilmi.my.id"
       },
-      "cta": "Simpan & Coba"
+      "cta": "Simpan & Follow"
     }
   ]
 }

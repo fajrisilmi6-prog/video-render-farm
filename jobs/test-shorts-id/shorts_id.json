@@ -26,10 +26,10 @@
       {
         "type": "template",
         "template": "end-card",
-        "narration": "Simpan templatenya, lalu coba.",
+        "narration": "Simpan templatenya, lalu follow @mhfajri_silmi.",
         "props": {
           "title": "Simpan template ini",
-          "subtitle": "@fajrisilmi"
+          "subtitle": "@mhfajri_silmi"
         }
       }
     ]

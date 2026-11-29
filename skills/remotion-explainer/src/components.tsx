@@ -283,7 +283,11 @@ const CodeCard: React.FC<{scene: RemotionScene; progress: number}> = ({scene, pr
 
 const CtaProfile: React.FC<{scene: RemotionScene}> = ({scene}) => {
   const c = themeColors(scene.theme);
-  const profile = scene.profile ?? {name: 'Hermes Agent', handle: '@hermes_agent'};
+  const profile = scene.profile ?? {
+    name: 'Muhammad Al-Fajri Silmi',
+    handle: '@mhfajri_silmi',
+    bio: 'AI Engineer · mhfajrisilmi.my.id',
+  };
   return (
     <Card theme={scene.theme} style={{alignItems: 'center', justifyContent: 'center'}}>
       <div

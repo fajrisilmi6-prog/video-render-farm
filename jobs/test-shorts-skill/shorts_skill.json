@@ -1,7 +1,7 @@
 {
   "theme": "ink",
   "footer": "Contoh render",
-  "handle": "@fajrisilmi",
+  "handle": "@mhfajri_silmi",
   "scenes": [
     {
       "type": "hook",
@@ -23,8 +23,8 @@
     },
     {
       "type": "end",
-      "text": "Simpan template ini",
-      "highlight": "Simpan"
+      "text": "Follow @mhfajri_silmi",
+      "highlight": "Follow"
     }
   ]
 }

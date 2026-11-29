@@ -10,7 +10,7 @@
      "sub": "Berdiri, regangin badan, otak langsung segar", "hl": ["regangin", "segar"]},
     {"kind": "wave", "dur": 4.0, "bg": ["#4c2c12", "#704218"], "badge": null,
      "lines": [["SIMPAN", "yellow", 90], ["BAGIKAN!", "white", 80]], "ty": [180, 262],
-     "vo": "Simpan video ini, bagikan ke temanmu",
-     "sub": "Simpan video ini, bagikan ke temanmu", "hl": ["Simpan", "temanmu"]}
+     "vo": "Simpan video ini, follow @mhfajri_silmi",
+     "sub": "Simpan video ini, follow @mhfajri_silmi", "hl": ["Simpan", "@mhfajri_silmi"]}
   ]
 }

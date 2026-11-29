@@ -24,6 +24,38 @@ gh run download -n render-<nama-job> -D ~/video-output/
 Workflow menghasilkan `work/final.mp4` (artifact `render-<nama-job>`) plus artefak
 `render-<nama-job>-segments` berisi segmen mentah untuk debug.
 
+## CTA default video
+
+Identitas penulis untuk semua video: **Muhammad Al-Fajri Silmi** — AI Engineer,
+Instagram `@mhfajri_silmi`, web `mhfajrisilmi.my.id`.
+
+Setiap naskah atau end-card/ajakan follow WAJIB memakai `@mhfajri_silmi`, bukan
+`@handle` generik. Penerapan per renderer:
+
+- `remotion-explainer`: `cta_profile.profile = {"name": "Muhammad Al-Fajri Silmi", "handle": "@mhfajri_silmi", "bio": "AI Engineer · mhfajrisilmi.my.id"}` (juga jadi default komponen `CtaProfile` bila `profile` tidak diisi).
+- `remotion-shorts-id`: scene `outro` / template `end-card` memakai `"cta": "Follow @mhfajri_silmi"` atau `"props": {"title": "Simpan template ini", "subtitle": "@mhfajri_silmi"}`.
+- `remotion-shorts-skill`: top-level `"handle": "@mhfajri_silmi"` dan scene `end` terakhir memakai teks `Follow @mhfajri_silmi`.
+- cartoon/legacy: VO CTA misalnya `"Simpan video ini, follow @mhfajri_silmi"`.
+
+## Publish ke Instagram + Facebook
+
+Skill Hermes `zernio-ig-fb-publish` (`~/.hermes/skills/zernio-ig-fb-publish/SKILL.md`)
+menghubungkan artefak `render-<job>` ke Zernio. Targetnya HANYA
+Instagram `@mhfajri_silmi` dan Facebook Page `Jurnal Harian Fajri`.
+
+```bash
+gh run download <run_id> -n render-<job> -D ~/video-output/<job>/
+python3 /home/fajri/hermes-socmed-multi/zernio_multipost.py \
+  ~/video-output/<job>/final.mp4 "<caption>" \
+  --platforms instagram,facebook \
+  --accounts 6a92980277555aae01c6fb38,6b0afeeef0491700bc1cf89a \
+  --per-account --dry-run
+```
+
+Wajib tampilkan output dry-run dan minta konfirmasi sebelum menghapus
+`--dry-run`. Setelah `post_id` IG dan FB muncul, hapus `~/video-output/<job>/*.mp4`.
+Jangan pernah mencetak atau mengirim `ZERNIO_API_KEY*`.
+
 ## Format input per job
 
 Deteksi otomatis dari file yang ada di folder job. Boleh lebih dari satu jenis

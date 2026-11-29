@@ -10,7 +10,7 @@
      "sub": "Kalimat solusi, singkat dan natural", "hl": ["solusi,"]},
     {"kind": "wave", "dur": 4.0, "bg": ["#4c2c12", "#704218"], "badge": null,
      "lines": [["SIMPAN", "yellow", 90], ["BAGIKAN!", "white", 80]], "ty": [180, 262],
-     "vo": "Ajakan simpan dan bagikan sekarang",
-     "sub": "Ajakan simpan dan bagikan sekarang", "hl": ["simpan"]}
+     "vo": "Simpan video ini, follow @mhfajri_silmi",
+     "sub": "Simpan video ini, follow @mhfajri_silmi", "hl": ["Simpan", "@mhfajri_silmi"]}
   ]
 }
