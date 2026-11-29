@@ -75,7 +75,7 @@ export const MainComposition: React.FC<ThreeProps> = () => {
                 fontWeight: active ? 800 : 700,
                 lineHeight: 1.28,
                 whiteSpace: 'normal',
-                wordBreak: 'break-word',
+                overflowWrap: 'normal',
                 color: active ? '#FFD84D' : '#FFFFFF',
                 WebkitTextStroke: '3px #05070C',
                 textShadow: '0 5px 0 #05070C, 0 0 22px rgba(0,0,0,0.95)',
