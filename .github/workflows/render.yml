@@ -446,6 +446,17 @@ jobs:
           set -euo pipefail
           echo "=== kinetic-mograph QA: metrics work/final.mp4 @10 fps, CENTER 50%x50% ==="
           python3 scripts/qa_and_audio_tools.py metrics work/final.mp4 --fps 10 --center 0.5
+          echo "=== breakdown per 2 detik (mencari segmen diam) ==="
+          DUR="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 work/final.mp4)"
+          DUR_INT="${DUR%.*}"
+          for ((start = 0; start < DUR_INT; start += 2)); do
+            ffmpeg -y -hide_banner -loglevel error -ss "$start" -t 2 -i work/final.mp4 \
+              -c:v copy -an "work/qa_slice_${start}.mp4" || continue
+            echo "--- detik ${start}-$((start + 2)) ---"
+            python3 scripts/qa_and_audio_tools.py metrics "work/qa_slice_${start}.mp4" \
+              --fps 10 --center 0.5 | tail -n 2
+            rm -f "work/qa_slice_${start}.mp4"
+          done
 
       - name: Upload ui-lyric plan & timing (debug)
         if: env.JOB_KIND == 'ui_lyric'
