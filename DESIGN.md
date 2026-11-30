@@ -123,6 +123,24 @@ Dipakai untuk video lirik bergaya UI tanpa VO. Skill: `~/.hermes/skills/ui-lyric
   saat audio klip lebih pendek dari video.
 - Engine: `skills/ui-lyric-engine/` (JS biasa + `remotion`). Dilarang `Math.random()`,
   `Date.now()`, logo platform, dan elemen di luar safe zone. Render tetap di Actions.
+- Engine memakai `src/lib/mograph_kit.js` (port CommonJS) untuk `evalCamChain`,
+  `Trans`, dan `LiveWaveform`; `mograph_kit.tsx` disimpan di `src/lib/` sebagai acuan tipe.
+- Runner wajib menimpa `skills/ui-lyric-engine/public/audio_wave.json` lewat
+  `qa_and_audio_tools.py audio ... 30` sebelum render. File di repo hanya placeholder.
+
+### Prinsip kinetic-mograph (berlaku semua mode, wajib)
+
+Sumber: skill `~/.hermes/skills/kinetic-mograph-master` (`kinetic-mograph-master`). File itu SSOT untuk fisika gerak; ringkasannya mengikat di sini.
+
+1. **Additive Keyframe Overlapping.** Dilarang merangkai keyframe kamera sekuensial dengan `interpolate(f, [0,30,60,90], ...)` yang berhenti total (`V = 0`) di tiap simpul. Gunakan `evalCamChain()` / `add()` dari `skills/ui-lyric-engine/src/lib/mograph_kit.js` (port CommonJS) atau `mograph_kit.tsx` untuk engine TypeScript. Posisi total adalah penjumlahan segmen: `P_total(t) = P0 + ΣΔP_i(t)`, sehingga `V_total = ΣV_i` tidak pernah nol dan belokan menjadi busur inersia organik.
+2. **Overlap 65%–84%.** Gerak kamera berikutnya wajib mulai pada 65%–84% progres gerakan sebelumnya (target 77%, ≈7–15 frame @30 fps). `buildCamMoves()` memakai faktor 1,3× jarak anchor → overlap 76,9%. Kurva: `EZ.amTail` (ekor panjang), `EZ.amMid` (estafet), `EZ.amSym`/`EZ.amSmooth` (settle), `EZ.whip` (whip antar scene).
+3. **Tidak ada jeda kamera mati.** Pengecualian hanya *freeze frame* dramatis yang memang mengikuti drop musik/vokal. Arah gerak yang berubah sudut wajib di-overlap agar tidak membentuk siku 90°.
+4. **Dilarang black flash.** Pakai `Trans` dari `mograph_kit`: scene lama **tetap opaque** (`opacity = inP`, BUKAN `inP * (1 - outP)`), keluar dengan blur + sedikit `scale`, scene baru fade-in dari blur di atasnya. Wrapper scene baru yang slide-in harus `transparent` sampai kartunya menutupi layar. Jangan memakai `inset: -80` pada `<AbsoluteFill>` (menggeser pusat); pakai `scale(1.06+)` + `transformOrigin: '50% 50%'` untuk overscan.
+5. **Tiga fase per elemen.** Masuk (blur-in/spring/draw) → hidup (drift/kamera/latar bergerak) → keluar (whip/blur-out/match-cut). Maksimal ±6 frame tanpa perubahan visual pada subjek utama. Scene tumpang tindih ±8 frame dengan blur-crossfade. Tiap scene membawa minimal satu elemen dari scene sebelumnya. Dilarang pola "fade-in lalu diam".
+6. **Envelope audio sebelum render.** `scripts/qa_and_audio_tools.py audio <audio> <out.mp3> <out.json> 30` wajib dijalankan di runner sebelum render untuk menghasilkan envelope RMS 30 fps. `LiveWaveform` membaca JSON itu (bukan angka perkiraan). Hindari komponen `<Audio src={staticFile(...)}>` di sandbox: render video tanpa audio lalu mux dengan `ffmpeg -c:v copy -c:a aac -b:a 192k -shortest` (mode VO). Khusus Mode 3 ui-lyric, tetap pakai `apad` + `-t <durasi_video>` supaya CTA tidak terpotong.
+7. **QA jujur, di runner saja.** `python3 scripts/qa_and_audio_tools.py metrics <video> --fps 10 --center 0.5` setelah render, lalu tampilkan di log Actions. Dilarang membandingkan `near_static %` dari sampling FPS yang berbeda (10 fps vs 30 fps tidak setara). Selalu baca metrik **CENTER (50%x50%)**, bukan hanya full-frame: gradien latar yang bergeser atau waveform kecil di bawah bisa menyamarkan subjek utama yang diam. Target `near_static %` mendekati 0. Perbaiki temuan terukur, bukan perasaan.
+
+Semua perintah pada butir 6–7 (ekstraksi audio, contact sheet, metrics, render) **wajib** di GitHub Actions. Homeserver hanya menyalin file, `py_compile`/`node --check`, commit, push, dan memicu workflow.
 
 ## 4. Audio & subtitle — `Audio-First`
 
@@ -229,6 +247,10 @@ Nilai default di atas dipakai sampai workflow `analyze-ref.yml` dijalankan denga
 - [ ] Semua teks/kartu berada dalam `x: 56..920`, `y: 110..1520`.
 - [ ] Tidak ada `useFrame`, `Math.random()`, `Date.now()`, atau render lokal di Homeserver.
 - [ ] Package cartoon mem-pin `@react-three/postprocessing@3.0.4`.
+- [ ] Kamera memakai Additive Keyframe Overlapping (overlap 65%–84%), tanpa jeda `V = 0`.
+- [ ] Transisi memakai `Trans` dengan scene lama tetap opaque (tidak ada black flash).
+- [ ] Envelope audio 30 fps diekstrak sebelum render; `metrics --fps 10 --center 0.5`
+      dijalankan di Actions dan nilai `near_static %` CENTER dibaca di log.
 - [ ] Workflow memakai `--scale 1 --gl=angle`, cleanup `/tmp/remotion-*`, kompresi >9,8 MB, dan Discord webhook.
 - [ ] Commit & push dulu, baru `gh workflow run ...`.
 
@@ -241,7 +263,10 @@ DESIGN.md                                  <- kamu sedang membaca
 scripts/gen_cartoon_vo.py                  <- edge-tts -> voice.wav + words.json + scene timing
 scripts/apply_videomd_to_design.py         <- patch aman blok REA-VIDEO-PATCH
 scripts/prep_ui_lyric.py                   <- fetch + STT -> ui_plan.json (Mode 3)
+scripts/qa_and_audio_tools.py               <- envelope RMS 30 fps + contact sheet + metrik QA
 skills/ui-lyric-engine/                    <- engine Mode 3 (JS + Remotion)
+skills/ui-lyric-engine/src/lib/mograph_kit.js   <- port JS: evalCamChain, Trans, LiveWaveform
+skills/ui-lyric-engine/src/lib/mograph_kit.tsx  <- referensi TS asli dari kinetic-mograph-master
 skills/cartoon-3d-short/                   <- template kloning + engine Mode 1
 skills/remotion-explainer/                 <- Mode 2
 skills/remotion-three-engine/              <- mode 3D dinamis lama (tanpa postprocessing)

@@ -387,6 +387,16 @@ jobs:
           echo "UI_LYRIC_DURATION=$DUR" >> "$GITHUB_ENV"
           echo "ui_plan + assets siap; audio=$DUR detik"
 
+      - name: Ekstrak envelope audio 30 fps (ui-lyric)
+        if: env.JOB_KIND == 'ui_lyric'
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          python3 scripts/qa_and_audio_tools.py audio \
+            "$UI_LYRIC_AUDIO" work/ui_audio.mp3 \
+            skills/ui-lyric-engine/public/audio_wave.json 30
+          python3 -c "import json; d=json.load(open('skills/ui-lyric-engine/public/audio_wave.json')); print('wave envelope: fps=%s frames=%s' % (d['fps'], d['frames']))"
+
       - name: Install Remotion (ui-lyric)
         if: env.JOB_KIND == 'ui_lyric'
         working-directory: skills/ui-lyric-engine
@@ -419,6 +429,9 @@ jobs:
           RAW="work/raw/ui_lyric.mp4"
           AUDIO="$UI_LYRIC_AUDIO"
           VDUR="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$RAW")"
+          # DESIGN.md: sengaja TIDAK memakai -shortest di Mode 3. Audio klip bisa
+          # lebih pendek dari video + CTA, jadi dipad lalu dipotong ke VDUR.
+          # Kodeks tetap sesuai kontrak: -c:v copy -c:a aac -b:a 192k.
           ffmpeg -y -hide_banner -loglevel error \
             -i "$RAW" -i "$AUDIO" \
             -filter_complex "[1:a]apad=pad_dur=6[a]" \
@@ -426,6 +439,13 @@ jobs:
             -t "$VDUR" -movflags +faststart work/final.mp4
           echo "FINAL_VOICE=$AUDIO" >> "$GITHUB_ENV"
           echo "final.mp4: $VDUR detik, audio klip + CTA utuh"
+
+      - name: QA kinetic ui-lyric (near_static center-crop)
+        if: env.JOB_KIND == 'ui_lyric'
+        run: |
+          set -euo pipefail
+          echo "=== kinetic-mograph QA: metrics work/final.mp4 @10 fps, CENTER 50%x50% ==="
+          python3 scripts/qa_and_audio_tools.py metrics work/final.mp4 --fps 10 --center 0.5
 
       - name: Upload ui-lyric plan & timing (debug)
         if: env.JOB_KIND == 'ui_lyric'
@@ -436,6 +456,7 @@ jobs:
             jobs/${{ inputs.job_name }}/ui_plan.json
             jobs/${{ inputs.job_name }}/lyrics.synced.lrc
             jobs/${{ inputs.job_name }}/sync_report.json
+            skills/ui-lyric-engine/public/audio_wave.json
           if-no-files-found: warn
           retention-days: 7
 
