@@ -166,7 +166,7 @@ function Trans({f, dur, overlap = 8, children}) {
 }
 
 /** Waveform SVG sinkron dengan array RMS 30 fps dari qa_and_audio_tools.py audio. */
-function LiveWaveform({f, rms = [], dark = false, bottom = 34}) {
+function LiveWaveform({f, rms = [], dark = false, bottom = 420}) {
   const safeRms = rms.length ? rms : [0.2];
   const idx = Math.max(0, Math.min(safeRms.length - 1, f));
   const amp = safeRms[idx] ?? 0.2;

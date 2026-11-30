@@ -241,7 +241,7 @@ export const LiveWaveform: React.FC<{
   rms: number[];
   dark?: boolean;
   bottom?: number;
-}> = ({f, rms, dark = false, bottom = 34}) => {
+}> = ({f, rms, dark = false, bottom = 420}) => {
   const idx = Math.max(0, Math.min(rms.length - 1, f));
   const amp = rms[idx] ?? 0.2;
   const pts: string[] = [];

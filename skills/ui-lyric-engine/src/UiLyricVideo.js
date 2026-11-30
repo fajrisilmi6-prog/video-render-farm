@@ -134,7 +134,7 @@ module.exports = function UiLyricVideo({scenes = [], end_card, assets = {}, trac
       f,
       rms: waveEnvelope.rms || [],
       dark: true,
-      bottom: 34,
+      bottom: 420, // 1920-420=1500: masih dalam safe zone DESIGN.md (y ≤ 1520)
     })
   );
 };
