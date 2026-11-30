@@ -21,6 +21,7 @@ function Words({ text, progress, size = 64, inactiveColor = '#fffdf4', activeCol
     'div',
     {
       style: {
+        position: 'relative',
         display: 'flex',
         flexWrap: 'wrap',
         gap: '0 12px',
@@ -45,12 +46,25 @@ function Words({ text, progress, size = 64, inactiveColor = '#fffdf4', activeCol
               : (focus > 0.02 ? 'rgba(255,216,77,' + (focus * 0.12).toFixed(3) + ')' : 'transparent'),
             borderRadius: 10,
             padding: '0 4px',
-            transform: 'translateY(' + (-3.5 * focus).toFixed(2) + 'px)',
+            transform: 'translateY(' + (-10 * focus).toFixed(2) + 'px) scale(' + (0.96 + 0.06 * focus).toFixed(3) + ')',
+            opacity: (0.82 + 0.18 * focus).toFixed(3),
             display: 'inline-block',
           },
         },
         word
       );
+    }),
+    h('div', {
+      style: {
+        position: 'absolute',
+        left: ((raw / words.length) * 100).toFixed(2) + '%',
+        top: '100%',
+        width: (100 / words.length).toFixed(2) + '%',
+        height: 8,
+        borderRadius: 4,
+        background: YELLOW,
+        boxShadow: '0 0 22px rgba(255,216,77,0.65)',
+      },
     })
   );
 }
