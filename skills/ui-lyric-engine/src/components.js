@@ -16,6 +16,7 @@ function Words({ text, progress, size = 64, inactiveColor = '#fffdf4', activeCol
   const words = (text || '').split(/\s+/).filter(Boolean).slice(-7);
   if (!words.length) return null;
   const active = Math.min(words.length - 1, Math.max(0, Math.floor(progress * words.length)));
+  const raw = progress * words.length; // posisi fokus relatif desimal, bergerak tiap frame
   return h(
     'div',
     {
@@ -29,21 +30,28 @@ function Words({ text, progress, size = 64, inactiveColor = '#fffdf4', activeCol
         letterSpacing: -1.5,
       },
     },
-    ...words.map((word, index) =>
-      h(
+    ...words.map((word, index) => {
+      // Gerak hidup pada subjek utama: kata di sekitar fokus naik-turun halus dan
+      // menyala bertahap. Bukan latar/gradien, jadi tidak menyamarkan teks diam.
+      const focus = Math.max(0, 1 - Math.abs(raw - (index + 0.5)));
+      return h(
         'span',
         {
           key: index,
           style: {
             color: index === active ? activeColor : inactiveColor,
-            background: index === active ? activeBg : 'transparent',
+            background: index === active
+              ? activeBg
+              : (focus > 0.02 ? 'rgba(255,216,77,' + (focus * 0.12).toFixed(3) + ')' : 'transparent'),
             borderRadius: 10,
             padding: '0 4px',
+            transform: 'translateY(' + (-3.5 * focus).toFixed(2) + 'px)',
+            display: 'inline-block',
           },
         },
         word
-      )
-    )
+      );
+    })
   );
 }
 
@@ -276,8 +284,12 @@ function DesktopWindows({ scene, progress }) {
   );
 }
 
-function EndCard({ scene }) {
+function EndCard({ scene, frame = 0 }) {
   const L = scene.layout;
+  const t = Math.max(0, frame);
+  const breathe = 1 + 0.025 * Math.sin(t * 0.13);
+  const ctaLift = -4 * Math.sin(t * 0.1);
+  const ring = (t % 30) / 30;
   return h(
     'div',
     {
@@ -301,12 +313,16 @@ function EndCard({ scene }) {
           background: 'linear-gradient(145deg,' + YELLOW + ',#e9a900)',
           color: '#141414', display: 'flex', alignItems: 'center',
           justifyContent: 'center', fontSize: 120, fontWeight: 800,
+          transform: 'scale(' + breathe.toFixed(4) + ') rotate(' + (0.6 * Math.sin(t * 0.07)).toFixed(2) + 'deg)',
         },
       }, 'F'),
-      h('div', { style: { fontSize: 84, fontWeight: 800, color: YELLOW } }, scene.cta || '@mhfajri_silmi'),
+      h('div', { style: { fontSize: 84, fontWeight: 800, color: YELLOW, transform: 'translateY(' + ctaLift.toFixed(2) + 'px)' } }, scene.cta || '@mhfajri_silmi'),
       h('div', { style: { marginTop: 24, fontSize: 30, color: '#c9d1dc' } }, scene.identity || ''),
       h('div', { style: { marginTop: 16, fontSize: 24, color: '#8b94a3' } }, scene.site || ''),
-      h('div', { style: { marginTop: 46, padding: '18px 56px', borderRadius: 60, background: YELLOW, color: '#141414', fontSize: 30, fontWeight: 700 } }, 'Follow')
+      h('div', { style: { marginTop: 46, padding: '18px 56px', borderRadius: 60, background: YELLOW, color: '#141414', fontSize: 30, fontWeight: 700 } }, 'Follow'),
+      h('div', { style: { marginTop: 34, width: 240, height: 8, borderRadius: 4, background: 'rgba(255,255,255,.18)' } },
+        h('div', { style: { width: (ring * 100).toFixed(1) + '%', height: '100%', borderRadius: 4, background: YELLOW } })
+      )
     )
   );
 }
