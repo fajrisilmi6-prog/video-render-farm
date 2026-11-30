@@ -8,7 +8,9 @@
 const React = require('react');
 const {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig} = require('remotion');
 const components = require('./components');
-const kit = require('./lib/mograph_kit');
+// Ekstensi .js wajib eksplisit: webpack Remotion juga melihat mograph_kit.tsx
+// di folder yang sama dan akan memilih file TS itu lebih dulu bila tanpa ekstensi.
+const kit = require('./lib/mograph_kit.js');
 
 let waveEnvelope = {fps: 30, frames: 0, rms: []};
 try {
