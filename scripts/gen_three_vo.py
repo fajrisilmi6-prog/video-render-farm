@@ -7,6 +7,7 @@ Input : jobs/<job>/narration.json
         {
           "voice": "id-ID-ArdiNeural",
           "gap_seconds": 0.25,
+          "rate": "+20%",
           "segments": [
             {"id": "hook", "text": "Kalimat narasi pendek."},
             {"id": "shape", "text": "Kalimat berikutnya."}
@@ -68,14 +69,17 @@ def write_json(path, payload):
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-async def synthesize(text, voice, path):
+async def synthesize(text, voice, path, rate=None):
     import edge_tts
 
     last_error = None
     for attempt in range(1, 5):
         words = []
         try:
-            communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary")
+            kwargs = {"boundary": "WordBoundary"}
+            if rate:
+                kwargs["rate"] = str(rate)
+            communicate = edge_tts.Communicate(text, voice, **kwargs)
             with path.open("wb") as handle:
                 async for chunk in communicate.stream():
                     if chunk["type"] == "audio":
@@ -174,6 +178,13 @@ async def generate(job_dir, voice_override):
     if voice not in ("id-ID-ArdiNeural", "id-ID-GadisNeural"):
         raise SystemExit(f"voice tidak didukung: {voice}")
     gap = float(config.get("gap_seconds", 0.25))
+    # Opsional: percepat/lambatkan VO (mis. "+20%") agar naskah 135-155 kata
+    # tetap muat di 55-65 detik. Default None = perilaku lama (tidak berubah).
+    rate = config.get("rate") or None
+    if rate:
+        rate = str(rate).strip()
+        if not rate.endswith("%"):
+            raise SystemExit(f"rate harus format persen, mis. +20% (dapat: {rate})")
 
     job_name = job_dir.name
     debug_dir = DEBUG / job_name
@@ -190,7 +201,7 @@ async def generate(job_dir, voice_override):
             raise SystemExit(f"Segment {index + 1} ({segment_id}) tidak punya text")
 
         mp3_path = debug_dir / f"vo_{index + 1:02d}.mp3"
-        duration, local_words = await synthesize(text, voice, mp3_path)
+        duration, local_words = await synthesize(text, voice, mp3_path, rate)
 
         voice_start = cursor + LEAD
         tail = gap if index < len(segments) - 1 else ENGINE_TAIL
@@ -253,6 +264,7 @@ async def generate(job_dir, voice_override):
             "job": job_name,
             "voice": voice,
             "gap_seconds": gap,
+            "rate": rate,
             "lead": LEAD,
             "pad": PAD,
             "engine_tail": ENGINE_TAIL,
@@ -267,6 +279,7 @@ async def generate(job_dir, voice_override):
     print(
         f"VO selesai: {len(segments)} segmen · {len(all_words)} kata · "
         f"vo.mp3 {actual_duration:.3f}s · {last_frame} frame · voice={voice}"
+        f" · rate={rate or 'default'}"
     )
 
 

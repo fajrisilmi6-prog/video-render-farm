@@ -1,0 +1,39 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "rate": "+20%",
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Nvidia setop kiriman server AI ke Indonesia. Ini bukan rumor."
+    },
+    {
+      "id": "aturan",
+      "text": "Sejak sembilan belas November lalu, Amerika mewajibkan izin ekspor untuk chip dan server AI ke Indonesia, Malaysia, Singapura, Thailand, dan Brasil."
+    },
+    {
+      "id": "nvidia",
+      "text": "Menurut laporan Financial Times, Nvidia meminta Dell dan Supermicro menahan pengiriman server ke pelanggan di empat negara ASEAN itu."
+    },
+    {
+      "id": "alasan",
+      "text": "Tujuannya menutup jalur chip canggih ke China. Nama Megaspeed di Singapura ikut disorot dalam penyelidikan itu."
+    },
+    {
+      "id": "komdigi",
+      "text": "Menkomdigi Meutya Hafid menegaskan ekspor tetap mungkin, tetapi setiap izin ekspor dinilai satu per satu."
+    },
+    {
+      "id": "dampak",
+      "text": "Komdigi mengakui aturan ini menimbulkan ketidakpastian jangka pendek bagi perusahaan yang membangun pusat data. Namun layanan AI harian, seperti rekomendasi konten, di luar cakupan."
+    },
+    {
+      "id": "langkah",
+      "text": "Pemerintah menyiapkan tiga langkah: koordinasi lintas kementerian, penegakan aturan KYC untuk operator pusat data, dan dialog langsung dengan Washington."
+    },
+    {
+      "id": "cta",
+      "text": "Pertanyaannya, Indonesia siap bangun AI tanpa chip Nvidia? Follow @mhfajri_silmi untuk berita teknologi setiap hari."
+    }
+  ]
+}
