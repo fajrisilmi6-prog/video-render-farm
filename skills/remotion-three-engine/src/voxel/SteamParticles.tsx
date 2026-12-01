@@ -81,6 +81,8 @@ export const SteamParticles: React.FC<{
 
         const mat = mats[i];
         mat.opacity = clamp01(opacity);
+        // avoid fog washing steam
+        (mat as any).fog = false;
 
         return (
           <mesh key={i} position={[x, y, z]} material={mat}>

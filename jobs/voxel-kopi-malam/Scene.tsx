@@ -55,7 +55,7 @@ export default function Scene({sceneTimings}: SceneProps) {
   // cangkir putih tepat di depan Pak Tarno di atas meja
   // Cangkir tepat di atas meja konter (z = counterZ)
   const cupPos: [number, number, number] = [0.0, 0.93, counterZ];
-  const steamPos: [number, number, number] = [cupPos[0], cupPos[1] + 0.06, cupPos[2]];
+  const steamPos: [number, number, number] = [cupPos[0], cupPos[1] + 0.12, cupPos[2]];
 
   const showSteam = sceneId === 'tarno_menuang' || sceneId === 'uap_menyebar';
 
@@ -326,10 +326,10 @@ export default function Scene({sceneTimings}: SceneProps) {
           seed={21}
           count={28}
           loopFrames={55}
-          spreadX={0.22}
-          spreadZ={0.18}
-          rise={1.55}
-          size={0.105}
+          spreadX={0.12}
+          spreadZ={0.06}
+          rise={1.75}
+          size={0.11}
           color="#ffffff"
         />
       ) : null}
