@@ -69,7 +69,7 @@ const ActiveScene: React.FC<ActiveSceneProps> = ({sceneTimings}) => {
       {index === 2 ? (
         <mesh rotation={[spin * 0.5, spin * 0.6, spin * 0.2]} position={[0, 0.2, 0]}>
           <torusGeometry args={[1.2, 0.42, 8, 16]} />
-          <meshStandardMaterial color="#FFD84D" flatShading />
+          <meshStandardMaterial color="#FACC15" flatShading />
         </mesh>
       ) : null}
 

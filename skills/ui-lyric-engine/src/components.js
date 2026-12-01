@@ -4,7 +4,7 @@ const React = require('react');
 const { staticFile } = require('remotion');
 
 const h = React.createElement;
-const YELLOW = '#ffd84d';
+const YELLOW = '#FACC15';
 
 function assetUrl(assets, name) {
   return assets && assets.available && assets.available[name]
@@ -12,8 +12,8 @@ function assetUrl(assets, name) {
     : null;
 }
 
-function Words({ text, progress, size = 64, inactiveColor = '#fffdf4', activeColor = YELLOW, activeBg = 'rgba(255,216,77,0.14)' }) {
-  const words = (text || '').split(/\s+/).filter(Boolean).slice(-7);
+function Words({ text, progress, size = 64, inactiveColor = '#fffdf4', activeColor = YELLOW, activeBg = 'rgba(250,204,21,0.14)' }) {
+  const words = (text || '').split(/\s+/).filter(Boolean).slice(-5);
   if (!words.length) return null;
   const active = Math.min(words.length - 1, Math.max(0, Math.floor(progress * words.length)));
   const raw = progress * words.length; // posisi fokus relatif desimal, bergerak tiap frame
@@ -43,7 +43,7 @@ function Words({ text, progress, size = 64, inactiveColor = '#fffdf4', activeCol
             color: index === active ? activeColor : inactiveColor,
             background: index === active
               ? activeBg
-              : (focus > 0.02 ? 'rgba(255,216,77,' + (focus * 0.12).toFixed(3) + ')' : 'transparent'),
+              : (focus > 0.02 ? 'rgba(250,204,21,' + (focus * 0.12).toFixed(3) + ')' : 'transparent'),
             borderRadius: 10,
             padding: '0 4px',
             transform: 'translateY(' + (-10 * focus).toFixed(2) + 'px) scale(' + (0.96 + 0.06 * focus).toFixed(3) + ')',
@@ -63,7 +63,7 @@ function Words({ text, progress, size = 64, inactiveColor = '#fffdf4', activeCol
         height: 8,
         borderRadius: 4,
         background: YELLOW,
-        boxShadow: '0 0 22px rgba(255,216,77,0.65)',
+        boxShadow: '0 0 22px rgba(250,204,21,0.65)',
       },
     })
   );

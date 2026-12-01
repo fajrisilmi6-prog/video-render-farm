@@ -27,9 +27,9 @@ export const MainComposition: React.FC<ThreeProps> = () => {
   const sceneWords = words.filter((word) => word.scene_id === activeScene?.id);
   const visibleWords = sceneWords.filter((word) => tMs >= word.start_ms);
   const activeIndex = visibleWords.length - 1;
-  // Karaoke ringkas: hanya 7 kata terakhir yang tampil agar tidak terpotong
+  // Karaoke ringkas: hanya 5 kata terakhir yang tampil agar tidak terpotong
   // oleh tombol/caption platform di kanan dan tetap masuk safe zone.
-  const MAX_VISIBLE_WORDS = 6;
+  const MAX_VISIBLE_WORDS = 5;
   const recentWords = visibleWords.slice(-MAX_VISIBLE_WORDS);
   const firstRecentIndex = visibleWords.length - recentWords.length;
 
@@ -116,7 +116,7 @@ export const MainComposition: React.FC<ThreeProps> = () => {
                 lineHeight: 1.28,
                 whiteSpace: 'normal',
                 overflowWrap: 'normal',
-                color: active ? '#FFD84D' : '#FFFFFF',
+                color: active ? '#FACC15' : '#FFFFFF',
                 WebkitTextStroke: '3px #05070C',
                 textShadow: '0 5px 0 #05070C, 0 0 22px rgba(0,0,0,0.95)',
                 opacity: active ? 1 : 0.86,

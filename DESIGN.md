@@ -45,7 +45,7 @@ Aturan:
 
 1. Teks, label, callout, dan kartu UI **tidak boleh** keluar dari kotak aman.
 2. Jangan menaruh elemen penting di `x > 920` atau `y > 1520`.
-3. Subtitle maksimal 7 kata terakhir yang terlihat; kata aktif disorot kuning.
+3. Subtitle maksimal 5 kata terakhir yang terlihat; kata aktif disorot kuning `#FACC15`.
 4. Satu hero per frame: 60% dasar, 30% permukaan, 10% aksen. Glow/cahaya hanya untuk satu elemen hero.
 5. Tipografi: hero 80–140px, weight 600–800, `letterSpacing: -0.03em`, `lineHeight: 1.05`; body 28–44px.
 6. Semua animasi deterministik dari `useCurrentFrame()` / `spring()`. Dilarang `Math.random()`, CSS animation, `Date.now()`, dan `useFrame()` pada kode job.
@@ -101,7 +101,7 @@ Dipakai oleh `remotion-explainer`, `remotion-shorts-id`, `remotion-shorts-skill`
 - HUD langkah di atas (`x: 56..920`, `y: 110..260`): penanda langkah 1/2/3, progress tipis, tanpa logo platform.
 - Callout label: garis tipis + kartu kecil, menempel ke objek yang dijelaskan, tidak menutup subtitle.
 - Kartu UI bersih: radius konsisten, background solid/translusen, satu aksen warna per kartu, shadow lembut.
-- Subtitle sorot kuning per kata: kata aktif `#ffd84d`, kata lain `#fffdf4`, maks 7 kata, mengikuti `word_timestamps.json`/`words.json` (bukan perkiraan).
+- Subtitle sorot kuning per kata: kata aktif `#FACC15`, kata lain `#fffdf4`, maks 5 kata, mengikuti `word_timestamps.json`/`words.json` (bukan perkiraan).
 - Grid isometrik opsional memakai satu theme file; jangan menyebar angka warna/ukuran ke komponen.
 
 ### Mode 3 — `ui-lyric-motion` (UI lyric 9:16)
@@ -114,9 +114,9 @@ Dipakai untuk video lirik bergaya UI tanpa VO. Skill: `~/.hermes/skills/ui-lyric
 - `scenes[]` memuat `start_frame`/`end_frame`, `component` (`spotify_lyrics`, `ig_dm`,
   `notepad_highlight`, `ios_settings`, `desktop_windows`), `text`, dan `layout` di safe zone.
   `end_card` wajib berisi CTA `@mhfajri_silmi`.
-- Sorot karaoke maks 7 kata, kata aktif `#ffd84d`; rotasi komponen mengikuti baris/bait.
+- Sorot karaoke maks 5 kata, kata aktif `#FACC15`; rotasi komponen mengikuti baris/bait.
 - Komponen dengan latar terang (`notepad_highlight`, `ios_settings`) WAJIB memakai teks gelap:
-  kata aktif = teks gelap di atas highlight `#ffd84d`, bukan teks kuning di atas kertas putih.
+  kata aktif = teks gelap di atas highlight `#FACC15`, bukan teks kuning di atas kertas putih.
 - End card memakai monogram, bukan cover/avatar artis, agar tidak tabrakan identitas.
 - Tag metadata LRC (`[ti:]`, `[ar:]`, `[offset:0]`, ...) BUKAN baris lirik dan dilarang masuk `scenes[]`.
 - Mux final memakai `apad` + `-t <durasi_video>` (BUKAN `-shortest`) agar CTA tidak terpotong
@@ -320,8 +320,8 @@ analyzed_at: "2026-11-29T14:21:10Z"
 pacing_cut_per_min: 12
 avg_shot_seconds: "5.18"
 shot_length_range_seconds: "2.70-9.40"
-subtitle_style: "kata per kata, kata aktif kuning #ffd84d, maks 7 kata, font bold tanpa watermark"
-color_scale: "day cerah: sky #8fc9f2, ground #93c96f, aksen #ffd84d; golden opsional #ffc47c/#8a6f8a"
+subtitle_style: "kata per kata, kata aktif kuning #FACC15, maks 5 kata, font bold tanpa watermark"
+color_scale: "day cerah: sky #8fc9f2, ground #93c96f, aksen #FACC15; golden opsional #ffc47c/#8a6f8a"
 hook_audio_pattern: "Voice** · Music** · Tempo: 191 BPM; A minor; ending: ends_with_video"
 evidence:
   pacing: "video/timeline.md: 15 shot, rata-rata 5.18s, rentang 2.70-9.40s"

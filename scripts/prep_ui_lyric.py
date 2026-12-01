@@ -369,11 +369,11 @@ def build_plan(job, name, title, artist, meta, audio_file, duration,
             "start_frame": round(line["start"] * FPS),
             "end_frame": round(line["end"] * FPS),
             "text": line["text"],
-            "caption_words": caption[-7:],
+            "caption_words": caption[-5:],
             "transition": "cut" if line["break_before"] else "soft",
             "layout": layout,
             "safe_zone": SAFE_ZONE,
-            "karaoke": {"max_visible_words": 7, "active_color": "#ffd84d"},
+            "karaoke": {"max_visible_words": 5, "active_color": "#FACC15"},
         })
         scenes[-1]["asset"] = next(
             (value["src"] for value in layout.values()
@@ -428,8 +428,8 @@ def validate_plan(plan):
             errors.append("%s keluar safe zone: %s" % (scene["id"], scene["layout"]))
         if scene["start_ms"] > scene["end_ms"]:
             errors.append("%s timing mundur" % scene["id"])
-        if len(scene.get("caption_words", [])) > 7:
-            errors.append("%s lebih dari 7 kata" % scene["id"])
+        if len(scene.get("caption_words", [])) > 5:
+            errors.append("%s lebih dari 5 kata" % scene["id"])
     if plan["branding"]["cta"] != CTA or CTA not in plan["end_card"]["text"]:
         errors.append("CTA end-card bukan %s" % CTA)
     return errors

@@ -92,8 +92,8 @@
         ]
       },
       "karaoke": {
-        "max_visible_words": 7,
-        "active_color": "#ffd84d"
+        "max_visible_words": 5,
+        "active_color": "#FACC15"
       },
       "asset": "assets/cover.jpg"
     },
@@ -138,8 +138,8 @@
         ]
       },
       "karaoke": {
-        "max_visible_words": 7,
-        "active_color": "#ffd84d"
+        "max_visible_words": 5,
+        "active_color": "#FACC15"
       },
       "asset": "assets/avatar.jpg"
     },
@@ -178,8 +178,8 @@
         ]
       },
       "karaoke": {
-        "max_visible_words": 7,
-        "active_color": "#ffd84d"
+        "max_visible_words": 5,
+        "active_color": "#FACC15"
       },
       "asset": null
     },
@@ -225,8 +225,8 @@
         ]
       },
       "karaoke": {
-        "max_visible_words": 7,
-        "active_color": "#ffd84d"
+        "max_visible_words": 5,
+        "active_color": "#FACC15"
       },
       "asset": "assets/avatar.jpg"
     }

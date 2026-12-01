@@ -48,6 +48,9 @@ export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
   const words: WordTimestamp[] = props.wordTimestamps.filter((w) => w.scene_index === index);
   const visibleWords = words.filter((w) => tMs >= w.start_ms);
   const activeWordIndex = visibleWords.length - 1;
+  const MAX_VISIBLE_WORDS = 5;
+  const recentWords = visibleWords.slice(-MAX_VISIBLE_WORDS);
+  const firstRecentIndex = visibleWords.length - recentWords.length;
 
   return (
     <AbsoluteFill style={{backgroundColor: colors.background}}>
@@ -117,17 +120,17 @@ export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
               gap: '0 14px',
             }}
           >
-            {visibleWords.map((w, i) => {
-              const active = i === activeWordIndex && tMs <= w.end_ms + 90;
+            {recentWords.map((w, i) => {
+              const active = firstRecentIndex + i === activeWordIndex && tMs <= w.end_ms + 90;
               return (
                 <span
                   key={`${w.scene_index}-${w.start_ms}-${w.text}`}
                   style={{
                     fontFamily: jakarta,
-                    fontSize: i === activeWordIndex ? 48 : 44,
-                    fontWeight: active || i === activeWordIndex ? 800 : 600,
-                    color: i === activeWordIndex ? COLORS.accent : colors.foreground,
-                    opacity: i === activeWordIndex ? 1 : 0.72,
+                    fontSize: active ? 48 : 44,
+                    fontWeight: active ? 800 : 600,
+                    color: active ? '#FACC15' : '#fffdf4',
+                    opacity: active ? 1 : 0.72,
                     lineHeight: 1.25,
                   }}
                 >

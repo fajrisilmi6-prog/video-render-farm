@@ -51,7 +51,7 @@ export const MainComposition: React.FC = () => {
 
   const ms = (frame / fps) * 1000;
   const visible = bundle.words.filter((word) => ms >= word.start_ms && ms < word.end_ms + 120);
-  const window = bundle.words.filter((word) => ms >= word.start_ms - 2600 && ms <= word.end_ms + 160).slice(-7);
+  const window = bundle.words.filter((word) => ms >= word.start_ms - 2600 && ms <= word.end_ms + 160).slice(-5);
   const cta = frame >= durationInFrames - 45;
 
   return (
@@ -76,7 +76,7 @@ export const MainComposition: React.FC = () => {
         {window.map((word, i) => {
           const active = visible.some((v) => v.start_ms === word.start_ms);
           return (
-            <span key={`${word.scene_id}-${word.start_ms}-${i}`} style={{fontSize: 64, lineHeight: 1.16, fontWeight: 800, color: active ? "#ffd84d" : "#fffdf4", letterSpacing: "-0.02em"}}>
+            <span key={`${word.scene_id}-${word.start_ms}-${i}`} style={{fontSize: 64, lineHeight: 1.16, fontWeight: 800, color: active ? "#FACC15" : "#fffdf4", letterSpacing: "-0.02em"}}>
               {word.text}
             </span>
           );

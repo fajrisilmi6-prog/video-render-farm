@@ -24,8 +24,8 @@ DEFAULTS = {
     "pacing_cut_per_min": 24,
     "avg_shot_seconds": 2.5,
     "shot_length_range_seconds": "1.4-4.0",
-    "subtitle_style": "kata per kata, kata aktif kuning #ffd84d, maks 7 kata, font bold tanpa watermark",
-    "color_scale": "day cerah: sky #8fc9f2, ground #93c96f, aksen #ffd84d; golden opsional #ffc47c/#8a6f8a",
+    "subtitle_style": "kata per kata, kata aktif kuning #FACC15, maks 5 kata, font bold tanpa watermark",
+    "color_scale": "day cerah: sky #8fc9f2, ground #93c96f, aksen #FACC15; golden opsional #ffc47c/#8a6f8a",
     "hook_audio_pattern": "0-2s hook visual + VO langsung, jeda 0.25s antar scene, BGM -16 dB, SFX -20 dB",
 }
 
