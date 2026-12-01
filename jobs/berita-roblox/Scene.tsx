@@ -28,6 +28,8 @@ const C = {
   skin: '#F5CD30',
 };
 
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
 const makeTex = (
   w: number,
   h: number,
