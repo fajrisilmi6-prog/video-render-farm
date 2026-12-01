@@ -29,19 +29,24 @@ export default function Scene({sceneTimings}: SceneProps) {
   const activeScene = sceneTimings[index];
   const sceneId = activeScene?.id ?? 'hook';
 
-  const woodTex = useMemo(() => {
-    return createWoodPlankTexture('#7a5136', '#5c3a28');
-  }, []);
+  const woodTex = useMemo(() => createWoodPlankTexture('#7a5136', '#5c3a28'), []);
+  const signTex = useMemo(
+    () => createSignTexture('WARUNG KOPI PAK TARNO', '#151a24', '#ffe8a3'),
+    []
+  );
+  const ctaTex = useMemo(
+    () => createSignTexture('@mhfajri_silmi', '#151a24', '#ffe8a3'),
+    []
+  );
 
-  const signTex = useMemo(() => {
-    return createSignTexture('WARUNG KOPI PAK TARNO', '#151a24', '#ffe8a3');
-  }, []);
-
-  const ctaTex = useMemo(() => {
-    return createSignTexture('@mhfajri_silmi', '#151a24', '#ffe8a3');
-  }, []);
-
-  const isSit = sceneId === 'hook' || sceneId === 'papan_nama' || sceneId === 'tarno_menuang' || sceneId === 'uap_menyebar' || sceneId === 'jawaban_sabar' || sceneId === 'cta';
+  // Anim pose untuk pelanggan & Pak Tarno
+  const isSit =
+    sceneId === 'hook' ||
+    sceneId === 'papan_nama' ||
+    sceneId === 'tarno_menuang' ||
+    sceneId === 'uap_menyebar' ||
+    sceneId === 'jawaban_sabar' ||
+    sceneId === 'cta';
 
   const customerPosY = isSit ? -2.02 : -1.9;
 
@@ -67,67 +72,83 @@ export default function Scene({sceneTimings}: SceneProps) {
 
   const showSteam = sceneId === 'tarno_menuang' || sceneId === 'uap_menyebar';
 
+  // CTA muncul di scene akhir (2D subtitle/VO tetap via engine)
   const ctaOpacity = (() => {
     if (sceneId !== 'cta') return 0;
-    const t = (frame % 120) / 120; // 0..1 loop
+    const t = (frame % 120) / 120;
     const pulse = 0.85 + 0.15 * Math.sin(t * Math.PI * 2);
     return pulse;
   })();
 
-  const customerPos: [number, number, number] = [0.7, customerPosY, 0.45];
-  const tarnoPos: [number, number, number] = [-0.7, -1.9, 0.25];
+  // ==== Koordinat warung (sesuai permintaan user) ====
+  // - Warung berada di belakang (z <= 0)
+  // - Sisi depan (+Z) terbuka penuh (tidak ada dinding/tiang lebar di z>0)
+  // - Dinding belakang: z=-3.2
+  // - Meja konter: z=-1.2
+  // - Pak Tarno: z=-2.0 menghadap +Z
+  // - Papan nama: y=3.2, z=-0.8
+  // - Lampu gantung: y=2.8, z=-1.3
+  // - Pelanggan: z=0.2
 
+  const customerPos: [number, number, number] = [0.7, customerPosY, 0.2];
+  const tarnoPos: [number, number, number] = [-0.7, -1.9, -2.0];
+
+  // ==== Shot camera (semua di sisi +Z menghadap -Z) ====
   const shots: ShotDef[] = [
     {
       sceneId: 'hook',
-      fromPos: [-2.5, 2.4, 7.3],
-      toPos: [-1.6, 2.25, 6.4],
-      fromLookAt: [0, -0.25, 0.35],
-      toLookAt: [0.05, -0.15, 0.2],
+      fromPos: [0.5, 2.8, 8.5],
+      toPos: [0, 2.3, 6.8],
+      fromLookAt: [0, 1.8, -1.5],
+      toLookAt: [0, 1.8, -1.5],
     },
     {
       sceneId: 'papan_nama',
-      fromPos: [-1.2, 2.2, 6.2],
-      toPos: [-0.4, 2.05, 5.1],
-      fromLookAt: [0, -0.25, 0.1],
-      toLookAt: [0, -0.15, 0.1],
+      fromPos: [-1.2, 2.7, 5.2],
+      toPos: [0.4, 2.5, 4.4],
+      fromLookAt: [0, 2.5, -1.0],
+      toLookAt: [0, 2.5, -1.0],
     },
     {
       sceneId: 'tarno_menuang',
-      fromPos: [-0.6, 2.1, 5.0],
-      toPos: [0.5, 2.15, 4.0],
-      fromLookAt: [0, -0.25, 0.1],
-      toLookAt: [0.15, -0.12, 0.35],
+      fromPos: [1.1, 2.1, 3.8],
+      toPos: [0.6, 1.9, 3.3],
+      fromLookAt: [0, 1.6, -1.8],
+      toLookAt: [0, 1.6, -1.8],
     },
     {
       sceneId: 'uap_menyebar',
-      fromPos: [0.4, 2.25, 4.1],
-      toPos: [1.2, 2.0, 3.8],
-      fromLookAt: [0.2, -0.15, 0.25],
-      toLookAt: [0.45, -0.05, 0.4],
+      fromPos: [-0.8, 1.8, 3.5],
+      toPos: [0.3, 1.7, 3.3],
+      fromLookAt: [0, 1.35, -1.2],
+      toLookAt: [0, 1.35, -1.2],
     },
     {
       sceneId: 'tanya',
-      fromPos: [1.1, 2.0, 3.9],
-      toPos: [0.2, 2.15, 3.8],
-      fromLookAt: [0.45, -0.05, 0.4],
-      toLookAt: [0.15, -0.15, 0.3],
+      fromPos: [1.1, 2.3, 6.9],
+      toPos: [0.2, 2.0, 4.8],
+      fromLookAt: [0, 1.7, -1.5],
+      toLookAt: [0, 1.7, -1.5],
     },
     {
       sceneId: 'jawaban_sabar',
-      fromPos: [-0.1, 2.1, 3.85],
-      toPos: [-0.9, 2.15, 4.3],
-      fromLookAt: [0.1, -0.2, 0.25],
-      toLookAt: [0, -0.1, 0.2],
+      fromPos: [-0.4, 2.6, 8.2],
+      toPos: [-0.1, 2.2, 5.6],
+      fromLookAt: [0, 1.7, -1.5],
+      toLookAt: [0, 1.7, -1.5],
     },
     {
       sceneId: 'cta',
-      fromPos: [-1.4, 2.25, 4.5],
-      toPos: [-0.2, 2.4, 3.2],
-      fromLookAt: [-0.1, -0.1, 0.2],
-      toLookAt: [0.2, -0.05, 0.3],
+      fromPos: [0.8, 2.2, 4.2],
+      toPos: [0.2, 2.9, 6.1],
+      fromLookAt: [0, 1.7, -1.5],
+      toLookAt: [0, 1.7, -1.5],
     },
   ];
+
+  // steam/cup glow dekat pelanggan (z=0.2)
+  const steamPos: [number, number, number] = [0.72, -1.68, 0.2];
+  const cupGlowPos: [number, number, number] = [0.75, -1.63, 0.2];
 
   return (
     <>
@@ -135,38 +156,38 @@ export default function Scene({sceneTimings}: SceneProps) {
 
       <VoxelAtmosphere skyColor="#0b1630" fogNear={12} fogFar={42} />
 
-      {/* warm hanging lamps */}
-      <WarmLamp position={[-2.2, 2.1, 0.2]} intensity={16 + Math.sin(frame * 0.05) * 0.8} />
-      <WarmLamp position={[2.2, 2.1, 0.2]} intensity={16 + Math.sin(frame * 0.05 + 2.0) * 0.8} />
+      {/* warm hanging lamps (y=2.8, z=-1.3) */}
+      <WarmLamp position={[-2.2, 2.8, -1.3]} intensity={16 + Math.sin(frame * 0.05) * 0.8} />
+      <WarmLamp position={[2.2, 2.8, -1.3]} intensity={16 + Math.sin(frame * 0.05 + 2.0) * 0.8} />
 
-      {/* ground */}
+      {/* ground / jalan malam */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.6, 0]}>
         <planeGeometry args={[26, 26]} />
         <meshStandardMaterial map={woodTex} roughness={1} metalness={0} />
       </mesh>
 
-      {/* back wall */}
-      <mesh position={[0, -0.85, 2.65]}>
+      {/* back wall (z=-3.2), warung di belakang, depan open */}
+      <mesh position={[0, -0.85, -3.2]}>
         <boxGeometry args={[10, 4.8, 0.35]} />
         <meshStandardMaterial map={woodTex} roughness={1} metalness={0} />
       </mesh>
 
-      {/* counter */}
-      <mesh position={[0, -1.1, 0.9]}>
+      {/* counter (z=-1.2) */}
+      <mesh position={[0, -1.1, -1.2]}>
         <boxGeometry args={[5.2, 0.32, 1.9]} />
         <meshStandardMaterial map={woodTex} roughness={1} metalness={0} />
       </mesh>
 
-      {/* front sign */}
-      <group position={[0, 0.02, 2.78]}>
+      {/* papan nama (kanopi atas) y=3.2, z=-0.8, menghadap +Z */}
+      <group position={[0, 3.2, -0.8]}>
         <mesh>
           <planeGeometry args={[3.3, 0.85]} />
           <meshStandardMaterial map={signTex} emissive="#ffb347" emissiveIntensity={0.35} />
         </mesh>
       </group>
 
-      {/* CTA sign appears in end scene */}
-      <group position={[0.02, 0.95, 2.78]} visible={sceneId === 'cta'}>
+      {/* CTA sign end-card (tetap di kanopi) */}
+      <group position={[0.02, 3.0, -0.8]} visible={sceneId === 'cta'}>
         <mesh>
           <planeGeometry args={[2.65, 0.6]} />
           <meshStandardMaterial
@@ -182,7 +203,7 @@ export default function Scene({sceneTimings}: SceneProps) {
       {/* characters */}
       <VoxelCharacter
         position={tarnoPos}
-        rotationY={Math.PI / 12}
+        rotationY={0}
         shirtColor="#2e6f5e"
         pantsColor="#2b3445"
         hairColor="#3b2b20"
@@ -192,7 +213,7 @@ export default function Scene({sceneTimings}: SceneProps) {
 
       <VoxelCharacter
         position={customerPos}
-        rotationY={-Math.PI / 10}
+        rotationY={Math.PI}
         shirtColor="#6b4c9a"
         pantsColor="#2b3445"
         hairColor="#3b2b20"
@@ -203,7 +224,7 @@ export default function Scene({sceneTimings}: SceneProps) {
       {/* steam */}
       {showSteam ? (
         <SteamParticles
-          position={[0.72, -1.68, 0.62]}
+          position={steamPos}
           seed={13}
           count={14}
           loopFrames={55}
@@ -217,7 +238,7 @@ export default function Scene({sceneTimings}: SceneProps) {
 
       {/* small cup glow */}
       {showSteam ? (
-        <mesh position={[0.75, -1.63, 0.6]}>
+        <mesh position={cupGlowPos}>
           <sphereGeometry args={[0.14, 14, 14]} />
           <meshStandardMaterial
             color="#ffe8a3"

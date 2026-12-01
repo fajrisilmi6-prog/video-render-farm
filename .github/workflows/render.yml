@@ -511,7 +511,7 @@ jobs:
           set -euo pipefail
           mkdir -p work/qa
           python3 scripts/qa_and_audio_tools.py sheet \
-            work/final.mp4 work/qa/contact_sheet.png 2 8 6
+            work/final.mp4 work/qa/sheet.jpg 2 8 6
           python3 scripts/qa_and_audio_tools.py metrics \
             work/final.mp4 --fps 10 --center 0.5
 
@@ -520,7 +520,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: render-${{ inputs.job_name }}-qa
-          path: work/qa/contact_sheet.png
+          path: work/qa/sheet.jpg
           if-no-files-found: warn
           retention-days: 7
 
