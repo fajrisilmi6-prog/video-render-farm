@@ -46,6 +46,42 @@ export const MainComposition: React.FC<ThreeProps> = () => {
         <ActiveScene sceneTimings={scenes} />
       </ThreeCanvas>
 
+      {/* CTA badge hanya segmen terakhir (2D overlay) */}
+      {activeScene?.id === 'cta' ? (
+        <div
+          style={{
+            position: 'absolute',
+            left: 56,
+            right: 56,
+            bottom: 520,
+            zIndex: 3,
+            display: 'flex',
+            justifyContent: 'center',
+            pointerEvents: 'none',
+          }}
+        >
+          <div
+            style={{
+              padding: '12px 20px',
+              borderRadius: 999,
+              background: 'rgba(255, 195, 74, 0.96)',
+              border: '4px solid #d4a359',
+              boxShadow: '0 18px 55px rgba(0,0,0,0.35)',
+              fontFamily: 'DejaVu Sans, sans-serif',
+              fontSize: 44,
+              fontWeight: 900,
+              color: '#1A1A1A',
+              letterSpacing: '-0.03em',
+              WebkitTextStroke: '3px rgba(0,0,0,0.12)',
+              opacity: 0.92 + 0.08 * Math.sin((frame / fps) * Math.PI * 2),
+              transform: 'translateZ(0)',
+            }}
+          >
+            @mhfajri_silmi
+          </div>
+        </div>
+      ) : null}
+
       <div
         style={{
           position: 'absolute',

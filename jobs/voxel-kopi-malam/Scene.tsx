@@ -8,10 +8,6 @@ import {VoxelCharacter, type VoxelPose} from './voxel/VoxelCharacter';
 import {SteamParticles} from './voxel/SteamParticles';
 import {ShotCamera, type ShotDef} from './voxel/ShotCamera';
 
-// NOTE: File ini dicopy otomatis oleh workflow ke:
-// skills/remotion-three-engine/src/ActiveScene.tsx
-// Jadi relative import seharusnya pakai path berbasis itu.
-
 type SceneProps = {
   sceneTimings: SceneTiming[];
 };
@@ -31,24 +27,36 @@ export default function Scene({sceneTimings}: SceneProps) {
 
   const woodTex = useMemo(() => createWoodPlankTexture('#7a5136', '#5c3a28'), []);
   const signTex = useMemo(
-    () => createSignTexture('WARUNG KOPI PAK TARNO', '#151a24', '#ffe8a3'),
-    []
-  );
-  const ctaTex = useMemo(
-    () => createSignTexture('@mhfajri_silmi', '#151a24', '#ffe8a3'),
+    () => createSignTexture('WARUNG KOPI PAK TARNO', '#161a23', '#ffe8a3'),
     []
   );
 
-  // Anim pose untuk pelanggan & Pak Tarno
+  // ==== Layout Diorama ====
+  // - Warung berada di belakang (z <= 0)
+  // - Depan (+Z) terbuka untuk kamera
+  const floorY = 0.2;
+  const tableTopY = 0.85; // wajib
+  const counterZ = -1.2;
+  const backWallZ = -3.2;
+
+  // pelanggan & Tarno
   const isSit =
     sceneId === 'hook' ||
-    sceneId === 'papan_nama' ||
     sceneId === 'tarno_menuang' ||
     sceneId === 'uap_menyebar' ||
     sceneId === 'jawaban_sabar' ||
     sceneId === 'cta';
 
-  const customerPosY = isSit ? -2.02 : -1.9;
+  const customerPosY = isSit ? 0.08 : 0.2;
+
+  const customerPos: [number, number, number] = [0.75, customerPosY, 0.2];
+  const tarnoPos: [number, number, number] = [0.0, 0.2, -2.0];
+
+  // cangkir putih tepat di depan Pak Tarno di atas meja
+  const cupPos: [number, number, number] = [0.05, 0.93, -1.05];
+  const steamPos: [number, number, number] = [cupPos[0], cupPos[1] + 0.05, cupPos[2]];
+
+  const showSteam = sceneId === 'tarno_menuang' || sceneId === 'uap_menyebar';
 
   const customerPose: VoxelPose = (() => {
     if (sceneId === 'hook') return 'sit';
@@ -67,138 +75,270 @@ export default function Scene({sceneTimings}: SceneProps) {
     if (sceneId === 'uap_menyebar') return 'idle';
     if (sceneId === 'tanya') return 'talk';
     if (sceneId === 'jawaban_sabar') return 'talk';
+    if (sceneId === 'cta') return 'talk';
     return 'idle';
   })();
 
-  const showSteam = sceneId === 'tarno_menuang' || sceneId === 'uap_menyebar';
-
-  // CTA muncul di scene akhir (2D subtitle/VO tetap via engine)
-  const ctaOpacity = (() => {
-    if (sceneId !== 'cta') return 0;
-    const t = (frame % 120) / 120;
-    const pulse = 0.85 + 0.15 * Math.sin(t * Math.PI * 2);
-    return pulse;
-  })();
-
-  // ==== Koordinat warung (sesuai permintaan user) ====
-  // - Warung berada di belakang (z <= 0)
-  // - Sisi depan (+Z) terbuka penuh (tidak ada dinding/tiang lebar di z>0)
-  // - Dinding belakang: z=-3.2
-  // - Meja konter: z=-1.2
-  // - Pak Tarno: z=-2.0 menghadap +Z
-  // - Papan nama: y=3.2, z=-0.8
-  // - Lampu gantung: y=2.8, z=-1.3
-  // - Pelanggan: z=0.2
-
-  const customerPos: [number, number, number] = [0.7, customerPosY, 0.2];
-  const tarnoPos: [number, number, number] = [-0.7, -1.9, -2.0];
-
-  // ==== Shot camera (semua di sisi +Z menghadap -Z) ====
+  // ==== Kamera: 7 shot 3/4 (sesuai prompt persis) ====
   const shots: ShotDef[] = [
     {
       sceneId: 'hook',
-      fromPos: [0.5, 2.8, 8.5],
-      toPos: [0, 2.3, 6.8],
-      fromLookAt: [0, 1.8, -1.5],
-      toLookAt: [0, 1.8, -1.5],
+      fromPos: [5.5, 2.8, 7.2],
+      toPos: [3.8, 2.4, 6.0],
+      fromLookAt: [0, 1.5, -1.2],
+      toLookAt: [0, 1.5, -1.2],
     },
     {
       sceneId: 'papan_nama',
-      fromPos: [-1.2, 2.7, 5.2],
-      toPos: [0.4, 2.5, 4.4],
+      fromPos: [-3.2, 2.1, 4.6],
+      toPos: [-1.5, 2.5, 4.2],
       fromLookAt: [0, 2.5, -1.0],
       toLookAt: [0, 2.5, -1.0],
     },
     {
       sceneId: 'tarno_menuang',
-      fromPos: [1.1, 2.1, 3.8],
-      toPos: [0.6, 1.9, 3.3],
-      fromLookAt: [0, 1.6, -1.8],
-      toLookAt: [0, 1.6, -1.8],
+      fromPos: [2.2, 1.85, 2.4],
+      toPos: [1.6, 1.7, 2.1],
+      fromLookAt: [0, 1.15, -1.3],
+      toLookAt: [0, 1.15, -1.3],
     },
     {
       sceneId: 'uap_menyebar',
-      fromPos: [-0.8, 1.8, 3.5],
-      toPos: [0.3, 1.7, 3.3],
-      fromLookAt: [0, 1.35, -1.2],
-      toLookAt: [0, 1.35, -1.2],
+      fromPos: [-1.4, 1.55, 2.2],
+      toPos: [-0.8, 1.65, 2.0],
+      fromLookAt: [0, 1.1, -1.2],
+      toLookAt: [0, 1.1, -1.2],
     },
     {
       sceneId: 'tanya',
-      fromPos: [1.1, 2.3, 6.9],
-      toPos: [0.2, 2.0, 4.8],
-      fromLookAt: [0, 1.7, -1.5],
-      toLookAt: [0, 1.7, -1.5],
+      fromPos: [2.4, 2.1, 3.6],
+      toPos: [1.9, 1.9, 3.1],
+      fromLookAt: [-0.2, 1.5, -1.8],
+      toLookAt: [-0.2, 1.5, -1.8],
     },
     {
       sceneId: 'jawaban_sabar',
-      fromPos: [-0.4, 2.6, 8.2],
-      toPos: [-0.1, 2.2, 5.6],
-      fromLookAt: [0, 1.7, -1.5],
-      toLookAt: [0, 1.7, -1.5],
+      fromPos: [-2.3, 1.9, 3.4],
+      toPos: [-1.8, 1.85, 3.0],
+      fromLookAt: [0, 1.55, -1.8],
+      toLookAt: [0, 1.55, -1.8],
     },
     {
       sceneId: 'cta',
-      fromPos: [0.8, 2.2, 4.2],
-      toPos: [0.2, 2.9, 6.1],
-      fromLookAt: [0, 1.7, -1.5],
-      toLookAt: [0, 1.7, -1.5],
+      fromPos: [-3.5, 2.4, 5.8],
+      toPos: [-5.2, 3.0, 8.0],
+      fromLookAt: [0, 1.5, -1.2],
+      toLookAt: [0, 1.5, -1.2],
     },
   ];
-
-  // steam/cup glow dekat pelanggan (z=0.2)
-  const steamPos: [number, number, number] = [0.72, -1.68, 0.2];
-  const cupGlowPos: [number, number, number] = [0.75, -1.63, 0.2];
 
   return (
     <>
       <ShotCamera sceneTimings={sceneTimings} shots={shots} />
 
-      <VoxelAtmosphere skyColor="#0b1630" fogNear={12} fogFar={42} />
+      <VoxelAtmosphere skyColor="#0f1b33" fogNear={10} fogFar={42} />
 
-      {/* warm hanging lamps (y=2.8, z=-1.3) */}
-      <WarmLamp position={[-2.2, 2.8, -1.3]} intensity={16 + Math.sin(frame * 0.05) * 0.8} />
-      <WarmLamp position={[2.2, 2.8, -1.3]} intensity={16 + Math.sin(frame * 0.05 + 2.0) * 0.8} />
-
-      {/* ground / jalan malam */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.6, 0]}>
-        <planeGeometry args={[26, 26]} />
-        <meshStandardMaterial map={woodTex} roughness={1} metalness={0} />
+      {/* ===== Lingkungan luar ===== */}
+      {/* jalan */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, floorY, 0]}>
+        <planeGeometry args={[30, 30]} />
+        <meshStandardMaterial color="#0b1020" roughness={1} metalness={0} />
       </mesh>
 
-      {/* back wall (z=-3.2), warung di belakang, depan open */}
-      <mesh position={[0, -0.85, -3.2]}>
+      {/* trotoar */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, floorY + 0.01, 1.1]}>
+        <planeGeometry args={[11, 2.2]} />
+        <meshStandardMaterial color="#141b33" roughness={1} metalness={0} />
+      </mesh>
+
+      {/* bangku kayu panjang di depan konter (rendah supaya tidak nutup aksi) */}
+      <group position={[0.7, floorY + 0.14, 0.2]}>
+        <mesh>
+          <boxGeometry args={[3.0, 0.06, 0.45]} />
+          <meshStandardMaterial map={woodTex} roughness={1} metalness={0} />
+        </mesh>
+        <mesh position={[0.0, 0.18, 0.19]}>
+          <boxGeometry args={[3.0, 0.07, 0.06]} />
+          <meshStandardMaterial map={woodTex} roughness={1} metalness={0} />
+        </mesh>
+      </group>
+
+      {/* 1-2 pohon voxel sederhana */}
+      {[
+        {x: -3.0, z: -0.3},
+        {x: 3.1, z: -0.4},
+      ].map((p, i) => (
+        <group key={i} position={[p.x, floorY, p.z]}>
+          <mesh>
+            <cylinderGeometry args={[0.12, 0.12, 1.05, 8]} />
+            <meshStandardMaterial color="#6b4c39" roughness={1} metalness={0} />
+          </mesh>
+          <mesh position={[0, 0.92, 0]}>
+            <sphereGeometry args={[0.55, 10, 10]} />
+            <meshStandardMaterial color="#2f7d4a" roughness={1} metalness={0} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* ===== Diorama Warung (tanpa objek melayang) ===== */}
+      {/* dinding belakang */}
+      <mesh position={[0, 2.2, backWallZ]}>
         <boxGeometry args={[10, 4.8, 0.35]} />
         <meshStandardMaterial map={woodTex} roughness={1} metalness={0} />
       </mesh>
 
-      {/* counter (z=-1.2) */}
-      <mesh position={[0, -1.1, -1.2]}>
-        <boxGeometry args={[5.2, 0.32, 1.9]} />
+      {/* counter/meja konter: permukaan y=0.85 (wajib) */}
+      <mesh position={[0, tableTopY - 0.11, counterZ]}>
+        <boxGeometry args={[5.2, 0.22, 1.9]} />
         <meshStandardMaterial map={woodTex} roughness={1} metalness={0} />
       </mesh>
 
-      {/* papan nama (kanopi atas) y=3.2, z=-0.8, menghadap +Z */}
+      {/* kanopi miring + 2 tiang depan */}
+      {/* tiang kiri */}
+      <mesh position={[-1.55, 1.45, -1.05]}>
+        <boxGeometry args={[0.22, 2.55, 0.22]} />
+        <meshStandardMaterial map={woodTex} roughness={1} metalness={0} />
+      </mesh>
+      {/* tiang kanan */}
+      <mesh position={[1.55, 1.45, -1.05]}>
+        <boxGeometry args={[0.22, 2.55, 0.22]} />
+        <meshStandardMaterial map={woodTex} roughness={1} metalness={0} />
+      </mesh>
+
+      {/* atap kanopi miring */}
+      <mesh position={[0, 3.25, -0.95]} rotation={[-0.22, 0, 0]}>
+        <boxGeometry args={[4.7, 0.15, 2.05]} />
+        <meshStandardMaterial color="#3a2a1f" roughness={1} metalness={0} />
+      </mesh>
+
+      {/* kabel & lampu hangat: menempel ke kanopi */}
+      <mesh position={[-1.25, 2.92, -1.3]}>
+        <cylinderGeometry args={[0.018, 0.018, 0.55, 8]} />
+        <meshStandardMaterial color="#2b2d42" roughness={1} metalness={0} />
+      </mesh>
+      <mesh position={[1.25, 2.92, -1.3]}>
+        <cylinderGeometry args={[0.018, 0.018, 0.55, 8]} />
+        <meshStandardMaterial color="#2b2d42" roughness={1} metalness={0} />
+      </mesh>
+
+      <WarmLamp position={[-2.2, 2.8, -1.3]} intensity={28} />
+      <WarmLamp position={[2.2, 2.8, -1.3]} intensity={28} />
+
+      {/* papan nama: tempel kanopi, tidak melayang */}
       <group position={[0, 3.2, -0.8]}>
         <mesh>
           <planeGeometry args={[3.3, 0.85]} />
-          <meshStandardMaterial map={signTex} emissive="#ffb347" emissiveIntensity={0.35} />
+          <meshStandardMaterial map={signTex} emissive="#ffb347" emissiveIntensity={0.22} />
         </mesh>
       </group>
 
-      {/* CTA sign end-card (tetap di kanopi) */}
-      <group position={[0.02, 3.0, -0.8]} visible={sceneId === 'cta'}>
+      {/* rak dinding dalam warung: 2 rak + toples/gelas + 1 jam */}
+      <group position={[0, 0, -2.95]}>
+        {/* rak kiri */}
+        <mesh position={[-1.6, 1.08, 0.0]}>
+          <boxGeometry args={[1.15, 0.06, 0.55]} />
+          <meshStandardMaterial map={woodTex} roughness={1} metalness={0} />
+        </mesh>
+        {[
+          {x: -1.6, y: 1.25, z: 0.08, c: '#ff6b6b'},
+          {x: -1.2, y: 1.25, z: 0.08, c: '#4dabf7'},
+        ].map((g, i) => (
+          <group key={i} position={[g.x, g.y, g.z]}>
+            <mesh>
+              <cylinderGeometry args={[0.08, 0.08, 0.16, 10]} />
+              <meshStandardMaterial color={g.c} roughness={0.7} metalness={0.05} />
+            </mesh>
+            <mesh position={[0, 0.1, 0]}>
+              <boxGeometry args={[0.12, 0.03, 0.12]} />
+              <meshStandardMaterial color="#d4a359" roughness={0.9} metalness={0} />
+            </mesh>
+          </group>
+        ))}
+
+        {/* rak kanan */}
+        <mesh position={[1.6, 1.08, 0.0]}>
+          <boxGeometry args={[1.15, 0.06, 0.55]} />
+          <meshStandardMaterial map={woodTex} roughness={1} metalness={0} />
+        </mesh>
+        {[
+          {x: 1.6, y: 1.25, z: 0.08, c: '#51cf66'},
+          {x: 1.2, y: 1.25, z: 0.08, c: '#ffd43b'},
+        ].map((g, i) => (
+          <group key={i} position={[g.x, g.y, g.z]}>
+            <mesh>
+              <cylinderGeometry args={[0.08, 0.08, 0.16, 10]} />
+              <meshStandardMaterial color={g.c} roughness={0.7} metalness={0.05} />
+            </mesh>
+            <mesh position={[0, 0.1, 0]}>
+              <boxGeometry args={[0.12, 0.03, 0.12]} />
+              <meshStandardMaterial color="#d4a359" roughness={0.9} metalness={0} />
+            </mesh>
+          </group>
+        ))}
+
+        {/* jam dinding */}
+        <group position={[1.85, 1.75, 0.03]}>
+          <mesh>
+            <cylinderGeometry args={[0.18, 0.18, 0.06, 24]} />
+            <meshStandardMaterial color="#2b2d42" roughness={0.85} metalness={0} />
+          </mesh>
+          <mesh position={[0, 0, 0.01]}>
+            <cylinderGeometry args={[0.14, 0.14, 0.02, 24]} />
+            <meshStandardMaterial color="#ffe8a3" roughness={0.8} metalness={0} />
+          </mesh>
+          <mesh>
+            <boxGeometry args={[0.02, 0.14, 0.01]} />
+            <meshStandardMaterial color="#d4a359" roughness={0.8} metalness={0} />
+          </mesh>
+        </group>
+      </group>
+
+      {/* cangkir kopi putih di atas meja */}
+      <group position={cupPos}>
         <mesh>
-          <planeGeometry args={[2.65, 0.6]} />
+          <cylinderGeometry args={[0.11, 0.11, 0.14, 16]} />
           <meshStandardMaterial
-            map={ctaTex}
-            transparent
-            opacity={ctaOpacity}
-            emissive="#ffd84d"
-            emissiveIntensity={0.55}
+            color="#f6f7fb"
+            emissive="#ffffff"
+            emissiveIntensity={0.22}
+            roughness={0.45}
+            metalness={0.05}
           />
         </mesh>
+        <mesh position={[0, 0.08, 0]}>
+          <cylinderGeometry args={[0.09, 0.10, 0.03, 16]} />
+          <meshStandardMaterial color="#f6f7fb" roughness={0.4} metalness={0.02} />
+        </mesh>
       </group>
+
+      {/* uap kopi dari cangkir (putih terang) */}
+      {showSteam ? (
+        <SteamParticles
+          position={steamPos}
+          seed={13}
+          count={18}
+          loopFrames={55}
+          spreadX={0.18}
+          spreadZ={0.13}
+          rise={1.2}
+          size={0.075}
+          color="#ffffff"
+        />
+      ) : null}
+
+      {/* cup glow halus saat tuang (menghindari flat terasa kosong) */}
+      {showSteam ? (
+        <mesh position={[cupPos[0], cupPos[1] + 0.02, cupPos[2]]}>
+          <sphereGeometry args={[0.16, 14, 14]} />
+          <meshStandardMaterial
+            color="#ffe8a3"
+            emissive="#ffb347"
+            emissiveIntensity={0.7 + 0.3 * Math.sin(frame * 0.15)}
+            transparent
+            opacity={0.12 + 0.08 * Math.sin(frame * 0.12)}
+          />
+        </mesh>
+      ) : null}
 
       {/* characters */}
       <VoxelCharacter
@@ -221,34 +361,7 @@ export default function Scene({sceneTimings}: SceneProps) {
         propType="cup"
       />
 
-      {/* steam */}
-      {showSteam ? (
-        <SteamParticles
-          position={steamPos}
-          seed={13}
-          count={14}
-          loopFrames={55}
-          spreadX={0.17}
-          spreadZ={0.14}
-          rise={0.95}
-          size={0.07}
-          color="#dbe7ff"
-        />
-      ) : null}
-
-      {/* small cup glow */}
-      {showSteam ? (
-        <mesh position={cupGlowPos}>
-          <sphereGeometry args={[0.14, 14, 14]} />
-          <meshStandardMaterial
-            color="#ffe8a3"
-            emissive="#ffb347"
-            emissiveIntensity={1.6}
-            transparent
-            opacity={0.25 + 0.15 * Math.sin(frame * 0.12)}
-          />
-        </mesh>
-      ) : null}
+      {/* CTA: HANYA via badge 2D di MainComposition (hindari z-fighting) */}
     </>
   );
 }
