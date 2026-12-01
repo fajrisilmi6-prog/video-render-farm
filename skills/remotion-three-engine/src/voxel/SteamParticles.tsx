@@ -46,10 +46,14 @@ export const SteamParticles: React.FC<{
       const m = new THREE.MeshStandardMaterial({
         color,
         transparent: true,
-        opacity: 0.9,
-        roughness: 0.35,
+        opacity: 1.0,
+        roughness: 0.25,
         metalness: 0.0,
         depthWrite: false,
+        depthTest: false,
+        blending: THREE.AdditiveBlending,
+        emissive: color,
+        emissiveIntensity: 1.6,
       });
       return m;
     });
@@ -65,9 +69,9 @@ export const SteamParticles: React.FC<{
         const x = position[0] + o.ox * (0.25 + 0.75 * (1 - t));
         const z = position[2] + o.oz * (0.25 + 0.75 * (1 - t));
 
-        // opacity fade out upwards
-        const opacity = 0.95 * (1 - t);
-        const puff = 1 + (1 - t) * 0.35;
+        // opacity: keep visible, don't fade to near-zero
+        const opacity = 0.15 + 0.85 * (1 - t);
+        const puff = 1 + (1 - t) * 0.55;
 
         const geoArgs: [number, number, number] = [
           size * puff,

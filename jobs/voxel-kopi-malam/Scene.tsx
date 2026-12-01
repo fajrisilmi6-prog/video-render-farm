@@ -224,11 +224,17 @@ export default function Scene({sceneTimings}: SceneProps) {
       <WarmLamp position={[-2.2, 2.8, -1.3]} intensity={28} />
       <WarmLamp position={[2.2, 2.8, -1.3]} intensity={28} />
 
-      {/* papan nama: tempel kanopi, tidak melayang */}
-      <group position={[0, 3.2, -0.8]}>
+      {/* papan nama: tempel kanopi, anti z-fighting */}
+      <group position={[0, 3.17, -0.72]}>
         <mesh>
           <planeGeometry args={[3.3, 0.85]} />
-          <meshStandardMaterial map={signTex} emissive="#ffb347" emissiveIntensity={0.22} />
+          <meshStandardMaterial
+            map={signTex}
+            emissive="#ffb347"
+            emissiveIntensity={0.22}
+            depthTest={false}
+            depthWrite={false}
+          />
         </mesh>
       </group>
 
