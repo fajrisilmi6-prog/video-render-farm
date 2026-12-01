@@ -1,0 +1,36 @@
+{
+  "title": "VoxelVerse: Kelas Malam Hangat di Pak Guru",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+35%",
+  "gap_seconds": 0.25,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Malam ini aku nyempil ke kelas malam. Angin masih dingin, tapi begitu lampu kelas nyala, suasananya langsung hangat dan nggak bikin canggung."
+    },
+    {
+      "id": "papan_nama",
+      "text": "Di depan papan tulis ada tulisan: KELAS MALAM PAK GURU. Lampunya hangat—malam jadi terasa lebih lembut, kayak lagi diajarin pelan-pelan."
+    },
+    {
+      "id": "tarno_menuang",
+      "text": "Pak Guru ambil kapur, lalu nulis pelan di papan tulis. Geraknya rapi, suaranya lembut—bikin kita gampang ngejar."
+    },
+    {
+      "id": "uap_menyebar",
+      "text": "Serbuk kapur beterbangan tipis di cahaya lampu. Aku ikut ngikutin alurnya, tarik napas pelan—rasanya kayak dipeluk biar nggak panik."
+    },
+    {
+      "id": "tanya",
+      "text": "Aku tanya, kenapa belajar di sini terasa selalu 'nendang'? Pak Guru melirik, terus mengangguk—kayak tahu jawabannya dari awal."
+    },
+    {
+      "id": "jawaban_sabar",
+      "text": "Dia bilang: yang bikin paham itu konsisten. Kalau buru-buru, yang keluar cuma panas—nggak jadi cerita. Tapi kalau sabar, baru masuk sampai ke hati."
+    },
+    {
+      "id": "cta",
+      "text": "Kalau kamu suka vibe belajar yang santai tapi nendang, follow akun mhfajri silmi. Simpan videonya—nanti kita lanjut lagi esok malam."
+    }
+  ]
+}
