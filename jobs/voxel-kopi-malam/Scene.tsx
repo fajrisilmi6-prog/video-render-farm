@@ -53,8 +53,9 @@ export default function Scene({sceneTimings}: SceneProps) {
   const tarnoPos: [number, number, number] = [0.0, 0.2, -2.0];
 
   // cangkir putih tepat di depan Pak Tarno di atas meja
-  const cupPos: [number, number, number] = [0.05, 0.93, -1.05];
-  const steamPos: [number, number, number] = [cupPos[0], cupPos[1] + 0.05, cupPos[2]];
+  // Cangkir tepat di atas meja konter (z = counterZ)
+  const cupPos: [number, number, number] = [0.0, 0.93, counterZ];
+  const steamPos: [number, number, number] = [cupPos[0], cupPos[1] + 0.06, cupPos[2]];
 
   const showSteam = sceneId === 'tarno_menuang' || sceneId === 'uap_menyebar';
 
@@ -230,8 +231,9 @@ export default function Scene({sceneTimings}: SceneProps) {
           <planeGeometry args={[3.3, 0.85]} />
           <meshStandardMaterial
             map={signTex}
-            emissive="#ffb347"
-            emissiveIntensity={0.22}
+            color="#ffffff"
+            roughness={1}
+            metalness={0}
             depthTest={false}
             depthWrite={false}
           />
@@ -321,13 +323,13 @@ export default function Scene({sceneTimings}: SceneProps) {
       {showSteam ? (
         <SteamParticles
           position={steamPos}
-          seed={13}
-          count={18}
+          seed={21}
+          count={28}
           loopFrames={55}
-          spreadX={0.18}
-          spreadZ={0.13}
-          rise={1.2}
-          size={0.075}
+          spreadX={0.22}
+          spreadZ={0.18}
+          rise={1.55}
+          size={0.105}
           color="#ffffff"
         />
       ) : null}

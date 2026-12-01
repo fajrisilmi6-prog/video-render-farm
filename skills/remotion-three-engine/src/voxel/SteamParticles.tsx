@@ -53,7 +53,7 @@ export const SteamParticles: React.FC<{
         depthTest: false,
         blending: THREE.AdditiveBlending,
         emissive: color,
-        emissiveIntensity: 1.6,
+        emissiveIntensity: 3.2,
       });
       return m;
     });
@@ -70,7 +70,7 @@ export const SteamParticles: React.FC<{
         const z = position[2] + o.oz * (0.25 + 0.75 * (1 - t));
 
         // opacity: keep visible, don't fade to near-zero
-        const opacity = 0.15 + 0.85 * (1 - t);
+        const opacity = 0.25 + 0.75 * (1 - t);
         const puff = 1 + (1 - t) * 0.55;
 
         const geoArgs: [number, number, number] = [
