@@ -81,11 +81,23 @@ if [ -n "$VO_TRACK" ] || [ -n "$VOICE" ]; then
     SRC="$VOICE"
     echo "== mix voiceover: $(basename "$SRC") =="
   fi
-  BGM_LEVEL="${BGM_VOLUME:-0.17}"
+  BGM_LEVEL="${BGM_VOLUME:-0.12}"
   VO_LEVEL="${VO_VOLUME:-1.35}"
-  # BGM (audio bawaan segmen) diturunkan; duration=first menjaga panjang video.
+
+  # Fade-out BGM 1 detik di akhir (agar VO tetap dominan)
+  DUR="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$STITCHED" || echo 0)"
+  FADE_ST="$(python3 - <<'PY'
+import os
+try:
+  d=float(os.environ.get('DUR','0'))
+except Exception:
+  d=0
+print(max(0.0, d-1.0))
+PY
+  )"
+
   ffmpeg -y -hide_banner -loglevel error -i "$STITCHED" -i "$SRC" \
-    -filter_complex "[0:a]volume=${BGM_LEVEL}[bgm];[1:a]volume=${VO_LEVEL}[vo];[bgm][vo]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]" \
+    -filter_complex "[0:a]volume=${BGM_LEVEL},afade=t=out:st=${FADE_ST}:d=1[bgm];[1:a]volume=${VO_LEVEL}[vo];[bgm][vo]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]" \
     -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 \
     -movflags +faststart "$OUT"
 else

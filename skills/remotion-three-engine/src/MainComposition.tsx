@@ -29,7 +29,7 @@ export const MainComposition: React.FC<ThreeProps> = () => {
   const activeIndex = visibleWords.length - 1;
   // Karaoke ringkas: hanya 7 kata terakhir yang tampil agar tidak terpotong
   // oleh tombol/caption platform di kanan dan tetap masuk safe zone.
-  const MAX_VISIBLE_WORDS = 7;
+  const MAX_VISIBLE_WORDS = 6;
   const recentWords = visibleWords.slice(-MAX_VISIBLE_WORDS);
   const firstRecentIndex = visibleWords.length - recentWords.length;
 
@@ -50,8 +50,8 @@ export const MainComposition: React.FC<ThreeProps> = () => {
         style={{
           position: 'absolute',
           left: 60,
-          right: 160,
-          bottom: 360,
+          width: 820,
+          bottom: 340,
           zIndex: 2,
           textAlign: 'center',
           padding: '18px 22px',
@@ -59,6 +59,10 @@ export const MainComposition: React.FC<ThreeProps> = () => {
           background: 'rgba(5, 7, 12, 0.34)',
           boxShadow: '0 18px 50px rgba(0,0,0,0.28)',
           boxSizing: 'border-box',
+          display: 'flex',
+          justifyContent: 'center',
+          flexWrap: 'wrap',
+          gap: 6,
           maxWidth: '100%',
         }}
       >

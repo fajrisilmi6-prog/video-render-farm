@@ -285,10 +285,10 @@ jobs:
           # Render mentah; work/final.mp4 dibuat stitch.sh setelah audio dibuang.
           # GitHub Actions tidak punya GPU, jadi angle dicoba dulu lalu fallback
           # ke swangle (SwiftShader-on-ANGLE) bila WebGL context gagal.
-          if ! npx remotion render src/index.ts MainComposition ../../work/raw/three.mp4 --gl=angle; then
+          if ! npx remotion render src/index.ts MainComposition ../../work/raw/three.mp4 --scale 1 --gl=angle; then
             echo "ERROR: --gl=angle gagal (runner tanpa GPU). Fallback ke --gl=swangle."
             rm -f ../../work/raw/three.mp4
-            npx remotion render src/index.ts MainComposition ../../work/raw/three.mp4 --gl=swangle
+            npx remotion render src/index.ts MainComposition ../../work/raw/three.mp4 --scale 1 --gl=swangle
           fi
 
       # ---------------- cartoon-3d-short (claude-animated-shorts engine) ----------------
@@ -504,6 +504,25 @@ jobs:
           ffmpeg -y -hide_banner -loglevel error -i "$RAW" -map 0:v:0 -c:v copy -an work/raw-silent/video.mp4
           bash scripts/stitch.sh "jobs/$JOB" work/raw-silent work/final.mp4 "$VO"
           echo "FINAL_VOICE=$VO" >> "$GITHUB_ENV"
+
+      - name: QA sheet (three_dynamic)
+        if: env.JOB_KIND == 'three_dynamic'
+        run: |
+          set -euo pipefail
+          mkdir -p work/qa
+          python3 scripts/qa_and_audio_tools.py sheet \
+            work/final.mp4 work/qa/contact_sheet.png 2 8 6
+          python3 scripts/qa_and_audio_tools.py metrics \
+            work/final.mp4 --fps 10 --center 0.5
+
+      - name: Upload QA sheet (three_dynamic)
+        if: env.JOB_KIND == 'three_dynamic'
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_name }}-qa
+          path: work/qa/contact_sheet.png
+          if-no-files-found: warn
+          retention-days: 7
 
       # ---------------- cleanup ----------------
 

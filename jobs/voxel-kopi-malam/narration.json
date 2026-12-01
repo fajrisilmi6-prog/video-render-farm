@@ -1,0 +1,36 @@
+{
+  "title": "VoxelVerse: Kopi Malam Hangat di Warung Pak Tarno",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+35%",
+  "gap_seconds": 0.25,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Malam ini aku mampir ke warung kopi. Udara dingin masih menempel, tapi aroma sangrai langsung bikin nyaman."
+    },
+    {
+      "id": "papan_nama",
+      "text": "Di depan meja kayu ada papan nama: WARUNG KOPI PAK TARNO. Lampunya hangat, kabut malam jadi terasa lebih lembut."
+    },
+    {
+      "id": "tarno_menuang",
+      "text": "Pak Tarno mengangkat teko besi, lalu menuang kopi pelan ke cangkir. Tangan rapi, senyum tipis, suara halusnya menenangkan."
+    },
+    {
+      "id": "uap_menyebar",
+      "text": "Uap naik seperti pesan kecil, melayang di cahaya lampu gantung. Aku menghirupnya pelan, rasanya seperti dipeluk sore yang lewat."
+    },
+    {
+      "id": "tanya",
+      "text": "Aku bertanya, kenapa rasanya selalu nendang? Pak Tarno menatap sebentar, lalu mengangguk pelan seolah tahu rahasianya."
+    },
+    {
+      "id": "jawaban_sabar",
+      "text": "Ia bilang, biji pilihannya matang, dan sabar itu bumbu. Kalau kopi dibuat buru-buru, yang keluar cuma panas, bukan cerita."
+    },
+    {
+      "id": "cta",
+      "text": "Follow akun mhfajri silmi. Simpan videonya, nanti kita lanjut lagi esok malam."
+    }
+  ]
+}
