@@ -142,6 +142,100 @@ Sumber: skill `~/.hermes/skills/kinetic-mograph-master` (`kinetic-mograph-master
 
 Semua perintah pada butir 6–7 (ekstraksi audio, contact sheet, metrics, render) **wajib** di GitHub Actions. Homeserver hanya menyalin file, `py_compile`/`node --check`, commit, push, dan memicu workflow.
 
+### Prinsip gerak tambahan — `antigravity-animation` (pelengkap kinetic-mograph)
+
+Sumber: `~/.hermes/skills/antigravity-animation/` (`antigravity-cartoon-3d-short`, `antigravity-captions`,
+`antigravity-minecraft-shorts`, `antigravity-minecraft-story`; upstream `enraidev/antigravity-animation-skills`).
+Angka di bawah diukur dari studi 20 short + short yang sudah jadi, dan **melengkapi** — bukan menggantikan —
+blok kinetic-mograph di atas. Bila keduanya bentrok, kinetic-mograph menang untuk kamera; angka di sini menang
+untuk akting, spring, dan stagger.
+
+Rujukan file (baca hanya yang perlu, di folder skill tersebut):
+`antigravity-cartoon-3d-short/references/motion-camera.md` (kamera + akting),
+`bible/characters.md` ("Rig layer" + "Acting Principles"), `bible/style.md` (kamera terukur),
+`presets/camera_recipes.json` + `presets/acting_presets.json` (angka siap pakai),
+`references/reports/motion.md` (tabel pengukuran), `antigravity-minecraft-story/RULES.md` (durasi & beat).
+
+#### A. Spring rig — tiap bagian adalah spring teredam, bukan bounce kalengan
+
+1. **Overlap dari delay per bagian**, bukan dari satu kurva global: pelvis 0 f → shoulders 1 → chest/lean 2 →
+   hands 2 → head 4, dan **mata −3 f (mata bergerak lebih dulu)**. Wajah memimpin badan 4 f.
+2. **Antisipasi otomatis:** setiap perubahan besar didahului gerakan kecil ke arah berlawanan selama 4 f.
+3. **Kaki terplantar (IK):** pelvis bergeser (`hipX`) dan turun (`sink`), telapak tidak pernah meluncur,
+   lutut yang menekuk. Satu langkah 9–12 f, bob badan 3–7% tinggi (terendah saat kontak), lean 1° saat
+   passing dan 5–7° saat kontak.
+4. **Life layer selalu hidup:** berat badan pindah kaki tiap ~3 s (contrapposto), napas di bahu + pelvis,
+   kepala drift, mata melirik, blink menyertai lompatan mata. Dilarang ada figur beku — termasuk figuran.
+5. **Tangan** adalah spring di ruang dunia: selalu tertinggal dari badan dan bergerak di busur (sumbu y
+   lebih lambat dari x). Topi/rambut/curl menyeret sampai 6° di belakang, kartu meregang sampai 3,5%.
+6. **Tuning:** `hz` = kecepatan, `z` = damping (makin kecil makin overshoot). Ubah di tabel `PART`, jangan
+   menambah `Math.sin` manual per bagian.
+
+#### B. Kurva akting — `hit()`, bukan `smooth()`
+
+7. **`hit(n, d=4, os=0.28, s=8)`**: keluar cepat → **overshoot 28%** → tahan. Dilarang `smooth()` untuk
+   perubahan pose; `smooth()` hanya untuk glide kamera.
+8. **Antisipasi 3 f / 7%** sebelum tiap key. Tiga fase wajib: antisipasi (3–6 f berlawanan) → aksi →
+   follow-through/settle (overshoot lalu diam).
+9. **Kepadatan akting:** 2–3 key badan per detik pada lead; ~3,7 swap ekspresi per detik saat bicara.
+   Lean-in ~28° dalam 4 f.
+10. **Swap ekspresi:** pop 1,5% squash + 2% stretch + 3° roll (1 f, disembunyikan di bawah blink), atau
+    morph 10–40 f untuk perubahan perasaan lambat (`exprMorph`, setengah jalan 2 f sebelum kata).
+    Dorong ekspresi melewati rasa natural: brow +6..+10 untuk tegas/curiga/marah — wajah tipis hilang di layar HP.
+11. **Aksi (pukul/lempar/ambil):** wind-up 3–4 f, tahan 6–7 f di puncak, **strike 1 frame tepat di kata**,
+    burst/cincin 4–5 f, dan camera kick di frame yang sama.
+12. **Blink:** 4 f (setengah, tutup, tutup, setengah), tiap 0,5–2,3 s, plus satu blink di setiap swap ekspresi.
+    Hanya pandangan menatap yang boleh membekukan kelopak.
+
+#### C. Kamera — angka terukur (Mode 1–3)
+
+13. **Glide, bukan snap:** smootherstep simetris 18–40 f, puncak **≤25 px/f** (median referensi 14–16).
+    `puncak = 1,875 × jarak / durasi`, jadi durasi ≥ 0,075 × jarak (px). Glide dimulai `dur/2` sebelum kata
+    yang dilayaninya.
+14. **Cut untuk reframe besar:** pergeseran > setengah lebar frame atau zoom >40% = hard cut, bukan glide.
+15. **Tidak ada hold mati:** tiap hold merayap masuk — 0,15–0,35%/f subjek tunggal, **≤0,1%/f untuk group
+    shot**, 0,6%/f selama ~35 f pada kata pukulan.
+16. **Roll 4–8°** di-glide ≥18 f hanya di beat penekanan; key tenang tetap dalam ±0,035 rad.
+17. **Impact kick 7 f**, offset ganti tanda tiap frame (~3 px × kekuatan, roll ±0,23°/unit), mulai di frame
+    impact; push berhenti di titik hit. Dilarang hand-held float.
+18. **Whip maksimal 1 per short**, 7–25 f, hanya dengan motion blur terarah.
+19. **Kepadatan:** ~6 gerakan kamera per 10 s. Kerumunan berdiri diam, kamera yang menyuplai gerak.
+20. **Snap zoom** (pengecualian sah, hanya Formula B/punchline): ≤3 per short, FOV berubah ≥40% dalam 5–7 f
+    dengan ease-out. **Shake kontinu** hanya di beat "tidak nyaman", ≤1 s, amplitudo ~1,5 px.
+21. **Recipe kamera** (`presets/camera_recipes.json`): tiap recipe **wajib berakhir dengan drift** (dist/orbit
+    berubah) supaya frame tidak mati; pindah angle harus `cut: true` atau smoothing akan menyapu kamera
+    menembus dinding; group wide pakai `fov ≤ 64` (75 terbaca jauh dan statis). Tambah drift handheld 1,5 cm
+    hanya lewat renderer, bukan keyframe.
+
+#### D. Framing & komposisi (9:16 sempit)
+
+22. Subjek beat di sepertiga tengah; tidak ada orang/objek penting dalam **20%** dari tepi samping. Karakter
+    utuh di frame (hanya bawah yang boleh terpotong di medium shot ke atas).
+23. Maksimal **2 orang berdampingan** di medium shot. Tiga atau lebih: wide dengan semua di tengah,
+    segitiga kedalaman (satu depan, dua belakang), atau lensa mengunjungi satu per satu (glide 18–24 f,
+    mendarat 0–3 f sebelum kata orang itu).
+24. **Stagger kerumunan:** figuran dekat lead menoleh ke pembicara dengan offset 1–3 f, tawa 10% lebar /
+    periode 8 f / rock ±6°; barisan jauh tetap diam. Figur masuk frame tidak boleh pop di tengah —
+    profile march ease-out 24 f, di-stagger 5 f.
+25. **Tanpa clipping/z-fighting:** tidak ada karakter/prop/dinding menembus yang lain, kaki tepat di atas
+    permukaan, dua bidang yang berimpit digeser 0,001–0,01 m (jangan menumpuk geometri duplikat).
+
+#### E. Pemetaan ke engine repo ini
+
+| Kebutuhan | Implementasi |
+|---|---|
+| Kamera (overlap, whip, settle) | `skills/ui-lyric-engine/src/lib/mograph_kit.js` — `evalCamChain`, `EZ.amTail/amMid/amSym/whip` (sudah sesuai butir 13–18) |
+| Spring/hit untuk kartu 2D & UI | port `hit()` (fast-out, 28% overshoot, hold) + tabel delay per bagian ke helper scene; dilarang `Math.sin` per elemen |
+| Antisipasi & follow-through | sisipkan 3–4 f key berlawanan sebelum key utama, lalu 1 key overshoot 28% sebelum settle |
+| Timing terhadap kata | semua key aksi/ekspresi mendarat **0–3 f sebelum** `start_ms` kata di `words.json` (`LEAD = 2 / FPS`) |
+| Stagger | offset deterministik per indeks (`i * 2` frame), **bukan** `Math.random()` |
+| Frame check | `frame_check.mjs` (Mode 1) dan `qa_and_audio_tools.py metrics` (semua mode) — **hanya di runner** |
+
+Semua angka di atas tetap tunduk pada aturan keras: **tidak ada `npm install`, Chromium, atau render lokal
+di Homeserver**. `frame_check.mjs`, `render_draft.mjs`, dan `render_final.mjs` dari paket antigravity hanya
+boleh dijalankan di GitHub Actions (`~/video-render-farm`), dan paket `@react-three/postprocessing` tetap
+terpin `3.0.4`.
+
 ## 4. Audio & subtitle — `Audio-First`
 
 Urutan wajib:
@@ -253,6 +347,11 @@ Nilai default di atas dipakai sampai workflow `analyze-ref.yml` dijalankan denga
       dijalankan di Actions dan nilai `near_static %` CENTER dibaca di log.
 - [ ] Workflow memakai `--scale 1 --gl=angle`, cleanup `/tmp/remotion-*`, kompresi >9,8 MB, dan Discord webhook.
 - [ ] Commit & push dulu, baru `gh workflow run ...`.
+- [ ] Kalau memakai angka gerak `antigravity-animation`: tiap aksi/ekspresi mendarat **0–3 f sebelum** kata di
+      `words.json`, overshoot 28% lalu hold, dan tidak ada figur beku (termasuk figuran).
+- [ ] Tidak ada `smooth()` untuk perubahan pose; smootherstep hanya untuk glide kamera 18–40 f dengan puncak
+      ≤25 px/f. Stagger deterministik per indeks, bukan `Math.random()`.
+- [ ] Group shot memakai `fov ≤ 64` dan creep ≤0,1%/f; tiap recipe kamera berakhir dengan drift (tidak ada hold mati).
 
 ## 9. Peta file penting
 
@@ -270,5 +369,6 @@ skills/ui-lyric-engine/src/lib/mograph_kit.tsx  <- referensi TS asli dari kineti
 skills/cartoon-3d-short/                   <- template kloning + engine Mode 1
 skills/remotion-explainer/                 <- Mode 2
 skills/remotion-three-engine/              <- mode 3D dinamis lama (tanpa postprocessing)
+~/.hermes/skills/antigravity-animation/    <- paket enraidev: bible/presets gerak, caption, Minecraft (materi saja)
 jobs/<nama>/                               <- satu folder = satu job
 ```
