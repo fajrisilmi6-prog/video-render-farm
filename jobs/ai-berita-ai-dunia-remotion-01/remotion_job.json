@@ -1,0 +1,73 @@
+{
+  "title": "Berita AI Dunia",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "scenes": [
+    {
+      "type": "checklist_card",
+      "theme": "light",
+      "title": "3 Headline AI",
+      "narration": "Tiga kabar besar AI datang dari OpenAI, Anthropic, dan China.",
+      "badge": "HOOK",
+      "expression": "thinking",
+      "items": [
+        "OpenAI usulkan batas kemampuan",
+        "Anthropic tunda rilis model",
+        "China susun kerangka AI literacy"
+      ]
+    },
+    {
+      "type": "code_card",
+      "theme": "dark",
+      "title": "OpenAI: ambang berbasis perplexity",
+      "narration": "OpenAI mengusulkan batas kemampuan superintelligence berbasis perplexity, dan kemajuan melewati threshold harus dibuktikan dengan safeguards.",
+      "badge": "OPENAI",
+      "expression": "thinking",
+      "lines": [
+        "perplexity jadi ukuran ambang",
+        "safeguards harus siap dulu",
+        "standar bersama antar-lab"
+      ]
+    },
+    {
+      "type": "checklist_card",
+      "theme": "light",
+      "title": "Anthropic: tunda rilis, dorong aturan",
+      "narration": "Dario Amodei bilang Anthropic menunda pretraining minimal enam minggu, mendorong pemerintah bisa menghentikan sementara, dan meminta jeda 60 sampai 90 hari.",
+      "badge": "ANTHROPIC",
+      "expression": "alert",
+      "items": [
+        "Tunda pretraining minimal 6 minggu",
+        "Pemerintah bisa stop sementara",
+        "Jeda 60 sampai 90 hari"
+      ]
+    },
+    {
+      "type": "checklist_card",
+      "theme": "light",
+      "title": "China: literasi AI untuk hampir 200 juta siswa",
+      "narration": "Kementerian Pendidikan China menerbitkan kerangka kompetensi AI untuk siswa, menargetkan literasi AI universal hingga 2030 untuk hampir 200 juta siswa.",
+      "badge": "CHINA",
+      "expression": "happy",
+      "items": [
+        "Kerangka kompetensi AI",
+        "Target sampai 2030",
+        "Penekanan penggunaan bertanggung jawab"
+      ]
+    },
+    {
+      "type": "cta_profile",
+      "theme": "dark",
+      "title": "Simpan dan follow",
+      "narration": "Kalau mau rangkuman AI harian, follow @mhfajri_silmi.",
+      "badge": "HASIL",
+      "expression": "happy",
+      "profile": {
+        "name": "Muhammad Al-Fajri Silmi",
+        "handle": "@mhfajri_silmi",
+        "bio": "AI Engineer · mhfajrisilmi.my.id"
+      },
+      "cta": "Follow @mhfajri_silmi"
+    }
+  ]
+}
