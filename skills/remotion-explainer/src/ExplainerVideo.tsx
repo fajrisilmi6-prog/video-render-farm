@@ -202,12 +202,31 @@ const KineticSubtitle: React.FC<{
     return idx;
   })();
 
-  const WINDOW = 5;
-  const start = Math.max(0, lastSpokenIndex - (WINDOW - 1));
-  const windowWords = sceneWords.slice(start, start + WINDOW);
+  // Anti sliding: tampilkan chunk kata statis 5 kata
+  const CHUNK_SIZE = 5;
+  const chunkCount = Math.ceil(sceneWords.length / CHUNK_SIZE);
 
-  // no wobble: opacity only
-  const _enterSpring = spring({frame, fps, config: {damping: 14, stiffness: 160, mass: 0.8}});
+  // Pilih chunk berdasarkan kata terakhir chunk yang sudah selesai.
+  // Ganti chunk HANYA setelah kata terakhir di chunk tersebut selesai.
+  let chunkIndex = 0;
+  for (let c = 0; c < chunkCount; c += 1) {
+    const chunkStartMs = c * CHUNK_SIZE;
+    const chunkWords = sceneWords.slice(chunkStartMs, chunkStartMs + CHUNK_SIZE);
+    const last = chunkWords[chunkWords.length - 1];
+    const chunkEndMs = last?.end_ms ?? 0;
+
+    if (tMs < chunkEndMs) {
+      chunkIndex = c;
+      break;
+    }
+
+    chunkIndex = c;
+  }
+
+  const chunkStart = chunkIndex * CHUNK_SIZE;
+  const chunkWords = sceneWords.slice(chunkStart, chunkStart + CHUNK_SIZE);
+
+  // Tidak ada sliding/rolling window: posisi kata dalam chunk tetap.
 
   return (
     <div style={{width: '100%', marginTop: 18, padding: '0 10px 0 10px', boxSizing: 'border-box'}}>
@@ -219,7 +238,7 @@ const KineticSubtitle: React.FC<{
           fontWeight: 700,
           letterSpacing: '-0.01em',
           color: dt.secondaryText,
-          textTransform: 'uppercase',
+          textTransform: 'none',
           wordWrap: 'break-word',
           whiteSpace: 'normal',
           lineHeight: 1.2,
@@ -237,7 +256,7 @@ const KineticSubtitle: React.FC<{
           fontSize: 48,
           fontWeight: 900,
           letterSpacing: '-0.025em',
-          textTransform: 'uppercase',
+          textTransform: 'none',
           lineHeight: 1.15,
           display: 'flex',
           flexWrap: 'wrap',
@@ -248,11 +267,11 @@ const KineticSubtitle: React.FC<{
           opacity: enterOpacity,
         }}
       >
-        {windowWords.length === 0 ? (
-          <span style={{color: dt.mainText}}>{(scene.keyword ?? '').toUpperCase()}</span>
+        {chunkWords.length === 0 ? (
+          <span style={{color: dt.mainText}}>{scene.keyword ?? ''}</span>
         ) : (
-          windowWords.map((w, i) => {
-            const idx = start + i;
+          chunkWords.map((w, i) => {
+            const idx = chunkStart + i;
             const active = idx === lastSpokenIndex;
             const spoken = tMs >= w.end_ms;
             const opacity = active ? 1 : spoken ? 0.95 : 0.35;
@@ -272,7 +291,7 @@ const KineticSubtitle: React.FC<{
                   wordBreak: 'break-word',
                 }}
               >
-                {w.text.toUpperCase()}
+                {w.text}
               </span>
             );
           })
