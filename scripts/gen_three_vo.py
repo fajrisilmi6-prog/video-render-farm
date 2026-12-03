@@ -318,6 +318,11 @@ async def generate(job_dir, voice_override):
 
     write_json(PUBLIC / "word_timestamps.json", all_words)
     write_json(PUBLIC / "scene_timings.json", scene_rows)
+    # Mode TTS selalu menyalakan caption; reset bila sebelumnya mode tanpa TTS.
+    write_json(
+        PUBLIC / "render_mode.json",
+        {"mode": "tts", "captions": True, "audio": "vo.mp3"},
+    )
     write_json(PUBLIC / "audio_duration.json", {"duration": round(actual_duration, 3)})
     write_json(
         debug_dir / "timeline.json",

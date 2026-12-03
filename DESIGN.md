@@ -2,6 +2,8 @@
 
 **Status:** Single Source of Truth (SSOT). Semua skill creator, penulis job, dan workflow video di repo ini wajib membaca dan mengikuti file ini sebelum menulis `jobs/<nama>/`, `SKILL.md`, atau memicu render. Kalau ada konflik dengan skill lain, file ini yang menang.
 
+**Hierarki (berlaku sejak 2026-12-03):** aturan **Slash Command Router** dari user (`/berita`, `/editorial`, `/lirik`, `/vscode`, `/desain`, `/eksekusi`, `/render`, `/revisi`) **MENANG** atas file ini. Bila router memerintahkan hal yang berbeda (mis. intro terang, tanpa TTS, tanpa subtitle, posisi subtitle lain), ikuti router lalu perbarui file ini pada commit yang sama.
+
 Repo: `fajrisilmi6-prog/video-render-farm` · Branch utama: `main` · Renderer: GitHub Actions `ubuntu-latest` · Lokal: Homeserver RAM 1,8 GiB.
 
 ## 0. Prinsip keselamatan (tidak bisa dinegosiasi)
@@ -10,7 +12,26 @@ Repo: `fajrisilmi6-prog/video-render-farm` · Branch utama: `main` · Renderer: 
 - Tugas lokal hanya: menulis/menyunting file, `git commit`, `git push`, memicu `gh workflow run`, lalu `gh run watch`/`gh run download`.
 - Jangan ubah `9router.service`, `hermes-gateway.service`, `tailscaled`, atau `ssh`.
 - Referensi visual dari repo pihak ketiga dipakai untuk **gaya**, bukan untuk menyalin naskah, karakter, footage, atau suara orang lain.
-- Setiap video wajib punya voiceover Bahasa Indonesia asli buatan kita sendiri. Tidak ada video tanpa VO.
+- Setiap video wajib punya voiceover Bahasa Indonesia asli buatan kita sendiri. Tidak ada video tanpa VO. **Pengecualian:** mode `/lirik` & `/vscode` (Mode 4) memakai audio musik asli tanpa TTS — lihat §0.1.
+
+## 0.1 Otoritas Slash Command Router & mode audio
+
+Router user di atas file ini. Ringkas:
+
+| Perintah | Mode | Audio | Subtitle |
+|---|---|---|---|
+| `/berita`, `/editorial` | Editorial neobrutalism | edge-tts VO | static chunk 4–6 kata di bawah main card |
+| `/lirik`, `/vscode` | Cinematic 3D VS Code (`three_dynamic`) | **audio musik asli, TANPA edge-tts** | **TIDAK ADA overlay** |
+| `/desain` | Tahap 1 saja: tulis `DESIGN_BRIEF.md`, lalu berhenti | — | — |
+| `/eksekusi`, `/render` | Tahap 2: kode Remotion + push + Actions | ikut job | ikut job |
+| `/revisi` | Patch job terakhir, tanpa rombak konsep | ikut job | ikut job |
+
+### Aturan audio di repo (wajib)
+
+1. Audio asli untuk `/lirik` & `/vscode` disalin ke `jobs/<job>/audio.mp3` (atau `lagu.mp3`) lalu **di-commit & di-push**. Runner menyalinnya ke `skills/remotion-three-engine/public/vo.mp3` saat build.
+2. **DILARANG** menulis path lokal (`/home/fajri/...`, `/Users/...`) di `Scene.tsx`, `narration.json`, atau kode engine. Step `Guard audio repo & path lokal` di `render.yml` menggagalkan render bila menemukannya.
+3. Mode tanpa TTS aktif lewat `jobs/<job>/no_tts.json` atau input `no_tts: true` pada `gh workflow run render.yml`. Hanya valid untuk `three_dynamic` dan `ui_lyric`.
+4. `scripts/gen_no_tts_timing.py` membuat `scene_timings.json` + `word_timestamps.json` sintetis (agar animasi typing tetap jalan) dan menulis `public/render_mode.json` = `{"mode":"no_tts","captions":false}`. `MainComposition` membaca file itu dan **mematikan** overlay subtitle; `gen_three_vo.py` mengembalikan `captions: true` saat TTS dipakai lagi.
 
 ## 1. Identitas & branding default
 
@@ -127,6 +148,16 @@ Dipakai untuk video lirik bergaya UI tanpa VO. Skill: `~/.hermes/skills/ui-lyric
   `Trans`, dan `LiveWaveform`; `mograph_kit.tsx` disimpan di `src/lib/` sebagai acuan tipe.
 - Runner wajib menimpa `skills/ui-lyric-engine/public/audio_wave.json` lewat
   `qa_and_audio_tools.py audio ... 30` sebelum render. File di repo hanya placeholder.
+
+### Mode 4 — `cinematic-3d-vscode` (`/lirik`, `/vscode`)
+
+Engine: `skills/remotion-three-engine/` (kind `three_dynamic`). Ciri wajib:
+
+- Kode TypeScript di editor 3D adalah **satu-satunya** tempat lirik tampil; tidak ada caption overlay di bawah.
+- Audio = musik asli dari job (volume 1.0, tanpa gain VO 1,35x, tanpa bed sintetis), mux `apad` + `-t <durasi_video>`.
+- Kamera 3D perspective tracking, mirror reflection, glowing cursor, terminal log puitis.
+- Durasi komposisi = durasi audio + 0,5 s (`durationInFrames = ceil((durasi + 0,5) * 30)`).
+- `narration.json` tetap dipakai, tetapi hanya sebagai daftar segmen/lirik untuk urutan scene (bukan sumber TTS).
 
 ### Prinsip kinetic-mograph (berlaku semua mode, wajib)
 
@@ -263,6 +294,8 @@ ffmpeg -y -i work/raw/video.mp4 -i work/final-audio.wav \
 ```
 
 Bila ada BGM/SFX dari `templates/audio/`, pakai level relatif: VO 0 dB, music ≈ -16 dB (volume 0,16), SFX ≈ -20 dB (volume 0,10), ducking 4–6 dB saat VO. Hindari clipping; cek `volumedetect`/`ebur128` di log runner.
+
+**Mode tanpa TTS (`/lirik`, `/vscode`) — pengecualian sah:** langkah 2–4 di atas **dilewati**. `edge-tts` tidak dipanggil, tidak ada `words.json` dari WordBoundary, dan tidak ada caption overlay. Yang dipakai: `scripts/gen_no_tts_timing.py` (timing sintetis dari `narration.json` + durasi audio asli) dan audio musik dari job pada volume 1.0. Semua video lain tetap wajib VO `edge-tts`.
 
 ## 5. Kontrak cloud render GitHub Actions
 

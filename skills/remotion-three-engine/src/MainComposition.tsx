@@ -4,10 +4,14 @@ import {ThreeCanvas} from '@remotion/three';
 import ActiveScene from './ActiveScene';
 import sceneTimingsJson from '../public/scene_timings.json';
 import wordTimestampsJson from '../public/word_timestamps.json';
+import renderModeJson from '../public/render_mode.json';
 import type {SceneTiming, ThreeProps, WordTimestamp} from './types';
 
 const scenes = sceneTimingsJson as unknown as SceneTiming[];
 const words = wordTimestampsJson as unknown as WordTimestamp[];
+// Mode /lirik & /vscode: subtitle overlay WAJIB mati (lirik hanya di editor).
+const renderMode = renderModeJson as {captions?: boolean; mode?: string};
+const captionsEnabled = renderMode.captions !== false && words.length > 0;
 
 const findSceneIndex = (items: SceneTiming[], frame: number) => {
   if (items.length === 0) return 0;
@@ -82,6 +86,7 @@ export const MainComposition: React.FC<ThreeProps> = () => {
         </div>
       ) : null}
 
+      {captionsEnabled ? (
       <div
         style={{
           position: 'absolute',
@@ -127,6 +132,7 @@ export const MainComposition: React.FC<ThreeProps> = () => {
           );
         })}
       </div>
+      ) : null}
     </AbsoluteFill>
   );
 };

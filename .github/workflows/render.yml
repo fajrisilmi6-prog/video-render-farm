@@ -17,6 +17,12 @@ on:
           - id-ID-ArdiNeural
           - id-ID-GadisNeural
 
+      no_tts:
+        description: 'Mode tanpa TTS (/lirik,/vscode): audio asli, tanpa edge-tts & subtitle'
+        required: false
+        default: false
+        type: boolean
+
 permissions:
   contents: read
 
@@ -76,6 +82,38 @@ jobs:
           fi
 
           echo "Job: $JOB | kind=$KIND | remotion=$([ "$KIND" = legacy ] && echo false || echo true)"
+
+          # ---- mode audio: TTS (default) vs TANPA TTS (/lirik, /vscode) ----
+          NO_TTS=false
+          if [ "${{ inputs.no_tts }}" = "true" ]; then NO_TTS=true; fi
+          if [ -f "jobs/$JOB/no_tts.json" ]; then NO_TTS=true; fi
+          if [ "$NO_TTS" = "true" ] && [ "$KIND" != "three_dynamic" ] && [ "$KIND" != "ui_lyric" ]; then
+            echo "::error::no_tts hanya didukung untuk kind three_dynamic / ui_lyric (kind=$KIND)"
+            exit 1
+          fi
+          echo "NO_TTS=$NO_TTS" >> "$GITHUB_ENV"
+          echo "Mode audio: $([ "$NO_TTS" = true ] && echo 'TANPA TTS (musik asli)' || echo 'TTS edge-tts')"
+
+      - name: Guard audio repo & path lokal
+        run: |
+          set -euo pipefail
+          JOB="${{ inputs.job_name }}"
+          # RULE: audio wajib ada di repo; DILARANG path lokal /home/fajri di kode.
+          if grep -rn --include='*.tsx' --include='*.ts' --include='*.json' \
+              -e '/home/fajri' -e '/Users/' \
+              "jobs/$JOB" skills/remotion-three-engine/src 2>/dev/null; then
+            echo "::error::Path lokal terdeteksi. Salin audio ke jobs/$JOB/ lalu commit."
+            exit 1
+          fi
+          if [ "${NO_TTS}" = "true" ]; then
+            TRACKED="$(git ls-files "jobs/$JOB" | grep -Ei '\.(mp3|wav|m4a|aac|flac)$' || true)"
+            if [ -z "$TRACKED" ]; then
+              echo "::error::Mode tanpa TTS butuh file audio yang sudah ter-commit di jobs/$JOB/"
+              exit 1
+            fi
+            echo "Audio ter-commit:"
+            echo "$TRACKED"
+          fi
 
       - name: Install dependensi sistem
         run: |
@@ -250,8 +288,8 @@ jobs:
 
       # ---------------- remotion-three-dynamic ----------------
 
-      - name: Generate VO 3D (narration.json)
-        if: env.JOB_KIND == 'three_dynamic'
+      - name: Generate VO 3D + edge-tts (narration.json)
+        if: env.JOB_KIND == 'three_dynamic' && env.NO_TTS != 'true'
         run: |
           JOB="${{ inputs.job_name }}"
           VOICE="${{ inputs.voice }}"
@@ -259,9 +297,68 @@ jobs:
           case "$VOICE" in auto*) ;; *) EXTRA="--voice $VOICE" ;; esac
           python3 scripts/gen_three_vo.py "jobs/$JOB" $EXTRA
           echo "THREE_VOICE=skills/remotion-three-engine/public/vo.mp3" >> "$GITHUB_ENV"
+          echo "AUDIO_SOURCE=edge-tts" >> "$GITHUB_ENV"
           echo "--- durasi vo.mp3 ---"
           ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 \
             skills/remotion-three-engine/public/vo.mp3
+
+      - name: Mode TANPA TTS - timing dari audio asli (edge-tts dilewati)
+        if: env.JOB_KIND == 'three_dynamic' && env.NO_TTS == 'true'
+        run: |
+          set -euo pipefail
+          JOB="${{ inputs.job_name }}"
+          echo "::notice::Mode TANPA TTS aktif — edge-tts TIDAK dipanggil, caption overlay OFF."
+          python3 scripts/gen_no_tts_timing.py \
+            --job "jobs/$JOB" \
+            --public skills/remotion-three-engine/public
+          echo "THREE_VOICE=skills/remotion-three-engine/public/vo.mp3" >> "$GITHUB_ENV"
+          echo "AUDIO_SOURCE=job-audio" >> "$GITHUB_ENV"
+          echo "--- render_mode.json ---"
+          cat skills/remotion-three-engine/public/render_mode.json
+          echo "--- durasi audio asli ---"
+          ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 \
+            skills/remotion-three-engine/public/vo.mp3
+
+      - name: Verifikasi mode tanpa TTS (no edge-tts, no subtitle)
+        if: env.NO_TTS == 'true'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          pub = Path('skills/remotion-three-engine/public')
+          problems = []
+          mode = json.loads((pub / 'render_mode.json').read_text())
+          scenes = json.loads((pub / 'scene_timings.json').read_text())
+          words = json.loads((pub / 'word_timestamps.json').read_text())
+
+          if mode.get('mode') != 'no_tts':
+              problems.append(f"render_mode.mode={mode.get('mode')} (harus no_tts)")
+          if mode.get('captions') is not False:
+              problems.append('render_mode.captions bukan false (subtitle akan menempel)')
+          if not scenes:
+              problems.append('scene_timings.json kosong')
+          if not words:
+              problems.append('word_timestamps.json kosong (animasi typing mati)')
+          if not (pub / 'vo.mp3').exists() or (pub / 'vo.mp3').stat().st_size < 1024:
+              problems.append('vo.mp3 tidak ada / terlalu kecil')
+
+          if problems:
+              for p in problems:
+                  print(f'::error::verifikasi no-TTS gagal: {p}')
+              sys.exit(1)
+
+          print(f"OK no-TTS: {len(scenes)} scene, {len(words)} kata, caption=OFF")
+          print(f"Scene pertama: {scenes[0]['id']} frame {scenes[0]['start_frame']}-{scenes[0]['end_frame']}")
+          print(f"Scene terakhir: {scenes[-1]['id']} frame {scenes[-1]['start_frame']}-{scenes[-1]['end_frame']}")
+          PY
+          if grep -rIl "edge_tts\|edge-tts" skills/remotion-three-engine/public 2>/dev/null; then
+            echo "::error::Jejak edge-tts ditemukan di public engine"
+            exit 1
+          fi
+          echo "Tidak ada dependensi edge-tts di artefak render."
 
       - name: Pasang Scene.tsx & assets job (three)
         if: env.JOB_KIND == 'three_dynamic'
@@ -476,6 +573,21 @@ jobs:
         run: |
           set -euo pipefail
           JOB="${{ inputs.job_name }}"
+          # /lirik & /vscode: musik asli dipakai apa adanya (volume 1.0), tanpa VO 1.35x.
+          if [ "$JOB_KIND" = "three_dynamic" ] && [ "${NO_TTS}" = "true" ]; then
+            RAW="work/raw/three.mp4"
+            AUDIO="skills/remotion-three-engine/public/vo.mp3"
+            test -s "$RAW" || { echo "::error::Video mentah tidak ada: $RAW"; exit 1; }
+            test -s "$AUDIO" || { echo "::error::Audio asli tidak ada: $AUDIO"; exit 1; }
+            VDUR="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$RAW")"
+            ffmpeg -y -hide_banner -loglevel error -i "$RAW" -i "$AUDIO" \
+              -filter_complex "[1:a]apad=pad_dur=2,volume=1.0[a]" \
+              -map 0:v:0 -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 \
+              -t "$VDUR" -movflags +faststart work/final.mp4
+            echo "FINAL_VOICE=$AUDIO" >> "$GITHUB_ENV"
+            echo "final.mp4: musik asli tanpa TTS ($VDUR detik)"
+            exit 0
+          fi
           case "$JOB_KIND" in
             explainer)
               RAW="work/raw/explainer.mp4"
