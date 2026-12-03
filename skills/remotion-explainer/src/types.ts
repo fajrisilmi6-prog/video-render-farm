@@ -2,20 +2,82 @@ export type SceneType =
   | 'checklist_card'
   | 'phone_mockup'
   | 'code_card'
-  | 'cta_profile';
+  | 'cta_profile'
+  | 'dark_impact'
+  | 'visual_diagram'
+  | 'chat_bubble'
+  | 'profile_card';
 
 export type ThemeName = 'light' | 'dark';
-
 export type Expression = 'idle' | 'thinking' | 'happy' | 'alert';
 
-export interface RemotionScene {
+export type ChecklistItem = {
+  label: string;
+  checked: boolean;
+  tag?: string;
+};
+
+export interface RemotionDiagramNode {
+  id: string;
+  label: string;
+  icon?: string;
+  color?: string;
+}
+
+export interface RemotionDiagram {
+  title?: string;
+  nodes: RemotionDiagramNode[];
+  flowLabel?: string;
+}
+
+export interface RemotionChatMessage {
+  sender: string;
+  handle?: string;
+  time?: string;
+  text: string;
+  badgeColor?: string;
+  reaction?: string;
+}
+
+export interface RemotionChatThread {
+  channel?: string;
+  messages: RemotionChatMessage[];
+}
+
+export interface RemotionProfile {
+  name: string;
+  title?: string;
+  handle?: string;
+  url?: string;
+  bio?: string;
+  ctaButton?: string;
+  ctaSubtext?: string;
+}
+
+export interface RemotionCursorAnimation {
+  startPoint: {x: number; y: number};
+  endPoint: {x: number; y: number};
+  clickFrame?: number;
+}
+
+export interface RemotionCTA {
+  action?: string;
+  target?: string;
+  cursorAnimation?: RemotionCursorAnimation;
+}
+
+export type RemotionChecklistItems = Array<string | ChecklistItem>;
+
+export type RemotionScene = {
   type: SceneType;
   theme: ThemeName;
-  title: string;
+
+  // legacy fields (remotion_job.json lama)
+  title?: string;
   narration: string;
   expression?: Expression;
   badge?: string;
-  items?: string[];
+  items?: RemotionChecklistItems;
   lines?: string[];
   status?: 'success' | 'fail';
   highlightSafeZone?: boolean;
@@ -25,9 +87,30 @@ export interface RemotionScene {
     bio?: string;
   };
   cta?: string;
+
+  // neobrutalism (DESIGN_BRIEF) fields
+  context?: string;
+  keyword?: string;
+  cardTitle?: string;
+  avatarMode?:
+    | 'center_big'
+    | 'corner_bottom_right'
+    | 'corner_bottom_left'
+    | 'reaction';
+  heroWords?: string[];
+  accentWordIndex?: number;
+  microMotion?: Record<string, unknown>;
+
+  diagram?: RemotionDiagram;
+  chat?: RemotionChatThread;
+  // profile_card
+  profileCard?: RemotionProfile;
+  ctaCard?: RemotionCTA;
+
+  // injected by generator
   startMs: number;
   endMs: number;
-}
+};
 
 export interface WordTimestamp {
   text: string;
@@ -38,6 +121,12 @@ export interface WordTimestamp {
   scene_end_ms: number;
 }
 
+export type ExplainerTopBar = {
+  title: string;
+  badge: string;
+  liveDot?: boolean;
+};
+
 export type ExplainerProps = {
   title: string;
   voice: string;
@@ -47,4 +136,5 @@ export type ExplainerProps = {
   audioDuration: number;
   scenes: RemotionScene[];
   wordTimestamps: WordTimestamp[];
+  topBar?: ExplainerTopBar;
 };

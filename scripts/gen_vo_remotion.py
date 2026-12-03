@@ -186,6 +186,7 @@ async def generate(config, voice):
         "audioDuration": round(total_duration, 6),
         "scenes": scenes_out,
         "wordTimestamps": words,
+        "topBar": config.get("topBar"),
     }
 
     write_json(PUBLIC_DIR / "word_timestamps.json", words)

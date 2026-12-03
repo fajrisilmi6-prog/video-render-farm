@@ -1,0 +1,201 @@
+{
+  "title": "Rangkuman Berita Indonesia — Transformasi & Mobilitas",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "theme": {
+    "fontHeadline": "Plus Jakarta Sans",
+    "fontBody": "Manrope",
+    "fontMono": "JetBrains Mono",
+    "bgLight": "#F6F4EF",
+    "bgDark": "#111111",
+    "gridColor": "#E2DFD7",
+    "inkColor": "#1A1A1A",
+    "accentColor": "#B8F266",
+    "borderStroke": "2px solid #1A1A1A",
+    "hardShadow": "4px 4px 0px #1A1A1A"
+  },
+  "topBar": {
+    "title": "ID / WARTA KINI",
+    "badge": "@mhfajri_silmi",
+    "liveDot": true
+  },
+  "scenes": [
+    {
+      "id": "scene_01_hook",
+      "type": "dark_impact",
+      "layout": "impact_fullscreen",
+      "theme": "dark",
+      "startSecond": 0,
+      "endSecond": 6,
+      "context": "SOROTAN PEKAN INI",
+      "keyword": "PERGERAKAN BESAR",
+      "narration": "Indonesia pekan ini kembali diwarnai pergerakan besar di berbagai lini kehidupan masyarakat kita.",
+      "badge": "BREAKING NEWS",
+      "avatarMode": "center_big",
+      "heroWords": [
+        "PERGERAKAN",
+        "BESAR"
+      ],
+      "accentWordIndex": 1,
+      "microMotion": {
+        "cursorClick": true,
+        "impactShake": true,
+        "targetElement": "badge"
+      }
+    },
+    {
+      "id": "scene_02_transport",
+      "type": "checklist_card",
+      "layout": "checklist_card",
+      "theme": "light",
+      "startSecond": 6,
+      "endSecond": 13,
+      "context": "SEKTOR TRANSPORTASI",
+      "keyword": "MODERN & TERPADU",
+      "narration": "Pembangunan transportasi umum modern terus diperluas untuk mengurai kepadatan kota dan memperlancar mobilitas warga.",
+      "badge": "INFRASTRUKTUR",
+      "avatarMode": "corner_bottom_right",
+      "cardTitle": "TARGET TRANSPORTASI PUBLIK",
+      "items": [
+        {
+          "label": "Perluasan koridor bus terintegrasi antarmoda",
+          "checked": true,
+          "tag": "SELESAI"
+        },
+        {
+          "label": "Konektivitas rel komuter lintas kawasan perkotaan",
+          "checked": true,
+          "tag": "BERJALAN"
+        },
+        {
+          "label": "Integrasi sistem tiket digital satu pintu",
+          "checked": true,
+          "tag": "TERPADU"
+        }
+      ],
+      "microMotion": {
+        "staggerChecklist": true,
+        "stepIntervalFrames": 24
+      }
+    },
+    {
+      "id": "scene_03_layanan_ai",
+      "type": "visual_diagram",
+      "layout": "diagram_flow",
+      "theme": "light",
+      "startSecond": 13,
+      "endSecond": 20,
+      "context": "TRANSFORMASI SISTEM",
+      "keyword": "KECERDASAN BUATAN",
+      "narration": "Layanan publik berbasis kecerdasan buatan mulai diadopsi guna memangkas birokrasi dan mempermudah akses informasi.",
+      "badge": "INOVASI SISTEM",
+      "avatarMode": "corner_bottom_left",
+      "diagram": {
+        "title": "ALUR LAYANAN PUBLIK DIGITAL",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Warga & Pemohon",
+            "icon": "user",
+            "color": "#FFFFFF"
+          },
+          {
+            "id": "n2",
+            "label": "Mesin Analisis AI",
+            "icon": "cpu",
+            "color": "#B8F266"
+          },
+          {
+            "id": "n3",
+            "label": "Verifikasi Instan",
+            "icon": "check-circle",
+            "color": "#7DD3FC"
+          }
+        ],
+        "flowLabel": "PROSES OTOMATIS"
+      },
+      "microMotion": {
+        "radarPulse": true,
+        "flowSpeedPx": 2.5
+      }
+    },
+    {
+      "id": "scene_04_diskusi_publik",
+      "type": "chat_bubble",
+      "layout": "chat_thread",
+      "theme": "light",
+      "startSecond": 20,
+      "endSecond": 27,
+      "context": "SUARA MASYARAKAT",
+      "keyword": "RUANG DISKUSI",
+      "narration": "Ruang diskusi warga pun makin ramai membicarakan transformasi digital yang kini merambah ke seluruh daerah.",
+      "badge": "OPINI PUBLIK",
+      "avatarMode": "reaction",
+      "chat": {
+        "channel": "#forum-warga-indonesia",
+        "messages": [
+          {
+            "sender": "Rian (Penglaju Kota)",
+            "handle": "@rian_urban",
+            "time": "Baru saja",
+            "text": "Layanan publik sekarang jauh lebih cepat, semua terpantau langsung lewat ponsel!",
+            "badgeColor": "#E9D5FF",
+            "reaction": "❤️ 1.4k"
+          },
+          {
+            "sender": "Dian (Pegiat Komunitas)",
+            "handle": "@dian_digital",
+            "time": "1m lalu",
+            "text": "Transformasi digital makin terasa merata sampai ke daerah, patut diapresiasi.",
+            "badgeColor": "#B8F266",
+            "reaction": "🔥 2.1k"
+          }
+        ]
+      },
+      "microMotion": {
+        "staggerBubbles": true,
+        "reactionBounce": true
+      }
+    },
+    {
+      "id": "scene_05_cta_profile",
+      "type": "profile_card",
+      "layout": "profile_cta",
+      "theme": "light",
+      "startSecond": 27,
+      "endSecond": 34,
+      "context": "KORIDOR MASA DEPAN",
+      "keyword": "IKUTI SEKARANG",
+      "narration": "Simak ulasan mendalam tren teknologi dan masa depan Indonesia bersama saya, ikuti akun ini sekarang juga.",
+      "badge": "JURNAL FAJRI",
+      "avatarMode": "center_big",
+      "profile": {
+        "name": "Muhammad Al-Fajri Silmi",
+        "title": "AI Engineer & Educator",
+        "handle": "@mhfajri_silmi",
+        "url": "mhfajrisilmi.my.id",
+        "ctaButton": "FOLLOW @mhfajri_silmi",
+        "ctaSubtext": "Update Harian Analisis Teknologi & Indonesia"
+      },
+      "cta": {
+        "action": "follow",
+        "target": "@mhfajri_silmi",
+        "cursorAnimation": {
+          "startPoint": {
+            "x": 220,
+            "y": 1400
+          },
+          "endPoint": {
+            "x": 540,
+            "y": 1440
+          },
+          "clickFrame": 930
+        }
+      },
+      "microMotion": {
+        "buttonPress": true,
+        "confettiBurst": true
+      }
+    }
+  ]
+}
