@@ -164,7 +164,8 @@ const ChecklistCard: React.FC<{
   return (
     <Card theme={scene.theme}>
       <Kicker text={scene.badge} theme={scene.theme} localFrame={localFrame} />
-      {items.map((item, i) => {
+      <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-evenly'}}>
+        {items.map((item, i) => {
         const checked = i < done;
         const enter = spring({
           frame: localFrame - i * 6,
@@ -210,7 +211,8 @@ const ChecklistCard: React.FC<{
           </div>
         );
       })}
-      <div style={{marginTop: 'auto', fontFamily: manrope, fontSize: 22, color: c.muted}}>
+      </div>
+      <div style={{marginTop: 12, fontFamily: manrope, fontSize: 22, color: c.muted}}>
         {done}/{items.length} langkah selesai
       </div>
     </Card>
@@ -322,7 +324,8 @@ const CodeCard: React.FC<{
           );
         })}
       </div>
-      {lines.slice(0, visibleLines).map((line, i) => {
+      <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+        {lines.slice(0, visibleLines).map((line, i) => {
         const enter = EASE_OUT(
           Math.min(1, Math.max(0, (localFrame - i * 6) / 10)),
         );
@@ -359,6 +362,7 @@ const CodeCard: React.FC<{
           </div>
         );
       })}
+      </div>
     </Card>
   );
 };
