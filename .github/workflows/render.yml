@@ -56,7 +56,9 @@ jobs:
             KIND="ui_lyric"
           elif [ -f "jobs/$JOB/cartoon_job.json" ]; then
             KIND="cartoon_3d_short"
-          elif [ -f "jobs/$JOB/narration.json" ] && [ -f "jobs/$JOB/Scene.tsx" ]; then
+          elif [ -f "jobs/$JOB/song_config.json" ]; then
+            KIND="three_dynamic"
+          elif [ -f "jobs/$JOB/narration.json" ]; then
             KIND="three_dynamic"
           elif [ -f "jobs/$JOB/remotion_job.json" ]; then
             KIND="explainer"
@@ -316,9 +318,11 @@ jobs:
           set -euo pipefail
           JOB="${{ inputs.job_name }}"
           echo "::notice::Mode TANPA TTS aktif — edge-tts TIDAK dipanggil, caption overlay OFF."
-          python3 scripts/gen_no_tts_timing.py \
+          # Standar Visual B: Cinematic 3D VS Code data-driven template terkunci
+          python3 scripts/gen_song_config.py \
             --job "jobs/$JOB" \
-            --public skills/remotion-three-engine/public
+            --public skills/remotion-three-engine/public \
+            --out skills/remotion-three-engine/src/data/songConfig.json
           echo "THREE_VOICE=skills/remotion-three-engine/public/vo.mp3" >> "$GITHUB_ENV"
           echo "AUDIO_SOURCE=job-audio" >> "$GITHUB_ENV"
           echo "--- render_mode.json ---"
@@ -388,12 +392,16 @@ jobs:
         if: env.JOB_KIND == 'three_dynamic'
         run: |
           JOB="${{ inputs.job_name }}"
-          cp "jobs/$JOB/Scene.tsx" skills/remotion-three-engine/src/ActiveScene.tsx
+          if [ -f "jobs/$JOB/Scene.tsx" ]; then
+            cp "jobs/$JOB/Scene.tsx" skills/remotion-three-engine/src/ActiveScene.tsx
+            echo "ActiveScene.tsx diganti dari jobs/$JOB/Scene.tsx"
+          else
+            echo "Memakai Cinematic3DVSCode template (tanpa Scene.tsx custom)"
+          fi
           if [ -d "jobs/$JOB/assets" ]; then
             mkdir -p skills/remotion-three-engine/public/job-assets
             cp -a "jobs/$JOB/assets/." skills/remotion-three-engine/public/job-assets/
           fi
-          echo "ActiveScene.tsx diganti dari jobs/$JOB/Scene.tsx"
 
       - name: Install Remotion + Three & render --gl=angle
         if: env.JOB_KIND == 'three_dynamic'
@@ -598,6 +606,9 @@ jobs:
           set -euo pipefail
           JOB="${{ inputs.job_name }}"
           # /lirik & /vscode: musik asli dipakai apa adanya (volume 1.0), tanpa VO 1.35x.
+          # Template Cinematic 3D VS Code sudah menyematkan <Audio src={staticFile(audioFile)} />
+          # di dalam MainComposition/Cinematic3DVSCode, sehingga work/raw/three.mp4 sudah memuat audio.
+          # Mux apad tetap dijalankan agar durasi audio klip dan video sinkron sempurna.
           if [ "$JOB_KIND" = "three_dynamic" ] && [ "${NO_TTS}" = "true" ]; then
             RAW="work/raw/three.mp4"
             AUDIO="skills/remotion-three-engine/public/vo.mp3"

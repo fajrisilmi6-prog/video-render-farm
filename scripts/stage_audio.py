@@ -78,7 +78,9 @@ def probe(path: Path) -> float:
 def detect_kind(job_dir: Path) -> str:
     if (job_dir / "ui_plan.json").exists():
         return "ui_lyric"
-    if (job_dir / "narration.json").exists() and (job_dir / "Scene.tsx").exists():
+    if (job_dir / "song_config.json").exists():
+        return "three_dynamic"
+    if (job_dir / "narration.json").exists():
         return "three_dynamic"
     return "unknown"
 

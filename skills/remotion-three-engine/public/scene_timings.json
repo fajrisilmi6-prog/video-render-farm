@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": "l0",
+    "start_frame": 0,
+    "end_frame": 171,
+    "duration_frames": 171
+  },
+  {
+    "id": "l1",
+    "start_frame": 171,
+    "end_frame": 293,
+    "duration_frames": 122
+  },
+  {
+    "id": "l2",
+    "start_frame": 293,
+    "end_frame": 457,
+    "duration_frames": 165
+  },
+  {
+    "id": "l3",
+    "start_frame": 457,
+    "end_frame": 616,
+    "duration_frames": 159
+  }
+]

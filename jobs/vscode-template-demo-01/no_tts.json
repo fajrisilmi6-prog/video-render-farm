@@ -1,0 +1,7 @@
+{
+  "mode": "no_tts",
+  "reason": "/lirik - /vscode: audio musik asli, tanpa edge-tts, tanpa subtitle overlay",
+  "audio": "audio.mp3",
+  "public_audio": "skills/remotion-three-engine/public/audio/vscode-template-demo-01.mp3",
+  "captions": false
+}

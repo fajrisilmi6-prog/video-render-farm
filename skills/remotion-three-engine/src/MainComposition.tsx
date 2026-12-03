@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import ActiveScene from './ActiveScene';
+import Cinematic3DVSCode from './Cinematic3DVSCode';
 import sceneTimingsJson from '../public/scene_timings.json';
 import wordTimestampsJson from '../public/word_timestamps.json';
 import renderModeJson from '../public/render_mode.json';
@@ -10,8 +11,10 @@ import type {SceneTiming, ThreeProps, WordTimestamp} from './types';
 const scenes = sceneTimingsJson as unknown as SceneTiming[];
 const words = wordTimestampsJson as unknown as WordTimestamp[];
 // Mode /lirik & /vscode: subtitle overlay WAJIB mati (lirik hanya di editor).
-const renderMode = renderModeJson as {captions?: boolean; mode?: string};
+const renderMode = renderModeJson as {captions?: boolean; mode?: string; template?: string};
 const captionsEnabled = renderMode.captions !== false && words.length > 0;
+// Template terkunci Standar Visual B (data-driven dari src/data/songConfig.json).
+const useCinematicTemplate = renderMode.template === 'cinematic_3d_vscode';
 
 const findSceneIndex = (items: SceneTiming[], frame: number) => {
   if (items.length === 0) return 0;
@@ -25,6 +28,11 @@ export const MainComposition: React.FC<ThreeProps> = () => {
   const frame = useCurrentFrame();
   const {width, height, fps} = useVideoConfig();
   const tMs = (frame / fps) * 1000;
+
+  // /lirik & /vscode: template Cinematic 3D VS Code (audio + end-card include).
+  if (useCinematicTemplate) {
+    return <Cinematic3DVSCode />;
+  }
 
   const sceneIndex = findSceneIndex(scenes, frame);
   const activeScene = scenes[sceneIndex];

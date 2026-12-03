@@ -1,0 +1,25 @@
+{
+  "title": "Negoro Angin (Hook 20s)",
+  "tab": "rindu.ts",
+  "breadcrumb": "home / fajri / NegoroAngin",
+  "palette": {
+    "bg": "#0A0B10",
+    "keyword": "#C678DD",
+    "method": "#61AFEF",
+    "string": "#FFD166",
+    "variable": "#98C379",
+    "accent": "#FFD166",
+    "pink": "#FF6B8B"
+  },
+  "terminal": [
+    {"label": "boot", "text": "editor membuka langit…", "at_ratio": 0.0},
+    {"label": "hint", "text": "rindu disusupkan ke timeline", "at_ratio": 0.28},
+    {"label": "warn", "text": "kepisah benua negara angin", "at_ratio": 0.65},
+    {"label": "ok", "text": "hook complete — 20.5s audio synced", "at_ratio": 0.92}
+  ],
+  "end_card": {
+    "cta": "@mhfajri_silmi",
+    "note": "Follow untuk lirik & cerita berikutnya",
+    "at_ratio": 0.88
+  }
+}

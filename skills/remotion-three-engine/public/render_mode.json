@@ -1,5 +1,6 @@
 {
-  "mode": "tts",
-  "captions": true,
-  "audio": "vo.mp3"
+  "mode": "no_tts",
+  "captions": false,
+  "audio": "vo.mp3",
+  "template": "cinematic_3d_vscode"
 }

@@ -1,0 +1,10 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "segments": [
+    {"id": "l0", "text": "MABUR DHUWUR MELAYANG-LAYANG"},
+    {"id": "l1", "text": "TERBANG DI ATAS AWAN"},
+    {"id": "l2", "text": "INGIN MELEPAS RINDU, SAYANG"},
+    {"id": "l3", "text": "KEPISAH BENUA NEGARA ANGIN"}
+  ]
+}

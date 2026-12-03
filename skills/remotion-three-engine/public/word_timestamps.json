@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "text": "MABUR",
+    "start_ms": 0,
+    "end_ms": 1178,
+    "scene_id": "l0"
+  },
+  {
+    "text": "DHUWUR",
+    "start_ms": 1178,
+    "end_ms": 2552,
+    "scene_id": "l0"
+  },
+  {
+    "text": "MELAYANG-LAYANG",
+    "start_ms": 2552,
+    "end_ms": 5692,
+    "scene_id": "l0"
+  },
+  {
+    "text": "TERBANG",
+    "start_ms": 5692,
+    "end_ms": 7241,
+    "scene_id": "l1"
+  },
+  {
+    "text": "DI",
+    "start_ms": 7241,
+    "end_ms": 7822,
+    "scene_id": "l1"
+  },
+  {
+    "text": "ATAS",
+    "start_ms": 7822,
+    "end_ms": 8790,
+    "scene_id": "l1"
+  },
+  {
+    "text": "AWAN",
+    "start_ms": 8790,
+    "end_ms": 9758,
+    "scene_id": "l1"
+  },
+  {
+    "text": "INGIN",
+    "start_ms": 9758,
+    "end_ms": 10934,
+    "scene_id": "l2"
+  },
+  {
+    "text": "MELEPAS",
+    "start_ms": 10934,
+    "end_ms": 12502,
+    "scene_id": "l2"
+  },
+  {
+    "text": "RINDU,",
+    "start_ms": 12502,
+    "end_ms": 13875,
+    "scene_id": "l2"
+  },
+  {
+    "text": "SAYANG",
+    "start_ms": 13875,
+    "end_ms": 15247,
+    "scene_id": "l2"
+  },
+  {
+    "text": "KEPISAH",
+    "start_ms": 15247,
+    "end_ms": 16813,
+    "scene_id": "l3"
+  },
+  {
+    "text": "BENUA",
+    "start_ms": 16813,
+    "end_ms": 17987,
+    "scene_id": "l3"
+  },
+  {
+    "text": "NEGARA",
+    "start_ms": 17987,
+    "end_ms": 19358,
+    "scene_id": "l3"
+  },
+  {
+    "text": "ANGIN",
+    "start_ms": 19358,
+    "end_ms": 20532,
+    "scene_id": "l3"
+  }
+]

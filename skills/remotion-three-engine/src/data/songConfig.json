@@ -1,0 +1,163 @@
+{
+  "title": "Negoro Angin (Hook 20s)",
+  "tab": "rindu.ts",
+  "breadcrumb": "home / fajri / NegoroAngin",
+  "audioFile": "vo.mp3",
+  "durationSeconds": 20.532,
+  "fps": 30,
+  "palette": {
+    "bg": "#0A0B10",
+    "keyword": "#C678DD",
+    "method": "#61AFEF",
+    "string": "#FFD166",
+    "variable": "#98C379",
+    "accent": "#FFD166",
+    "pink": "#FF6B8B",
+    "comment": "#5C6370",
+    "cursor": "#61AFEF"
+  },
+  "terminal": [
+    {
+      "label": "boot",
+      "text": "editor membuka langit…",
+      "atMs": 0
+    },
+    {
+      "label": "hint",
+      "text": "rindu disusupkan ke timeline",
+      "atMs": 5749
+    },
+    {
+      "label": "warn",
+      "text": "kepisah benua negara angin",
+      "atMs": 13346
+    },
+    {
+      "label": "ok",
+      "text": "hook complete — 20.5s audio synced",
+      "atMs": 18890
+    }
+  ],
+  "endCard": {
+    "cta": "@mhfajri_silmi",
+    "note": "Follow untuk lirik & cerita berikutnya",
+    "atMs": 18068
+  },
+  "lines": [
+    {
+      "id": "l0",
+      "key": "l0",
+      "text": "MABUR DHUWUR MELAYANG-LAYANG",
+      "style": "string",
+      "startMs": 0,
+      "endMs": 5692,
+      "words": [
+        {
+          "text": "MABUR",
+          "startMs": 0,
+          "endMs": 1178
+        },
+        {
+          "text": "DHUWUR",
+          "startMs": 1178,
+          "endMs": 2552
+        },
+        {
+          "text": "MELAYANG-LAYANG",
+          "startMs": 2552,
+          "endMs": 5692
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "key": "l1",
+      "text": "TERBANG DI ATAS AWAN",
+      "style": "string",
+      "startMs": 5692,
+      "endMs": 9758,
+      "words": [
+        {
+          "text": "TERBANG",
+          "startMs": 5692,
+          "endMs": 7241
+        },
+        {
+          "text": "DI",
+          "startMs": 7241,
+          "endMs": 7822
+        },
+        {
+          "text": "ATAS",
+          "startMs": 7822,
+          "endMs": 8790
+        },
+        {
+          "text": "AWAN",
+          "startMs": 8790,
+          "endMs": 9758
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "key": "l2",
+      "text": "INGIN MELEPAS RINDU, SAYANG",
+      "style": "string",
+      "startMs": 9758,
+      "endMs": 15247,
+      "words": [
+        {
+          "text": "INGIN",
+          "startMs": 9758,
+          "endMs": 10934
+        },
+        {
+          "text": "MELEPAS",
+          "startMs": 10934,
+          "endMs": 12502
+        },
+        {
+          "text": "RINDU,",
+          "startMs": 12502,
+          "endMs": 13875
+        },
+        {
+          "text": "SAYANG",
+          "startMs": 13875,
+          "endMs": 15247
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "key": "l3",
+      "text": "KEPISAH BENUA NEGARA ANGIN",
+      "style": "string",
+      "startMs": 15247,
+      "endMs": 20532,
+      "words": [
+        {
+          "text": "KEPISAH",
+          "startMs": 15247,
+          "endMs": 16813
+        },
+        {
+          "text": "BENUA",
+          "startMs": 16813,
+          "endMs": 17987
+        },
+        {
+          "text": "NEGARA",
+          "startMs": 17987,
+          "endMs": 19358
+        },
+        {
+          "text": "ANGIN",
+          "startMs": 19358,
+          "endMs": 20532
+        }
+      ]
+    }
+  ]
+}
