@@ -21,6 +21,10 @@ const UNDERLINE_WORDS = ['RINDU', 'RASANE'] as const;
 
 const FONT_MONO = '"DejaVu Sans Mono", "DejaVu Sans", monospace';
 
+// Code-as-lyrics: tiap lirik tampil sebagai argumen typeString('...').
+const CODE_PREFIX = "typeString('";
+const CODE_SUFFIX = "');";
+
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
 const findSceneIndex = (timings: SceneTiming[], frame: number) => {
@@ -346,15 +350,16 @@ export default function Scene({sceneTimings}: Props) {
 
     ctx.fillStyle = PAL_STRING;
     ctx.font = `700 22px ${FONT_MONO}`;
-    ctx.fillText('negoro_angin.ts', 24, 98);
+    ctx.fillText('rindu.ts', 24, 98);
 
     // terminal strip divider
     ctx.fillStyle = 'rgba(255,255,255,0.06)';
     ctx.fillRect(0, 505, cv.width, 2);
 
-    // char width for cursor/underline
-    ctx.font = `700 28px ${FONT_MONO}`;
-    const cwMeasured = Math.max(10, ctx.measureText('M').width);
+    // char width for cursor/underline (font kode 26px)
+    ctx.font = `700 24px ${FONT_MONO}`;
+    const cwMeasured = Math.max(9, ctx.measureText('M').width);
+    const prefixW = CODE_PREFIX.length * cwMeasured;
 
     // Cursor voice active for active line
     const activeLineId = activeLineIdx >= 0 ? LINE_IDS[activeLineIdx] : null;
@@ -395,14 +400,20 @@ export default function Scene({sceneTimings}: Props) {
       ctx.fillText(String(i + 1), geom.xLineNo, y);
       ctx.restore();
 
-      // code text
+      // code text: typeString('<lirik>');
       ctx.save();
-      const color = active ? cursorColor : '#E5C07B';
-      ctx.fillStyle = color;
-      ctx.font = `700 28px ${FONT_MONO}`;
+      ctx.font = `700 24px ${FONT_MONO}`;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
-      ctx.fillText(typedText, geom.xCode, y);
+      ctx.fillStyle = active ? 'rgba(198,120,221,0.9)' : 'rgba(198,120,221,0.55)';
+      ctx.fillText(CODE_PREFIX, geom.xCode, y);
+      ctx.fillStyle = active ? cursorColor : '#E5C07B';
+      ctx.fillText(typedText, geom.xCode + prefixW, y);
+      const fullLen = (fullLineTexts[id] ?? '').length;
+      if (fullLen > 0 && typedChars >= fullLen) {
+        ctx.fillStyle = 'rgba(97,175,239,0.9)';
+        ctx.fillText(CODE_SUFFIX, geom.xCode + prefixW + typedChars * cwMeasured, y);
+      }
       ctx.restore();
 
       // warning squiggle underline for emo words
@@ -414,8 +425,8 @@ export default function Scene({sceneTimings}: Props) {
           if (typedChars <= pos) continue;
           const uStart = pos;
           const uEnd = Math.min(pos + w.length, typedChars);
-          const ux0 = geom.xCode + uStart * cwMeasured;
-          const ux1 = geom.xCode + uEnd * cwMeasured;
+          const ux0 = geom.xCode + prefixW + uStart * cwMeasured;
+          const ux1 = geom.xCode + prefixW + uEnd * cwMeasured;
 
           // squiggly underline
           ctx.save();
@@ -444,13 +455,13 @@ export default function Scene({sceneTimings}: Props) {
         rctx.save();
         rctx.globalAlpha = 0.28;
         rctx.filter = 'blur(1.5px)';
-        rctx.font = `700 28px ${FONT_MONO}`;
+        rctx.font = `700 24px ${FONT_MONO}`;
         rctx.fillStyle = PAL_STRING;
 
         const mirrorY = y + 10;
         rctx.translate(0, 2 * mirrorY);
         rctx.scale(1, -1);
-        rctx.fillText(typedText, geom.xCode, y);
+        rctx.fillText(`${CODE_PREFIX}${typedText}`, geom.xCode, y);
         rctx.restore();
 
         // mask fade using gradient
@@ -474,7 +485,7 @@ export default function Scene({sceneTimings}: Props) {
 
     // Cursor '|'
     const yCursor = geom.yStart + cursorLineIdx * geom.lineH + 26;
-    const xCursor = geom.xCode + cursorTyped * cwMeasured;
+    const xCursor = geom.xCode + prefixW + cursorTyped * cwMeasured;
     const yTop = yCursor - 32;
     const yBot = yCursor + 6;
 
@@ -514,9 +525,9 @@ export default function Scene({sceneTimings}: Props) {
     // Terminal logs (3-4 baris)
     const logRows = [
       {id: 'l0', label: 'boot', text: 'editor membuka langit…'},
-      {id: 'l2', label: 'hint', text: 'rindu ditahan, lalu terbang ringan'},
+      {id: 'l2', label: 'hint', text: 'rindu disusupkan ke timeline, lalu terbang ringan'},
       {id: 'l4', label: 'warn', text: 'rasane kembali, tak mungkin kembali biasa'},
-      {id: 'cta', label: 'cta', text: 'ikuti… agar rindu pulang'} ,
+      {id: 'cta', label: 'ok', text: 'closed() — returned lines.intoString()'},
     ];
 
     const activeLog = logRows.find((r) => r.id === activeSceneId) ?? null;
@@ -563,10 +574,19 @@ export default function Scene({sceneTimings}: Props) {
   useLayoutEffect(() => {
     const px = shiftX * follow;
     const py = shiftY * follow;
-    (camera as PerspectiveCamera).position.set(px * 3.0, 1.6 + py * 1.6, camZ);
+    const t = frame / fps;
+    // Drift kontinu: kamera tidak pernah diam total (aturan kinetic-mograph).
+    const driftX = Math.sin(t * 0.42) * 0.07 + Math.sin(t * 0.17) * 0.04;
+    const driftY = Math.cos(t * 0.33) * 0.05;
+    const driftZ = Math.sin(t * 0.23) * 0.09;
+    (camera as PerspectiveCamera).position.set(
+      px * 3.0 + driftX,
+      1.6 + py * 1.6 + driftY,
+      camZ + driftZ
+    );
     camera.lookAt(0, 0.35, 0);
     camera.updateProjectionMatrix();
-  }, [camZ, camera, follow, shiftX, shiftY]);
+  }, [camZ, camera, follow, frame, fps, shiftX, shiftY]);
 
   const rot = [6 * DEG, -4 * DEG, -2 * DEG] as const;
 
