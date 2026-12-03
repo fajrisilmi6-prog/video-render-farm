@@ -1,0 +1,182 @@
+{
+  "title": "Rangkuman Berita Medan & Sumatera Utara — Pergerakan Kota",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "theme": {
+    "fontHeadline": "Plus Jakarta Sans",
+    "fontBody": "Manrope",
+    "fontMono": "JetBrains Mono",
+    "bgLight": "#F6F4EF",
+    "bgDark": "#111111",
+    "gridColor": "#E2DFD7",
+    "inkColor": "#1A1A1A",
+    "accentColor": "#B8F266",
+    "borderStroke": "2px solid #1A1A1A",
+    "hardShadow": "4px 4px 0px #1A1A1A"
+  },
+  "topBar": {
+    "title": "MEDAN / SUMATERA UTARA",
+    "badge": "@mhfajri_silmi",
+    "liveDot": true
+  },
+  "scenes": [
+    {
+      "id": "scene_01_hook",
+      "type": "dark_impact",
+      "layout": "impact_fullscreen",
+      "theme": "light",
+      "context": "SOROTAN MEDAN",
+      "keyword": "GERAKAN KOTA",
+      "narration": "Medan pekan ini kembali bergerak, energi kota terasa dari perbaikan layanan dan transportasi publik.",
+      "badge": "BREAKING NEWS",
+      "avatarMode": "center_big",
+      "heroWords": ["GERAKAN", "KOTA"],
+      "accentWordIndex": 1,
+      "microMotion": {
+        "cursorClick": true,
+        "impactShake": true,
+        "targetElement": "badge"
+      }
+    },
+    {
+      "id": "scene_02_transport",
+      "type": "checklist_card",
+      "layout": "checklist_card",
+      "theme": "light",
+      "context": "SEKTOR MOBILITAS MEDAN",
+      "keyword": "MOBILITAS LEBIH LANCAR",
+      "narration": "Perluasan rute dan integrasi transportasi membuat perjalanan harian warga Medan lebih cepat serta tertib.",
+      "badge": "INFRASTRUKTUR",
+      "avatarMode": "corner_bottom_right",
+      "cardTitle": "TARGET MOBILITAS PUBLIK",
+      "items": [
+        {
+          "label": "Penguatan koridor angkutan terintegrasi",
+          "checked": true,
+          "tag": "SELESAI"
+        },
+        {
+          "label": "Konektivitas rel dan simpul perpindahan",
+          "checked": true,
+          "tag": "BERJALAN"
+        },
+        {
+          "label": "Tiket digital dan informasi perjalanan real-time",
+          "checked": true,
+          "tag": "TERPADU"
+        }
+      ],
+      "microMotion": {
+        "staggerChecklist": true,
+        "stepIntervalFrames": 24
+      }
+    },
+    {
+      "id": "scene_03_layanan_ai",
+      "type": "visual_diagram",
+      "layout": "diagram_flow",
+      "theme": "light",
+      "context": "LAYANAN BERBASIS DATA",
+      "keyword": "AI UNTUK PUBLIK",
+      "narration": "Layanan publik berbasis kecerdasan buatan membantu warga menemukan informasi dan pengaduan secara lebih mudah.",
+      "badge": "INOVASI SISTEM",
+      "avatarMode": "corner_bottom_left",
+      "diagram": {
+        "title": "ALUR LAYANAN WARGA DI MEDAN",
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Warga & Pemohon",
+            "icon": "user",
+            "color": "#FFFFFF"
+          },
+          {
+            "id": "n2",
+            "label": "Analitik AI",
+            "icon": "cpu",
+            "color": "#B8F266"
+          },
+          {
+            "id": "n3",
+            "label": "Tindak Lanjut",
+            "icon": "check-circle",
+            "color": "#7DD3FC"
+          }
+        ],
+        "flowLabel": "PROSES OTOMATIS"
+      },
+      "microMotion": {
+        "radarPulse": true,
+        "flowSpeedPx": 2.5
+      }
+    },
+    {
+      "id": "scene_04_diskusi_publik",
+      "type": "chat_bubble",
+      "layout": "chat_thread",
+      "theme": "light",
+      "context": "SUARA WARGA SUMUT",
+      "keyword": "RUANG KOLABORASI",
+      "narration": "Warga berdiskusi soal layanan digital, keamanan lingkungan, dan kesiapsiagaan menghadapi cuaca ekstrem di Sumatera Utara.",
+      "badge": "OPINI PUBLIK",
+      "avatarMode": "reaction",
+      "chat": {
+        "channel": "#forum-warga-medan",
+        "messages": [
+          {
+            "sender": "Rani (Pejalan Kota)",
+            "handle": "@rani_medan",
+            "time": "Baru saja",
+            "text": "Kalau info layanan digital makin jelas, antrean jadi lebih singkat dan warga lebih tenang.",
+            "badgeColor": "#E9D5FF",
+            "reaction": "❤️ 1.1k"
+          },
+          {
+            "sender": "Bima (Komunitas Transport)",
+            "handle": "@bima_transport",
+            "time": "1m lalu",
+            "text": "Integrasi rute dan aplikasi pengaduan bikin koordinasi cepat. Semoga makin merata sampai pinggiran.",
+            "badgeColor": "#B8F266",
+            "reaction": "🔥 2.0k"
+          }
+        ]
+      },
+      "microMotion": {
+        "staggerBubbles": true,
+        "reactionBounce": true
+      }
+    },
+    {
+      "id": "scene_05_cta_profile",
+      "type": "profile_card",
+      "layout": "profile_cta",
+      "theme": "light",
+      "context": "IKUTI INFORMASI MEDAN",
+      "keyword": "TETAP UP TO DATE",
+      "narration": "Simak ulasan Medan dan Sumatera Utara yang ringkas setiap hari, ikuti akun ini sekarang juga.",
+      "badge": "JURNAL FAJRI",
+      "avatarMode": "center_big",
+      "profile": {
+        "name": "Muhammad Al-Fajri Silmi",
+        "title": "AI Engineer & Educator",
+        "handle": "@mhfajri_silmi",
+        "url": "mhfajrisilmi.my.id",
+        "ctaButton": "FOLLOW @mhfajri_silmi",
+        "ctaSubtext": "Update Harian Analisis Teknologi & Indonesia"
+      },
+      "cta": {
+        "action": "follow",
+        "target": "@mhfajri_silmi",
+        "cursorAnimation": {
+          "startPoint": {"x": 220, "y": 1400},
+          "endPoint": {"x": 540, "y": 1440},
+          "clickFrame": 930
+        }
+      },
+      "microMotion": {
+        "buttonPress": true,
+        "confettiBurst": true
+      }
+    }
+  ]
+}
