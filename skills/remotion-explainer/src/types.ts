@@ -81,11 +81,7 @@ export type RemotionScene = {
   lines?: string[];
   status?: 'success' | 'fail';
   highlightSafeZone?: boolean;
-  profile?: {
-    name: string;
-    handle: string;
-    bio?: string;
-  };
+  profile?: RemotionProfile;
   cta?: string;
 
   // neobrutalism (DESIGN_BRIEF) fields

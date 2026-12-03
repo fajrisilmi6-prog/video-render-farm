@@ -34,7 +34,7 @@ const HARD_SHADOW = '4px 4px 0px #1A1A1A';
 const INTERACTIVE_SHADOW = '6px 6px 0px #1A1A1A';
 
 const HardCard: React.FC<{
-  children: React.ReactNode;
+  children?: React.ReactNode;
   theme: RemotionScene['theme'];
   style?: React.CSSProperties;
 }> = ({children, theme, style}) => {
