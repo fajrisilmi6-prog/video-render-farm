@@ -1,14 +1,14 @@
 import React from 'react';
-import {interpolate, spring, useVideoConfig} from 'remotion';
+import {spring} from 'remotion';
 import {jakarta, jetbrainsMono, manrope} from './fonts';
-import {COLORS, LAYOUT, SAFE, themeColors} from './theme';
+import {COLORS, getThemeColors, SAFE} from './theme';
 import type {
-  Expression,
   ChecklistItem,
-  RemotionDiagram,
-  RemotionDiagramNode,
+  Expression,
   RemotionChatMessage,
   RemotionChatThread,
+  RemotionDiagram,
+  RemotionDiagramNode,
   RemotionProfile,
   RemotionScene,
 } from './types';
@@ -30,25 +30,23 @@ export const SafeArea: React.FC<{children: React.ReactNode}> = ({children}) => (
   </div>
 );
 
-const HARD_SHADOW = '4px 4px 0px #1A1A1A';
-const INTERACTIVE_SHADOW = '6px 6px 0px #1A1A1A';
-
-const HardCard: React.FC<{
+// Dynamic Card Container per Guardrail #1 & #4
+export const HardCard: React.FC<{
   children?: React.ReactNode;
   theme: RemotionScene['theme'];
   style?: React.CSSProperties;
 }> = ({children, theme, style}) => {
-  const c = themeColors(theme);
+  const dt = getThemeColors(theme);
   return (
     <div
       style={{
         width: '100%',
-        height: '100%',
-        borderRadius: 10,
-        background: theme === 'dark' ? COLORS.dark : c.card,
-        border: `2px solid ${COLORS.ink}`,
-        boxShadow: HARD_SHADOW,
-        padding: 34,
+        height: 'auto', // Guardrail #4: height auto sesuai isi
+        borderRadius: 12,
+        background: dt.cardBg,
+        border: `2px solid ${dt.border}`,
+        boxShadow: dt.shadow,
+        padding: 36, // Guardrail #4: padding 36px
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
@@ -60,18 +58,20 @@ const HardCard: React.FC<{
   );
 };
 
-const HardBadge: React.FC<{
+export const HardBadge: React.FC<{
   text?: string;
   variant?: 'accent' | 'coral' | 'lavender';
-}> = ({text, variant = 'lavender'}) => {
+  theme?: RemotionScene['theme'];
+}> = ({text, variant = 'accent', theme}) => {
   if (!text) return null;
+  const dt = getThemeColors(theme);
 
   const bg =
-    variant === 'accent'
-      ? COLORS.hero
-      : variant === 'coral'
-        ? COLORS.coral
-        : COLORS.lavender;
+    variant === 'coral'
+      ? COLORS.coral
+      : variant === 'lavender'
+        ? COLORS.lavender
+        : COLORS.hero;
 
   return (
     <div
@@ -80,12 +80,12 @@ const HardBadge: React.FC<{
         background: bg,
         color: COLORS.ink,
         fontFamily: jetbrainsMono,
-        fontSize: 18,
+        fontSize: 16,
         fontWeight: 800,
-        letterSpacing: 0.06 + 'em',
-        padding: '10px 16px',
+        letterSpacing: '0.06em',
+        padding: '8px 16px',
         borderRadius: 999,
-        border: `2px solid ${COLORS.ink}`,
+        border: `2px solid ${dt.border}`,
         boxShadow: '2px 2px 0px #1A1A1A',
         textTransform: 'uppercase',
       }}
@@ -95,93 +95,45 @@ const HardBadge: React.FC<{
   );
 };
 
-const expressionFromAvatarMode = (mode?: RemotionScene['avatarMode']): Expression => {
-  switch (mode) {
-    case 'reaction':
-      return 'alert';
-    case 'corner_bottom_left':
-      return 'thinking';
-    case 'corner_bottom_right':
-      return 'happy';
-    case 'center_big':
-    default:
-      return 'idle';
-  }
-};
-
-export const Mascot: React.FC<{
-  avatarMode?: RemotionScene['avatarMode'];
+// Mascot Avatar with stable position & light blinking per Guardrails #4 & #5
+export const MascotSlot: React.FC<{
   theme: RemotionScene['theme'];
   expression?: Expression;
   localFrame: number;
-  fps: number;
-}> = ({avatarMode, theme, expression, localFrame, fps}) => {
-  const size = avatarMode === 'center_big' ? 210 : 160;
-  const bob = Math.sin(localFrame / 18) * 8;
+  size?: number;
+}> = ({theme, expression = 'idle', localFrame, size = 96}) => {
+  const dt = getThemeColors(theme);
+  const isBlinking = localFrame % 80 >= 76; // Light blink every ~2.6s, no motion shift
 
-  const pos = (() => {
-    const right = 0;
-    const left = 0;
-    const top = 0;
-    if (avatarMode === 'center_big') {
-      return {
-        left: (SAFE.width - size) / 2,
-        top: LAYOUT.cardTop + 40,
-      };
-    }
-    if (avatarMode === 'corner_bottom_right') {
-      return {
-        left: SAFE.width - size - 20,
-        top: LAYOUT.cardTop + LAYOUT.cardHeight - size - 40,
-      };
-    }
-    if (avatarMode === 'corner_bottom_left') {
-      return {
-        left: 20,
-        top: LAYOUT.cardTop + LAYOUT.cardHeight - size - 40,
-      };
-    }
-    if (avatarMode === 'reaction') {
-      return {
-        left: 20,
-        top: LAYOUT.cardTop + LAYOUT.cardHeight - size - 40,
-      };
-    }
-    return {
-      left: SAFE.width - size - right,
-      top,
-    };
-  })();
-
-  const expr = expression ?? expressionFromAvatarMode(avatarMode);
-
-  const eye = (cx: number) => (
-    <circle cx={cx} cy={expr === 'thinking' ? 70 : 74} r={expr === 'alert' ? 10 : 8} fill={COLORS.ink} />
-  );
+  const eyeY = expression === 'thinking' ? 70 : 74;
+  const eyeR = expression === 'alert' ? 10 : 8;
 
   const mouth =
-    expr === 'happy'
+    expression === 'happy'
       ? 'M56 100 Q80 124 104 100'
-      : expr === 'alert'
+      : expression === 'alert'
         ? 'M68 108 Q80 96 92 108'
-        : expr === 'thinking'
+        : expression === 'thinking'
           ? 'M64 106 L92 104'
           : 'M66 104 L94 104';
 
   return (
     <div
       style={{
-        position: 'absolute',
-        left: pos.left,
-        top: pos.top,
         width: size,
         height: size,
-        transform: `translateY(${bob}px)`,
+        flexShrink: 0,
         borderRadius: 999,
+        border: `2px solid ${dt.border}`,
+        boxShadow: '2px 2px 0px #1A1A1A',
+        background: COLORS.hero,
+        overflow: 'hidden',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
       }}
     >
       <svg width={size} height={size} viewBox="0 0 160 160">
-        <rect x={0} y={0} width={160} height={160} fill="transparent" />
         <circle cx="80" cy="80" r="72" fill={COLORS.hero} />
         <circle
           cx="80"
@@ -190,26 +142,27 @@ export const Mascot: React.FC<{
           fill={theme === 'dark' ? '#FFE7D6' : '#FFF3E8'}
           style={{stroke: COLORS.ink, strokeWidth: 3}}
         />
-        {eye(60)}
-        {eye(100)}
-        {expr === 'thinking' ? (
-          <path
-            d="M52 56 Q60 48 68 55"
-            stroke={COLORS.ink}
-            strokeWidth={5}
-            fill="none"
-            strokeLinecap="round"
-          />
+        {isBlinking ? (
+          <>
+            <line x1={52} y1={eyeY} x2={68} y2={eyeY} stroke={COLORS.ink} strokeWidth={4} strokeLinecap="round" />
+            <line x1={92} y1={eyeY} x2={108} y2={eyeY} stroke={COLORS.ink} strokeWidth={4} strokeLinecap="round" />
+          </>
+        ) : (
+          <>
+            <circle cx={60} cy={eyeY} r={eyeR} fill={COLORS.ink} />
+            <circle cx={100} cy={eyeY} r={eyeR} fill={COLORS.ink} />
+          </>
+        )}
+        {expression === 'thinking' ? (
+          <path d="M52 56 Q60 48 68 55" stroke={COLORS.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
         ) : null}
-        {expr === 'alert' ? (
+        {expression === 'alert' ? (
           <g stroke={COLORS.ink} strokeWidth={5} strokeLinecap="round">
             <path d="M50 54 L68 58" />
             <path d="M110 54 L92 58" />
           </g>
         ) : null}
-        <path d={mouth} stroke={COLORS.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
-        <circle cx="34" cy="94" r="8" fill={COLORS.fail} opacity={expr === 'alert' ? 0.7 : 0.25} />
-        <circle cx="126" cy="94" r="8" fill={COLORS.success} opacity={expr === 'happy' ? 0.7 : 0.25} />
+        <path d={mouth} stroke={COLORS.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
       </svg>
     </div>
   );
@@ -234,6 +187,7 @@ const ChecklistCard: React.FC<{
   localFrame: number;
   progress: number;
 }> = ({scene, localFrame, progress}) => {
+  const dt = getThemeColors(scene.theme);
   const items = normalizeChecklistItems(scene.items);
   const step =
     typeof (scene.microMotion as any)?.stepIntervalFrames === 'number'
@@ -241,11 +195,28 @@ const ChecklistCard: React.FC<{
       : 24;
 
   const done = Math.min(items.length, Math.floor(progress * (items.length + 0.5)));
-  return (
-    <HardCard theme={scene.theme} style={{padding: 34}}>
-      <HardBadge text={scene.badge} variant="accent" />
 
-      <div style={{flex: 1, marginTop: 26, display: 'flex', flexDirection: 'column', gap: 18}}>
+  return (
+    <HardCard theme={scene.theme}>
+      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+        <HardBadge text={scene.badge} variant="accent" theme={scene.theme} />
+        {scene.cardTitle ? (
+          <div
+            style={{
+              fontFamily: jetbrainsMono,
+              fontSize: 16,
+              fontWeight: 800,
+              letterSpacing: '0.04em',
+              color: dt.secondaryText,
+              textTransform: 'uppercase',
+            }}
+          >
+            {scene.cardTitle}
+          </div>
+        ) : null}
+      </div>
+
+      <div style={{marginTop: 28, display: 'flex', flexDirection: 'column', gap: 20}}>
         {items.map((item, i) => {
           const enter = spring({
             frame: localFrame - i * step,
@@ -263,45 +234,60 @@ const ChecklistCard: React.FC<{
                 alignItems: 'center',
                 gap: 16,
                 opacity: EASE_OUT(enter),
-                transform: `translateX(${(1 - enter) * -18}px)`,
+                transform: `translateX(${(1 - enter) * -16}px)`, // Stable after entry
               }}
             >
               <div
                 style={{
-                  width: 56,
-                  height: 56,
+                  width: 50,
+                  height: 50,
                   borderRadius: 999,
-                  border: `2px solid ${COLORS.ink}`,
+                  border: `2px solid ${dt.border}`,
                   background: checkedNow ? COLORS.hero : 'transparent',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   boxShadow: checkedNow ? '2px 2px 0px #1A1A1A' : undefined,
                   fontFamily: jakarta,
-                  fontSize: 28,
+                  fontSize: 26,
                   fontWeight: 900,
-                  color: checkedNow ? COLORS.ink : COLORS.ink,
+                  color: COLORS.ink,
+                  flexShrink: 0,
                 }}
               >
                 {checkedNow ? '✓' : i + 1}
               </div>
 
-              <div style={{flex: 1, fontFamily: manrope, fontSize: 28, fontWeight: 700, color: COLORS.ink}}>
+              {/* Guardrail #3: Isi dalam Card 28px-34px */}
+              <div
+                style={{
+                  flex: 1,
+                  fontFamily: manrope,
+                  fontSize: 28,
+                  fontWeight: 700,
+                  color: dt.mainText,
+                  lineHeight: 1.3,
+                  wordWrap: 'break-word',
+                  whiteSpace: 'normal',
+                }}
+              >
                 {item.label}
               </div>
 
               {item.tag ? (
                 <div
                   style={{
-                    padding: '8px 12px',
+                    padding: '6px 14px',
                     borderRadius: 999,
-                    border: `2px solid ${COLORS.ink}`,
+                    border: `2px solid ${dt.border}`,
                     background: COLORS.lavender,
+                    color: COLORS.ink,
                     fontFamily: jetbrainsMono,
                     fontSize: 14,
                     fontWeight: 800,
-                    letterSpacing: 0.06 + 'em',
+                    letterSpacing: '0.04em',
                     whiteSpace: 'nowrap',
+                    flexShrink: 0,
                   }}
                 >
                   {item.tag}
@@ -312,33 +298,41 @@ const ChecklistCard: React.FC<{
         })}
       </div>
 
-      <div style={{marginTop: 20, fontFamily: manrope, fontSize: 24, fontWeight: 700, color: COLORS.muted}}>
-        {done}/{items.length} langkah selesai
+      {/* Guardrail #4: Dedicated slot for footer & mascot */}
+      <div
+        style={{
+          marginTop: 32,
+          paddingTop: 20,
+          borderTop: `1.5px dashed ${dt.border}`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+      >
+        <div style={{fontFamily: manrope, fontSize: 24, fontWeight: 700, color: dt.secondaryText}}>
+          {done}/{items.length} langkah selesai
+        </div>
+        <MascotSlot theme={scene.theme} expression={scene.expression ?? 'happy'} localFrame={localFrame} size={76} />
       </div>
     </HardCard>
   );
 };
 
 const DarkImpact: React.FC<{scene: RemotionScene; localFrame: number}> = ({scene, localFrame}) => {
+  const dt = getThemeColors(scene.theme);
   const keyword = (scene.keyword ?? '').toUpperCase();
-  const badgeVariant = 'coral' as const;
-
-  const jitter = scene.microMotion?.impactShake
-    ? (localFrame % 3 < 1 ? -2 : localFrame % 3 < 2 ? 2 : 0)
-    : 0;
 
   return (
-    <HardCard theme={scene.theme} style={{padding: 34, justifyContent: 'center'}}>
-      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20}}>
-        <HardBadge text={scene.badge} variant={badgeVariant} />
+    <HardCard theme={scene.theme} style={{padding: 40}}>
+      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+        <HardBadge text={scene.badge} variant="coral" theme={scene.theme} />
         <div
           style={{
             fontFamily: jetbrainsMono,
-            fontSize: 18,
+            fontSize: 16,
             fontWeight: 800,
-            letterSpacing: 0.06 + 'em',
-            color: COLORS.paper,
-            opacity: 0.9,
+            letterSpacing: '0.06em',
+            color: dt.secondaryText,
             textTransform: 'uppercase',
           }}
         >
@@ -346,18 +340,19 @@ const DarkImpact: React.FC<{scene: RemotionScene; localFrame: number}> = ({scene
         </div>
       </div>
 
+      {/* Guardrail #3: 1-2 words impact headline (allowed 68px-76px in fullscreen impact) */}
       <div
         style={{
-          marginTop: 26,
+          marginTop: 36,
           fontFamily: jakarta,
-          fontSize: 92,
+          fontSize: 72,
           fontWeight: 900,
-          letterSpacing: '-0.035em',
-          color: COLORS.paper,
-          lineHeight: 1.0,
+          letterSpacing: '-0.03em',
+          color: dt.mainText,
+          lineHeight: 1.08,
           textTransform: 'uppercase',
-          transform: `translate(${jitter}px, ${-jitter}px)`,
-          textAlign: 'left',
+          wordWrap: 'break-word',
+          whiteSpace: 'normal',
         }}
       >
         {keyword}
@@ -365,41 +360,52 @@ const DarkImpact: React.FC<{scene: RemotionScene; localFrame: number}> = ({scene
 
       <div
         style={{
-          marginTop: 18,
+          marginTop: 24,
           fontFamily: manrope,
-          fontSize: 28,
+          fontSize: 30,
           fontWeight: 600,
-          color: COLORS.paper,
-          opacity: 0.88,
-          maxWidth: 720,
+          color: dt.secondaryText,
+          lineHeight: 1.35,
+          wordWrap: 'break-word',
+          whiteSpace: 'normal',
         }}
       >
         {scene.context}
+      </div>
+
+      {/* Guardrail #4: Dedicated slot for mascot */}
+      <div style={{marginTop: 36, display: 'flex', justifyContent: 'flex-end'}}>
+        <MascotSlot theme={scene.theme} expression="alert" localFrame={localFrame} size={88} />
       </div>
     </HardCard>
   );
 };
 
-const DiagramFlowCard: React.FC<{scene: RemotionScene; localFrame: number; progress: number}> = ({
-  scene,
-  localFrame,
-  progress,
-}) => {
+const DiagramFlowCard: React.FC<{
+  scene: RemotionScene;
+  localFrame: number;
+  progress: number;
+}> = ({scene, localFrame, progress}) => {
+  const dt = getThemeColors(scene.theme);
   const diagram = scene.diagram as RemotionDiagram | undefined;
   const nodes = diagram?.nodes ?? [];
   const flowSpeed =
     typeof (scene.microMotion as any)?.flowSpeedPx === 'number' ? (scene.microMotion as any).flowSpeedPx : 2.5;
-  const radarPulse = Boolean(scene.microMotion?.radarPulse);
 
   return (
-    <HardCard theme={scene.theme} style={{padding: 34}}>
-      <HardBadge text={scene.badge} variant="accent" />
+    <HardCard theme={scene.theme}>
+      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+        <HardBadge text={scene.badge} variant="accent" theme={scene.theme} />
+        <div style={{fontFamily: jetbrainsMono, fontSize: 16, fontWeight: 800, color: dt.secondaryText}}>
+          {diagram?.flowLabel ?? 'PROSES OTOMATIS'}
+        </div>
+      </div>
 
-      <div style={{marginTop: 18, fontFamily: manrope, fontSize: 26, fontWeight: 700, color: COLORS.ink}}>
+      <div style={{marginTop: 20, fontFamily: jakarta, fontSize: 30, fontWeight: 800, color: dt.mainText}}>
         {diagram?.title ?? 'ALUR LAYANAN PUBLIK DIGITAL'}
       </div>
 
-      <div style={{flex: 1, display: 'flex', flexDirection: 'column', gap: 18, marginTop: 22}}>
+      <div style={{display: 'flex', flexDirection: 'column', gap: 18, marginTop: 24}}>
         {nodes.map((node, i) => {
           const enter = spring({
             frame: localFrame - i * 18,
@@ -407,8 +413,6 @@ const DiagramFlowCard: React.FC<{scene: RemotionScene; localFrame: number; progr
             config: {damping: 14, stiffness: 170, mass: 0.9},
           });
           const color = node.color ?? COLORS.hero;
-          const active = progress > i * 0.22;
-          const pulse = radarPulse ? 1 + 0.06 * Math.sin((localFrame / 22) * Math.PI) : 1;
 
           return (
             <div
@@ -418,34 +422,48 @@ const DiagramFlowCard: React.FC<{scene: RemotionScene; localFrame: number; progr
                 alignItems: 'center',
                 gap: 16,
                 opacity: enter,
-                transform: `translateX(${(1 - enter) * -20}px) scale(${active ? pulse : 1})`,
+                transform: `translateX(${(1 - enter) * -16}px)`, // Stable after enter
               }}
             >
               <div
                 style={{
-                  width: 46,
-                  height: 46,
+                  width: 44,
+                  height: 44,
                   borderRadius: 999,
-                  border: `2px solid ${COLORS.ink}`,
+                  border: `2px solid ${dt.border}`,
                   background: color,
-                  boxShadow: active ? '2px 2px 0px #1A1A1A' : undefined,
+                  boxShadow: '2px 2px 0px #1A1A1A',
+                  flexShrink: 0,
                 }}
               />
-              <div style={{flex: 1, fontFamily: manrope, fontSize: 28, fontWeight: 800, color: COLORS.ink}}>
+              {/* Guardrail #3: Isi dalam card 28px-34px */}
+              <div
+                style={{
+                  flex: 1,
+                  fontFamily: manrope,
+                  fontSize: 28,
+                  fontWeight: 800,
+                  color: dt.mainText,
+                  wordWrap: 'break-word',
+                }}
+              >
                 {node.label}
               </div>
               <div
                 style={{
                   width: 140,
                   height: 12,
-                  border: `2px solid ${COLORS.ink}`,
+                  border: `2px solid ${dt.border}`,
                   borderRadius: 999,
                   overflow: 'hidden',
+                  background: dt.isDark ? '#262626' : '#E2DFD7',
+                  flexShrink: 0,
                 }}
               >
+                {/* Guardrail #5: Progress bar berjalan halus */}
                 <div
                   style={{
-                    width: `${Math.min(1, progress * flowSpeed + i * 0.15) * 100}%`,
+                    width: `${Math.min(1, Math.max(0, progress * flowSpeed - i * 0.2)) * 100}%`,
                     height: '100%',
                     background: color,
                   }}
@@ -456,42 +474,57 @@ const DiagramFlowCard: React.FC<{scene: RemotionScene; localFrame: number; progr
         })}
       </div>
 
-      {diagram?.flowLabel ? (
-        <div style={{marginTop: 18, fontFamily: jetbrainsMono, fontWeight: 800, fontSize: 18, letterSpacing: 0.06 + 'em', textTransform: 'uppercase', color: COLORS.ink}}>
-          {diagram.flowLabel}
+      {/* Guardrail #4: Dedicated slot for mascot */}
+      <div
+        style={{
+          marginTop: 28,
+          paddingTop: 18,
+          borderTop: `1.5px dashed ${dt.border}`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+      >
+        <div style={{fontFamily: jetbrainsMono, fontSize: 16, fontWeight: 800, color: dt.secondaryText}}>
+          {scene.keyword}
         </div>
-      ) : null}
+        <MascotSlot theme={scene.theme} expression="thinking" localFrame={localFrame} size={76} />
+      </div>
     </HardCard>
   );
 };
 
-const ChatThreadCard: React.FC<{scene: RemotionScene; localFrame: number; progress: number}> = ({
-  scene,
-  localFrame,
-  progress,
-}) => {
+const ChatThreadCard: React.FC<{
+  scene: RemotionScene;
+  localFrame: number;
+  progress: number;
+}> = ({scene, localFrame}) => {
+  const dt = getThemeColors(scene.theme);
   const chat = scene.chat as RemotionChatThread | undefined;
   const messages = chat?.messages ?? [];
 
-  const stagger = Boolean(scene.microMotion?.staggerBubbles);
-  const reactionBounce = Boolean(scene.microMotion?.reactionBounce);
-
   return (
-    <HardCard theme={scene.theme} style={{padding: 34}}>
-      <HardBadge text={scene.badge} variant="lavender" />
-      <div style={{marginTop: 18, fontFamily: manrope, fontSize: 26, fontWeight: 800, color: COLORS.ink}}>
+    <HardCard theme={scene.theme}>
+      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+        <HardBadge text={scene.badge} variant="lavender" theme={scene.theme} />
+        {chat?.channel ? (
+          <div style={{fontFamily: jetbrainsMono, fontSize: 16, fontWeight: 800, color: dt.secondaryText}}>
+            {chat.channel}
+          </div>
+        ) : null}
+      </div>
+
+      <div style={{marginTop: 18, fontFamily: jakarta, fontSize: 30, fontWeight: 800, color: dt.mainText}}>
         {scene.context}
       </div>
 
-      <div style={{flex: 1, display: 'flex', flexDirection: 'column', gap: 16, marginTop: 18}}>
-        {messages.slice(0, 3).map((m, i) => {
-          const enterFrame = i * 16;
+      <div style={{display: 'flex', flexDirection: 'column', gap: 16, marginTop: 22}}>
+        {messages.slice(0, 2).map((m, i) => {
           const enter = spring({
-            frame: localFrame - enterFrame,
+            frame: localFrame - i * 20,
             fps: 30,
             config: {damping: 14, stiffness: 170, mass: 0.9},
           });
-          const scale = reactionBounce && i === 1 ? 1 + 0.04 * Math.sin(localFrame / 7) * (progress > 0.6 ? 1 : 0) : 1;
           const bg = m.badgeColor ?? COLORS.lavender;
 
           return (
@@ -499,12 +532,13 @@ const ChatThreadCard: React.FC<{scene: RemotionScene; localFrame: number; progre
               key={`${m.sender}-${i}`}
               style={{
                 opacity: enter,
-                transform: `translateY(${(1 - enter) * 14}px) scale(${scale})`,
-                border: `2px solid ${COLORS.ink}`,
+                transform: `translateY(${(1 - enter) * 14}px)`, // Stable after enter
+                border: `2px solid ${dt.border}`,
                 background: bg,
                 borderRadius: 12,
-                padding: 16,
+                padding: 18,
                 boxShadow: '2px 2px 0px #1A1A1A',
+                color: COLORS.ink, // bubble bg is light pastel, text is dark ink
               }}
             >
               <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12}}>
@@ -514,14 +548,14 @@ const ChatThreadCard: React.FC<{scene: RemotionScene; localFrame: number; progre
                 {m.reaction ? (
                   <div
                     style={{
-                      padding: '6px 10px',
+                      padding: '4px 10px',
                       borderRadius: 999,
-                      border: `2px solid ${COLORS.ink}`,
-                      background: COLORS.paper,
+                      border: '1.5px solid #1A1A1A',
+                      background: '#FFFFFF',
                       fontFamily: jetbrainsMono,
                       fontWeight: 900,
-                      fontSize: 16,
-                      letterSpacing: 0.04 + 'em',
+                      fontSize: 15,
+                      color: COLORS.ink,
                       whiteSpace: 'nowrap',
                     }}
                   >
@@ -530,24 +564,19 @@ const ChatThreadCard: React.FC<{scene: RemotionScene; localFrame: number; progre
                 ) : null}
               </div>
 
-              {m.time ? (
-                <div
-                  style={{
-                    marginTop: 4,
-                    fontFamily: jetbrainsMono,
-                    fontSize: 16,
-                    fontWeight: 800,
-                    letterSpacing: 0.06 + 'em',
-                    textTransform: 'uppercase',
-                    color: COLORS.ink,
-                    opacity: 0.9,
-                  }}
-                >
-                  {m.time}
-                </div>
-              ) : null}
-
-              <div style={{marginTop: 10, fontFamily: manrope, fontSize: 26, fontWeight: 700, color: COLORS.ink, lineHeight: 1.25}}>
+              {/* Guardrail #3: Isi dalam Card 28px-34px */}
+              <div
+                style={{
+                  marginTop: 10,
+                  fontFamily: manrope,
+                  fontSize: 28,
+                  fontWeight: 700,
+                  color: COLORS.ink,
+                  lineHeight: 1.3,
+                  wordWrap: 'break-word',
+                  whiteSpace: 'normal',
+                }}
+              >
                 {m.text}
               </div>
             </div>
@@ -555,14 +584,28 @@ const ChatThreadCard: React.FC<{scene: RemotionScene; localFrame: number; progre
         })}
       </div>
 
-      <div style={{marginTop: 18, fontFamily: manrope, fontSize: 22, fontWeight: 700, color: COLORS.muted}}>
-        {scene.keyword}
+      {/* Guardrail #4: Dedicated slot for mascot */}
+      <div
+        style={{
+          marginTop: 24,
+          paddingTop: 16,
+          borderTop: `1.5px dashed ${dt.border}`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+      >
+        <div style={{fontFamily: manrope, fontSize: 22, fontWeight: 700, color: dt.secondaryText}}>
+          {scene.keyword}
+        </div>
+        <MascotSlot theme={scene.theme} expression="alert" localFrame={localFrame} size={76} />
       </div>
     </HardCard>
   );
 };
 
 const ProfileCTA: React.FC<{scene: RemotionScene; localFrame: number}> = ({scene, localFrame}) => {
+  const dt = getThemeColors(scene.theme);
   const profile = scene.profile ?? scene.profileCard;
   const name = profile?.name ?? 'Muhammad Al-Fajri Silmi';
   const handle = profile?.handle ?? '@mhfajri_silmi';
@@ -571,78 +614,128 @@ const ProfileCTA: React.FC<{scene: RemotionScene; localFrame: number}> = ({scene
   const ctaButton = (profile as any)?.ctaButton ?? (scene.cta ? scene.cta : 'FOLLOW @mhfajri_silmi');
   const ctaSub = (profile as any)?.ctaSubtext ?? 'Update Harian Analisis Teknologi & Indonesia';
 
-  const pop = spring({frame: localFrame, fps: 30, config: {damping: 14, stiffness: 170, mass: 0.9}});
-
   return (
-    <HardCard theme={scene.theme} style={{padding: 34}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 24}}>
+    <HardCard theme={scene.theme} style={{padding: 36}}>
+      <HardBadge text={scene.badge ?? 'JURNAL FAJRI'} variant="accent" theme={scene.theme} />
+
+      {/* Guardrail #4: Dedicated flex slot for Avatar with safe gap >= 24px */}
+      <div style={{display: 'flex', alignItems: 'center', gap: 26, marginTop: 24}}>
         <div
           style={{
-            width: 170,
-            height: 170,
+            width: 120,
+            height: 120,
             borderRadius: 999,
-            border: `2px solid ${COLORS.ink}`,
+            border: `2px solid ${dt.border}`,
             background: COLORS.hero,
-            boxShadow: INTERACTIVE_SHADOW,
+            boxShadow: '4px 4px 0px #1A1A1A',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontFamily: jakarta,
-            fontSize: 72,
+            fontSize: 54,
             fontWeight: 900,
             color: COLORS.ink,
+            flexShrink: 0,
           }}
         >
           {name.slice(0, 1).toUpperCase()}
         </div>
 
-        <div style={{flex: 1}}>
-          <HardBadge text={scene.badge} variant="accent" />
-          <div style={{marginTop: 18, fontFamily: jakarta, fontSize: 48, fontWeight: 900, color: COLORS.ink, letterSpacing: '-0.03em'}}>
+        <div style={{flex: 1, minWidth: 0}}>
+          {/* Guardrail #3: Anti-overflow typography */}
+          <div
+            style={{
+              fontFamily: jakarta,
+              fontSize: 34,
+              fontWeight: 900,
+              color: dt.mainText,
+              letterSpacing: '-0.02em',
+              lineHeight: 1.15,
+              wordWrap: 'break-word',
+              whiteSpace: 'normal',
+            }}
+          >
             {name}
           </div>
-          <div style={{marginTop: 6, fontFamily: manrope, fontSize: 28, fontWeight: 800, color: COLORS.coral}}>
+          <div
+            style={{
+              marginTop: 6,
+              fontFamily: manrope,
+              fontSize: 24,
+              fontWeight: 700,
+              color: COLORS.coral,
+              wordWrap: 'break-word',
+            }}
+          >
             {title}
           </div>
-          <div style={{marginTop: 6, fontFamily: manrope, fontSize: 28, fontWeight: 800, color: COLORS.ink}}>
+          <div
+            style={{
+              marginTop: 4,
+              fontFamily: jetbrainsMono,
+              fontSize: 22,
+              fontWeight: 800,
+              color: dt.secondaryText,
+            }}
+          >
             {handle}
           </div>
         </div>
       </div>
 
-      <div style={{flex: 1}} />
-
+      {/* Guardrail #4: CTA Pill button with proper spacing */}
       <div
         style={{
+          marginTop: 32,
           borderRadius: 999,
-          border: `2px solid ${COLORS.ink}`,
+          border: `2px solid ${dt.border}`,
           background: COLORS.hero,
-          boxShadow: INTERACTIVE_SHADOW,
-          padding: '18px 34px',
+          boxShadow: '4px 4px 0px #1A1A1A',
+          padding: '16px 28px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: 24,
+          gap: 20,
         }}
       >
         <div
           style={{
             fontFamily: jakarta,
-            fontSize: 34,
+            fontSize: 28,
             fontWeight: 900,
             color: COLORS.ink,
-            letterSpacing: '-0.02em',
-            transform: `translateY(${(1 - pop) * 0.5}px)`,
+            letterSpacing: '-0.01em',
+            wordWrap: 'break-word',
           }}
         >
           {ctaButton}
         </div>
-        <div style={{fontFamily: jetbrainsMono, fontWeight: 900, fontSize: 18, letterSpacing: 0.06 + 'em', textTransform: 'uppercase', color: COLORS.ink}}>
+        <div
+          style={{
+            fontFamily: jetbrainsMono,
+            fontWeight: 900,
+            fontSize: 16,
+            letterSpacing: '0.06em',
+            textTransform: 'uppercase',
+            color: COLORS.ink,
+            flexShrink: 0,
+          }}
+        >
           NOW
         </div>
       </div>
 
-      <div style={{marginTop: 16, fontFamily: manrope, fontSize: 22, fontWeight: 700, color: COLORS.muted}}>
+      <div
+        style={{
+          marginTop: 16,
+          fontFamily: manrope,
+          fontSize: 22,
+          fontWeight: 700,
+          color: dt.secondaryText,
+          textAlign: 'center',
+          wordWrap: 'break-word',
+        }}
+      >
         {ctaSub}
       </div>
     </HardCard>
@@ -665,11 +758,9 @@ export const SceneCard: React.FC<{scene: RemotionScene; localFrame: number; prog
       return <ChatThreadCard scene={scene} localFrame={localFrame} progress={progress} />;
     case 'profile_card':
       return <ProfileCTA scene={scene} localFrame={localFrame} />;
-    // legacy fallbacks (remotion_job.json lama)
     case 'phone_mockup':
     case 'code_card':
     case 'cta_profile':
-    case 'checklist_card':
     default:
       return <HardCard theme={scene.theme} style={{alignItems: 'center', justifyContent: 'center'}} />;
   }

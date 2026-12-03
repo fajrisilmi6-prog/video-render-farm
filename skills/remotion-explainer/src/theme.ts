@@ -1,31 +1,28 @@
 export const SAFE = {
-  left: 56,
-  top: 180,
-  right: 920,
-  bottom: 1520,
-  width: 864,
-  height: 1340,
+  left: 100, // (1080 - 880) / 2 -> centered, 100px safe margin left & right
+  top: 180, // Safe zone top: 180px
+  bottom: 1600, // 1920 - 320 -> Safe zone bottom: 320px
+  width: 880, // Max width: 880px
+  height: 1420, // 1920 - 180 - 320
 } as const;
 
 // Neobrutalism palette (SSOT untuk job berita neobrutalism)
 export const COLORS = {
-  // legacy-ish keys (dipakai komponen lama)
   cream: '#F6F4EF',
   dark: '#111111',
   accent: '#B8F266',
   ink: '#1A1A1A',
-  muted: '#8A817A',
-
+  muted: '#555555',
   card: '#FFFFFF',
-  cardDark: '#232329',
+  cardDark: '#1A1A1A',
   codeCard: '#101014',
 
   success: '#27C93F',
   fail: '#FF5F56',
 
-  // neobrutalism additions
   hero: '#B8F266',
   grid: '#E2DFD7',
+  gridDark: '#262626',
   lavender: '#E9D5FF',
   coral: '#FF8A65',
   sky: '#7DD3FC',
@@ -34,60 +31,56 @@ export const COLORS = {
   hardShadowInk: '#1A1A1A',
 } as const;
 
-// Legacy subtitle system (tidak dipakai untuk neobrutalism, tapi disimpan
-// agar komponen lama tidak error impor)
-export const SUBTITLE = {
-  base: '#FFFDF4',
-  active: '#FACC15',
-  pillLight: 'rgba(24,24,27,0.86)',
-  pillDark: 'rgba(39,39,42,0.82)',
-} as const;
+// Dynamic colors contract per Guardrail #1:
+// isDark === true: Background #111111, Main Text #FFFFFF, Secondary Text #D4D4D4, Border #333333
+// isDark === false: Background #F6F4EF, Main Text #1A1A1A, Secondary Text #555555, Border #1A1A1A
+export interface DynamicTheme {
+  isDark: boolean;
+  background: string;
+  mainText: string;
+  secondaryText: string;
+  border: string;
+  cardBg: string;
+  shadow: string;
+  gridColor: string;
+}
 
-// Layout relatif terhadap SAFE.top (y_safe_min = 180px)
-export const LAYOUT = {
-  // Persistent Top Bar
-  hudHeight: 56,
-
-  // Kinetic headline terintegrasi (Baris 1 & 2)
-  headlineContextTop: 84, // abs 264
-  headlineKeywordTop: 136, // abs 316
-  headlineHeight: 260 - 84 + 50,
-
-  // Content stage
-  cardTop: 280, // abs 460
-  cardHeight: 900, // abs 1380 (memberi ruang CTA/aksi)
-
-  // Avatar legacy (kalau scene lama dipakai)
-  mascotTop: 620,
-  mascotSize: 160,
-} as const;
-
-export const themeColors = (theme: 'light' | 'dark') => {
-  if (theme === 'dark') {
-    return {
-      background: COLORS.dark,
-      foreground: COLORS.paper,
-      card: COLORS.dark,
-      border: COLORS.ink,
-      muted: '#B7B0A6',
-      grid: 'rgba(255,255,255,0.07)',
-      grainOpacity: 0.03,
-      vignette:
-        'radial-gradient(circle at 50% 42%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.30) 100%)',
-      subtitlePill: 'rgba(0,0,0,0.65)',
-    };
-  }
-
+export const getThemeColors = (theme?: 'light' | 'dark'): DynamicTheme => {
+  const isDark = theme === 'dark';
   return {
-    background: COLORS.paper,
-    foreground: COLORS.ink,
-    card: COLORS.card,
-    border: COLORS.ink,
-    muted: COLORS.muted,
-    grid: 'rgba(31,27,23,0.08)',
-    grainOpacity: 0.03,
-    vignette:
-      'radial-gradient(circle at 50% 42%, rgba(24,24,27,0) 48%, rgba(24,24,27,0.12) 100%)',
-    subtitlePill: 'rgba(24,24,27,0.86)',
+    isDark,
+    background: isDark ? '#111111' : '#F6F4EF',
+    mainText: isDark ? '#FFFFFF' : '#1A1A1A',
+    secondaryText: isDark ? '#D4D4D4' : '#555555',
+    border: isDark ? '#333333' : '#1A1A1A',
+    cardBg: isDark ? '#111111' : '#FFFFFF',
+    shadow: isDark ? '4px 4px 0px #000000' : '4px 4px 0px #1A1A1A',
+    gridColor: isDark ? 'rgba(255,255,255,0.06)' : '#E2DFD7',
   };
 };
+
+export const themeColors = (theme: 'light' | 'dark') => {
+  const dt = getThemeColors(theme);
+  return {
+    background: dt.background,
+    foreground: dt.mainText,
+    card: dt.cardBg,
+    border: dt.border,
+    muted: dt.secondaryText,
+    grid: dt.gridColor,
+    grainOpacity: 0.02,
+    vignette: dt.isDark
+      ? 'radial-gradient(circle at 50% 42%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.30) 100%)'
+      : 'radial-gradient(circle at 50% 42%, rgba(24,24,27,0) 48%, rgba(24,24,27,0.08) 100%)',
+    subtitlePill: dt.isDark ? 'rgba(0,0,0,0.65)' : 'rgba(24,24,27,0.86)',
+  };
+};
+
+// Layout constants centered within 880px
+export const LAYOUT = {
+  hudHeight: 56,
+  headlineContextTop: 76,
+  headlineKeywordTop: 122,
+  headlineHeight: 180,
+  cardTop: 270,
+} as const;
