@@ -1,0 +1,61 @@
+{
+  "title": "Berita Indonesia",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "scenes": [
+    {
+      "type": "checklist_card",
+      "theme": "light",
+      "title": "Sorotan Utama Hari Ini",
+      "narration": "Berita Indonesia hari ini diramaikan beberapa sorotan utama, mulai dari ekonomi digital, mobilitas publik, sampai talenta teknologi.",
+      "badge": "HOOK",
+      "expression": "thinking",
+      "items": [
+        "Ekonomi digital dan pelaku UMKM",
+        "Pembenahan layanan transportasi publik",
+        "Penguatan talenta dan adopsi teknologi"
+      ]
+    },
+    {
+      "type": "code_card",
+      "theme": "dark",
+      "title": "Arah Kebijakan & Ekonomi",
+      "narration": "Di sektor ekonomi dan layanan publik, fokusnya mengarah ke percepatan digitalisasi, menjaga kelancaran distribusi pangan antardaerah, serta menopang daya beli masyarakat.",
+      "badge": "RINGKASAN",
+      "expression": "thinking",
+      "lines": [
+        "> fokus: layanan publik makin digital",
+        "> distribusi pangan dan logistik diperkuat",
+        "> daya beli warga jadi prioritas",
+        "> kolaborasi daerah dan ekosistem lokal"
+      ]
+    },
+    {
+      "type": "checklist_card",
+      "theme": "light",
+      "title": "Yang Perlu Dipantau",
+      "narration": "Dampaknya bagi kita cukup jelas: adaptasi keterampilan kerja makin mendesak, proses logistik dan usaha lokal dituntut lebih efisien, dan layanan makin transparan.",
+      "badge": "DAMPAK",
+      "expression": "alert",
+      "items": [
+        "Kebutuhan skill digital terus naik",
+        "Usaha lokal perlu adaptasi cepat",
+        "Layanan berbasis data makin terbuka"
+      ]
+    },
+    {
+      "type": "cta_profile",
+      "theme": "dark",
+      "title": "Tetap Terupdate",
+      "narration": "Biar tidak ketinggalan rangkuman isu penting berikutnya, simpan video ini dan follow at mhfajri silmi.",
+      "badge": "IKUTI",
+      "expression": "happy",
+      "profile": {
+        "name": "Muhammad Al-Fajri Silmi",
+        "handle": "@mhfajri_silmi",
+        "bio": "AI Engineer · mhfajrisilmi.my.id"
+      },
+      "cta": "Simpan & Follow"
+    }
+  ]
+}
