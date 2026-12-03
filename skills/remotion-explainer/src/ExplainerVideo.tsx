@@ -3,15 +3,14 @@ import {
   AbsoluteFill,
   Audio,
   CalculateMetadataFunction,
-  interpolateColors,
   spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import {EASE_OUT, SafeArea, SceneCard} from './components';
+import {SafeArea, SceneCard} from './components';
 import {jakarta, jetbrainsMono} from './fonts';
-import {COLORS, getThemeColors, LAYOUT, SAFE, themeColors} from './theme';
+import {COLORS, getThemeColors, LAYOUT} from './theme';
 import type {ExplainerProps, RemotionScene, WordTimestamp} from './types';
 
 const TRANSITION_MS = 240;
@@ -33,9 +32,8 @@ const FALLBACK_SCENE: RemotionScene = {
   endMs: 1,
 };
 
-// Stable grid paper backdrop per Guardrail #5 (anti-wobble)
-const Backdrop: React.FC<{frame: number; theme: RemotionScene['theme']}> = ({frame, theme}) => {
-  const dt = getThemeColors(theme);
+const Backdrop: React.FC<{frame: number}> = ({frame}) => {
+  const dt = getThemeColors('light');
   const gridX = (frame * 0.3) % 48;
   const gridY = (frame * 0.2) % 48;
 
@@ -46,41 +44,33 @@ const Backdrop: React.FC<{frame: number; theme: RemotionScene['theme']}> = ({fra
           backgroundImage: `linear-gradient(${dt.gridColor} 1.5px, transparent 1.5px), linear-gradient(90deg, ${dt.gridColor} 1.5px, transparent 1.5px)`,
           backgroundSize: '48px 48px',
           backgroundPosition: `${gridX}px ${gridY}px`,
-          opacity: dt.isDark ? 0.35 : 1,
+          opacity: 1,
         }}
       />
 
       <AbsoluteFill
         style={{
-          background: dt.isDark
-            ? 'radial-gradient(circle at 50% 40%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.4) 100%)'
-            : 'radial-gradient(circle at 50% 40%, rgba(24,24,27,0) 40%, rgba(24,24,27,0.08) 100%)',
+          background:
+            'radial-gradient(circle at 50% 40%, rgba(24,24,27,0) 40%, rgba(24,24,27,0.08) 100%)',
         }}
       />
     </AbsoluteFill>
   );
 };
 
-// Guardrail #1 & #2: Centered Top Bar with dynamic colors & contrast
 const WindowTopBar: React.FC<{
   frame: number;
   totalDurationInFrames: number;
-  scene: RemotionScene;
   topBar?: ExplainerProps['topBar'];
-}> = ({frame, totalDurationInFrames, scene, topBar}) => {
-  const {fps} = useVideoConfig();
-  const enter = spring({frame, fps, config: {damping: 14, stiffness: 180, mass: 0.8}});
-  const yOffset = -50 * (1 - enter); // Animates once on entry, then stays still
-
+}> = ({frame, totalDurationInFrames, topBar}) => {
   const progress = totalDurationInFrames <= 1 ? 1 : frame / (totalDurationInFrames - 1);
-  const dt = getThemeColors(scene.theme);
+  const dt = getThemeColors('light');
+  const yOffset = 0;
 
   return (
     <div
       style={{
-        position: 'absolute',
-        left: 0,
-        top: yOffset,
+        position: 'relative',
         width: '100%',
         height: LAYOUT.hudHeight,
         background: dt.background,
@@ -92,6 +82,7 @@ const WindowTopBar: React.FC<{
         alignItems: 'center',
         padding: '0 18px',
         boxSizing: 'border-box',
+        transform: `translateY(${yOffset}px)`,
       }}
     >
       {/* macOS window control buttons */}
@@ -125,7 +116,7 @@ const WindowTopBar: React.FC<{
         />
       </div>
 
-      {/* Title & folder icon with proper contrast per Guardrail #1 */}
+      {/* Title & folder icon */}
       <div style={{display: 'flex', alignItems: 'center', gap: 10, marginLeft: 16, flex: 1, minWidth: 0}}>
         <svg width={18} height={18} viewBox="0 0 24 24" style={{flexShrink: 0}}>
           <path
@@ -144,7 +135,7 @@ const WindowTopBar: React.FC<{
             fontWeight: 800,
             letterSpacing: '0.04em',
             textTransform: 'uppercase',
-            color: dt.mainText, // Dynamic: white in dark mode, dark ink in light mode
+            color: dt.mainText,
             whiteSpace: 'nowrap',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
@@ -154,7 +145,7 @@ const WindowTopBar: React.FC<{
         </div>
       </div>
 
-      {/* Right pill badge @mhfajri_silmi */}
+      {/* Right pill badge */}
       <div
         style={{
           flexShrink: 0,
@@ -173,7 +164,7 @@ const WindowTopBar: React.FC<{
         {topBar?.badge ?? '@mhfajri_silmi'}
       </div>
 
-      {/* Guardrail #5: Smooth progress bar at the bottom */}
+      {/* bottom progress bar */}
       <div
         style={{
           position: 'absolute',
@@ -188,18 +179,20 @@ const WindowTopBar: React.FC<{
   );
 };
 
-// Guardrail #1, #2, #3: Centered, word-wrapped, max 2-3 lines Kinetic Headline
-const KineticHeadline: React.FC<{
+const KineticSubtitle: React.FC<{
   tMs: number;
   frame: number;
   fps: number;
   scene: RemotionScene;
   sceneIndex: number;
   wordTimestamps: WordTimestamp[];
-  transitionOpacity: number;
-}> = ({tMs, frame, fps, scene, sceneIndex, wordTimestamps, transitionOpacity}) => {
-  const dt = getThemeColors(scene.theme);
+}> = ({tMs, frame, fps, scene, sceneIndex, wordTimestamps}) => {
+  const dt = getThemeColors('light');
   const sceneWords = wordTimestamps.filter((w) => w.scene_index === sceneIndex);
+
+  const enteredMs = tMs - (scene.startMs ?? 0);
+  const enterEase = clamp01(enteredMs / TRANSITION_MS);
+  const enterOpacity = 0.35 + 0.65 * enterEase;
 
   const lastSpokenIndex = (() => {
     let idx = -1;
@@ -209,59 +202,50 @@ const KineticHeadline: React.FC<{
     return idx;
   })();
 
-  // Guardrail #3: 4-6 words window per sentence slice to avoid overflow
   const WINDOW = 5;
   const start = Math.max(0, lastSpokenIndex - (WINDOW - 1));
   const windowWords = sceneWords.slice(start, start + WINDOW);
 
-  const enter = spring({frame, fps, config: {damping: 14, stiffness: 170, mass: 0.9}});
-  const contextOpacity = transitionOpacity * enter;
+  // no wobble: opacity only
+  const _enterSpring = spring({frame, fps, config: {damping: 14, stiffness: 160, mass: 0.8}});
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        left: 0,
-        top: LAYOUT.hudHeight + 14,
-        width: '100%',
-        boxSizing: 'border-box',
-      }}
-    >
-      {/* Line 1: Context label (28px-32px per Guardrail #3) */}
+    <div style={{width: '100%', marginTop: 18, padding: '0 10px 0 10px', boxSizing: 'border-box'}}>
+      {/* Line 1: label konteks (28px) */}
       <div
         style={{
           fontFamily: jakarta,
           fontSize: 28,
           fontWeight: 700,
           letterSpacing: '-0.01em',
-          color: dt.secondaryText, // #D4D4D4 in dark, #555555 in light
+          color: dt.secondaryText,
           textTransform: 'uppercase',
           wordWrap: 'break-word',
           whiteSpace: 'normal',
           lineHeight: 1.2,
-          opacity: contextOpacity,
+          opacity: enterOpacity,
         }}
       >
         {scene.context ?? scene.badge ?? ''}
       </div>
 
-      {/* Line 2: Kinetic Headline (46px-56px per Guardrail #3, word-wrap break-word) */}
+      {/* Line 2: kinetic subtitle word-level (46-56px => 48px) */}
       <div
         style={{
           marginTop: 10,
           fontFamily: jakarta,
-          fontSize: 48, // strictly within 46px-56px
+          fontSize: 48,
           fontWeight: 900,
           letterSpacing: '-0.025em',
           textTransform: 'uppercase',
-          lineHeight: 1.2,
+          lineHeight: 1.15,
           display: 'flex',
-          flexWrap: 'wrap', // Guardrail #3: wrap words across 2-3 lines, no horizontal cutoff
+          flexWrap: 'wrap',
           gap: '8px 12px',
           alignItems: 'center',
           wordWrap: 'break-word',
           whiteSpace: 'normal',
-          opacity: contextOpacity,
+          opacity: enterOpacity,
         }}
       >
         {windowWords.length === 0 ? (
@@ -283,7 +267,6 @@ const KineticHeadline: React.FC<{
                   border: active ? `2px solid ${dt.border}` : '2px solid transparent',
                   borderRadius: 10,
                   boxSizing: 'border-box',
-                  // Text color: active is dark ink on neon hero, inactive is white on dark / dark on light
                   color: active ? COLORS.ink : dt.mainText,
                   opacity,
                   wordBreak: 'break-word',
@@ -295,36 +278,6 @@ const KineticHeadline: React.FC<{
           })
         )}
       </div>
-    </div>
-  );
-};
-
-// Guardrail #4: Main card layer positioned cleanly below the kinetic headline
-const SceneLayer: React.FC<{
-  scene: RemotionScene;
-  localFrame: number;
-  opacity: number;
-  translateY: number;
-  words: WordTimestamp[];
-  tMs: number;
-}> = ({scene, localFrame, opacity, translateY}) => {
-  const durationMs = Math.max(1, scene.endMs - scene.startMs);
-  const localMs = (localFrame / 30) * 1000;
-  const progress = clamp01(localMs / durationMs);
-
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        top: LAYOUT.cardTop,
-        left: 0,
-        width: '100%',
-        opacity,
-        transform: `translateY(${translateY}px)`,
-        // Guardrail #5: Completely stable after entry, no continuous transform
-      }}
-    >
-      <SceneCard scene={scene} progress={progress} localFrame={localFrame} />
     </div>
   );
 };
@@ -347,65 +300,47 @@ export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
 
   const index = findSceneIndex(props.scenes, tMs);
   const scene = props.scenes[index] ?? FALLBACK_SCENE;
-  const enteredMs = tMs - scene.startMs;
-  const enterT = clamp01(enteredMs / TRANSITION_MS);
-  const enterEase = EASE_OUT(enterT);
 
-  const prevIndex = index > 0 && enteredMs < TRANSITION_MS ? index - 1 : -1;
-  const prevScene = prevIndex >= 0 ? props.scenes[prevIndex] : null;
-
-  const currentBg = getThemeColors(scene.theme).background;
-  const background = prevScene
-    ? interpolateColors(enterT, [0, 1], [getThemeColors(prevScene.theme).background, currentBg])
-    : currentBg;
-
-  const layerOpacity = prevScene ? enterEase : 1;
-  const layerTranslate = 20 * (1 - enterEase); // Smooth slide in on entry, then 0 (stable)
-  const transitionOpacity = prevScene ? enterEase : 1;
+  // Guardrail revision: HAPUS DARK MODE => paksa semua theme jadi light
+  const sceneLight: RemotionScene = {
+    ...scene,
+    theme: 'light',
+  };
 
   return (
-    <AbsoluteFill style={{backgroundColor: background}}>
+    <AbsoluteFill style={{backgroundColor: getThemeColors('light').background}}>
       <Audio src={staticFile('vo.mp3')} />
-      <Backdrop frame={frame} theme={scene.theme} />
+      <Backdrop frame={frame} />
 
-      {/* Guardrail #2: Centered container within 880px, paddingTop 180, paddingBottom 320 */}
       <SafeArea>
-        <WindowTopBar
-          frame={frame}
-          totalDurationInFrames={durationInFrames}
-          scene={scene}
-          topBar={props.topBar}
-        />
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+          }}
+        >
+          <WindowTopBar frame={frame} totalDurationInFrames={durationInFrames} topBar={props.topBar} />
 
-        <KineticHeadline
-          tMs={tMs}
-          frame={frame}
-          fps={fps}
-          scene={scene}
-          sceneIndex={index}
-          wordTimestamps={props.wordTimestamps}
-          transitionOpacity={transitionOpacity}
-        />
+          {/* Main Card */}
+          <div style={{width: '100%', marginTop: 18, flexShrink: 0}}>
+            <SceneCard scene={sceneLight} localFrame={(sceneLight.startMs ? (tMs - sceneLight.startMs) / 1000 : 0) * fps} progress={0.5} />
+          </div>
 
-        {prevScene ? (
-          <SceneLayer
-            scene={prevScene}
-            localFrame={((tMs - prevScene.startMs) / 1000) * fps}
-            opacity={1 - enterEase}
-            translateY={0}
-            words={props.wordTimestamps}
-            tMs={tMs}
-          />
-        ) : null}
-
-        <SceneLayer
-          scene={scene}
-          localFrame={(enteredMs / 1000) * fps}
-          opacity={layerOpacity}
-          translateY={layerTranslate}
-          words={props.wordTimestamps}
-          tMs={tMs}
-        />
+          {/* Teks narasi/kinetic subtitle DI BAWAH Main Card */}
+          <div style={{width: '100%', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-start'}}>
+            <KineticSubtitle
+              tMs={tMs}
+              frame={frame}
+              fps={fps}
+              scene={sceneLight}
+              sceneIndex={index}
+              wordTimestamps={props.wordTimestamps}
+            />
+          </div>
+        </div>
       </SafeArea>
     </AbsoluteFill>
   );
