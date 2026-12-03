@@ -102,17 +102,25 @@ jobs:
           if grep -rn --include='*.tsx' --include='*.ts' --include='*.json' \
               -e '/home/fajri' -e '/Users/' \
               "jobs/$JOB" skills/remotion-three-engine/src 2>/dev/null; then
-            echo "::error::Path lokal terdeteksi. Salin audio ke jobs/$JOB/ lalu commit."
+            echo "::error::Path lokal terdeteksi. Jalankan scripts/stage_audio.py lalu commit."
             exit 1
           fi
           if [ "${NO_TTS}" = "true" ]; then
-            TRACKED="$(git ls-files "jobs/$JOB" | grep -Ei '\.(mp3|wav|m4a|aac|flac)$' || true)"
+            TRACKED="$(git ls-files "jobs/$JOB" "skills/remotion-three-engine/public/audio" \
+              | grep -E "(^jobs/$JOB/.*\.(mp3|wav|m4a|aac|flac|ogg)$|public/audio/$JOB\.(mp3|wav|m4a|aac|flac|ogg)$)" || true)"
             if [ -z "$TRACKED" ]; then
-              echo "::error::Mode tanpa TTS butuh file audio yang sudah ter-commit di jobs/$JOB/"
+              echo "::error::Mode tanpa TTS butuh audio ter-commit di jobs/$JOB/ atau skills/remotion-three-engine/public/audio/"
+              echo "::error::Lokal: python3 scripts/stage_audio.py --job $JOB --from /path/audio.mp3"
               exit 1
             fi
             echo "Audio ter-commit:"
             echo "$TRACKED"
+            # File audio di public/ harus benar-benar ada di checkout runner.
+            if ! ls skills/remotion-three-engine/public/audio/"$JOB".* >/dev/null 2>&1 \
+               && ! ls "jobs/$JOB"/*.mp3 "jobs/$JOB"/*.wav "jobs/$JOB"/*.m4a >/dev/null 2>&1; then
+              echo "::error::Audio tidak ditemukan setelah checkout."
+              exit 1
+            fi
           fi
 
       - name: Install dependensi sistem
@@ -320,7 +328,7 @@ jobs:
             skills/remotion-three-engine/public/vo.mp3
 
       - name: Verifikasi mode tanpa TTS (no edge-tts, no subtitle)
-        if: env.NO_TTS == 'true'
+        if: env.JOB_KIND == 'three_dynamic' && env.NO_TTS == 'true'
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -359,6 +367,22 @@ jobs:
             exit 1
           fi
           echo "Tidak ada dependensi edge-tts di artefak render."
+
+      - name: Verifikasi ui-lyric tanpa TTS (no edge-tts)
+        if: env.JOB_KIND == 'ui_lyric' && env.NO_TTS == 'true'
+        run: |
+          set -euo pipefail
+          JOB="${{ inputs.job_name }}"
+          test -s "jobs/$JOB/audio.mp3" || { echo "::error::ui-lyric tanpa TTS butuh jobs/$JOB/audio.mp3 ter-commit"; exit 1; }
+          if grep -rIl "edge_tts\|edge-tts" skills/ui-lyric-engine/src jobs/$JOB 2>/dev/null; then
+            echo "::error::Jejak edge-tts ditemukan di job/engine ui-lyric"
+            exit 1
+          fi
+          if ls jobs/$JOB/*.srt jobs/$JOB/*.ass 2>/dev/null | grep -q .; then
+            echo "::error::File subtitle eksternal tidak boleh dipakai di mode tanpa TTS"
+            exit 1
+          fi
+          echo "OK ui-lyric tanpa TTS: audio asli, tanpa edge-tts, tanpa file subtitle."
 
       - name: Pasang Scene.tsx & assets job (three)
         if: env.JOB_KIND == 'three_dynamic'

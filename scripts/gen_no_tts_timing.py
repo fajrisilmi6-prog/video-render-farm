@@ -61,21 +61,53 @@ def write_json(path: Path, payload) -> None:
     )
 
 
-def pick_audio(job_dir: Path, explicit: str | None) -> Path:
+def _valid(path: Path) -> bool:
+    return path.is_file() and path.stat().st_size >= 1024
+
+
+def pick_audio(job_dir: Path, explicit: str | None, public: Path | None = None) -> Path:
     if explicit:
         path = Path(explicit)
         if not path.is_absolute():
             path = job_dir / path
-        if not path.exists() or path.stat().st_size < 1024:
+        if not _valid(path):
             raise SystemExit(f"Audio tidak valid: {path}")
         return path
+
+    # 1) no_tts.json boleh menunjuk audio eksplisit (nama file di job / path repo).
+    mode_file = job_dir / "no_tts.json"
+    if mode_file.exists():
+        try:
+            mode = json.loads(mode_file.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            raise SystemExit(f"no_tts.json tidak valid JSON: {mode_file}")
+        for key in ("audio", "public_audio"):
+            rel = str(mode.get(key) or "").strip()
+            if not rel:
+                continue
+            for base in (job_dir, job_dir.parent.parent):
+                cand = (base / rel) if not Path(rel).is_absolute() else Path(rel)
+                if _valid(cand):
+                    return cand
+
+    # 2) Nama file konvensional di folder job.
     for name in AUDIO_CANDIDATES:
         cand = job_dir / name
-        if cand.exists() and cand.stat().st_size >= 1024:
+        if _valid(cand):
             return cand
+
+    # 3) Salinan yang sudah di-commit di public/ (aturan Slash Command Router).
+    if public is not None:
+        for cand in sorted(public.glob("audio/*")):
+            if cand.suffix.lower() in {".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg"} and _valid(cand):
+                return cand
+        if _valid(public / "vo.mp3"):
+            return public / "vo.mp3"
+
     raise SystemExit(
         "Mode tanpa TTS butuh audio asli di folder job "
-        f"({', '.join(AUDIO_CANDIDATES)}). Commit filenya ke repo dulu."
+        f"({', '.join(AUDIO_CANDIDATES)}) atau di public/audio/. "
+        "Jalankan scripts/stage_audio.py lalu commit."
     )
 
 
@@ -136,7 +168,7 @@ def main() -> None:
     if not segments:
         raise SystemExit("narration.json tidak punya segments")
 
-    audio = pick_audio(job_dir, args.audio)
+    audio = pick_audio(job_dir, args.audio, public)
     duration = probe_duration(audio)
     if duration <= 0.5:
         raise SystemExit(f"Durasi audio tidak masuk akal: {duration}s")

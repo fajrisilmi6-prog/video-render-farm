@@ -1,6 +1,7 @@
 {
   "mode": "no_tts",
-  "reason": "/lirik - cinematic 3D VS Code: pakai audio musik asli, tanpa edge-tts, tanpa subtitle overlay",
+  "reason": "/lirik - /vscode: audio musik asli, tanpa edge-tts, tanpa subtitle overlay",
   "audio": "audio.mp3",
+  "public_audio": "skills/remotion-three-engine/public/audio/negoro-angin-cinematic3d-vscode-01.mp3",
   "captions": false
 }

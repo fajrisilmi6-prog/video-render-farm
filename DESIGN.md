@@ -28,10 +28,14 @@ Router user di atas file ini. Ringkas:
 
 ### Aturan audio di repo (wajib)
 
-1. Audio asli untuk `/lirik` & `/vscode` disalin ke `jobs/<job>/audio.mp3` (atau `lagu.mp3`) lalu **di-commit & di-push**. Runner menyalinnya ke `skills/remotion-three-engine/public/vo.mp3` saat build.
-2. **DILARANG** menulis path lokal (`/home/fajri/...`, `/Users/...`) di `Scene.tsx`, `narration.json`, atau kode engine. Step `Guard audio repo & path lokal` di `render.yml` menggagalkan render bila menemukannya.
-3. Mode tanpa TTS aktif lewat `jobs/<job>/no_tts.json` atau input `no_tts: true` pada `gh workflow run render.yml`. Hanya valid untuk `three_dynamic` dan `ui_lyric`.
+1. Audio asli untuk `/lirik` & `/vscode` diambil dari path lokal user (mis. `/home/fajri/Music/lagu.mp3`) **hanya sebagai sumber**. Jalankan `python3 scripts/stage_audio.py --job <job> --from <path-lokal>`; script menyalin file ke **dua** tempat:
+   - `jobs/<job>/audio.<ext>` — sumber kanonik job;
+   - `skills/remotion-three-engine/public/audio/<job>.<ext>` — salinan di `public/` yang **ikut di-commit & di-push** agar terbaca GitHub Actions.
+   Keduanya wajib masuk commit yang sama. Runner menyalin audio `public/audio/` ke `public/vo.mp3` saat build.
+2. **DILARANG** menulis path lokal (`/home/fajri/...`, `/Users/...`, `C:\Users\...`) di `Scene.tsx`, `narration.json`, `no_tts.json`, atau kode engine. Step `Guard audio repo & path lokal` di `render.yml` menggagalkan render bila menemukannya, dan `stage_audio.py` menolak menulis job yang bocor path lokal.
+3. Mode tanpa TTS aktif lewat `jobs/<job>/no_tts.json` (`{"mode":"no_tts","audio":"audio.mp3","public_audio":"skills/remotion-three-engine/public/audio/<job>.mp3","captions":false}`) atau input `no_tts: true` pada `gh workflow run render.yml`. Hanya valid untuk `three_dynamic` dan `ui_lyric`.
 4. `scripts/gen_no_tts_timing.py` membuat `scene_timings.json` + `word_timestamps.json` sintetis (agar animasi typing tetap jalan) dan menulis `public/render_mode.json` = `{"mode":"no_tts","captions":false}`. `MainComposition` membaca file itu dan **mematikan** overlay subtitle; `gen_three_vo.py` mengembalikan `captions: true` saat TTS dipakai lagi.
+5. `render.yml` wajib men-skip `edge-tts` untuk mode ini: step `Generate VO 3D + edge-tts` hanya jalan bila `NO_TTS != 'true'`, lalu step `Verifikasi mode tanpa TTS` gagal bila `render_mode.captions != false`, `vo.mp3` tidak ada, atau ada jejak `edge_tts` di artefak. Untuk `ui_lyric`, step verifikasi terpisah memastikan audio asli ada dan tidak ada file `.srt`/`.ass` yang menempel.
 
 ## 1. Identitas & branding default
 
