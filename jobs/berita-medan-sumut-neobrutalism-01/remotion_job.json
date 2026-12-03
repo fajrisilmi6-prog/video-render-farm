@@ -19,19 +19,37 @@
     "badge": "@mhfajri_silmi",
     "liveDot": true
   },
+  "sources": [
+    {
+      "url": "https://sumut.antaranews.com/berita/679471/wakil-wali-kota-medan-rsud-pirngadi-dapat-layani-penyakit-jantung",
+      "label": "RSUD Pirngadi layani penyakit jantung"
+    },
+    {
+      "url": "https://sumut.antaranews.com/berita/679243/pemkot-medan-instensifkan-operasi-penunggak-pajak",
+      "label": "Operasi penunggak pajak restoran"
+    },
+    {
+      "url": "https://sumut.antaranews.com/berita/679627/jpu-kejari-belawan-banding-atas-vonis-20-tahun-penjara-terdakwa-29-kg-sabu",
+      "label": "JPU banding vonis 29 kg sabu"
+    },
+    {
+      "url": "https://www.antaranews.com/berita/5892311/bmkg-hujan-deras-guyur-mayoritas-daerah-di-ri-pada-rabu",
+      "label": "Prakiraan hujan lebat & peringatan dini"
+    }
+  ],
   "scenes": [
     {
       "id": "scene_01_hook",
       "type": "dark_impact",
       "layout": "impact_fullscreen",
       "theme": "light",
-      "context": "SOROTAN MEDAN",
-      "keyword": "GERAKAN KOTA",
-      "narration": "Medan pekan ini kembali bergerak, energi kota terasa dari perbaikan layanan dan transportasi publik.",
+      "context": "RSUD PIRNGADI",
+      "keyword": "LAYANAN JANTUNG",
+      "narration": "Wakil Wali Kota Medan menyebut RSUD dr Pirngadi kini mampu menangani penyakit jantung lewat cath lab dan CT scan.",
       "badge": "BREAKING NEWS",
       "avatarMode": "center_big",
-      "heroWords": ["GERAKAN", "KOTA"],
-      "accentWordIndex": 1,
+      "heroWords": ["LAYANAN", "JANTUNG"],
+      "accentWordIndex": 0,
       "microMotion": {
         "cursorClick": true,
         "impactShake": true,
@@ -43,27 +61,27 @@
       "type": "checklist_card",
       "layout": "checklist_card",
       "theme": "light",
-      "context": "SEKTOR MOBILITAS MEDAN",
-      "keyword": "MOBILITAS LEBIH LANCAR",
-      "narration": "Perluasan rute dan integrasi transportasi membuat perjalanan harian warga Medan lebih cepat serta tertib.",
-      "badge": "INFRASTRUKTUR",
+      "context": "OPERASI PAJAK",
+      "keyword": "RESTORAN TERTIB",
+      "narration": "Pemkot Medan mengintensifkan operasi penunggak pajak restoran, dengan tunggakan Februari sampai September 2026 sebesar 185 juta lebih.",
+      "badge": "PENDAPATAN DAERAH",
       "avatarMode": "corner_bottom_right",
-      "cardTitle": "TARGET MOBILITAS PUBLIK",
+      "cardTitle": "PENAGIHAN TUNGGAKAN",
       "items": [
         {
-          "label": "Penguatan koridor angkutan terintegrasi",
+          "label": "Pemasangan stiker bagi wajib pajak penunggak",
           "checked": true,
-          "tag": "SELESAI"
+          "tag": "LANGKAH UTAMA"
         },
         {
-          "label": "Konektivitas rel dan simpul perpindahan",
+          "label": "Imbauan dan kunjungan sebelum penindakan",
           "checked": true,
-          "tag": "BERJALAN"
+          "tag": "SOSIALISASI"
         },
         {
-          "label": "Tiket digital dan informasi perjalanan real-time",
+          "label": "Fokus sektor restoran dan peningkatan kepatuhan",
           "checked": true,
-          "tag": "TERPADU"
+          "tag": "TERTIB"
         }
       ],
       "microMotion": {
@@ -76,34 +94,34 @@
       "type": "visual_diagram",
       "layout": "diagram_flow",
       "theme": "light",
-      "context": "LAYANAN BERBASIS DATA",
-      "keyword": "AI UNTUK PUBLIK",
-      "narration": "Layanan publik berbasis kecerdasan buatan membantu warga menemukan informasi dan pengaduan secara lebih mudah.",
-      "badge": "INOVASI SISTEM",
+      "context": "PROSES HUKUM MEDAN",
+      "keyword": "BANDING BERLANJUT",
+      "narration": "JPU Kejari Belawan mengajukan banding atas vonis 20 tahun untuk kasus penyelundupan 29 kilogram sabu jaringan Aceh–Jambi.",
+      "badge": "PROSES HUKUM",
       "avatarMode": "corner_bottom_left",
       "diagram": {
-        "title": "ALUR LAYANAN WARGA DI MEDAN",
+        "title": "KASUS 29 KG SABU",
         "nodes": [
           {
             "id": "n1",
-            "label": "Warga & Pemohon",
-            "icon": "user",
-            "color": "#FFFFFF"
-          },
-          {
-            "id": "n2",
-            "label": "Analitik AI",
-            "icon": "cpu",
+            "label": "Vonis PN Medan",
+            "icon": "scale",
             "color": "#B8F266"
           },
           {
+            "id": "n2",
+            "label": "Upaya hukum: banding JPU",
+            "icon": "gavel",
+            "color": "#F6F4EF"
+          },
+          {
             "id": "n3",
-            "label": "Tindak Lanjut",
-            "icon": "check-circle",
+            "label": "Pemeriksaan di Pengadilan Tinggi",
+            "icon": "court",
             "color": "#7DD3FC"
           }
         ],
-        "flowLabel": "PROSES OTOMATIS"
+        "flowLabel": "TAHAP LANJUTAN"
       },
       "microMotion": {
         "radarPulse": true,
@@ -112,38 +130,35 @@
     },
     {
       "id": "scene_04_diskusi_publik",
-      "type": "chat_bubble",
-      "layout": "chat_thread",
+      "type": "checklist_card",
+      "layout": "checklist_card",
       "theme": "light",
-      "context": "SUARA WARGA SUMUT",
-      "keyword": "RUANG KOLABORASI",
-      "narration": "Warga berdiskusi soal layanan digital, keamanan lingkungan, dan kesiapsiagaan menghadapi cuaca ekstrem di Sumatera Utara.",
-      "badge": "OPINI PUBLIK",
-      "avatarMode": "reaction",
-      "chat": {
-        "channel": "#forum-warga-medan",
-        "messages": [
-          {
-            "sender": "Rani (Pejalan Kota)",
-            "handle": "@rani_medan",
-            "time": "Baru saja",
-            "text": "Kalau info layanan digital makin jelas, antrean jadi lebih singkat dan warga lebih tenang.",
-            "badgeColor": "#E9D5FF",
-            "reaction": "❤️ 1.1k"
-          },
-          {
-            "sender": "Bima (Komunitas Transport)",
-            "handle": "@bima_transport",
-            "time": "1m lalu",
-            "text": "Integrasi rute dan aplikasi pengaduan bikin koordinasi cepat. Semoga makin merata sampai pinggiran.",
-            "badgeColor": "#B8F266",
-            "reaction": "🔥 2.0k"
-          }
-        ]
-      },
+      "context": "WASPADA CUACA",
+      "keyword": "HUJAN LEBAT",
+      "narration": "BMKG memprakirakan hujan dengan intensitas deras hingga sangat deras berpotensi mengguyur mayoritas daerah, termasuk Sumatera Utara.",
+      "badge": "PERINGATAN DINI",
+      "avatarMode": "corner_bottom_right",
+      "cardTitle": "YANG PERLU DIWASPADI",
+      "items": [
+        {
+          "label": "Potensi hujan lebat hingga sangat lebat",
+          "checked": true,
+          "tag": "SIAGA"
+        },
+        {
+          "label": "Waspadai petir dan cuaca ekstrem di luar rumah",
+          "checked": true,
+          "tag": "HATI-HATI"
+        },
+        {
+          "label": "Ikuti pembaruan informasi BMKG",
+          "checked": true,
+          "tag": "UPDATE"
+        }
+      ],
       "microMotion": {
-        "staggerBubbles": true,
-        "reactionBounce": true
+        "staggerChecklist": true,
+        "stepIntervalFrames": 24
       }
     },
     {
@@ -153,7 +168,7 @@
       "theme": "light",
       "context": "IKUTI INFORMASI MEDAN",
       "keyword": "TETAP UP TO DATE",
-      "narration": "Simak ulasan Medan dan Sumatera Utara yang ringkas setiap hari, ikuti akun ini sekarang juga.",
+      "narration": "Simak ulasan Medan dan Sumatera Utara yang ringkas tiap hari. Ikuti akun ini sekarang juga.",
       "badge": "JURNAL FAJRI",
       "avatarMode": "center_big",
       "profile": {

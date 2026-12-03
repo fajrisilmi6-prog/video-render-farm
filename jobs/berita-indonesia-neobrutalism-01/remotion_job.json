@@ -1,5 +1,5 @@
 {
-  "title": "Rangkuman Berita Indonesia — Transformasi & Mobilitas",
+  "title": "Rangkuman Berita Indonesia — Update Terkini",
   "voice": "id-ID-ArdiNeural",
   "gap_seconds": 0.25,
   "theme": {
@@ -19,24 +19,33 @@
     "badge": "@mhfajri_silmi",
     "liveDot": true
   },
+  "sources": [
+    {
+      "url": "https://www.antaranews.com/berita/5889987/indonesia-cetak-surplus-neraca-dagang-165-miliar-dolar-as-di-oktober",
+      "label": "Surplus neraca dagang 1,65 miliar dolar AS"
+    },
+    {
+      "url": "https://www.antaranews.com/berita/5892311/bmkg-hujan-deras-guyur-mayoritas-daerah-di-ri-pada-rabu",
+      "label": "BMKG hujan lebat & peringatan dini"
+    },
+    {
+      "url": "https://www.antaranews.com/berita/5892735/prabowo-pimpin-panen-raya-1935-ton-bawang-putih-di-ntb",
+      "label": "Panen raya bawang putih 1.935 ton"
+    }
+  ],
   "scenes": [
     {
       "id": "scene_01_hook",
       "type": "dark_impact",
       "layout": "impact_fullscreen",
-      "theme": "dark",
-      "startSecond": 0,
-      "endSecond": 6,
-      "context": "SOROTAN PEKAN INI",
-      "keyword": "PERGERAKAN BESAR",
-      "narration": "Indonesia pekan ini kembali diwarnai pergerakan besar di berbagai lini kehidupan masyarakat kita.",
+      "theme": "light",
+      "context": "NERACA DAGANG",
+      "keyword": "SURPLUS OKTOBER 2026",
+      "narration": "BPS mencatat neraca perdagangan Indonesia surplus 1,65 miliar dolar AS pada Oktober 2026, ekspor naik dan impor juga meningkat.",
       "badge": "BREAKING NEWS",
       "avatarMode": "center_big",
-      "heroWords": [
-        "PERGERAKAN",
-        "BESAR"
-      ],
-      "accentWordIndex": 1,
+      "heroWords": ["SURPLUS", "OKTOBER"],
+      "accentWordIndex": 0,
       "microMotion": {
         "cursorClick": true,
         "impactShake": true,
@@ -48,29 +57,27 @@
       "type": "checklist_card",
       "layout": "checklist_card",
       "theme": "light",
-      "startSecond": 6,
-      "endSecond": 13,
-      "context": "SEKTOR TRANSPORTASI",
-      "keyword": "MODERN & TERPADU",
-      "narration": "Pembangunan transportasi umum modern terus diperluas untuk mengurai kepadatan kota dan memperlancar mobilitas warga.",
-      "badge": "INFRASTRUKTUR",
+      "context": "ANGKA UTAMA",
+      "keyword": "EKSPOR & IMPOR",
+      "narration": "Ekspor 27,83 miliar dolar AS naik 15,08 persen, sementara impor 26,18 miliar dolar AS naik 20,03 persen. Surplus kumulatif Januari sampai Oktober 12,26 miliar dolar AS.",
+      "badge": "DATA EKONOMI",
       "avatarMode": "corner_bottom_right",
-      "cardTitle": "TARGET TRANSPORTASI PUBLIK",
+      "cardTitle": "RINGKASAN BPS",
       "items": [
         {
-          "label": "Perluasan koridor bus terintegrasi antarmoda",
+          "label": "Ekspor: 27,83 miliar dolar AS",
           "checked": true,
-          "tag": "SELESAI"
+          "tag": "NAIK"
         },
         {
-          "label": "Konektivitas rel komuter lintas kawasan perkotaan",
+          "label": "Impor: 26,18 miliar dolar AS",
           "checked": true,
-          "tag": "BERJALAN"
+          "tag": "NAIK"
         },
         {
-          "label": "Integrasi sistem tiket digital satu pintu",
+          "label": "Surplus Jan–Okt: 12,26 miliar dolar AS",
           "checked": true,
-          "tag": "TERPADU"
+          "tag": "POSITIF"
         }
       ],
       "microMotion": {
@@ -83,36 +90,34 @@
       "type": "visual_diagram",
       "layout": "diagram_flow",
       "theme": "light",
-      "startSecond": 13,
-      "endSecond": 20,
-      "context": "TRANSFORMASI SISTEM",
-      "keyword": "KECERDASAN BUATAN",
-      "narration": "Layanan publik berbasis kecerdasan buatan mulai diadopsi guna memangkas birokrasi dan mempermudah akses informasi.",
-      "badge": "INOVASI SISTEM",
+      "context": "PERINGATAN CUACA",
+      "keyword": "BMKG SIAGA",
+      "narration": "BMKG memprakirakan hujan lebat hingga sangat lebat berpotensi mengguyur mayoritas daerah. Sebagian wilayah berstatus Siaga dan sebagian lainnya Waspada.",
+      "badge": "INFO CUACA",
       "avatarMode": "corner_bottom_left",
       "diagram": {
-        "title": "ALUR LAYANAN PUBLIK DIGITAL",
+        "title": "PRAKIRAAN HUJAN DI INDONESIA",
         "nodes": [
           {
             "id": "n1",
-            "label": "Warga & Pemohon",
-            "icon": "user",
-            "color": "#FFFFFF"
-          },
-          {
-            "id": "n2",
-            "label": "Mesin Analisis AI",
-            "icon": "cpu",
+            "label": "Siaga: Aceh, Sumut, Sumbar",
+            "icon": "shield",
             "color": "#B8F266"
           },
           {
+            "id": "n2",
+            "label": "Waspada: sebagian besar Sumatera",
+            "icon": "alert-triangle",
+            "color": "#F6F4EF"
+          },
+          {
             "id": "n3",
-            "label": "Verifikasi Instan",
-            "icon": "check-circle",
+            "label": "Awas petir dan cuaca ekstrem",
+            "icon": "bolt",
             "color": "#7DD3FC"
           }
         ],
-        "flowLabel": "PROSES OTOMATIS"
+        "flowLabel": "SALURKAN KEWASPADAAN"
       },
       "microMotion": {
         "radarPulse": true,
@@ -121,40 +126,20 @@
     },
     {
       "id": "scene_04_diskusi_publik",
-      "type": "chat_bubble",
-      "layout": "chat_thread",
+      "type": "dark_impact",
+      "layout": "impact_fullscreen",
       "theme": "light",
-      "startSecond": 20,
-      "endSecond": 27,
-      "context": "SUARA MASYARAKAT",
-      "keyword": "RUANG DISKUSI",
-      "narration": "Ruang diskusi warga pun makin ramai membicarakan transformasi digital yang kini merambah ke seluruh daerah.",
-      "badge": "OPINI PUBLIK",
-      "avatarMode": "reaction",
-      "chat": {
-        "channel": "#forum-warga-indonesia",
-        "messages": [
-          {
-            "sender": "Rian (Penglaju Kota)",
-            "handle": "@rian_urban",
-            "time": "Baru saja",
-            "text": "Layanan publik sekarang jauh lebih cepat, semua terpantau langsung lewat ponsel!",
-            "badgeColor": "#E9D5FF",
-            "reaction": "❤️ 1.4k"
-          },
-          {
-            "sender": "Dian (Pegiat Komunitas)",
-            "handle": "@dian_digital",
-            "time": "1m lalu",
-            "text": "Transformasi digital makin terasa merata sampai ke daerah, patut diapresiasi.",
-            "badgeColor": "#B8F266",
-            "reaction": "🔥 2.1k"
-          }
-        ]
-      },
+      "context": "PANGAN",
+      "keyword": "PANEN RAYA BAWANG PUTIH",
+      "narration": "Presiden Prabowo memimpin panen raya bawang putih 1.935 ton di Lombok Timur. Ini bagian langkah swasembada pangan.",
+      "badge": "PANGAN NASIONAL",
+      "avatarMode": "center_big",
+      "heroWords": ["PANEN", "BANGKIT"],
+      "accentWordIndex": 0,
       "microMotion": {
-        "staggerBubbles": true,
-        "reactionBounce": true
+        "cursorClick": true,
+        "impactShake": true,
+        "targetElement": "badge"
       }
     },
     {
@@ -162,11 +147,9 @@
       "type": "profile_card",
       "layout": "profile_cta",
       "theme": "light",
-      "startSecond": 27,
-      "endSecond": 34,
-      "context": "KORIDOR MASA DEPAN",
-      "keyword": "IKUTI SEKARANG",
-      "narration": "Simak ulasan mendalam tren teknologi dan masa depan Indonesia bersama saya, ikuti akun ini sekarang juga.",
+      "context": "IKUTI UPDATE HARIAN",
+      "keyword": "@mhfajri_silmi",
+      "narration": "Simak rangkuman berita Indonesia yang ringkas dan langsung ke poin. Ikuti akun ini sekarang juga.",
       "badge": "JURNAL FAJRI",
       "avatarMode": "center_big",
       "profile": {
@@ -181,14 +164,8 @@
         "action": "follow",
         "target": "@mhfajri_silmi",
         "cursorAnimation": {
-          "startPoint": {
-            "x": 220,
-            "y": 1400
-          },
-          "endPoint": {
-            "x": 540,
-            "y": 1440
-          },
+          "startPoint": {"x": 220, "y": 1400},
+          "endPoint": {"x": 540, "y": 1440},
           "clickFrame": 930
         }
       },
