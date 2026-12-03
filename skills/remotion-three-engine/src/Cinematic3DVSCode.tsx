@@ -314,7 +314,7 @@ const CodeLine: React.FC<LineProps> = ({
           transformStyle: 'preserve-3d',
         }}
       >
-        <span style={{color: PAL.keyword ?? '#C678DD'}}>{CODE_KEYWORD} </span>
+        <span style={{color: PAL.keyword ?? '#C678DD'}}>{CODE_KEYWORD}&nbsp;</span>
         <span style={{color: PAL.method ?? '#61AFEF'}}>{CODE_FN}</span>
         <span style={{color: PAL.comment ?? '#5C6370'}}>{'<string>('}</span>
 
@@ -505,38 +505,59 @@ const EndCard: React.FC<{frame: number; fps: number; progress: number}> = ({
         position: 'absolute',
         left: 0,
         right: 0,
-        bottom: 0,
-        padding: '28px 30px 30px',
-        background: 'linear-gradient(to top, rgba(10,11,16,0.98) 30%, rgba(10,11,16,0.6) 100%)',
-        borderTop: `2px solid ${PAL.accent ?? '#FFD166'}`,
-        transform: `translateZ(60px) translateY(${(1 - amount) * 40}px)`,
+        top: 'calc(100% + 28px)',
+        padding: '24px 28px',
+        background: 'rgba(10,11,16,0.96)',
+        border: `2px solid ${PAL.accent ?? '#FFD166'}`,
+        borderRadius: 20,
+        boxShadow:
+          '0 24px 70px rgba(0,0,0,0.8), 6px 6px 0px rgba(0,0,0,0.6), 0 0 45px rgba(255,209,102,0.18)',
+        transform: `translateZ(68px) translateY(${(1 - amount) * 30}px)`,
         opacity: amount,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 20,
       }}
     >
-      <div
-        style={{
-          fontFamily: FONT_STACK,
-          fontSize: 26,
-          color: PAL.comment ?? '#5C6370',
-          marginBottom: 10,
-        }}
-      >
-        {'// '}
-        {cfg.endCard.note}
+      <div style={{flex: 1, minWidth: 0}}>
+        <div
+          style={{
+            fontFamily: FONT_STACK,
+            fontSize: 22,
+            color: PAL.comment ?? '#5C6370',
+            marginBottom: 6,
+          }}
+        >
+          {'// '}
+          {cfg.endCard.note}
+        </div>
+        <div
+          style={{
+            fontFamily: FONT_STACK,
+            fontSize: 28,
+            fontWeight: 800,
+            color: '#FFFFFF',
+            letterSpacing: '-0.01em',
+          }}
+        >
+          Muhammad Al-Fajri Silmi
+        </div>
       </div>
+
       <div
         style={{
           fontFamily: FONT_STACK,
-          fontSize: 46,
+          fontSize: 36,
           fontWeight: 800,
           letterSpacing: '-0.02em',
           color: '#0A0B10',
           background: PAL.accent ?? '#FFD166',
           border: '2px solid #0A0B10',
           borderRadius: 14,
-          padding: '14px 22px',
-          display: 'inline-block',
-          boxShadow: '6px 6px 0px rgba(0,0,0,0.55)',
+          padding: '12px 22px',
+          flexShrink: 0,
+          boxShadow: '4px 4px 0px rgba(0,0,0,0.5)',
         }}
       >
         {cfg.endCard.cta}
