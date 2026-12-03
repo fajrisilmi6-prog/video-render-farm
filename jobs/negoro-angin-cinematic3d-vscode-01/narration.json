@@ -1,0 +1,15 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "segments": [
+    {"id": "l0", "text": "MABUR DHUWUR MELAYANG-LAYANG"},
+    {"id": "l1", "text": "TERBANG DI ATAS AWAN"},
+    {"id": "l2", "text": "INGIN MELEPAS RINDU, SAYANG"},
+    {"id": "l3", "text": "KEPISAH BENUA NEGARA ANGIN"},
+    {"id": "l4", "text": "NGGAYUH TRESNAMU, RASANE WIS RA MUNGKIN"},
+    {"id": "l5", "text": "WIS BEDA SEMENJAK JARAK TEKA"},
+    {"id": "l6", "text": "TIYANG SING MBIYEN TAK KENAL, DADI WONG LIYA"},
+    {"id": "l7", "text": "TERNYATA LDR PAIT TENAN"},
+    {"id": "cta", "text": "Kalau kamu suka, simpan video ini dan follow @mhfajri_silmi."}
+  ]
+}

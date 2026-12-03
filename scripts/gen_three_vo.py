@@ -243,7 +243,68 @@ async def generate(job_dir, voice_override):
     total_duration = round(cursor, 3)
     wav_path = debug_dir / "voice_track.wav"
     mp3_out = PUBLIC / "vo.mp3"
+
     combine_audio(paths, starts, total_duration, wav_path, mp3_out)
+
+    # Optional: mix BGM dari job (mis. lagu.mp3 / audio.mp3).
+    # Supaya output akhir punya musik, bukan cuma VO.
+    bgm_candidates = ["audio.mp3", "lagu.mp3", "song.mp3", "musik.mp3"]
+    bgm_path = None
+    for cand in bgm_candidates:
+        p = job_dir / cand
+        try:
+            if p.exists() and p.stat().st_size > 1024:
+                bgm_path = p
+                break
+        except Exception:
+            pass
+
+    if bgm_path is not None:
+        BGM_LEVEL = 0.12
+        print(f"  mix BGM: {bgm_path.name} (level={BGM_LEVEL})")
+        # VO dulu sebagai input pertama supaya 'duration=first'.
+        run(
+            [
+                "ffmpeg",
+                "-y",
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                str(mp3_out),
+                "-i",
+                str(bgm_path),
+                "-filter_complex",
+                f"[1:a]volume={BGM_LEVEL}[bgm];[0:a]volume=1.0[vo];[bgm][vo]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
+                "-map",
+                "[a]",
+                "-ar",
+                "48000",
+                "-ac",
+                "2",
+                "-c:a",
+                "pcm_s16le",
+                str(wav_path),
+            ]
+        )
+        # re-encode ke mp3 final
+        run(
+            [
+                "ffmpeg",
+                "-y",
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                str(wav_path),
+                "-c:a",
+                "libmp3lame",
+                "-b:a",
+                "192k",
+                str(mp3_out),
+            ]
+        )
+
     actual_duration = probe_duration(mp3_out)
 
     # calculateMetadata menambah 0.5s padding; scene terakhir harus menutupnya.
