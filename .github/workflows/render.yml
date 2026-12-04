@@ -339,6 +339,44 @@ jobs:
           ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 \
             skills/remotion-three-engine/public/vo.mp3
 
+      - name: Koreografi kamera dari audio (BPM + envelope -> camera_plan.json)
+        if: env.JOB_KIND == 'three_dynamic' && env.NO_TTS == 'true'
+        run: |
+          set -euo pipefail
+          JOB="${{ inputs.job_name }}"
+          MODE_FLAG=""
+          if [ -f "jobs/$JOB/song_config.json" ]; then
+            CAM_MODE="$(python3 -c "import json;print(json.load(open('jobs/$JOB/song_config.json')).get('cam_mode') or '')")"
+            [ -n "$CAM_MODE" ] && MODE_FLAG="--mode $CAM_MODE"
+          fi
+          python3 scripts/gen_camera_plan.py \
+            --job "jobs/$JOB" \
+            --song-config skills/remotion-three-engine/src/data/songConfig.json \
+            --audio skills/remotion-three-engine/public/vo.mp3 \
+            --out skills/remotion-three-engine/src/data/camera_plan.json \
+            $MODE_FLAG
+
+      - name: Audit gerak kamera per frame (NaN, freeze, lonjakan, guardrail)
+        if: env.JOB_KIND == 'three_dynamic' && env.NO_TTS == 'true'
+        run: |
+          set -euo pipefail
+          cd skills/remotion-three-engine
+          npm install --no-audit --no-fund
+          cd ../..
+          DUR="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 \
+            skills/remotion-three-engine/public/vo.mp3)"
+          node scripts/check_camera_plan.mjs \
+            --plan skills/remotion-three-engine/src/data/camera_plan.json \
+            --engine skills/remotion-three-engine \
+            --duration "$DUR" --fps 30
+
+      - name: Reset camera_plan untuk mode non-lirik
+        if: env.JOB_KIND != 'three_dynamic' || env.NO_TTS != 'true'
+        run: |
+          python3 scripts/gen_camera_plan.py --empty \
+            --job "${{ inputs.job_name }}" \
+            --out skills/remotion-three-engine/src/data/camera_plan.json
+
       - name: Verifikasi mode tanpa TTS (no edge-tts, no subtitle)
         if: env.JOB_KIND == 'three_dynamic' && env.NO_TTS == 'true'
         run: |

@@ -187,25 +187,33 @@ def category_dist(role: str, energy: float, pull: float) -> float:
     return round(d * pull, 1)
 
 
-def pick_curve(i: int, n: int, start: float, prev_vocal_end: float, e_vocal: float,
-               section: str, prev_section: str | None, zolly_used: int, flatness: float) -> tuple[str, str]:
+def pick_curve(
+    i: int,
+    start: float,
+    prev_shot_t: float,
+    prev_vocal_end: float,
+    e_vocal: float,
+    section: str,
+    prev_section: str | None,
+    zolly_used: int,
+    peak_t: float | None,
+) -> tuple[str, str]:
     """Grammar kamera berbasis frasa musik, bukan tiap kick.
 
-    whip    : pergantian act atau jeda napas vokal > 1.2 s
-    zolly   : puncak vokal (maks 4 per video) — Hitchcock dolly-zoom
-    snapOut : baris pertama dan chorus pertama
-    float   : sisanya (mayoritas) — drift, bukan cut
+    zolly   : puncak vokal terpilih (maks 4/video) — Hitchcock dolly-zoom
+    whip    : pergantian act, jeda napas vokal > 1.2 s, atau hold > 2.6 s
+    snapOut : baris pertama & chorus (act3)
+    float   : sisanya — drift, bukan cut
     """
     act_boundary = prev_section is not None and section != prev_section
     vocal_gap = start - prev_vocal_end
+    hold = start - prev_shot_t
     if i == 0:
         return "snapOut", "read"
-    if act_boundary or vocal_gap > 1.2:
+    if act_boundary or vocal_gap > 1.2 or hold > 2.6:
         return "whip", ("wide" if act_boundary else "read")
-    if e_vocal >= 0.62 and zolly_used < 4 and flatness >= 0.5:
+    if peak_t is not None and abs(start - peak_t) <= 1.2 and zolly_used < 4:
         return "zolly", "macro"
-    if section == "act3-drop" and prev_section != section:
-        return "snapOut", "read"
     return "float", "read"
 
 
@@ -258,6 +266,22 @@ def build_plan(cfg: dict, audio: Path, job_cfg: dict, mode: str, pull: float) ->
         }
     )
 
+    # Zona puncak: baris dengan energi vokal tertinggi, wajib terpisah
+    # >= 12% durasi supaya tidak menumpuk jadi jedag-jedug.
+    scored = []
+    for j, ln in enumerate(lines):
+        s0 = float(ln.get("startMs", 0)) / 1000.0
+        s1 = float(ln.get("endMs", s0 + 0.5)) / 1000.0
+        ev, el, _ = window(s0, s1)
+        scored.append((ev * 0.8 + el * 0.2, s0, j))
+    peak_times: list[float] = []
+    for score, t0, _j in sorted(scored, reverse=True):
+        if len(peak_times) >= 4:
+            break
+        if all(abs(t0 - q) >= duration * 0.12 for q in peak_times) and t0 > duration * 0.12:
+            peak_times.append(t0)
+    peak_times.sort()
+
     peaks: list[tuple[float, float]] = []
     zolly_used = 0
     prev_vocal_end = 0.0
@@ -284,9 +308,10 @@ def build_plan(cfg: dict, audio: Path, job_cfg: dict, mode: str, pull: float) ->
         create = (not shots) or (t - shots[-1]["t"] >= MIN_SHOT_GAP)
 
         if create:
+            peak_t = next((q for q in peak_times if abs(start - q) <= 1.2), None)
             curve, role = pick_curve(
-                i, n, start, prev_vocal_end, e_vocal, section,
-                prev_section, zolly_used, e_flat
+                i, start, shots[-1]["t"], prev_vocal_end, e_vocal, section,
+                shots[-1].get("section"), zolly_used, peak_t
             )
             if curve == "zolly":
                 zolly_used += 1
@@ -294,7 +319,7 @@ def build_plan(cfg: dict, audio: Path, job_cfg: dict, mode: str, pull: float) ->
                 role = "macro" if e_vocal > 0.5 else "read"
 
             dist = category_dist(role, e_vocal, pull)
-            sign = 1 if len(shots) % 2 == 0 else -1
+            sign = -1 if shots[-1]["yaw"] >= 0 else 1
             yaw = clamp(sign * (6.0 + 18.0 * e_vocal * amp) * amp, -MAX_YAW, MAX_YAW)
             pitch = clamp((-3.5 + 8.0 * e_low) * (amp if sign > 0 else -amp), -13.0, 17.0)
             roll = clamp(sign * (1.2 + 3.4 * e_vocal) * amp, -MAX_ROLL, MAX_ROLL)

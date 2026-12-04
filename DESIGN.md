@@ -74,7 +74,15 @@ Engine: `skills/remotion-three-engine/` (`kind: three_dynamic`, template `Cinema
    - **HAPUS** seluruh komponen subtitle overlay di bagian bawah layar (lirik hanya tampil sebagai kode di dalam editor).
    - Gunakan HANYA file audio musik asli (`<Audio src={staticFile(songConfig.audioFile)} />`).
    - Hitung durasi total komposisi Remotion persis mengikuti durasi lagu (`Math.ceil(songConfig.durationSeconds * fps)`), dilarang menyisakan layar *freeze* statis di akhir video.
-3. **True 3D Z-Space & Deterministic Frame Math:**
+3. **Koreografi Kamera dari Audio (`camera_plan.json`):**
+   - Kamera **bukan** lagi sinus tetap. `scripts/gen_camera_plan.py` membaca BPM, fase beat, envelope vokal/bass, dan jeda napas dari `public/vo.mp3`, lalu menulis `src/data/camera_plan.json` (shots + impacts). Template membacanya lewat `src/camPlan.ts` (`camAt()`).
+   - Kosakata kurva: `snapOut` (dive lalu macro), `whip` (jeda napas / pergantian act), `zolly` (dolly-zoom Hitchcock di puncak vokal, maks 4 per video), `float` (drift mayoritas). Rata-rata **>1 shot per 1.0–1.5 s** saat bold.
+   - Guardrail keras (script menolak plan yang melanggar): `|yaw| <= 30°`, `pitch -13..+17°`, `|roll| <= 9°`, `fov 30..49°`, `dist 218..840`, tidak ada dua shot `< 0.32 s`, tidak ada impact `< 3.5 s`, maksimal 12 impact.
+   - **DILARANG jedag-jedug:** tidak ada zoom per kick, tidak ada kamera diam `> 2.5 s`. Eksekusi "kamera lebih berani" = naikkan `camBold`, bukan menempel zoom di setiap beat.
+   - Knob per lagu (opsional di `jobs/<job>/song_config.json`): `cam_mode` (`calm`/`bold`/`auto`) dan `cam_pull` (mis. `1.12` = sedikit menjauh).
+   - QA otomatis sebelum render: `scripts/check_camera_plan.mjs` menyampel `camAt()` per frame 30 fps — gagal bila ada `NaN`, skala melompat `> 4.5%` per frame, kamera diam `> 2.5 s`, atau guardrail jebol.
+   - `camera_plan.json` kosong (`shots: []`) = perilaku template lama, jadi job lirik lama tetap valid.
+4. **True 3D Z-Space & Deterministic Frame Math:**
    - Wajib gunakan `useCurrentFrame()` dan `useVideoConfig()` (`const t = frame / fps`) disertai `spring()` / `interpolate()` murni. **DILARANG** menggunakan variabel state mutabel antar-frame agar aman saat paralel render di GitHub Actions.
    - Muat font `JetBrains Mono` secara eksplisit (`skills/remotion-three-engine/public/fonts/JetBrainsMono-*.ttf`) agar metrik lebar huruf dan posisi kursor presisi di Linux runner.
    - Susunan kedalaman 3D (`perspective: 780px`, `transform-style: preserve-3d`):
@@ -82,7 +90,7 @@ Engine: `skills/remotion-three-engine/` (`kind: three_dynamic`, template `Cinema
      - **Editor Window (`Z = 0px`):** Tema dark neon (`#0A0B10`), baris non-aktif redup (`opacity: 0.35`, `blur(0.8px)`), baris aktif terang penuh (`opacity: 1`).
      - **Baris Aktif (`Z = +42px`):** Melayang maju dengan pantulan kaca miring 3D (`rotateX(-58deg)`, `scaleY(-1)`, `opacity: 0.28`) tepat di bawahnya.
      - **Per-Word 3D Zoom-In (`Z = +78px`, `scale(1.24)`):** Setiap kata/token yang sedang aktif dinyanyikan meloncat maju dalam ruang 3D dengan neon *bloom* sesuai warna sintaks (ungu `#C678DD`, cyan `#61AFEF`, amber `#FFD166`, hijau `#98C379`, pink `#FF6B8B`), diikuti kursor neon volumetrik di `Z = +84px`.
-     - **Auto 3D Zoom-Out (Jeda Instrumen):** Saat masuk jeda musik / vokal berhenti, kata-kata mereda kembali ke `Z = 0px` (`scale(0.94)`) dan kamera gimbal 6-DOF (*yaw* `rotateY`, *tilt* `rotateX`, *roll* `rotateZ`) menarik diri (*zoom-out* ke `scale: 0.92`) dengan padding kiri aman agar kode tidak pernah terpotong keluar layar.
+     - **Auto 3D Zoom-Out (Jeda Instrumen):** Saat masuk jeda musik / vokal berhenti, kata-kata mereda kembali ke `Z = 0px` (`scale(0.94)`) dan kamera menarik diri (`scale` dari `camPlan` dikali `0.94`) dengan padding kiri aman agar kode tidak pernah terpotong keluar layar.
    - Panel **Terminal** di bawah menampilkan log puitis bertahap sesuai timestamp di `songConfig.json`.
 
 ---

@@ -160,7 +160,8 @@ const rawAt = (
     dDist = (Math.sin(t * 0.19 + 2.1) * 0.012 + Math.sin(t * 0.07) * 0.006) * w * dist;
   }
 
-  const scale = clamp(Math.pow(BASE.dist / Math.max(60, dist + dDist), 0.8), 0.6, 1.45);
+  // dist 218 (macro) -> 1.39 · 345 (baca) -> 1.00 · 750 (flyover) -> 0.59
+  const scale = clamp(Math.pow(BASE.dist / Math.max(60, dist + dDist), 0.72), 0.5, 1.45);
   const perspPx = clamp(780 * (fov / BASE.fov), 620, 1040);
 
   return {
@@ -191,7 +192,10 @@ export const camAt = (plan: CameraPlan, tSec: number): CamState => {
   const now = rawAt(plan, t, true);
   const lag1 = rawAt(plan, Math.max(0, t - 0.05), false);
   const lag2 = rawAt(plan, Math.max(0, t - 0.12), false);
-  const w = [0.56, 0.28, 0.16];
+  // Damping = bobot sampel saat ini lebih besar untuk kurva cepat (snap/whip
+  // tetap tajam), lebih berat ke masa lalu untuk float (inersia sinematik).
+  const wh = clamp01(now.state.whipEnergy);
+  const w = [0.56 + 0.3 * wh, 0.28 - 0.18 * wh, 0.16 - 0.12 * wh];
 
   const mix = (k: keyof CamState) =>
     now.state[k] * w[0] + lag1.state[k] * w[1] + lag2.state[k] * w[2];
