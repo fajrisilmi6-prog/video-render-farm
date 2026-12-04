@@ -650,7 +650,8 @@ export const Cinematic3DVSCode: React.FC = () => {
   const yaw = cam.yawDeg * settling + idleYaw;
   const tilt = cam.pitchDeg * settling + idleTilt;
   const roll = cam.rollDeg * settling + idleRoll;
-  const camZoom = cam.scale * interpolate(gap, [0, 1], [1, 0.985]);
+  // Kurangi amplitudo zoom-out saat jeda kata supaya terasa lebih kalem.
+  const camZoom = cam.scale * interpolate(gap, [0, 1], [1, 0.992]);
   const breathe = 1 + 0.008 * Math.sin(t * 0.42);
   // Anti-crop: editor 888px di kanvas 1080px dengan padding 96px. Di atas
   // ~1.12x tepi jendela (dan glow-nya) mulai keluar frame → zoom terlihat

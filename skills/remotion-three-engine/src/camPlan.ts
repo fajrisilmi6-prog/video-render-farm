@@ -73,7 +73,9 @@ const easeInOutQuint = (u: number) =>
 const easeInOutCubic = (u: number) =>
   u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 
-const easeOutExpo = (u: number) => (u >= 1 ? 1 : 1 - Math.pow(2, -7.2 * u));
+// Slow-down snapOut dive sedikit biar zoom tidak terasa "tergesa".
+// (7.2 -> 5.5) menurunkan kecepatan transisi awal secara konsisten.
+const easeOutExpo = (u: number) => (u >= 1 ? 1 : 1 - Math.pow(2, -5.5 * u));
 
 /** Easing untuk bergerak dari shot i menuju shot i+1. */
 export const easeFor = (curve: CamCurve, u: number): number => {
