@@ -173,6 +173,7 @@ def normalise_segments(narration: Path, song_cfg: dict) -> list[dict]:
             "end_ms": ov.get("end_ms"),
             "words": ov.get("words"),
             "key": ov.get("key") or sid,
+            "code": ov.get("code"),
         }
         segments.append(item)
         used.add(sid)
@@ -190,6 +191,7 @@ def normalise_segments(narration: Path, song_cfg: dict) -> list[dict]:
                 "end_ms": ov.get("end_ms"),
                 "words": ov.get("words"),
                 "key": ov.get("key") or sid,
+                "code": ov.get("code"),
             }
         )
 
@@ -396,6 +398,7 @@ def main() -> None:
                 "startMs": start_ms,
                 "endMs": end_ms,
                 "words": words,
+                **({"code": seg["code"]} if isinstance(seg.get("code"), dict) else {}),
             }
         )
         for w in words:

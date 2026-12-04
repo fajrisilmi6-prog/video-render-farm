@@ -201,9 +201,14 @@ def pick_curve(
     """Grammar kamera berbasis frasa musik, bukan tiap kick.
 
     zolly   : puncak vokal terpilih (maks 4/video) — Hitchcock dolly-zoom
-    whip    : pergantian act, jeda napas vokal > 1.2 s, atau hold > 2.6 s
-    snapOut : baris pertama & chorus (act3)
+    whip    : pergantian act / jeda napas vokal > 1.2 s — lateral, TANPA zoom
+    snapOut : baris pertama — dive dari wide ke read
     float   : sisanya — drift, bukan cut
+
+    Catatan penting: rol dist tidak pernah "wide" di tengah lagu. Perubahan
+    jarak (zoom) hanya lewat snapOut pembuka, zolly puncak, dan pull-back outro.
+    Whip hanya menggeser yaw, jadi tidak ada zoom pulang-pergi yang terbaca
+    seperti jedag-jedug.
     """
     act_boundary = prev_section is not None and section != prev_section
     vocal_gap = start - prev_vocal_end
@@ -211,7 +216,7 @@ def pick_curve(
     if i == 0:
         return "snapOut", "read"
     if act_boundary or vocal_gap > 1.2 or hold > 2.6:
-        return "whip", ("wide" if act_boundary else "read")
+        return "whip", "read"
     if peak_t is not None and abs(start - peak_t) <= 1.2 and zolly_used < 4:
         return "zolly", "macro"
     return "float", "read"
@@ -373,21 +378,23 @@ def build_plan(cfg: dict, audio: Path, job_cfg: dict, mode: str, pull: float) ->
         if i > 0 and e_vocal > 0.66 and e_low > 0.55:
             peaks.append((start, 1.08 + 0.10 * e_vocal))
 
-    # Outro: pull-back float ke void OLED, bukan freeze.
-    outro_t = max(shots[-1]["t"] + MIN_SHOT_GAP, duration - max(1.1, duration * 0.10))
+    # Outro: pull-back float ringan ke void OLED, bukan freeze dan bukan zoom-out
+    # ekstrem. Berhenti di kategori wide (±430) supaya editor tetap terbaca,
+    # tidak mengecil jadi 60% di detik-detik terakhir (CTA tetap fokus).
+    outro_t = max(shots[-1]["t"] + MIN_SHOT_GAP, duration - max(0.9, duration * 0.055))
     if outro_t < duration - 0.15:
         shots.append(
             {
                 "t": round(outro_t, 3),
                 "curve": "float",
-                "dist": category_dist("flyover", 0.0, pull),
+                "dist": category_dist("wide", 0.0, pull),
                 "yaw": 0.0,
                 "pitch": 3.5,
                 "roll": 0.0,
                 "fov": 37.0,
                 "trackX": 0.28,
                 "section": "act4-outro",
-                "hold": "pull-back ke hitam",
+                "hold": "pull-back ringan",
             }
         )
 

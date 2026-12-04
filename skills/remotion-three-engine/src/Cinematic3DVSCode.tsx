@@ -26,6 +26,7 @@ import cameraPlanJson from './data/camera_plan.json';
 import {camAt, type CameraPlan} from './camPlan';
 
 type Word = {text: string; startMs: number; endMs: number};
+type CodeToken = {text: string; style?: string};
 type Line = {
   id: string;
   key: string;
@@ -34,6 +35,8 @@ type Line = {
   startMs: number;
   endMs: number;
   words: Word[];
+  /** Konsep 1 (code-as-lyrics): awalan sintaks per baris, mis. Stream.broadcast( */
+  code?: {lead?: CodeToken[]; tail?: string; note?: string};
 };
 type TerminalRow = {label: string; text: string; atMs: number};
 type Palette = Record<string, string>;
@@ -268,6 +271,21 @@ const CodeLine: React.FC<LineProps> = ({
 
   const sungCount = line.words.filter((w) => tMs >= w.startMs).length;
   const fullText = line.text;
+  // Awalan/tail sintaks per baris (Konsep 1). Tanpa `code`, perilaku lama
+  // (await typeString<string>(...)) tetap dipakai supaya job lama identik.
+  const leadText = line.code?.lead?.length
+    ? line.code.lead.map((tok) => tok.text).join('')
+    : LINE_PREFIX;
+  const tailText = line.code?.tail ?? "');";
+  // Auto-fit: kolom kode editor ±740px, JetBrains Mono Bold ±0.60em/char.
+  // Baris sangat panjang turun font-nya lalu wrap di batas kata seperti editor
+  // sungguhan; tanpa ini baris 60+ karakter menabrak tepi kanan jendela.
+  const totalChars = Math.max(
+    1,
+    leadText.length + fullText.length + tailText.length + (line.code?.note ? line.code.note.length + 3 : 0),
+  );
+  const fontSize = totalChars <= 44 ? 28 : totalChars <= 58 ? 25 : 22;
+  const lineHeight = Math.round(fontSize * 1.42);
 
   return (
     <div
@@ -307,8 +325,8 @@ const CodeLine: React.FC<LineProps> = ({
           flex: 1,
           minWidth: 0,
           fontFamily: FONT_STACK,
-          fontSize: 30,
-          lineHeight: '42px',
+          fontSize,
+          lineHeight: `${lineHeight}px`,
           fontWeight: 700,
           letterSpacing: '-0.01em',
           color: baseColor,
@@ -320,9 +338,19 @@ const CodeLine: React.FC<LineProps> = ({
           transformStyle: 'preserve-3d',
         }}
       >
-        <span style={{color: PAL.keyword ?? '#C678DD'}}>{CODE_KEYWORD}&nbsp;</span>
-        <span style={{color: PAL.method ?? '#61AFEF'}}>{CODE_FN}</span>
-        <span style={{color: PAL.comment ?? '#5C6370'}}>{'<string>('}</span>
+        {line.code?.lead?.length ? (
+          line.code.lead.map((tok, ti) => (
+            <span key={`lead-${ti}`} style={{color: colorFor(tok.style ?? 'method')}}>
+              {tok.text}
+            </span>
+          ))
+        ) : (
+          <>
+            <span style={{color: PAL.keyword ?? '#C678DD'}}>{CODE_KEYWORD}&nbsp;</span>
+            <span style={{color: PAL.method ?? '#61AFEF'}}>{CODE_FN}</span>
+            <span style={{color: PAL.comment ?? '#5C6370'}}>{'<string>('}</span>
+          </>
+        )}
 
         {line.words.map((w, i) => {
           const isActive = i === activeWord;
@@ -379,8 +407,20 @@ const CodeLine: React.FC<LineProps> = ({
         })}
 
         <span style={{color: PAL.comment ?? '#5C6370'}}>
-          {sungCount >= line.words.length ? ');' : ''}
+          {sungCount >= line.words.length ? line.code?.tail ?? ');' : ''}
         </span>
+        {line.code?.note ? (
+          <span
+            style={{
+              marginLeft: 14,
+              fontSize: 19,
+              color: PAL.comment ?? '#5C6370',
+              alignSelf: 'center',
+            }}
+          >
+            {`// ${line.code.note}`}
+          </span>
+        ) : null}
       </div>
 
       {/* refleksi kaca miring di bawah baris aktif */}
@@ -397,8 +437,8 @@ const CodeLine: React.FC<LineProps> = ({
             transform: 'rotateX(-58deg) scaleY(-1) translateZ(-6px)',
             opacity: 0.28 * clamp01(enter) * (1 - gap),
             fontFamily: FONT_STACK,
-            fontSize: 30,
-            lineHeight: '42px',
+            fontSize,
+            lineHeight: `${lineHeight}px`,
             fontWeight: 700,
             color: baseColor,
             backgroundImage: `linear-gradient(to bottom, ${baseColor} 0%, rgba(10,11,16,0) 92%)`,
@@ -413,7 +453,7 @@ const CodeLine: React.FC<LineProps> = ({
             textOverflow: 'ellipsis',
           }}
         >
-          {`${LINE_PREFIX}${fullText}');`}
+          {`${leadText}${fullText}${tailText}`}
         </div>
       ) : null}
     </div>
@@ -607,8 +647,15 @@ export const Cinematic3DVSCode: React.FC = () => {
   const yaw = cam.yawDeg * settling + idleYaw;
   const tilt = cam.pitchDeg * settling + idleTilt;
   const roll = cam.rollDeg * settling + idleRoll;
-  const camZoom = cam.scale * interpolate(gap, [0, 1], [1, 0.94]);
-  const breathe = 1 + 0.012 * Math.sin(t * 0.42);
+  const camZoom = cam.scale * interpolate(gap, [0, 1], [1, 0.985]);
+  const breathe = 1 + 0.008 * Math.sin(t * 0.42);
+  // Anti-crop: editor 888px di kanvas 1080px dengan padding 96px. Di atas
+  // ~1.12x tepi jendela (dan glow-nya) mulai keluar frame → zoom terlihat
+  // "jelek/gepeng". Pakai soft-knee: gerak zoom tetap hidup, tapi di atas
+  // 1.06 ditahan 30% supaya puncak macro tidak pernah memotong editor.
+  const KNEE = 1.06;
+  const raw = camZoom * breathe;
+  const stageScale = raw <= KNEE ? raw : KNEE + (raw - KNEE) * 0.3;
 
   return (
     <AbsoluteFill
@@ -641,9 +688,8 @@ export const Cinematic3DVSCode: React.FC = () => {
           alignItems: 'flex-start',
           justifyContent: 'center',
           transformStyle: 'preserve-3d',
-          transform: `translateX(${cam.shiftX}px) translateZ(0px) rotateY(${yaw}deg) rotateX(${tilt}deg) rotateZ(${roll}deg) scale(${
-            camZoom * breathe
-          })`,
+          transform: `translateX(${cam.shiftX}px) translateZ(0px) rotateY(${yaw}deg) rotateX(${tilt}deg) rotateZ(${roll}deg) scale(${stageScale})`,
+          transformOrigin: '50% 46%',
           paddingTop: 210,
           paddingLeft: 96,
           paddingRight: 96,

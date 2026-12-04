@@ -1,0 +1,149 @@
+{
+  "title": "Negoro Angin — Async Connection",
+  "tab": "rindu.ts",
+  "breadcrumb": "home / fajri / ldr / rindu.ts",
+  "cam_mode": "bold",
+  "cam_pull": 1.06,
+  "palette": {
+    "bg": "#0A0B10",
+    "keyword": "#C678DD",
+    "method": "#61AFEF",
+    "string": "#E5C07B",
+    "variable": "#98C379",
+    "accent": "#FFD166",
+    "pink": "#FF6B8B",
+    "comment": "#5C6370",
+    "cursor": "#61AFEF"
+  },
+  "terminal": [
+    {"label": "boot", "text": "sky.protocol ready — 1 node terhubung", "at_ratio": 0.0},
+    {"label": "info", "text": "broadcast('MABUR DHUWUR...') → 2 benua", "at_ratio": 0.16},
+    {"label": "warn", "text": "network latency 12000ms — KEPISAH BENUA", "at_ratio": 0.42},
+    {"label": "fail", "text": "BitterDistanceException: NGGAYUH TRESNAMU", "at_ratio": 0.62},
+    {"label": "crit", "text": "UnhandledPromiseRejection: LDR PAIT TENAN", "at_ratio": 0.76},
+    {"label": "ok", "text": "follow @mhfajri_silmi — simpan file ini", "at_ratio": 0.9}
+  ],
+  "end_card": {
+    "cta": "@mhfajri_silmi",
+    "note": "Simpan file ini, follow buat cerita berikutnya",
+    "at_ratio": 0.93
+  },
+  "segments": [
+    {
+      "id": "l0",
+      "text": "MABUR DHUWUR MELAYANG-LAYANG",
+      "style": "string",
+      "code": {
+        "lead": [
+          {"text": "sky.", "style": "variable"},
+          {"text": "fly(", "style": "method"}
+        ],
+        "tail": ");",
+        "note": "terbang di atas awan"
+      }
+    },
+    {
+      "id": "l1",
+      "text": "TERBANG DI ATAS AWAN",
+      "style": "string",
+      "code": {
+        "lead": [
+          {"text": "await ", "style": "keyword"},
+          {"text": "cloud.", "style": "variable"},
+          {"text": "pass(", "style": "method"}
+        ],
+        "tail": ");"
+      }
+    },
+    {
+      "id": "l2",
+      "text": "INGIN MELEPAS RINDU, SAYANG",
+      "style": "string",
+      "code": {
+        "lead": [
+          {"text": "heart.", "style": "variable"},
+          {"text": "send(", "style": "method"}
+        ],
+        "tail": ");",
+        "note": "rintik rindu"
+      }
+    },
+    {
+      "id": "l3",
+      "text": "KEPISAH BENUA NEGARA ANGIN",
+      "style": "string",
+      "code": {
+        "lead": [
+          {"text": "jarak.", "style": "variable"},
+          {"text": "isolate(", "style": "method"}
+        ],
+        "tail": ");",
+        "note": "network partition"
+      }
+    },
+    {
+      "id": "l4",
+      "text": "NGGAYUH TRESNAMU, RASANE WIS RA MUNGKIN",
+      "style": "string",
+      "code": {
+        "lead": [
+          {"text": "throw new ", "style": "keyword"},
+          {"text": "Distance", "style": "pink"},
+          {"text": "(", "style": "method"}
+        ],
+        "tail": ");",
+        "note": "unreachable"
+      }
+    },
+    {
+      "id": "l5",
+      "text": "WIS BEDA SEMENJAK JARAK TEKA",
+      "style": "string",
+      "code": {
+        "lead": [
+          {"text": "state.", "style": "variable"},
+          {"text": "mutate(", "style": "method"}
+        ],
+        "tail": ");",
+        "note": "irreversible"
+      }
+    },
+    {
+      "id": "l6",
+      "text": "TIYANG SING MBIYEN TAK KENAL, DADI WONG LIYA",
+      "style": "string",
+      "code": {
+        "lead": [
+          {"text": "as ", "style": "keyword"},
+          {"text": "Unknown", "style": "pink"},
+          {"text": "<", "style": "comment"}
+        ],
+        "tail": ">;",
+        "note": "cast ke orang lain"
+      }
+    },
+    {
+      "id": "l7",
+      "text": "TERNYATA LDR PAIT TENAN",
+      "style": "string",
+      "code": {
+        "lead": [
+          {"text": "crash(", "style": "method"}
+        ],
+        "tail": ");",
+        "note": "fatal"
+      }
+    },
+    {
+      "id": "cta",
+      "text": "simpan & follow @mhfajri_silmi",
+      "style": "comment",
+      "code": {
+        "lead": [
+          {"text": "// ", "style": "comment"}
+        ],
+        "tail": ""
+      }
+    }
+  ]
+}

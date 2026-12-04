@@ -8,23 +8,46 @@
 
 ---
 
-## 1) Code-as-Lyrics Script (TypeScript)
-> Seluruh lirik dirubah jadi narasi berbasis kode. Tiap segmen VO (l0..l7) mengetik baris TypeScript-nya sendiri.
+## 1) Code-as-Lyrics Script (TypeScript) — Konsep 1: Async Connection & Heartbreak
+> Seluruh lirik dirubah jadi narasi berbasis kode dengan variasi semantik TypeScript, bukan `typeString` monoton.
 
 ```ts
-export async function* negoroAngin() {
-  // {home / fajri / NegoroAngin} • tab: rindu.ts
+import { sky, cloud, heart, jarak, state } from '@ldr/sky-protocol';
+import { Distance, Unknown } from '@ldr/errors';
 
-  const angin = {
-    status: 'melayang',
-    note: 'rindu ditulis pelan, tapi terbang jauh',
-  };
+// 1. Ketinggian & Melayang
+sky.fly('MABUR DHUWUR MELAYANG-LAYANG'); // terbang di atas awan
 
-  await typeString<string>(`MABUR DHUWUR MELAYANG-LAYANG`);
-  then(() => typeString<string>(`TERBANG DI ATAS AWAN`));
+// 2. Navigasi Awan
+await cloud.pass('TERBANG DI ATAS AWAN');
 
-  await typeString<string>(`INGIN MELEPAS ` + underline('RINDU') + `, SAYANG`);
-  then(() => typeString<string>(`KEPISAH BENUA NEGARA ANGIN`));
+// 3. Emosi Memuncak
+heart.send('INGIN MELEPAS RINDU, SAYANG'); // rintik rindu
+
+// 4. Pembatasan Geografis (Network Partition)
+jarak.isolate('KEPISAH BENUA NEGARA ANGIN'); // network partition
+
+// 5. Keputusasaan
+throw new Distance('NGGAYUH TRESNAMU, RASANE WIS RA MUNGKIN'); // unreachable
+
+// 6. Mutasi State
+state.mutate('WIS BEDA SEMENJAK JARAK TEKA'); // irreversible
+
+// 7. Kehilangan Identitas
+as Unknown<'TIYANG SING MBIYEN TAK KENAL, DADI WONG LIYA'>; // cast ke orang lain
+
+// 8. Kenyataan Pahit
+crash('TERNYATA LDR PAIT TENAN'); // fatal
+
+// CTA
+// simpan & follow @mhfajri_silmi
+```
+
+## 2) Kamera Anti-Jelek (Kamera Halus & Anti-Crop)
+- **Soft-knee Stage Scale**: Skala panggung dibatasi maksimal ~1.06–1.08x sehingga tepi jendela editor tidak pernah terpotong di kiri/kanan.
+- **Konsistensi Jarak Baca**: Whip antar-baris murni panning/rotasi lateral (`dist` tetap konsisten ~330), TANPA zoom pulang-pergi di tiap baris.
+- **Lonjakan Skala Turun**: Dari 4.04% menjadi 1.97% antar-frame (sangat mulus di mata).
+- **Outro Pull-back Ringan**: Berhenti di `dist 454` (bukan 750) agar teks CTA di detik akhir tetap jelas dan fokus.
 
   await typeString<string>(
     `NGGAYUH TRESNAMU, ` + underline('RASANE') + ` WIS RA MUNGKIN`
