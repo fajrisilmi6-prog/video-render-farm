@@ -1,0 +1,69 @@
+{
+  "template": "news_pulse",
+  "title": "Mudik Nataru 2026: Pemerintah Siapkan WFH",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.22,
+  "dateLabel": "Jumat, 4 Des 2026",
+  "ticker": "JURNAL HARIAN FAJRI · RANGKUMAN KEBIJAKAN PEMERINTAH",
+  "sources": [
+    "Kompas.com, 1 Desember 2026",
+    "Kemenko Polkam, 1 Desember 2026"
+  ],
+  "scenes": [
+    {
+      "type": "breaking",
+      "kicker": "Breaking · Nataru 2026",
+      "headline": "Pemerintah Siapkan WFH",
+      "accent": "WFH",
+      "sub": "21–22 Desember 2026 dan 4 Januari 2027, untuk mengurai arus mudik akhir tahun.",
+      "source": "Sumber: Kemenko Polkam · 1 Des 2026",
+      "narration": "Pemerintah menyiapkan skema kerja dari rumah pada 21 dan 22 Desember 2026, plus 4 Januari 2027, demi mengurai arus mudik."
+    },
+    {
+      "type": "stat",
+      "kicker": "Angka Kunci",
+      "stat": {
+        "value": 127,
+        "unit": "juta orang",
+        "label": "diprediksi bepergian selama periode Nataru 2026–2027",
+        "delta": "+33,67% dibanding Nataru lalu"
+      },
+      "source": "Sumber: Badan Kebijakan Transportasi Kemenhub",
+      "narration": "Badan Kebijakan Transportasi Kemenhub memperkirakan seratus dua puluh tujuh juta orang akan bepergian pada Nataru kali ini."
+    },
+    {
+      "type": "list",
+      "kicker": "Skema Penguraian",
+      "headline": "Tiga Jurus Urai Mudik",
+      "accent": "Jurus",
+      "items": [
+        "WFH 21–22 Desember 2026 dan 4 Januari 2027",
+        "Contraflow, one way, dan larangan truk sumbu tiga",
+        "Penyeberangan Merak–Bakauheni dan Ketapang–Gilimanuk"
+      ],
+      "source": "Sumber: SKB Kemenhub, PU, dan Polri",
+      "narration": "Selain WFH, pemerintah menyiapkan contraflow, one way, pembatasan truk sumbu tiga, dan pengetatan penyeberangan."
+    },
+    {
+      "type": "quote",
+      "kicker": "Kutipan",
+      "quote": "Ini momentum pergerakan masyarakat terbesar kedua setelah Idul Fitri.",
+      "quoteBy": "Dudung Abdurachman · Menko Polkam",
+      "source": "Sumber: Kompas.com · 1 Des 2026",
+      "narration": "Menko Polkam Dudung Abdurachman menyebut Nataru sebagai momentum pergerakan masyarakat terbesar kedua setelah Idul Fitri."
+    },
+    {
+      "type": "cta",
+      "kicker": "Simpan & Follow",
+      "headline": "Siap Sebelum Mudik",
+      "accent": "Mudik",
+      "narration": "Simpan video ini biar kamu siap sebelum mudik, dan follow untuk rangkuman kebijakan pemerintah setiap hari.",
+      "profile": {
+        "name": "Muhammad Al-Fajri Silmi",
+        "handle": "@mhfajri_silmi",
+        "role": "AI Engineer · mhfajrisilmi.my.id"
+      },
+      "cta": "Follow @mhfajri_silmi"
+    }
+  ]
+}

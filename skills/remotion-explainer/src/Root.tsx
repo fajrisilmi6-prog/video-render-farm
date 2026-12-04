@@ -2,6 +2,8 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {ExplainerVideo, calculateMetadata} from './ExplainerVideo';
 import type {ExplainerProps} from './types';
+import {NewsPulseVideo, calculateNewsMetadata} from './news/NewsPulse';
+import type {NewsJobProps} from './news/NewsPulse';
 
 const defaultProps: ExplainerProps = {
   title: 'Video Explainer',
@@ -14,15 +16,40 @@ const defaultProps: ExplainerProps = {
   wordTimestamps: [],
 };
 
+const defaultNewsProps: NewsJobProps = {
+  title: 'News Pulse',
+  dateLabel: '',
+  ticker: 'JURNAL HARIAN FAJRI',
+  sources: [],
+  scenes: [],
+  wordTimestamps: [],
+  audioDuration: 1,
+  fps: 30,
+  width: 1080,
+  height: 1920,
+};
+
 export const RemotionRoot: React.FC = () => (
-  <Composition
-    id="ExplainerVideo"
-    component={ExplainerVideo}
-    durationInFrames={30}
-    fps={30}
-    width={1080}
-    height={1920}
-    defaultProps={defaultProps}
-    calculateMetadata={calculateMetadata}
-  />
+  <>
+    <Composition
+      id="ExplainerVideo"
+      component={ExplainerVideo}
+      durationInFrames={30}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={defaultProps}
+      calculateMetadata={calculateMetadata}
+    />
+    <Composition
+      id="NewsPulseVideo"
+      component={NewsPulseVideo}
+      durationInFrames={30}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={defaultNewsProps}
+      calculateMetadata={calculateNewsMetadata}
+    />
+  </>
 );

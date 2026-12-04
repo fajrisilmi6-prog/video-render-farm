@@ -219,8 +219,16 @@ jobs:
         if: env.JOB_KIND == 'explainer'
         working-directory: skills/remotion-explainer
         run: |
+          set -euo pipefail
           mkdir -p ../../work/raw
-          npx remotion render src/index.ts ExplainerVideo ../../work/raw/explainer.mp4 \
+          TEMPLATE="$(python3 -c "import json;print(json.load(open('public/job_props.json')).get('template') or 'explainer')")"
+          case "$TEMPLATE" in
+            explainer)  COMP_ID="ExplainerVideo" ;;
+            news_pulse) COMP_ID="NewsPulseVideo" ;;
+            *) echo "::error::template '$TEMPLATE' tidak dikenal (explainer|news_pulse)"; exit 1 ;;
+          esac
+          echo "Template: $TEMPLATE -> komposisi $COMP_ID"
+          npx remotion render src/index.ts "$COMP_ID" ../../work/raw/explainer.mp4 \
             --props=public/job_props.json
 
       # ---------------- remotion-shorts-id ----------------
