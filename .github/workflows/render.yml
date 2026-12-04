@@ -441,7 +441,10 @@ jobs:
           # Mode TANPA TTS (/lirik, /vscode): selalu pakai template terkunci
           # Cinematic3DVSCode (data-driven dari songConfig.json). Scene.tsx kustom
           # hanya dipakai untuk job 3D lain yang pakai TTS (mis. three_dynamic standar).
-          if [ "${NO_TTS}" = "true" ]; then
+          # NO_TTS untuk /lirik & /vscode: selalu pakai Cinematic3DVSCode template terkunci.
+          # Guardrail: beberapa job punya NO_TTS benar, tapi tetap ada edge-case env.
+          # Jadi pakai guard yang lebih deterministik: cek jobs/$JOB/no_tts.json.
+          if [ -f "jobs/$JOB/no_tts.json" ] || [ "${NO_TTS}" = "true" ] || [ "${NO_TTS}" = "TRUE" ] || [ "${NO_TTS}" = "True" ]; then
             echo "Mode tanpa TTS: memakai Cinematic3DVSCode template (Scene.tsx custom dilewati)"
           elif [ -f "jobs/$JOB/Scene.tsx" ]; then
             cp "jobs/$JOB/Scene.tsx" skills/remotion-three-engine/src/ActiveScene.tsx

@@ -147,10 +147,13 @@ const gapState = (tMs: number) => {
     }
   }
   const gap = nextStart - lastEnd;
-  const GAP_MS = 900;
+  // Zoom hanya saat jeda cukup panjang, dan transisinya dibuat lebih landai
+  // supaya tidak terasa "tergesa-gesa".
+  const GAP_MS = 1000;
   if (gap <= GAP_MS) return 0;
-  const inStart = clamp01((tMs - lastEnd) / 220);
-  const inEnd = clamp01((nextStart - tMs) / 220);
+  const RAMP_MS = 340;
+  const inStart = clamp01((tMs - lastEnd) / RAMP_MS);
+  const inEnd = clamp01((nextStart - tMs) / RAMP_MS);
   return Math.min(inStart, inEnd);
 };
 
