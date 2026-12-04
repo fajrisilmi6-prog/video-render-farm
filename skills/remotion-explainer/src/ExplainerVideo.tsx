@@ -345,7 +345,15 @@ export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
 
           {/* Main Card */}
           <div style={{width: '100%', marginTop: 18, flexShrink: 0}}>
-            <SceneCard scene={sceneLight} localFrame={(sceneLight.startMs ? (tMs - sceneLight.startMs) / 1000 : 0) * fps} progress={0.5} />
+            <SceneCard
+              scene={sceneLight}
+              localFrame={(sceneLight.startMs ? (tMs - sceneLight.startMs) / 1000 : 0) * fps}
+              progress={clamp01(
+                sceneLight.endMs > sceneLight.startMs
+                  ? (tMs - sceneLight.startMs) / (sceneLight.endMs - sceneLight.startMs)
+                  : 1,
+              )}
+            />
           </div>
 
           {/* Teks narasi/kinetic subtitle DI BAWAH Main Card */}

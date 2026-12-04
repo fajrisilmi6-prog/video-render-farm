@@ -1,0 +1,92 @@
+{
+  "title": "Bikin Video Vertikal Tanpa Laptop Berat",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "topBar": {
+    "title": "Video Otomatis Tanpa GPU",
+    "badge": "@mhfajri_silmi"
+  },
+  "scenes": [
+    {
+      "type": "dark_impact",
+      "theme": "dark",
+      "title": "Laptop Kentang Aman",
+      "narration": "Kamu tetap bisa bikin video vertikal tanpa laptop berat. Semua proses naskah sampai render jalan otomatis di awan.",
+      "expression": "alert",
+      "badge": "TANPA GPU",
+      "keyword": "NO LAPTOP BERAT",
+      "context": "Render video 9:16 full jalan di cloud"
+    },
+    {
+      "type": "visual_diagram",
+      "theme": "light",
+      "title": "Alur Kerja Otomatis",
+      "narration": "Server kecil kamu cukup kirim topik lewat stealth bridge ke Gemini. Naskah JSON langsung jadi dalam hitungan detik.",
+      "expression": "thinking",
+      "badge": "ARSITEKTUR",
+      "diagram": {
+        "title": "Pipeline Video Cloud",
+        "nodes": [
+          {
+            "id": "1",
+            "label": "Server Kecil"
+          },
+          {
+            "id": "2",
+            "label": "Stealth Bridge"
+          },
+          {
+            "id": "3",
+            "label": "Naskah Gemini"
+          },
+          {
+            "id": "4",
+            "label": "GitHub Actions"
+          }
+        ],
+        "flowLabel": "Topik masuk, video MP4 siap unduh"
+      }
+    },
+    {
+      "type": "code_card",
+      "theme": "light",
+      "title": "Render di GitHub Actions",
+      "narration": "Begitu naskah masuk repositori, GitHub Actions langsung merender video pakai Remotion tanpa membebani perangkat kamu.",
+      "expression": "happy",
+      "badge": "CLOUD RENDER",
+      "lines": [
+        "$ node bridge.js --topic \"AI Tips\"",
+        "$ git push origin main",
+        "[Actions] Rendering 1080x1920 MP4..."
+      ]
+    },
+    {
+      "type": "checklist_card",
+      "theme": "light",
+      "title": "Kenapa Setup Ini Enak",
+      "narration": "Dengan alur ini, kamu hemat kuota komputasi lokal dan bisa produksi konten vertikal kapan saja dari mana saja.",
+      "expression": "happy",
+      "badge": "KEUNTUNGAN",
+      "items": [
+        "Server kecil cukup RAM 512 MB",
+        "Naskah terstruktur otomatis",
+        "Render gratis via GitHub Actions"
+      ]
+    },
+    {
+      "type": "cta_profile",
+      "theme": "light",
+      "title": "Mau Coba Alur Ini?",
+      "narration": "Simpan video ini biar kamu tidak lupa arsitekturnya, dan follow untuk bedah sistem AI praktis lainnya.",
+      "expression": "happy",
+      "badge": "IKUTI SAYA",
+      "profile": {
+        "name": "Muhammad Al-Fajri Silmi",
+        "handle": "@mhfajri_silmi",
+        "bio": "AI Engineer · mhfajrisilmi.my.id",
+        "url": "[https://mhfajrisilmi.my.id](https://mhfajrisilmi.my.id)"
+      },
+      "cta": "Simpan & Follow!"
+    }
+  ]
+}

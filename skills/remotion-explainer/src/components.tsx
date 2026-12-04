@@ -742,6 +742,175 @@ const ProfileCTA: React.FC<{scene: RemotionScene; localFrame: number}> = ({scene
   );
 };
 
+const CodeCard: React.FC<{
+  scene: RemotionScene;
+  localFrame: number;
+}> = ({scene, localFrame}) => {
+  const dt = getThemeColors(scene.theme);
+  const lines = scene.lines ?? [];
+  const dots = ['#FF605C', '#FFBD44', '#00CA4E'];
+
+  return (
+    <HardCard theme={scene.theme}>
+      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+        <HardBadge text={scene.badge} variant="coral" theme={scene.theme} />
+        <div
+          style={{
+            fontFamily: jetbrainsMono,
+            fontSize: 16,
+            fontWeight: 800,
+            letterSpacing: '0.05em',
+            color: dt.secondaryText,
+            textTransform: 'uppercase',
+          }}
+        >
+          terminal
+        </div>
+      </div>
+
+      <div
+        style={{
+          marginTop: 24,
+          borderRadius: 12,
+          border: `2px solid ${dt.border}`,
+          background: COLORS.codeCard,
+          boxShadow: '3px 3px 0px #1A1A1A',
+          padding: 26,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 14,
+        }}
+      >
+        <div style={{display: 'flex', gap: 10, marginBottom: 6}}>
+          {dots.map((c) => (
+            <div key={c} style={{width: 16, height: 16, borderRadius: 999, background: c}} />
+          ))}
+        </div>
+        {lines.map((line, i) => {
+          const enter = spring({
+            frame: localFrame - i * 8,
+            fps: 30,
+            config: {damping: 16, stiffness: 180, mass: 0.8},
+          });
+          return (
+            <div
+              key={`${i}-${line}`}
+              style={{
+                fontFamily: jetbrainsMono,
+                fontSize: 25,
+                fontWeight: 600,
+                lineHeight: 1.35,
+                color: i === 0 ? COLORS.accent : '#E8E6E3',
+                wordWrap: 'break-word',
+                whiteSpace: 'normal',
+                opacity: EASE_OUT(enter),
+                transform: `translateY(${(1 - enter) * 10}px)`,
+              }}
+            >
+              {line}
+            </div>
+          );
+        })}
+      </div>
+
+      <div
+        style={{
+          marginTop: 26,
+          paddingTop: 18,
+          borderTop: `1.5px dashed ${dt.border}`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+      >
+        <div style={{fontFamily: manrope, fontSize: 23, fontWeight: 700, color: dt.secondaryText}}>
+          {scene.cardTitle ?? 'render di runner'}
+        </div>
+        <MascotSlot theme={scene.theme} expression={scene.expression ?? 'thinking'} localFrame={localFrame} size={72} />
+      </div>
+    </HardCard>
+  );
+};
+
+const PhoneMockup: React.FC<{
+  scene: RemotionScene;
+  localFrame: number;
+}> = ({scene, localFrame}) => {
+  const dt = getThemeColors(scene.theme);
+  const ok = scene.status !== 'fail';
+  const pulse = 1 + 0.012 * Math.sin((localFrame / 30) * Math.PI * 2);
+
+  return (
+    <HardCard theme={scene.theme} style={{alignItems: 'center'}}>
+      <HardBadge text={scene.badge} variant={ok ? 'accent' : 'coral'} theme={scene.theme} />
+
+      <div
+        style={{
+          marginTop: 24,
+          width: 340,
+          height: 520,
+          borderRadius: 44,
+          border: `6px solid ${dt.border}`,
+          background: dt.cardBg,
+          boxShadow: '4px 4px 0px #1A1A1A',
+          boxSizing: 'border-box',
+          padding: 22,
+          transform: `scale(${pulse})`,
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
+        <div style={{height: 14, width: 96, borderRadius: 8, background: dt.border, alignSelf: 'center'}} />
+        <div
+          style={{
+            marginTop: 24,
+            fontFamily: jakarta,
+            fontSize: 34,
+            fontWeight: 900,
+            color: dt.mainText,
+            textAlign: 'center',
+          }}
+        >
+          {ok ? 'Berhasil' : 'Gagal'}
+        </div>
+        <div
+          style={{
+            marginTop: 10,
+            fontFamily: manrope,
+            fontSize: 22,
+            fontWeight: 700,
+            color: ok ? COLORS.success : COLORS.fail,
+            textAlign: 'center',
+          }}
+        >
+          {ok ? 'Job terkirim ke runner' : 'Cek format job'}
+        </div>
+        <div
+          style={{
+            marginTop: 24,
+            flex: 1,
+            borderRadius: 22,
+            border: `3px dashed ${scene.highlightSafeZone ? COLORS.accent : dt.border}`,
+            background: scene.highlightSafeZone ? 'rgba(184,242,102,0.18)' : 'transparent',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 22,
+            textAlign: 'center',
+            fontFamily: manrope,
+            fontSize: 22,
+            fontWeight: 700,
+            color: dt.secondaryText,
+            wordWrap: 'break-word',
+          }}
+        >
+          {scene.highlightSafeZone ? 'Area aman: teks di dalam garis ini' : 'Pratinjau kartu explainer'}
+        </div>
+      </div>
+    </HardCard>
+  );
+};
+
 export const SceneCard: React.FC<{scene: RemotionScene; localFrame: number; progress: number}> = ({
   scene,
   localFrame,
@@ -757,10 +926,12 @@ export const SceneCard: React.FC<{scene: RemotionScene; localFrame: number; prog
     case 'chat_bubble':
       return <ChatThreadCard scene={scene} localFrame={localFrame} progress={progress} />;
     case 'profile_card':
+    case 'cta_profile':
       return <ProfileCTA scene={scene} localFrame={localFrame} />;
     case 'phone_mockup':
+      return <PhoneMockup scene={scene} localFrame={localFrame} />;
     case 'code_card':
-    case 'cta_profile':
+      return <CodeCard scene={scene} localFrame={localFrame} />;
     default:
       return <HardCard theme={scene.theme} style={{alignItems: 'center', justifyContent: 'center'}} />;
   }
