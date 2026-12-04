@@ -595,11 +595,19 @@ const Caption: React.FC<{
         position: 'absolute',
         left: SAFE.side,
         width: SAFE.width,
-        top: 1236,
+        top: 1198,
+        padding: '22px 26px',
+        boxSizing: 'border-box',
+        borderRadius: 26,
+        border: `1px solid ${P.line}`,
+        background: 'linear-gradient(150deg, rgba(13,23,41,0.82), rgba(7,11,20,0.92))',
+        boxShadow: '0 18px 60px rgba(0,0,0,0.45)',
         display: 'flex',
         flexWrap: 'wrap',
-        gap: '10px 14px',
+        gap: '8px 12px',
         justifyContent: 'center',
+        alignItems: 'center',
+        minHeight: 176,
       }}
     >
       {group.map((w, i) => {
@@ -611,14 +619,15 @@ const Caption: React.FC<{
             key={`${w.start_ms}-${idx}`}
             style={{
               fontFamily: jakarta,
-              fontSize: 56,
+              fontSize: 50,
               fontWeight: 800,
               letterSpacing: '-0.03em',
-              padding: '4px 14px',
+              lineHeight: 1.12,
+              padding: '4px 12px',
               borderRadius: 14,
-              color: isActive ? P.ink : spoken ? P.cream : 'rgba(246,243,234,0.42)',
+              color: isActive ? P.ink : spoken ? P.cream : 'rgba(246,243,234,0.40)',
               background: isActive ? P.lime : 'transparent',
-              transform: isActive ? 'translateY(-4px) scale(1.04)' : 'none',
+              transform: isActive ? 'translateY(-3px) scale(1.03)' : 'none',
             }}
           >
             {w.text}
@@ -632,22 +641,21 @@ const Caption: React.FC<{
 /* ---------------------------- komposisi ---------------------------- */
 
 const Ticker: React.FC<{text?: string; frame: number; dateLabel?: string}> = ({text, frame, dateLabel}) => {
-  const content = text ?? 'JURNAL HARIAN FAJRI';
-  const lane = `${content}   ·   ${dateLabel ?? ''}   ·   `;
-  const offset = -((frame * 2.6) % 1400);
+  const content = `${text ?? 'JURNAL HARIAN FAJRI'}   ·   ${dateLabel ?? ''}   ·   `;
+  const laneWidth = 1500;
+  const offset = -((frame * 2.8) % laneWidth);
 
   return (
     <div
       style={{
         position: 'absolute',
         left: 0,
-        top: 1470,
+        top: 1490,
         width: '100%',
-        height: 54,
+        height: 58,
         overflow: 'hidden',
         borderTop: `1px solid ${P.line}`,
-        borderBottom: `1px solid ${P.line}`,
-        background: 'rgba(7,11,20,0.72)',
+        background: 'linear-gradient(90deg, rgba(7,11,20,0.96), rgba(13,23,41,0.96))',
         display: 'flex',
         alignItems: 'center',
       }}
@@ -655,20 +663,76 @@ const Ticker: React.FC<{text?: string; frame: number; dateLabel?: string}> = ({t
       <div
         style={{
           display: 'flex',
+          alignItems: 'center',
           whiteSpace: 'nowrap',
           transform: `translateX(${offset}px)`,
           fontFamily: jetbrainsMono,
-          fontSize: 24,
-          fontWeight: 600,
-          letterSpacing: '0.08em',
+          fontSize: 23,
+          fontWeight: 500,
+          letterSpacing: '0.07em',
           color: P.dim,
         }}
       >
-        {Array.from({length: 4}).map((_, i) => (
-          <span key={i}>{lane}</span>
+        {Array.from({length: 3}).map((_, i) => (
+          <span key={i} style={{display: 'inline-block', width: laneWidth}}>
+            {content}
+          </span>
         ))}
       </div>
+      <div
+        style={{
+          position: 'absolute',
+          right: 0,
+          top: 0,
+          height: '100%',
+          width: 220,
+          background: 'linear-gradient(90deg, rgba(7,11,20,0), rgba(9,15,27,1))',
+          pointerEvents: 'none',
+        }}
+      />
     </div>
+  );
+};
+
+/* kilatan transisi antar scene: garis warna menyapu, bukan fade polos */
+const SceneWipe: React.FC<{
+  startMs: number;
+  tMs: number;
+  sceneIndex: number;
+  fps: number;
+}> = ({startMs, tMs, sceneIndex, fps}) => {
+  const local = tMs - startMs;
+  if (sceneIndex === 0 || local < 0 || local > 420) return null;
+  const p = clamp(local / 420);
+  const colors = [P.lime, P.coral, '#3C78FF'];
+  const c = colors[sceneIndex % colors.length];
+
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          top: 0,
+          width: `${(1 - ease(p)) * 100}%`,
+          height: '100%',
+          background: `linear-gradient(90deg, ${c}00 0%, ${c}cc 45%, ${c} 100%)`,
+          opacity: 1 - ease(p),
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          left: `${ease(p) * 100}%`,
+          top: 0,
+          width: 6,
+          height: '100%',
+          background: c,
+          opacity: (1 - p) * 0.9,
+          boxShadow: `0 0 40px ${c}`,
+        }}
+      />
+    </AbsoluteFill>
   );
 };
 
@@ -742,7 +806,7 @@ export const NewsPulseVideo: React.FC<NewsJobProps> = (props) => {
           left: SAFE.side,
           top: 300,
           width: SAFE.width,
-          height: 900,
+          height: 860,
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
@@ -851,6 +915,7 @@ export const NewsPulseVideo: React.FC<NewsJobProps> = (props) => {
       </div>
 
       <Caption words={props.wordTimestamps ?? []} tMs={tMs} sceneIndex={index} />
+      <SceneWipe startMs={startMs} tMs={tMs} sceneIndex={index} fps={fps} />
       <Ticker text={props.ticker} frame={frame} dateLabel={props.dateLabel} />
 
       <div
