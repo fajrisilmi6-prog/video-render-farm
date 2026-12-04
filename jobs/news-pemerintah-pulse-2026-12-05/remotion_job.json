@@ -1,0 +1,70 @@
+{
+  "template": "news_pulse",
+  "title": "Lima Kota Pintar Baru: Investasi US$50 Miliar",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.22,
+  "dateLabel": "Sabtu, 5 Des 2026",
+  "ticker": "JURNAL HARIAN FAJRI · RANGKUMAN KEBIJAKAN PEMERINTAH",
+  "sources": [
+    "Sekretariat Kabinet RI, 3 Desember 2026",
+    "Badan Komunikasi Pemerintah RI, 3 Desember 2026"
+  ],
+  "scenes": [
+    {
+      "type": "breaking",
+      "kicker": "Breaking · Smart City",
+      "headline": "Lima Kota Pintar Baru",
+      "accent": "Pintar",
+      "sub": "Investasi US$50 miliar, groundbreaking tiga kota pertama dimulai Maret 2027.",
+      "source": "Sumber: Setkab RI · 3 Des 2026",
+      "narration": "Pemerintah menyiapkan lima kota pintar baru dengan investasi lima puluh miliar dolar Amerika, dan peletakan batu pertama tiga kota pertama dimulai Maret dua ribu dua puluh tujuh."
+    },
+    {
+      "type": "stat",
+      "kicker": "Angka Kunci",
+      "stat": {
+        "value": 50,
+        "prefix": "US$",
+        "unit": "miliar",
+        "label": "nilai investasi lima kota pintar dalam lima tahun ke depan",
+        "delta": "± Rp922 triliun"
+      },
+      "source": "Sumber: Setkab RI · pidato New Asia Forum 2026",
+      "narration": "Total investasinya lima puluh miliar dolar Amerika, atau sekitar sembilan ratus dua puluh dua triliun rupiah."
+    },
+    {
+      "type": "list",
+      "kicker": "Skema Pembangunan",
+      "headline": "Tiga Poin Kunci",
+      "accent": "Kunci",
+      "items": [
+        "Tiga kota pertama: Subang, Walini, dan Batang",
+        "100.000–300.000 unit rumah terjangkau per kota",
+        "Klaster industri teknologi tinggi terintegrasi"
+      ],
+      "source": "Sumber: Setkab RI · Bakom RI · 3 Des 2026",
+      "narration": "Tiga kota pertama ada di Subang, Walini, dan Batang. Setiap kota menyediakan seratus sampai tiga ratus ribu unit rumah terjangkau, plus klaster industri teknologi tinggi."
+    },
+    {
+      "type": "quote",
+      "kicker": "Kutipan",
+      "quote": "Bersikap ambisius itu bagus, tetapi bersikap realistis lebih baik.",
+      "quoteBy": "Prabowo Subianto · Presiden RI",
+      "source": "Sumber: Setkab RI · New Asia Forum, 3 Des 2026",
+      "narration": "Presiden Prabowo menyebut target Maret dua ribu dua puluh tujuh dipilih karena ambisi perlu diimbangi sikap realistis."
+    },
+    {
+      "type": "cta",
+      "kicker": "Simpan & Follow",
+      "headline": "Kota Pintar Dimulai",
+      "accent": "Dimulai",
+      "narration": "Simpan video ini biar nggak ketinggalan, dan follow untuk rangkuman kebijakan pemerintah setiap hari.",
+      "profile": {
+        "name": "Muhammad Al-Fajri Silmi",
+        "handle": "@mhfajri_silmi",
+        "role": "AI Engineer · mhfajrisilmi.my.id"
+      },
+      "cta": "Follow @mhfajri_silmi"
+    }
+  ]
+}
