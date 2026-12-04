@@ -22,6 +22,8 @@ import {
   useVideoConfig,
 } from 'remotion';
 import songConfigJson from './data/songConfig.json';
+import cameraPlanJson from './data/camera_plan.json';
+import {camAt, type CameraPlan} from './camPlan';
 
 type Word = {text: string; startMs: number; endMs: number};
 type Line = {
@@ -50,6 +52,10 @@ type SongConfig = {
 
 const cfg = songConfigJson as unknown as SongConfig;
 const PAL: Palette = cfg.palette ?? {};
+// Plan kamera (snapOut / whip / zolly / float) dari scripts/gen_camera_plan.py.
+// Kosong = perilaku template lama (gimbal sinus), jadi job lama tetap aman.
+const CAM = cameraPlanJson as unknown as CameraPlan;
+const HAS_CAM_PLAN = (CAM.shots ?? []).length > 0;
 const FONT_STACK = '"JetBrains Mono", "DejaVu Sans Mono", monospace';
 
 const CODE_KEYWORD = 'await';
@@ -585,19 +591,30 @@ export const Cinematic3DVSCode: React.FC = () => {
   const wordIdx = activeWordIndex(line, tMs);
   const gap = gapState(tMs);
 
-  // Kamera gimbal 6-DOF: yaw/tilt/roll + zoom-out saat jeda instrumen.
+  // Kamera: solver data-driven dari camera_plan.json. camAt() deterministik
+  // (3 sampel waktu = damping Steadicam), impacts hanya di puncak vokal.
   const drift = 1 - gap;
-  const yaw = (Math.sin(t * 0.21) * 3.4 + Math.sin(t * 0.087) * 1.5) * drift;
-  const tilt = (Math.cos(t * 0.17) * 2.4 + Math.sin(t * 0.31) * 0.8) * drift;
-  const roll = Math.sin(t * 0.13) * 1.3 * drift;
-  const camZoom = interpolate(gap, [0, 1], [1, 0.92]);
+  const cam = camAt(CAM, t);
+  // Tanpa plan: pertahankan gimbal sinus lama supaya job lama tidak berubah.
+  const idleYaw = HAS_CAM_PLAN
+    ? 0
+    : (Math.sin(t * 0.21) * 3.4 + Math.sin(t * 0.087) * 1.5) * drift;
+  const idleTilt = HAS_CAM_PLAN
+    ? 0
+    : (Math.cos(t * 0.17) * 2.4 + Math.sin(t * 0.31) * 0.8) * drift;
+  const idleRoll = HAS_CAM_PLAN ? 0 : Math.sin(t * 0.13) * 1.3 * drift;
+  const settling = 0.45 + 0.55 * drift;
+  const yaw = cam.yawDeg * settling + idleYaw;
+  const tilt = cam.pitchDeg * settling + idleTilt;
+  const roll = cam.rollDeg * settling + idleRoll;
+  const camZoom = cam.scale * interpolate(gap, [0, 1], [1, 0.94]);
   const breathe = 1 + 0.012 * Math.sin(t * 0.42);
 
   return (
     <AbsoluteFill
       style={{
         backgroundColor: PAL.bg ?? '#0A0B10',
-        perspective: 780,
+        perspective: cam.perspPx,
         perspectiveOrigin: '50% 46%',
         overflow: 'hidden',
         fontFamily: FONT_STACK,
@@ -624,7 +641,7 @@ export const Cinematic3DVSCode: React.FC = () => {
           alignItems: 'flex-start',
           justifyContent: 'center',
           transformStyle: 'preserve-3d',
-          transform: `translateZ(0px) rotateY(${yaw}deg) rotateX(${tilt}deg) rotateZ(${roll}deg) scale(${
+          transform: `translateX(${cam.shiftX}px) translateZ(0px) rotateY(${yaw}deg) rotateX(${tilt}deg) rotateZ(${roll}deg) scale(${
             camZoom * breathe
           })`,
           paddingTop: 210,

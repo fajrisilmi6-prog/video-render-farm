@@ -638,6 +638,53 @@ const Caption: React.FC<{
   );
 };
 
+/* cahaya menyapu pelan + orb mengambang: menjaga frame tetap hidup tanpa goyang */
+const LivingLight: React.FC<{frame: number; fps: number}> = ({frame, fps}) => {
+  const t = frame / fps;
+  const sweep = ((t * 0.16) % 1) * 140 - 20;
+  const orbY = 62 + Math.sin(t * 0.6) * 6;
+  const orbY2 = 30 + Math.cos(t * 0.44 + 0.9) * 5;
+
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <div
+        style={{
+          position: 'absolute',
+          left: `${sweep}%`,
+          top: 0,
+          width: '28%',
+          height: '100%',
+          background:
+            'linear-gradient(102deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.045) 46%, rgba(255,255,255,0) 100%)',
+          transform: 'skewX(-9deg)',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          right: -130,
+          top: `${orbY}%`,
+          width: 420,
+          height: 420,
+          borderRadius: 999,
+          background: 'radial-gradient(circle, rgba(255,106,77,0.20) 0%, rgba(255,106,77,0) 70%)',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          left: -160,
+          top: `${orbY2}%`,
+          width: 460,
+          height: 460,
+          borderRadius: 999,
+          background: 'radial-gradient(circle, rgba(60,120,255,0.20) 0%, rgba(60,120,255,0) 70%)',
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
 /* ---------------------------- komposisi ---------------------------- */
 
 const Ticker: React.FC<{text?: string; frame: number; dateLabel?: string}> = ({text, frame, dateLabel}) => {
@@ -682,11 +729,22 @@ const Ticker: React.FC<{text?: string; frame: number; dateLabel?: string}> = ({t
       <div
         style={{
           position: 'absolute',
+          left: 0,
+          top: 0,
+          height: '100%',
+          width: 200,
+          background: 'linear-gradient(90deg, rgba(8,13,24,1), rgba(8,13,24,0))',
+          pointerEvents: 'none',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
           right: 0,
           top: 0,
           height: '100%',
-          width: 220,
-          background: 'linear-gradient(90deg, rgba(7,11,20,0), rgba(9,15,27,1))',
+          width: 200,
+          background: 'linear-gradient(270deg, rgba(8,13,24,1), rgba(8,13,24,0))',
           pointerEvents: 'none',
         }}
       />
@@ -769,6 +827,7 @@ export const NewsPulseVideo: React.FC<NewsJobProps> = (props) => {
     <AbsoluteFill style={{backgroundColor: P.ink}}>
       <Audio src={staticFile('vo.mp3')} />
       <Mesh frame={frame} fps={fps} />
+      <LivingLight frame={frame} fps={fps} />
 
       <Rail sceneIndex={index} total={Math.max(1, props.scenes.length)} frame={frame} fps={fps} />
 
