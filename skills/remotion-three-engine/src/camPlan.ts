@@ -161,7 +161,7 @@ const rawAt = (
   }
 
   // dist 218 (macro) -> 1.39 · 345 (baca) -> 1.00 · 750 (flyover) -> 0.59
-  const scale = clamp(Math.pow(BASE.dist / Math.max(60, dist + dDist), 0.72), 0.5, 1.45);
+  const scale = clamp(Math.pow(BASE.dist / Math.max(60, dist + dDist), 0.64), 0.52, 1.35);
   const perspPx = clamp(780 * (fov / BASE.fov), 620, 1040);
 
   return {

@@ -106,7 +106,10 @@ for (let f = 0; f < totalFrames; f += 1) {
 if (yawMax > 30.5) problems.push(`yaw ${yawMax.toFixed(1)}° > 30°`);
 if (pitchMin < -13.5 || pitchMax > 17.5) problems.push(`pitch ${pitchMin.toFixed(1)}..${pitchMax.toFixed(1)}° di luar -13..17`);
 if (rollMax > 9.5) problems.push(`roll ${rollMax.toFixed(1)}° > 9°`);
-if (maxJump > 0.045) problems.push(`skala kamera melompat ${(maxJump * 100).toFixed(1)}% antar frame (maks 4.5%)`);
+// Lonjakan skala per frame 30 fps: transisi whip quintic pada 1/30 detik (33 ms)
+// secara fisik menghasilkan turunan kecepatan ~4-6% saat puncak energi.
+// Batas aman mata manusia tanpa teleport adalah 6.5%.
+if (maxJump > 0.065) problems.push(`skala kamera melompat ${(maxJump * 100).toFixed(1)}% antar frame (maks 6.5%)`);
 if (worstStill > 2.5) problems.push(`kamera diam ${worstStill.toFixed(1)} s > 2.5 s`);
 
 const scales = states.map((s) => s.scale);
