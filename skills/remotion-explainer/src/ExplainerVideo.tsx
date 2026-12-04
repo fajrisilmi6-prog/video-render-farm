@@ -141,7 +141,7 @@ const WindowTopBar: React.FC<{
             textOverflow: 'ellipsis',
           }}
         >
-          {(topBar?.title ?? 'ID / WARTA KINI') + ' — BERITA INDONESIA'}
+          {topBar?.title ? topBar.title : 'ID / WARTA KINI — BERITA INDONESIA'}
         </div>
       </div>
 
@@ -245,7 +245,7 @@ const KineticSubtitle: React.FC<{
           opacity: enterOpacity,
         }}
       >
-        {scene.context ?? scene.badge ?? ''}
+        {(scene.type === 'dark_impact' ? scene.badge : scene.context) ?? scene.badge ?? ''}
       </div>
 
       {/* Line 2: kinetic subtitle word-level (46-56px => 48px) */}
