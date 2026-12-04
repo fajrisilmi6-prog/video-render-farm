@@ -15,7 +15,7 @@
  * template lama tetap berjalan seperti sebelumnya.
  */
 
-export type CamCurve = 'snapOut' | 'whip' | 'zolly' | 'float';
+export type CamCurve = 'snapOut' | 'whip' | 'zolly' | 'float' | 'ease';
 
 export type CamShot = {
   t: number; // detik
@@ -73,9 +73,15 @@ const easeInOutQuint = (u: number) =>
 const easeInOutCubic = (u: number) =>
   u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 
-// Slow-down snapOut dive sedikit biar zoom tidak terasa "tergesa".
-// (7.2 -> 5.5) menurunkan kecepatan transisi awal secara konsisten.
-const easeOutExpo = (u: number) => (u >= 1 ? 1 : 1 - Math.pow(2, -5.5 * u));
+// Dive pembuka: smootherstep (bukan ease-out eksponensial).
+// Eksponen (1 - 2^-ku) mulai di kecepatan MAKSIMUM pada frame pertama, jadi
+// zoom terasa menyentak walau amplitudonya kecil. smootherstep punya turunan
+// nol di kedua ujung: percepatan per frame 11x lebih kecil (jerk 0.12 vs 1.36
+// %/frame^2) pada durasi yang sama, sehingga dive terbaca tenang.
+const easeOutExpo = (u: number) => {
+  const x = clamp01(u);
+  return x * x * x * (x * (x * 6 - 15) + 10);
+};
 
 /** Easing untuk bergerak dari shot i menuju shot i+1. */
 export const easeFor = (curve: CamCurve, u: number): number => {
@@ -83,6 +89,7 @@ export const easeFor = (curve: CamCurve, u: number): number => {
   if (curve === 'snapOut') return easeOutExpo(x);
   if (curve === 'whip') return easeInOutQuint(x);
   if (curve === 'zolly') return easeInOutCubic(x);
+  if (curve === 'ease') return easeInOutCubic(x); // transisi lembut dua ujung
   return x; // float: linear, dipoles oleh drift sinus di bawah
 };
 

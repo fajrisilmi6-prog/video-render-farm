@@ -51,6 +51,15 @@ DIST_READ = (270.0, 345.0)
 DIST_WIDE = (375.0, 495.0)
 DIST_FLY = (520.0, 840.0)
 MIN_SHOT_GAP = 0.32
+# Pull-back outro butuh waktu tempuh: jarak baca->wide (~125 world) harus
+# disebar minimal selama ini, kalau tidak zoom-out terakhir menyentak.
+MIN_OUTRO_SPAN = 2.6
+# Shot terakhir sebelum pull-back harus berjarak >= ini, supaya zoom-out
+# terakhir punya ruang baca (bukan 2 shot menempel di 10 frame terakhir).
+MIN_PRE_OUTRO_GAP = 1.5
+# Posisi awal dive pembuka dalam rentang flyover (0..1). Lihat catatan di
+# build_plan: nilai tinggi = travel zoom panjang = terasa menyentak.
+OPEN_FLYOVER_FRAC = 0.30
 MAX_YAW = 30.0
 MAX_ROLL = 9.0
 FOV_RANGE = (30.0, 49.0)
@@ -171,10 +180,10 @@ def norm01(x: np.ndarray) -> np.ndarray:
     return (x - lo) / (hi - lo)
 
 
-def category_dist(role: str, energy: float, pull: float) -> float:
+def category_dist(role: str, energy: float, pull: float, frac: float | None = None) -> float:
     if role == "flyover":
         lo, hi = DIST_FLY
-        d = lo + (hi - lo) * 0.72
+        d = lo + (hi - lo) * (0.72 if frac is None else frac)
     elif role == "wide":
         lo, hi = DIST_WIDE
         d = lo + (hi - lo) * 0.45
@@ -256,11 +265,15 @@ def build_plan(cfg: dict, audio: Path, job_cfg: dict, mode: str, pull: float) ->
     amp = 1.0 if bold else 0.62
 
     # Shot pembuka: reveal lebar monitor (act 1), lalu dive saat vokal masuk.
+    # Dive pembuka sengaja TIDAK dari flyover penuh (0.72 x DIST_FLY = 750 world):
+    # travel 750->333 dalam 2.8 s, walau sudah smootherstep, masih ~1.3%/frame
+    # di 30 fps. 0.30 x DIST_FLY memberi travel ~320 world -> ~0.98%/frame,
+    # di bawah ambang "menyentak" 1%/frame, dan editor tetap terbaca sejak awal.
     shots.append(
         {
             "t": 0.0,
             "curve": "snapOut",
-            "dist": category_dist("flyover", 0.0, pull),
+            "dist": category_dist("flyover", 0.0, pull, frac=OPEN_FLYOVER_FRAC),
             "yaw": round(-9.0 * amp, 2),
             "pitch": round(-5.5 * amp, 2),
             "roll": round(-2.0 * amp, 2),
@@ -352,9 +365,17 @@ def build_plan(cfg: dict, audio: Path, job_cfg: dict, mode: str, pull: float) ->
 
         # Baris panjang: satu sub-shot float dengan orbit berlawanan supaya
         # kamera tidak pernah diam > 2.5 s tanpa memakai whip.
+        # Jangan taruh sub-shot ini menjelang outro: dulu jaraknya cuma 0.35 s
+        # dari pull-back, sehingga zoom-out terakhir menempuh 332->455 world
+        # dalam 10 frame (1.9%/frame) — terbaca menyentak di detik terakhir.
         line_len = end - start
         mid = start + line_len * 0.46
-        if line_len > 3.0 and mid - shots[-1]["t"] >= 1.4 and mid < duration - 0.5:
+        outro_lead = max(MIN_OUTRO_SPAN, duration * 0.055)
+        if (
+            line_len > 3.0
+            and mid - shots[-1]["t"] >= 1.4
+            and mid < duration - outro_lead - MIN_PRE_OUTRO_GAP
+        ):
             sign_m = -1 if shots[-1]["yaw"] >= 0 else 1
             shots.append(
                 {
@@ -381,7 +402,7 @@ def build_plan(cfg: dict, audio: Path, job_cfg: dict, mode: str, pull: float) ->
     # Outro: pull-back float ringan ke void OLED, bukan freeze dan bukan zoom-out
     # ekstrem. Berhenti di kategori wide (±430) supaya editor tetap terbaca,
     # tidak mengecil jadi 60% di detik-detik terakhir (CTA tetap fokus).
-    outro_t = max(shots[-1]["t"] + MIN_SHOT_GAP, duration - max(0.9, duration * 0.055))
+    outro_t = max(shots[-1]["t"] + MIN_SHOT_GAP, duration - max(MIN_OUTRO_SPAN, duration * 0.055))
     if outro_t < duration - 0.15:
         shots.append(
             {
