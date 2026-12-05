@@ -1,0 +1,91 @@
+{
+  "title": "Cek Repo: 9Router DeepAI Embed Patch",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.22,
+  "topBar": {
+    "title": "CEK REPO / DEEPAI EMBED",
+    "badge": "@mhfajri_silmi",
+    "liveDot": false
+  },
+  "scenes": [
+    {
+      "type": "dark_impact",
+      "theme": "light",
+      "title": "Pembuka",
+      "narration": "Sebuah repo publik bernama 9Router DeepAI Embed Patch memasang lane DeepAI Code ke dalam aplikasi 9Router sebagai mount internal. Ini ringkasan isi repo dan hasil pemeriksaan.",
+      "expression": "thinking",
+      "badge": "CEK REPO",
+      "context": "Review teknis repo publik",
+      "keyword": "9Router DeepAI",
+      "avatarMode": "corner_bottom_right"
+    },
+    {
+      "type": "visual_diagram",
+      "theme": "light",
+      "title": "Apa yang ada di repo",
+      "narration": "Patcher memasang bundle DeepAI ke folder paket 9Router, menambahkan mount slash deepai slash, menerapkan overlay auth lane-key, dan memberi link Get API Key di dashboard provider.",
+      "expression": "thinking",
+      "badge": "ISI REPO",
+      "context": "Pemasangan dan overlay",
+      "keyword": "Bundle + mount /deepai/",
+      "diagram": {
+        "title": "RINGKASAN PATCHER",
+        "flowLabel": "README + KODE",
+        "nodes": [
+          {"id": "bundle", "label": "Bundle DeepAI dipasang", "icon": "file", "color": "#B8F266"},
+          {"id": "mount", "label": "Mount /deepai/ internal", "icon": "layers", "color": "#B8F266"},
+          {"id": "overlay", "label": "Overlay auth lane-key", "icon": "copy", "color": "#F6F4EF"},
+          {"id": "ui", "label": "Link Get API Key di dashboard", "icon": "file", "color": "#B8F266"}
+        ]
+      }
+    },
+    {
+      "type": "checklist_card",
+      "theme": "light",
+      "title": "Hasil check-only",
+      "narration": "Pemeriksaan cek-only menunjukkan semua komponen terpasang: bundle ada, mount ada, UI link ada, akun dan node terdaftar dengan baseUrl internal.",
+      "expression": "happy",
+      "badge": "CHECK OK",
+      "cardTitle": "patch_deepai_embed.py --check-only",
+      "items": [
+        "Bundle DeepAI terpasang",
+        "Mount /deepai/ ada",
+        "UI link Get API Key ada",
+        "Node baseUrl internal valid",
+        "Akun dan gateway key tetap berlaku"
+      ]
+    },
+    {
+      "type": "checklist_card",
+      "theme": "light",
+      "title": "Batas pemeriksaan",
+      "narration": "Pemeriksaan cek-only memverifikasi instalasi, bukan perilaku layanan langsung. Hasil di luar folder paket tetap selamat setelah update npm.",
+      "expression": "alert",
+      "badge": "YANG BELUM DIBUKTIKAN",
+      "cardTitle": "Catatan pemeriksaan",
+      "items": [
+        "Cek instalasi, bukan uji layanan live",
+        "Data di luar folder paket selamat",
+        "Patcher idempotent, pasang ulang setelah update"
+      ]
+    },
+    {
+      "type": "profile_card",
+      "theme": "light",
+      "title": "Penutup",
+      "narration": "Kesimpulannya, patcher bersifat idempotent dan siap dipasang ulang setelah update 9Router. Follow @mhfajri_silmi dan repo GitHub untuk linknya.",
+      "expression": "happy",
+      "badge": "AMBIL LINK REPO",
+      "profileCard": {
+        "name": "Muhammad Al-Fajri Silmi",
+        "title": "AI Engineer",
+        "handle": "@mhfajri_silmi",
+        "url": "mhfajrisilmi.my.id",
+        "photo": "profile-mhfajri.jpg",
+        "ctaButton": "KOMEN 9ROUTER",
+        "ctaSubtext": "Dapatkan link repo GitHub-nya"
+      },
+      "cta": "Follow dan repo GitHub untuk link"
+    }
+  ]
+}
