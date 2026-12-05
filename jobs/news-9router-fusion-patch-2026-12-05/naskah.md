@@ -17,4 +17,4 @@ Pemeriksaan lokal menjalankan lima unit test dan semuanya lulus. Cakupannya meli
 
 Batasnya, tes memakai bundle contoh. Tes ini tidak membuktikan kompatibilitas layanan secara langsung. Repo tersebut juga belum memiliki workflow CI untuk menjalankan unit test otomatis. Pengguna perlu memastikan perubahan sesuai izin dan ketentuan penyedia.
 
-Kesimpulannya, lima tes lulus untuk logika patcher, bukan untuk perilaku live. Ikuti @mhfajri_silmi untuk ulasan teknologi dan catatan teknis berikutnya.
+Kesimpulannya, lima tes lulus untuk logika patcher, bukan untuk perilaku live. Follow @mhfajri_silmi, lalu komen 9Router kalau mau bahas hasil pengujian dan risikonya.
