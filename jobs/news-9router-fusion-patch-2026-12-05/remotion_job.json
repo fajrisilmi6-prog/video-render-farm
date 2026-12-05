@@ -72,18 +72,18 @@
       "type": "profile_card",
       "theme": "light",
       "title": "Penutup",
-      "narration": "Kesimpulannya, lima tes lulus untuk logika patcher, bukan untuk perilaku live. Follow @mhfajri_silmi, lalu komen 9Router kalau mau bahas hasil pengujian dan risikonya.",
+      "narration": "Kesimpulannya, lima tes lulus untuk logika patcher, bukan untuk perilaku live. Follow @mhfajri_silmi dan komen 9Router untuk mendapatkan link repo GitHub-nya.",
       "expression": "happy",
-      "badge": "DISKUSI TEKNIS",
+      "badge": "AMBIL LINK REPO",
       "profileCard": {
         "name": "Muhammad Al-Fajri Silmi",
         "title": "AI Engineer",
         "handle": "@mhfajri_silmi",
         "url": "mhfajrisilmi.my.id",
         "ctaButton": "KOMEN 9ROUTER",
-        "ctaSubtext": "Diskusi hasil pengujian dan risiko teknis"
+        "ctaSubtext": "Dapatkan link repo GitHub-nya"
       },
-      "cta": "Follow + komen 9Router"
+      "cta": "Follow dan komen 9Router untuk link repo"
     }
   ]
 }
