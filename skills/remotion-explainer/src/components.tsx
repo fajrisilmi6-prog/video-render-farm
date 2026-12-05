@@ -1,5 +1,5 @@
 import React from 'react';
-import {spring} from 'remotion';
+import {Img, spring, staticFile} from 'remotion';
 import {jakarta, jetbrainsMono, manrope} from './fonts';
 import {COLORS, getThemeColors, SAFE} from './theme';
 import type {
@@ -613,6 +613,7 @@ const ProfileCTA: React.FC<{scene: RemotionScene; localFrame: number}> = ({scene
 
   const ctaButton = (profile as any)?.ctaButton ?? (scene.cta ? scene.cta : 'FOLLOW @mhfajri_silmi');
   const ctaSub = (profile as any)?.ctaSubtext ?? 'Update Harian Analisis Teknologi & Indonesia';
+  const photo = (profile as any)?.photo as string | undefined;
 
   return (
     <HardCard theme={scene.theme} style={{padding: 36}}>
@@ -636,9 +637,17 @@ const ProfileCTA: React.FC<{scene: RemotionScene; localFrame: number}> = ({scene
             fontWeight: 900,
             color: COLORS.ink,
             flexShrink: 0,
+            overflow: 'hidden',
           }}
         >
-          {name.slice(0, 1).toUpperCase()}
+          {photo ? (
+            <Img
+              src={staticFile(photo)}
+              style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top'}}
+            />
+          ) : (
+            name.slice(0, 1).toUpperCase()
+          )}
         </div>
 
         <div style={{flex: 1, minWidth: 0}}>

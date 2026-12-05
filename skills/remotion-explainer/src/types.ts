@@ -50,6 +50,8 @@ export interface RemotionProfile {
   handle?: string;
   url?: string;
   bio?: string;
+  /** Path relatif di public/ engine, mis. profile-mhfajri.jpg */
+  photo?: string;
   ctaButton?: string;
   ctaSubtext?: string;
 }
