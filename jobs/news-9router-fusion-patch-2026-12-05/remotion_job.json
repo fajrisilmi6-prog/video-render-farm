@@ -1,0 +1,89 @@
+{
+  "title": "Cek Repo: 9Router Copilot Fusion Patch",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.22,
+  "topBar": {
+    "title": "CEK REPO / COPILOT FUSION",
+    "badge": "@mhfajri_silmi",
+    "liveDot": false
+  },
+  "scenes": [
+    {
+      "type": "dark_impact",
+      "theme": "light",
+      "title": "Pembuka",
+      "narration": "Sebuah repo publik bernama 9Router Copilot Fusion Patch mengubah cara router lokal menangani sebagian permintaan Copilot. Ini ringkasan isi repo dan hasil pemeriksaannya.",
+      "expression": "thinking",
+      "badge": "CEK REPO",
+      "context": "Review teknis repo publik",
+      "keyword": "9Router Fusion",
+      "avatarMode": "corner_bottom_right"
+    },
+    {
+      "type": "visual_diagram",
+      "theme": "light",
+      "title": "Apa yang ada di repo",
+      "narration": "Menurut README dan kode patcher, perubahan ini menyentuh logika routing pada bundle versi tertentu. Patcher memeriksa pola yang diharapkan, membuat salinan cadangan sebelum menulis, dan menyediakan opsi pemulihan.",
+      "expression": "thinking",
+      "badge": "ISI REPO",
+      "context": "Perubahan dan pengamanan",
+      "keyword": "Target versi 0.5.123",
+      "diagram": {
+        "title": "RINGKASAN PATCHER",
+        "flowLabel": "README + KODE",
+        "nodes": [
+          {"id": "target", "label": "Bundle target diperiksa", "icon": "file", "color": "#B8F266"},
+          {"id": "backup", "label": "Cadangan dibuat sebelum perubahan", "icon": "copy", "color": "#F6F4EF"},
+          {"id": "restore", "label": "Opsi pemulihan tersedia", "icon": "restore", "color": "#B8F266"}
+        ]
+      }
+    },
+    {
+      "type": "checklist_card",
+      "theme": "light",
+      "title": "Hasil unit test",
+      "narration": "Pemeriksaan lokal menjalankan lima unit test dan semuanya lulus. Cakupannya meliputi perubahan patch, dry run, pemanggilan ulang, penolakan bundle yang tidak dikenal, dan pemulihan dari cadangan.",
+      "expression": "happy",
+      "badge": "5 TES LULUS · LOKAL",
+      "cardTitle": "tests/test_patcher.py",
+      "items": [
+        "Patch memasang perubahan yang diharapkan",
+        "Dry run tidak menulis file",
+        "Pemanggilan ulang tidak mengubah hasil",
+        "Bundle tak dikenal ditolak tanpa perubahan",
+        "Rollback mengembalikan isi semula"
+      ]
+    },
+    {
+      "type": "checklist_card",
+      "theme": "light",
+      "title": "Batas verifikasi",
+      "narration": "Batasnya, tes memakai bundle contoh. Tes ini tidak membuktikan kompatibilitas layanan secara langsung. Repo tersebut juga belum memiliki workflow CI untuk menjalankan unit test otomatis. Pengguna perlu memastikan perubahan sesuai izin dan ketentuan penyedia.",
+      "expression": "alert",
+      "badge": "YANG BELUM DIBUKTIKAN",
+      "cardTitle": "Catatan pemeriksaan",
+      "items": [
+        "Bundle contoh, bukan uji layanan live",
+        "Belum ada CI otomatis untuk unit test",
+        "Periksa izin dan ketentuan penyedia"
+      ]
+    },
+    {
+      "type": "profile_card",
+      "theme": "light",
+      "title": "Penutup",
+      "narration": "Kesimpulannya, lima tes lulus untuk logika patcher, bukan untuk perilaku live. Ikuti @mhfajri_silmi untuk ulasan teknologi dan catatan teknis berikutnya.",
+      "expression": "happy",
+      "badge": "CATATAN TEKNIS",
+      "profileCard": {
+        "name": "Muhammad Al-Fajri Silmi",
+        "title": "AI Engineer",
+        "handle": "@mhfajri_silmi",
+        "url": "mhfajrisilmi.my.id",
+        "ctaButton": "FOLLOW @mhfajri_silmi",
+        "ctaSubtext": "Ulasan teknologi dan catatan teknis"
+      },
+      "cta": "Follow @mhfajri_silmi"
+    }
+  ]
+}
