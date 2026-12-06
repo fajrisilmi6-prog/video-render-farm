@@ -1,0 +1,209 @@
+{
+  "title": "Cara Bikin Skill Sendiri di Claude AI",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Bisa Nggak Sih?", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Isi Skill Itu Apa?", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Alurnya Simpel", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Sering Ketukar", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Kenapa Harus Punya?", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Penonton Jadi Kreator", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-pertanyaan",
+      "title": "Bisa Nggak Sih?",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Claude bisa belajar caramu kerja? Jawabannya, tentu bisa!",
+      "cards": [
+        {"id": "hook-bisa", "label": "Tentu bisa!", "sub": "Claude ingat caramu kerja", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-skill",
+      "title": "Bisa Nggak Sih?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Caranya pakai Skill, paket kecil isinya SOP kamu.",
+      "cards": [
+        {"id": "hook-sop", "label": "Skill = SOP kamu", "sub": "Claude ikuti persis", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "isi-1-nama",
+      "title": "Isi Skill Itu Apa?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pertama, kasih nama Skill yang jelas.",
+      "cards": [
+        {"id": "isi-nama", "label": "1. Nama jelas", "sub": "Contoh: review-kode", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "isi-2-deskripsi",
+      "title": "Isi Skill Itu Apa?",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kedua, deskripsi kapan Skill ini dipakai.",
+      "cards": [
+        {"id": "isi-deskripsi", "label": "2. Deskripsi kapan", "sub": "Claude yang memanggil", "icon": "message", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "isi-3-isi",
+      "title": "Isi Skill Itu Apa?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ketiga, isi SOP-nya langkah demi langkah.",
+      "cards": [
+        {"id": "isi-sop", "label": "3. Isi SOP", "sub": "Langkah demi langkah", "icon": "book", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "isi-4-file",
+      "title": "Isi Skill Itu Apa?",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Keempat, tambahkan file referensi bila perlu.",
+      "cards": [
+        {"id": "isi-file", "label": "4. File referensi", "sub": "Contoh, template, data", "icon": "folder", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "alur-1-tulis",
+      "title": "Alurnya Simpel",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tulis folder Skill, file utamanya skill.md.",
+      "cards": [
+        {"id": "alur-tulis", "label": "Tulis skill.md", "sub": "Folder = nama Skill", "icon": "file", "primary": true},
+        {"id": "alur-folder", "label": "Satu folder Skill", "sub": "skill.md di dalamnya", "icon": "folder", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "alur-2-zip",
+      "title": "Alurnya Simpel",
+      "pose": "inviting",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Zip foldernya, lalu upload ke Claude.",
+      "cards": [
+        {"id": "alur-zip", "label": "Zip foldernya", "sub": "my-skill.zip", "icon": "folder", "primary": true},
+        {"id": "alur-upload", "label": "Upload ke Claude", "sub": "Aktifkan Skill-nya", "icon": "upload", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "alur-3-hasil",
+      "title": "Alurnya Simpel",
+      "pose": "happy",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Setelah aktif, Claude menjalankannya otomatis.",
+      "cards": [
+        {"id": "alur-aktif", "label": "Skill aktif", "sub": "Claude jalan otomatis", "icon": "check", "primary": true, "burst": "GRATIS!"}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "salah-pertanyaan",
+      "title": "Sering Ketukar",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Skill itu beda sama prompt biasa, beda juga sama proyek.",
+      "cards": [
+        {"id": "salah-prompt", "label": "Beda prompt", "sub": "Prompt sekali pakai", "icon": "message", "primary": false},
+        {"id": "salah-proyek", "label": "Beda proyek", "sub": "Proyek = konteks kerja", "icon": "folder", "primary": false}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "salah-solusi",
+      "title": "Sering Ketukar",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Skill itu SOP yang dipakai berulang-ulang.",
+      "cards": [
+        {"id": "salah-sop", "label": "Skill = SOP berulang", "sub": "Dipakai terus-menerus", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "nilai-1-konsisten",
+      "title": "Kenapa Harus Punya?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Hasilnya konsisten, gaya kerja yang sama tiap kali.",
+      "cards": [
+        {"id": "nilai-konsisten", "label": "Hasil konsisten", "sub": "Gaya sama tiap kali", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "nilai-2-hemat",
+      "title": "Kenapa Harus Punya?",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Hemat waktu, nggak perlu jelasin ulang dari nol.",
+      "cards": [
+        {"id": "nilai-hemat", "label": "Hemat waktu", "sub": "Nggak jelasin ulang", "icon": "bolt", "primary": false}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "nilai-3-bagi",
+      "title": "Kenapa Harus Punya?",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Bisa dibagikan ke tim, satu SOP untuk semua.",
+      "cards": [
+        {"id": "nilai-bagi", "label": "Bisa dibagikan", "sub": "Satu SOP satu tim", "icon": "target", "primary": false}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-penonton-kreator",
+      "title": "Penonton Jadi Kreator",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dari penonton jadi kreator, mulai Skill pertamamu sekarang. Follow @mhfajri_silmi, klik link di bio!",
+      "cards": [
+        {"id": "cta-kreator", "label": "Kreator!", "sub": "Klik link di bio", "icon": "star", "primary": true, "burst": "MULAI!"},
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow buat lanjutannya", "icon": "thumbs-up", "primary": false}
+      ]
+    }
+  ]
+}

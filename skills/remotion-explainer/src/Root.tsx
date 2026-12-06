@@ -1,6 +1,8 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {ExplainerVideo, calculateMetadata} from './ExplainerVideo';
+import {FlatVectorVideo, calculateFlatMetadata} from './FlatVectorVideo';
+import type {FlatExplainerProps} from './FlatVectorVideo';
 import type {ExplainerProps} from './types';
 import {NewsPulseVideo, calculateNewsMetadata} from './news/NewsPulse';
 import type {NewsJobProps} from './news/NewsPulse';
@@ -29,6 +31,18 @@ const defaultNewsProps: NewsJobProps = {
   height: 1920,
 };
 
+const defaultFlatProps: FlatExplainerProps = {
+  title: 'Flat Vector Explainer',
+  voice: 'id-ID-ArdiNeural',
+  fps: 30,
+  width: 1080,
+  height: 1920,
+  audioDuration: 1,
+  chapters: [],
+  scenes: [],
+  wordTimestamps: [],
+};
+
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition
@@ -50,6 +64,16 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={defaultNewsProps}
       calculateMetadata={calculateNewsMetadata}
+    />
+    <Composition
+      id="FlatVectorVideo"
+      component={FlatVectorVideo}
+      durationInFrames={30}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={defaultFlatProps}
+      calculateMetadata={calculateFlatMetadata}
     />
   </>
 );

@@ -225,9 +225,18 @@ jobs:
           case "$TEMPLATE" in
             explainer)  COMP_ID="ExplainerVideo" ;;
             news_pulse) COMP_ID="NewsPulseVideo" ;;
-            *) echo "::error::template '$TEMPLATE' tidak dikenal (explainer|news_pulse)"; exit 1 ;;
+            flat_vector) COMP_ID="FlatVectorVideo" ;;
+            *) echo "::error::template '$TEMPLATE' tidak dikenal (explainer|news_pulse|flat_vector)"; exit 1 ;;
           esac
           echo "Template: $TEMPLATE -> komposisi $COMP_ID"
+          # Salin aset job (mis. flat_vector landscape) ke public/ engine sebelum render.
+          if [ -d "../../jobs/${{ inputs.job_name }}/job-assets" ] && [ -n "$(ls -A ../../jobs/${{ inputs.job_name }}/job-assets 2>/dev/null)" ]; then
+            mkdir -p public/job-assets
+            cp -a "../../jobs/${{ inputs.job_name }}/job-assets/." public/job-assets/
+            echo "job-assets disalin: $(ls -1 public/job-assets | tr '\n' ' ')"
+          else
+            echo "Tidak ada job-assets untuk job ini."
+          fi
           npx remotion render src/index.ts "$COMP_ID" ../../work/raw/explainer.mp4 \
             --props=public/job_props.json
 
@@ -716,8 +725,31 @@ jobs:
           python3 scripts/qa_and_audio_tools.py metrics \
             work/final.mp4 --fps 10 --center 0.5
 
+      - name: QA sheet (flat vector / explainer)
+        if: env.JOB_KIND == 'explainer'
+        run: |
+          set -euo pipefail
+          TEMPLATE="$(python3 -c "import json;print(json.load(open('skills/remotion-explainer/public/job_props.json')).get('template') or 'explainer')")"
+          if [ "$TEMPLATE" = "flat_vector" ]; then
+            mkdir -p work/qa
+            python3 scripts/qa_and_audio_tools.py sheet work/final.mp4 work/qa/sheet.jpg 0.34 6 3
+            python3 scripts/qa_and_audio_tools.py metrics work/final.mp4 --fps 10 --center 0.5
+            echo "QA sheet flat_vector dibuat (sekitar tiap 3 detik, 6x3)"
+          else
+            echo "Skip QA sheet khusus flat_vector (template=$TEMPLATE)."
+          fi
+
       - name: Upload QA sheet (three_dynamic)
         if: env.JOB_KIND == 'three_dynamic'
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_name }}-qa
+          path: work/qa/sheet.jpg
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload QA sheet (flat vector)
+        if: env.JOB_KIND == 'explainer'
         uses: actions/upload-artifact@v4
         with:
           name: render-${{ inputs.job_name }}-qa

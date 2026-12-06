@@ -187,11 +187,15 @@ async def generate(config, voice):
         "scenes": scenes_out,
         "wordTimestamps": words,
         "topBar": config.get("topBar"),
-        # Template news_pulse memakai field berikut; aman diabaikan explainer.
+        # Template news_pulse/flat_vector memakai field berikut; aman diabaikan explainer.
         "template": config.get("template", "explainer"),
         "dateLabel": config.get("dateLabel"),
         "ticker": config.get("ticker"),
         "sources": config.get("sources") or [],
+        # Flat vector: bab + profil di-salin utuh bila ada.
+        "chapters": config.get("chapters") or [],
+        "profile": config.get("profile"),
+        "cta": config.get("cta"),
     }
 
     write_json(PUBLIC_DIR / "word_timestamps.json", words)
