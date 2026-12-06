@@ -119,8 +119,8 @@ const getActiveSceneIndex = (scenes: FlatScene[], tMs: number): number => {
 
 const Icon: React.FC<{name: CardIconName; size?: number}> = ({name, size = 52}) => {
   const NAVY = '#1B2A49';
+  // ponytail: stroke-only base tanpa fill agar fill eksplisit per ikon tidak tertimpa.
   const props = {
-    fill: 'none',
     stroke: NAVY,
     strokeWidth: 3.4,
     strokeLinecap: 'round' as const,
