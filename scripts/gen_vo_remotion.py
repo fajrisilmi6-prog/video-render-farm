@@ -64,22 +64,39 @@ async def synthesize_scene(index, scene, voice, gap_seconds):
 
     scene_path = WORK_DIR / f"scene_{index + 1:02d}.mp3"
     boundary_chunks = []
-    communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary")
 
-    with scene_path.open("wb") as audio_file:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                audio_file.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                start_ms = int(chunk["offset"]) // TICKS_PER_MS
-                duration_ms = int(chunk["duration"]) // TICKS_PER_MS
-                boundary_chunks.append(
-                    {
-                        "text": chunk["text"],
-                        "start_ms": start_ms,
-                        "end_ms": start_ms + duration_ms,
-                    }
-                )
+    # Edge-TTS sesekali menutup koneksi sebelum audio (close 1006 / rate-limit).
+    # Retry beberapa kali sebelum menyerah; gagal total tetap error agar run terlihat gagal.
+    last_exc = None
+    for attempt in range(4):
+        boundary_chunks = []
+        if scene_path.exists():
+            scene_path.unlink()
+        communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary")
+        try:
+            with scene_path.open("wb") as audio_file:
+                async for chunk in communicate.stream():
+                    if chunk["type"] == "audio":
+                        audio_file.write(chunk["data"])
+                    elif chunk["type"] == "WordBoundary":
+                        start_ms = int(chunk["offset"]) // TICKS_PER_MS
+                        duration_ms = int(chunk["duration"]) // TICKS_PER_MS
+                        boundary_chunks.append(
+                            {
+                                "text": chunk["text"],
+                                "start_ms": start_ms,
+                                "end_ms": start_ms + duration_ms,
+                            }
+                        )
+            if scene_path.stat().st_size > 0 and boundary_chunks:
+                break
+            raise RuntimeError("Edge-TTS menghasilkan audio kosong")
+        except Exception as exc:  # ponytail: retry transient TTS, jangan gagalkan job di percobaan pertama
+            last_exc = exc
+            print(f"  scene {index + 1} attempt {attempt + 1} gagal: {type(exc).__name__}: {exc}", file=sys.stderr)
+            await asyncio.sleep(2 * (attempt + 1))
+    else:
+        raise RuntimeError(f"Edge-TTS scene {index + 1} gagal setelah retry: {last_exc}") from last_exc
 
     duration = probe_duration(scene_path)
     print(f"  scene {index + 1}: {duration:.3f}s · {len(boundary_chunks)} kata · {text}")
