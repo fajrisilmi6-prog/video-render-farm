@@ -1,69 +1,209 @@
 {
-  "template": "news_pulse",
-  "title": "Bakom RI Ajak Masyarakat Perangi Hoaks",
+  "title": "BSU 2026 Rp600 Ribu Resmi, Cek Syaratmu!",
+  "template": "flat_vector",
   "voice": "id-ID-ArdiNeural",
-  "gap_seconds": 0.22,
-  "dateLabel": "Minggu, 6 Des 2026",
-  "ticker": "JURNAL HARIAN FAJRI · RANGKUMAN KEBIJAKAN PEMERINTAH",
-  "sources": [
-    "Badan Komunikasi Pemerintah RI, 5 Desember 2026",
-    "Detik.com, 5 Desember 2026"
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "BSU Cair Nggak Sih?", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Syaratnya Apa Aja?", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Cara Dapatnya Gimana?", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Hati-Hati Link Palsu", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Kenapa Harus Dicek?", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Cek Resmi, Jangan Ketipu", "sky": "#C3B1F0"}
   ],
   "scenes": [
     {
-      "type": "breaking",
-      "kicker": "Breaking · Hoaks",
-      "headline": "Bakom RI Ajak Masyarakat Perangi Hoaks",
-      "accent": "Hoaks",
-      "sub": "Selalu verifikasi informasi yang diterima sebelum menyebarkannya apabila kebenarannya belum pasti.",
-      "source": "Sumber: Bakom RI · 5 Des 2026",
-      "narration": "Badan Komunikasi Pemerintah RI mengajak masyarakat untuk selalu memverifikasi informasi yang diterima dan tidak langsung menyebarkannya apabila kebenarannya belum dipastikan."
+      "chapter": 0,
+      "chunkId": "hook-pertanyaan",
+      "title": "BSU Cair Nggak Sih?",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "BSU enam ratus ribu ini beneran cair nggak sih?",
+      "cards": [
+        {"id": "hook-bsu", "label": "BSU Rp600 ribu!", "sub": "Beneran cair nggak?", "icon": "spark", "primary": true}
+      ]
     },
     {
-      "type": "stat",
-      "kicker": "Angka Kunci",
-      "stat": {
-        "value": 62,
-        "unit": "orang",
-        "label": "korban jiwa yang tercatat akibat keributan yang dipicu berita bohong",
-        "delta": "termasuk anggota polisi"
-      },
-      "source": "Sumber: Bakom RI · data hingga Jumat (4/12)",
-      "narration": "Data hingga Jumat empat bulan desember mencatat enam puluh dua orang meninggal dunia, termasuk anggota polisi, akibat keributan yang dipicu berita bohong."
+      "chapter": 0,
+      "chunkId": "hook-jawaban",
+      "title": "BSU Cair Nggak Sih?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tentu bisa! Cek syaratmu, ini resmi dari Kemnaker.",
+      "cards": [
+        {"id": "hook-resmi", "label": "Tentu bisa!", "sub": "Resmi dari Kemnaker", "icon": "check", "primary": true}
+      ]
     },
     {
-      "type": "list",
-      "kicker": "Poin Kebijakan",
-      "headline": "Tiga Poin Pencegahan",
-      "accent": "Poin",
-      "items": [
-        "Verifikasi kebenaran informasi sebelum menyebar atau membalas",
-        "Melaporkan hoaks, tautan, atau tangkapan screen ke KlikInfo, Patroli Siber Polri, atau cekfakta.com",
-        "Pemerintah bersama elemen masyarakat usut kasus Kendari dan Papua hingga tuntas"
-      ],
-      "source": "Sumber: Bakom RI · aku aduan KlikInfo, Patroli Siber Polri",
-      "narration": "Pemerintah mendorong masyarakat memverifikasi informasi, melaporkan hoaks melalui kanal resmi, dan usut kasus Kendari dan Papua hingga tuntas."
+      "chapter": 1,
+      "chunkId": "syarat-1-nominal",
+      "title": "Syaratnya Apa Aja?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pertama, nominalnya Rp600 ribu, dibayar sekaligus.",
+      "cards": [
+        {"id": "syarat-nominal", "label": "1. Rp600 ribu", "sub": "Dibayar sekaligus", "icon": "bolt", "primary": true}
+      ]
     },
     {
-      "type": "quote",
-      "kicker": "Kutipan",
-      "quote": "Mari pastikan jari kita menjadi benteng pertahanan, bukan pelatuk yang menembakkan peluru disinformasi, fitnah, dan kebencian.",
-      "quoteBy": "Hariqo Wibawa Satria · Plt. IV Bidang Pembinaan Komunikasi Pemerintah Bakom RI",
-      "source": "Sumber: Bakom RI · 5 Des 2026",
-      "narration": "Hariqo Wibawa Satria dari Bakom RI menjelaskan bahwa masyarakat harus menjadikan jari sebagai benteng pertahanan dari penyebaran berita bohong, fitnah, dan kebencian."
+      "chapter": 1,
+      "chunkId": "syarat-2-nik",
+      "title": "Syaratnya Apa Aja?",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kedua, harus WNI dan punya NIK aktif.",
+      "cards": [
+        {"id": "syarat-nik", "label": "2. WNI + NIK", "sub": "Punya NIK aktif", "icon": "folder", "primary": false}
+      ]
     },
     {
-      "type": "cta",
-      "kicker": "Simpan & Follow",
-      "headline": "Jaga Sekalian",
-      "accent": "Jaga",
-      "narration": "Simpan video ini biar nggak ketinggalan, dan follow untuk rangkuman kebijakan pemerintah setiap hari.",
-      "profile": {
-        "name": "Muhammad Al-Fajri Silmi",
-        "handle": "@mhfajri_silmi",
-        "role": "AI Engineer · mhfajrisilmi.my.id"
-      },
-      "cta": "Follow @mhfajri_silmi"
+      "chapter": 1,
+      "chunkId": "syarat-3-bpjs",
+      "title": "Syaratnya Apa Aja?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ketiga, peserta BPJS Ketenagakerjaan aktif sampai Agustus.",
+      "cards": [
+        {"id": "syarat-bpjs", "label": "3. BPJS aktif", "sub": "Sampai Agustus 2026", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "syarat-4-gaji",
+      "title": "Syaratnya Apa Aja?",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Keempat, gajimu maksimal Rp3,5 juta per bulan.",
+      "cards": [
+        {"id": "syarat-gaji", "label": "4. Gaji maks 3,5 jt", "sub": "Sesuai aturan Kemnaker", "icon": "target", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "alur-1-aturan",
+      "title": "Cara Dapatnya Gimana?",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Aturannya Permenaker 18 Tahun 2026, berlaku sejak 4 Desember.",
+      "cards": [
+        {"id": "alur-aturan", "label": "Permenaker 18/2026", "sub": "Berlaku 4 Desember 2026", "icon": "file", "primary": true},
+        {"id": "alur-tema", "label": "Stimulus pekerja", "sub": "Jaga daya beli", "icon": "bolt", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "alur-2-cek",
+      "title": "Cara Dapatnya Gimana?",
+      "pose": "inviting",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lalu cek statusmu di situs resmi bsu.kemnaker.go.id.",
+      "cards": [
+        {"id": "alur-cek", "label": "Cek di bsu.kemnaker.go.id", "sub": "Situs resmi Kemnaker", "icon": "search", "primary": true},
+        {"id": "alur-tanya", "label": "Tanya Kemnaker 1500 630", "sub": "Layanan resmi", "icon": "message", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "alur-3-cair",
+      "title": "Cara Dapatnya Gimana?",
+      "pose": "happy",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kalau lolos, tinggal tunggu jadwal pencairan resminya.",
+      "cards": [
+        {"id": "alur-lolos", "label": "Lolos syarat", "sub": "Tunggu jadwal resmi", "icon": "check", "primary": true, "burst": "RESMI!"}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "salah-linkpalsu",
+      "title": "Hati-Hati Link Palsu",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Hati-hati, banyak link palsu minta OTP dan PIN!",
+      "cards": [
+        {"id": "salah-otp", "label": "Jangan kasih OTP!", "sub": "Link palsu makin marak", "icon": "shield", "primary": false},
+        {"id": "salah-pin", "label": "Jangan kasih PIN!", "sub": "Data pribadi = bahaya", "icon": "message", "primary": false}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "salah-solusi",
+      "title": "Hati-Hati Link Palsu",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ingat ya, info resmi cuma dari Kemnaker saja.",
+      "cards": [
+        {"id": "salah-resmi", "label": "Info resmi Kemnaker", "sub": "Bukan link sembarangan", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "nilai-1-dayabeli",
+      "title": "Kenapa Harus Dicek?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Bantu jaga daya beli pekerja jelang Nataru.",
+      "cards": [
+        {"id": "nilai-dayabeli", "label": "Jaga daya beli", "sub": "Jelang Natal & Tahun Baru", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "nilai-2-target",
+      "title": "Kenapa Harus Dicek?",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sasarannya 13,3 juta pekerja di seluruh Indonesia.",
+      "cards": [
+        {"id": "nilai-target", "label": "13,3 juta pekerja", "sub": "Di seluruh Indonesia", "icon": "target", "primary": false}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "nilai-3-kecuali",
+      "title": "Kenapa Harus Dicek?",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dikecualikan untuk ASN, TNI, dan Polri ya.",
+      "cards": [
+        {"id": "nilai-kecuali", "label": "Bukan ASN/TNI/Polri", "sub": "Sesuai Permenaker 18/2026", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-penutup",
+      "title": "Cek Resmi, Jangan Ketipu",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Simpan video ini, cek syaratnya, follow @mhfajri_silmi buat update berikutnya!",
+      "cards": [
+        {"id": "cta-kreator", "label": "Kreator!", "sub": "Klik link di bio", "icon": "star", "primary": true, "burst": "CEK!"},
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow buat update resmi", "icon": "thumbs-up", "primary": false}
+      ]
     }
   ]
 }
