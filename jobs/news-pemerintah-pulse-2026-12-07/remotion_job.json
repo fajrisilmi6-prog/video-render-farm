@@ -1,0 +1,209 @@
+{
+  "title": "Indonesia Bidik Jadi Pusat Digital Asia Pasifik!",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Bisa Nggak Sih?", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Poin Inti Beritanya", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Alurnya Simpel", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Sering Ketukar", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Kenapa Harus Peduli?", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Penonton Jadi Kreator", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-pertanyaan",
+      "title": "Bisa Nggak Sih?",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Indonesia bisa jadi pusat digital Asia Pasifik? Jawabannya, tentu bisa!",
+      "cards": [
+        {"id": "hook-bisa", "label": "Tentu bisa!", "sub": "Ekonomi digital USD119 miliar", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-bidik",
+      "title": "Bisa Nggak Sih?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Komdigi resmi bidik investasi bareng Danantara dan mitra global.",
+      "cards": [
+        {"id": "hook-bidik", "label": "Bidik investasi bersama", "sub": "Danantara + mitra global", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "inti-1-pasar",
+      "title": "Poin Inti Beritanya",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pertama, pasar digital kita besar, tumbuh 16 persen setahun.",
+      "cards": [
+        {"id": "inti-pasar", "label": "1. Pasar besar", "sub": "USD119 miliar di 2026", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "inti-2-Letak",
+      "title": "Poin Inti Beritanya",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kedua, letak kita strategis banget di Asia Pasifik.",
+      "cards": [
+        {"id": "inti-Letak", "label": "2. Letak strategis", "sub": "Di jantung Asia Pasifik", "icon": "bolt", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "inti-3-fokus",
+      "title": "Poin Inti Beritanya",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ketiga, fokusnya konektivitas, pusat data, sampai kabel laut.",
+      "cards": [
+        {"id": "inti-fokus", "label": "3. Fokus infrastruktur", "sub": "Pusat data & kabel laut", "icon": "gear", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "inti-4-ai",
+      "title": "Poin Inti Beritanya",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Keempat, kecerdasan buatan ikut jadi prioritas utama.",
+      "cards": [
+        {"id": "inti-ai", "label": "4. AI ikut prioritas", "sub": "Ekosistem AI nasional", "icon": "spark", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "alur-1-bertemu",
+      "title": "Alurnya Simpel",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Momentumnya New Asia Forum di Bali, Desember ini.",
+      "cards": [
+        {"id": "alur-forum", "label": "New Asia Forum", "sub": "Bali, Desember 2026", "icon": "message", "primary": true},
+        {"id": "alur-patron", "label": "Patronase Presiden", "sub": "Prabowo Subianto", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "alur-2-invest",
+      "title": "Alurnya Simpel",
+      "pose": "inviting",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lalu investasi bersama Danantara dan mitra global dibuka.",
+      "cards": [
+        {"id": "alur-invest", "label": "Investasi bersama", "sub": "Danantara + global", "icon": "folder", "primary": true},
+        {"id": "alur-bangun", "label": "Bangun infrastruktur", "sub": "Broadband sampai pusat data", "icon": "gear", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "alur-3-target",
+      "title": "Alurnya Simpel",
+      "pose": "happy",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Targetnya, fiber optik 90 persen kecamatan, internet 98 persen.",
+      "cards": [
+        {"id": "alur-target", "label": "Target 5 tahun", "sub": "Fiber 90%, internet 98%", "icon": "check", "primary": true, "burst": "5 TAHUN!"}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "salah-pertanyaan",
+      "title": "Sering Ketukar",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Banyak yang mikir, investasi asing itu bikin kita tergantung.",
+      "cards": [
+        {"id": "salah-mikir", "label": "Mitos tergantung", "sub": "Bukan menutup diri", "icon": "search", "primary": false},
+        {"id": "salah-takut", "label": "Takut asing", "sub": "Padahal kemitraan setara", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "salah-solusi",
+      "title": "Sering Ketukar",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kata Menkomdigi, kedaulatan digital tetap nomor satu.",
+      "cards": [
+        {"id": "salah-solusi", "label": "Daulat digital", "sub": "Kemitraan setara, bukan tergantung", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "nilai-1-talenta",
+      "title": "Kenapa Harus Peduli?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Talenta lokal dilatih, 600 ribu orang sudah ikut pelatihan.",
+      "cards": [
+        {"id": "nilai-talenta", "label": "Talenta dilatih", "sub": "600 ribu peserta DTS", "icon": "book", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "nilai-2-kerja",
+      "title": "Kenapa Harus Peduli?",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lulusan pelatihan, 74 persen di antaranya sudah bekerja.",
+      "cards": [
+        {"id": "nilai-kerja", "label": "Kerja nyata", "sub": "74% lulusan bekerja", "icon": "bolt", "primary": false}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "nilai-3-nilai",
+      "title": "Kenapa Harus Peduli?",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Investasinya harus buka lapangan kerja berkualitas di Indonesia.",
+      "cards": [
+        {"id": "nilai-nilai", "label": "Nilai tambah lokal", "sub": "Kerja & transfer teknologi", "icon": "star", "primary": false}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-penonton-kreator",
+      "title": "Penonton Jadi Kreator",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Simpan video ini, follow @mhfajri_silmi, klik link di bio!",
+      "cards": [
+        {"id": "cta-kreator", "label": "Kreator!", "sub": "Klik link di bio", "icon": "star", "primary": true, "burst": "MULAI!"},
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow buat lanjutannya", "icon": "thumbs-up", "primary": false}
+      ]
+    }
+  ]
+}
