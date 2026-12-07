@@ -1,0 +1,202 @@
+{
+  "title": "Fahry Jago Inggris Otodidak, Dipanggil Pramono!",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    { "id": 0, "title": "Anak Siapa Nih?", "sky": "#8FD3F4" },
+    { "id": 1, "title": "Awalnya Ngobrol Santai", "sky": "#C3B1F0" },
+    { "id": 2, "title": "Video Lama, Meledak Lagi", "sky": "#FFD3A5" },
+    { "id": 3, "title": "Kenapa Netizen Kagum", "sky": "#A9B4E8" },
+    { "id": 4, "title": "Fakta Terverifikasi", "sky": "#8FD3F4" },
+    { "id": 5, "title": "Pesan Buat Penonton", "sky": "#C3B1F0" }
+  ],
+  "sources": [
+    "https://news.detik.com/berita/d-8786794/viral-jago-english-fahry-dapat-pesan-you-have-to-study-hard-dari-pramono",
+    "https://megapolitan.kompas.com/read/2026/12/07/13533431/fahry-bocah-jago-bahasa-inggris-akan-dapat-bantuan-pendidikan-sampai",
+    "https://www.liputan6.com/news/read/8349838/viral-karena-fasih-bahasa-inggris-fahry-diundang-pramono-ke-balai-kota"
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-pertanyaan",
+      "title": "Anak Siapa Nih?",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Bisa fasih Inggris tanpa les, sampai dipanggil gubernur?",
+      "cards": [
+        { "id": "hook-fahry", "label": "Fahry, 15 tahun", "sub": "Jatinegara, Jakarta Timur", "icon": "spark", "primary": true }
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-jawaban",
+      "title": "Anak Siapa Nih?",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Namanya Fahry, baru saja viral karena Inggrisnya lancar banget.",
+      "cards": [
+        { "id": "hook-viral", "label": "Viral di medsos", "sub": "Ngobrol lancar dengan bule", "icon": "video", "primary": true }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-1",
+      "title": "Awalnya Ngobrol Santai",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "flow": true,
+      "narration": "Dua tahun lalu, Fahry lagi main di dekat rel kereta Jatinegara.",
+      "cards": [
+        { "id": "kro-rel", "label": "Main dekat rel", "sub": "Sekitar dua tahun lalu", "icon": "target", "primary": true }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-2",
+      "title": "Awalnya Ngobrol Santai",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "flow": true,
+      "narration": "Ada kreator asal Amerika lagi bikin vlog, lalu mereka ngobrol.",
+      "cards": [
+        { "id": "kro-brent", "label": "Ketemu Brent Timm", "sub": "Kreator konten asal AS", "icon": "message", "primary": true }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-3",
+      "title": "Awalnya Ngobrol Santai",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "flow": true,
+      "narration": "Brent minta izin, lalu lanjut ngobrol di rumah Fahry.",
+      "cards": [
+        { "id": "kro-rumah", "label": "Ngobrol di rumah", "sub": "Diajak masuk dengan ramah", "icon": "folder" },
+        { "id": "kro-puji", "label": "Inggrisnya dipuji", "sub": "Lancar tanpa teks", "icon": "star" }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-1",
+      "title": "Video Lama, Meledak Lagi",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Video lamanya tiba-tiba meledak lagi dan rame dibicarakan.",
+      "cards": [
+        { "id": "perk-meledak", "label": "Meledak lagi", "sub": "Rekaman sekitar dua tahun lalu", "icon": "bolt", "primary": true }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-2",
+      "title": "Video Lama, Meledak Lagi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Senin ini Fahry diundang ke Balai Kota oleh Gubernur Pramono.",
+      "cards": [
+        { "id": "perk-balai", "label": "Diundang ke Balai Kota", "sub": "Didampingi ibunya", "icon": "shield", "primary": true }
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-1",
+      "title": "Kenapa Netizen Kagum",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Yang bikin kagum, Inggrisnya otodidak, tanpa les sama sekali.",
+      "cards": [
+        { "id": "viral-otodidak", "label": "Tanpa les formal", "sub": "Belajar sendiri dari animasi", "icon": "book", "primary": true }
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-2",
+      "title": "Kenapa Netizen Kagum",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Modalnya tontonan animasi sejak kecil, plus niat belajar kuat.",
+      "cards": [
+        { "id": "viral-animasi", "label": "Dari film animasi", "sub": "Bukan dari kursus mahal", "icon": "video" },
+        { "id": "viral-niat", "label": "Niatnya kunci", "sub": "Konsisten tiap hari", "icon": "target" }
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-1",
+      "title": "Fakta Terverifikasi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Di pertemuan itu, Pramono bilang Fahry harus rajin ke universitas.",
+      "cards": [
+        { "id": "fakta-pesan", "label": "You have to study hard", "sub": "Pesan Pramono ke Fahry", "icon": "message", "primary": true }
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-2",
+      "title": "Fakta Terverifikasi",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pendidikannya dijanjikan dikawal terus sampai jenjang kuliah.",
+      "cards": [
+        { "id": "fakta-kawal", "label": "Dikawal sampai kuliah", "sub": "Disebut lewat program KJMU", "icon": "shield", "primary": true }
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-3",
+      "title": "Fakta Terverifikasi",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Fahry sekarang kelas tiga SMP, rencananya mau masuk SMK teknik.",
+      "cards": [
+        { "id": "fakta-smk", "label": "Target SMK teknik", "sub": "Kelas tiga SMP saat ini", "icon": "gear" },
+        { "id": "fakta-mimpi", "label": "Mimpi kuliah luar negeri", "sub": "Tetap rajin belajar", "icon": "star" }
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "penutup-1",
+      "title": "Pesan Buat Penonton",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pesan Fahry simpel, enggak harus les, yang penting niatnya.",
+      "cards": [
+        { "id": "tutup-niat", "label": "Enggak harus les", "sub": "Yang penting niat belajar", "icon": "check", "primary": true }
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "penutup-cta",
+      "title": "Pesan Buat Penonton",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sumbernya dari detik, Kompas, dan Liputan6 hari ini ya.",
+      "cards": [
+        { "id": "tutup-sumber", "label": "Terverifikasi 3 outlet", "sub": "detik · Kompas · Liputan6", "icon": "search" },
+        { "id": "tutup-follow", "label": "Follow @mhfajri_silmi", "sub": "Berita viral tiap hari", "icon": "thumbs-up", "primary": true }
+      ]
+    }
+  ]
+}
