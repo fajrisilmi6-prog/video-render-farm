@@ -1,0 +1,209 @@
+{
+  "title": "AI Buat Petani? Komdigi Dorong ke Desa",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "AI Buat Petani?", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Fakta AI Kita", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Alurnya", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Tapi Gimana?", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Manfaat Nyata", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Kamu Ikut?", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-pertanyaan",
+      "title": "AI Buat Petani?",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "AI cuma buat kota? Petani nggak kebagian? Tentu bisa kebagian!",
+      "cards": [
+        {"id": "hook-bisa", "label": "Tentu bisa!", "sub": "AI sampai ke petani", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-sumber",
+      "title": "AI Buat Petani?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Komdigi dorong AI ke pertanian dan daerah terpencil.",
+      "cards": [
+        {"id": "hook-komdigi", "label": "Dorongan Komdigi", "sub": "AI ke pertanian", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "inti-105juta",
+      "title": "Fakta AI Kita",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pengguna AI generatif sudah 105 juta orang.",
+      "cards": [
+        {"id": "inti-pengguna", "label": "105 juta pengguna", "sub": "AI generatif di Indonesia", "icon": "star", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "inti-4g",
+      "title": "Fakta AI Kita",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Cakupan 4G sudah 98,96 persen populasi.",
+      "cards": [
+        {"id": "inti-4g", "label": "4G 98,96 persen", "sub": "Hampir seluruh populasi", "icon": "bolt", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "inti-internet",
+      "title": "Fakta AI Kita",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Internet dipakai 235 juta penduduk.",
+      "cards": [
+        {"id": "inti-internet", "label": "235 juta penduduk", "sub": "Penetrasi 81,72 persen", "icon": "video", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "inti-produktif",
+      "title": "Fakta AI Kita",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tapi AI produktif masih perlu digenjot.",
+      "cards": [
+        {"id": "inti-produktif", "label": "AI produktif", "sub": "Masih perlu digenjot", "icon": "gear", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "alur-1-sasaran",
+      "title": "Alurnya",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sasarannya petani dan pelaku usaha daerah.",
+      "cards": [
+        {"id": "alur-petani", "label": "Petani dulu", "sub": "Masyarakat daerah", "icon": "target", "primary": true},
+        {"id": "alur-usaha", "label": "Usaha daerah naik", "sub": "Kapasitas dan hasil", "icon": "spark", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "alur-2-frekuensi",
+      "title": "Alurnya",
+      "pose": "inviting",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Seleksi frekuensi 700 MHz dan 2,6 GHz selesai.",
+      "cards": [
+        {"id": "alur-frekuensi", "label": "700 MHz + 2,6 GHz", "sub": "Seleksi selesai", "icon": "bolt", "primary": true},
+        {"id": "alur-5g-mulai", "label": "5G dipercepat", "sub": "Untuk konektivitas", "icon": "video", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "alur-3-target",
+      "title": "Alurnya",
+      "pose": "happy",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Target 5G menjangkau 80 persen penduduk tahun 2030.",
+      "cards": [
+        {"id": "alur-target", "label": "80 persen di 2030", "sub": "Target jangkauan 5G", "icon": "check", "primary": true, "burst": "2030!"}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "masalah-pertanyaan",
+      "title": "Tapi Gimana?",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Bukannya AI itu cuma buat kota besar?",
+      "cards": [
+        {"id": "masalah-kota", "label": "Cuma buat kota?", "sub": "Pertanyaan banyak orang", "icon": "message", "primary": false},
+        {"id": "masalah-desa", "label": "Desa ketinggalan?", "sub": "Khawatir yang wajar", "icon": "search", "primary": false}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "masalah-solusi",
+      "title": "Tapi Gimana?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Fokusnya penyebaran, bukan cuma di kota.",
+      "cards": [
+        {"id": "solusi-sebar", "label": "Fokus penyebaran", "sub": "Kota sampai terpencil", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "nilai-1-produktivitas",
+      "title": "Manfaat Nyata",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Petani dapat info dan analisis usaha tani.",
+      "cards": [
+        {"id": "nilai-petani", "label": "Info usaha tani", "sub": "Analisis kondisi usaha", "icon": "book", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "nilai-2-merata",
+      "title": "Manfaat Nyata",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Manfaat digital dirasakan lebih merata.",
+      "cards": [
+        {"id": "nilai-merata", "label": "Lebih merata", "sub": "Bukan kota saja", "icon": "check", "primary": false}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "nilai-3-ekonomi",
+      "title": "Manfaat Nyata",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ekonomi digital dibuka untuk kolaborasi global.",
+      "cards": [
+        {"id": "nilai-ekonomi", "label": "Kolaborasi global", "sub": "Investasi AI terbuka", "icon": "thumbs-up", "primary": false}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-penutup",
+      "title": "Kamu Ikut?",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Simpan video ini, follow @mhfajri_silmi, klik link di bio!",
+      "cards": [
+        {"id": "cta-kreator", "label": "Kreator!", "sub": "Klik link di bio", "icon": "star", "primary": true, "burst": "GAS!"},
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow buat update-nya", "icon": "thumbs-up", "primary": false}
+      ]
+    }
+  ]
+}
