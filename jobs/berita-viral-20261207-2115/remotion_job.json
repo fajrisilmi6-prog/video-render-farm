@@ -1,0 +1,193 @@
+{
+  "title": "Polri Tetapkan 14 Tersangka Penyebar Hoaks Pemicu Kerusuhan Malang–Papua",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Hoaks yang Memicu Ricuh", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologinya", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Penangkapan Lintas Kota", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Kenapa Ini Serius", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta & Status Resmi", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Jangan Asal Sebar", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-hoaks-14-tersangka",
+      "title": "Hoaks yang Memicu Ricuh",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Polisi menetapkan empat belas tersangka penyebar hoaks pemicu kerusuhan.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "14 tersangka hoaks ditetapkan", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-dua-klaster",
+      "title": "Hoaks yang Memicu Ricuh",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Enam tersangka untuk Malang, delapan tersangka untuk klaster Papua.",
+      "cards": [
+        {"id": "hook-enam", "label": "6 tersangka Malang", "sub": "Klaster pertama", "icon": "target", "primary": true},
+        {"id": "hook-delapan", "label": "8 tersangka Papua", "sub": "Klaster kedua", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-kendari",
+      "title": "Kronologinya",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Narasi palsu bermula dari unggahan video penyerangan asrama di Kendari.",
+      "cards": [
+        {"id": "kron-video", "label": "Video asrama Kendari", "sub": "1 Desember 2026 malam", "icon": "video", "primary": true},
+        {"id": "kron-unggah", "label": "Diunggah ke Facebook", "sub": "Lalu narasi menyebar", "icon": "upload", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-18-mahasiswa",
+      "title": "Kronologinya",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lalu beredar klaim delapan belas mahasiswa Papua meninggal dunia.",
+      "cards": [
+        {"id": "kron-klaim", "label": "Klaim 18 meninggal", "sub": "Sebaran tanpa verifikasi", "icon": "message", "primary": true},
+        {"id": "kron-bantah", "label": "Polri: itu hoaks", "sub": "Tidak benar adanya", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-malang",
+      "title": "Kronologinya",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Di Malang, isu penghasutan terkait kasus kematian siswi Silva ikut diamplifikasi.",
+      "cards": [
+        {"id": "malang-isu", "label": "Isu penghasutan Malang", "sub": "Terkait kasus Silva", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tangkap-lintas-wilayah",
+      "title": "Penangkapan Lintas Kota",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Penangkapan dilakukan 2 sampai 6 Desember di banyak kota.",
+      "cards": [
+        {"id": "tangkap-kota", "label": "Bekasi–Sorong ditangkap", "sub": "2–6 Desember 2026", "icon": "target", "primary": true},
+        {"id": "tangkap-airport", "label": "Patroli siber 24 jam", "sub": "Tim gabungan Polri", "icon": "search", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tangkap-41-akun",
+      "title": "Penangkapan Lintas Kota",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sebanyak 41 akun teridentifikasi, 27 akun asli dan 14 akun anonim.",
+      "cards": [
+        {"id": "akun-41", "label": "41 akun teridentifikasi", "sub": "27 asli, 14 anonim", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-kerusuhan",
+      "title": "Kenapa Ini Serius",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Hoaks itu diduga memicu kerusuhan hingga korban jiwa di Papua.",
+      "cards": [
+        {"id": "dampak-ricuh", "label": "Ricuh & korban jiwa", "sub": "Dugaan pemicu, kata Polri", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "motif-engagement",
+      "title": "Kenapa Ini Serius",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Motif beragam, ada yang mengejar engagement, ada yang mengira informasinya benar.",
+      "cards": [
+        {"id": "motif-1", "label": "Kejar engagement", "sub": "Motif sebagian tersangka", "icon": "star", "primary": false},
+        {"id": "motif-2", "label": "Kira informasi benar", "sub": "Tanpa verifikasi dulu", "icon": "search", "primary": false}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-status-resmi",
+      "title": "Fakta & Status Resmi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Status resmi hari ini: 14 tersangka, dua DPO masih dicari penyidik.",
+      "cards": [
+        {"id": "status-14", "label": "14 tersangka resmi", "sub": "Diumumkan 7 Desember", "icon": "check", "primary": true},
+        {"id": "status-dpo", "label": "2 DPO dicari", "sub": "Klaster Papua", "icon": "search", "primary": false}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-ancaman-pasal",
+      "title": "Fakta & Status Resmi",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ancaman pasal terberat mencapai 12 tahun penjara, kata Bareskrim.",
+      "cards": [
+        {"id": "pasal-12", "label": "Ancaman 12 tahun", "sub": "Pasal terberat ITE", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-verifikasi-dulu",
+      "title": "Jangan Asal Sebar",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pesan Polri jelas, verifikasi dulu sebelum membagikan informasi apa pun.",
+      "cards": [
+        {"id": "cta-verifikasi", "label": "Verifikasi dulu!", "sub": "Cek sumber resmi", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Jangan Asal Sebar",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ikuti terus kabar terverifikasi di sini. Follow @mhfajri_silmi, klik link di bio!",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow kabar terverifikasi", "icon": "thumbs-up", "primary": true, "burst": "FOLLOW!"}
+      ]
+    }
+  ],
+  "sources": [
+    "https://news.detik.com/berita/d-8787413/14-tersangka-penyebar-hoaks-picu-ricuh-di-malang-papua-terancam-12-tahun-bui",
+    "https://tirto.id/polri-tetapkan-8-tersangka-hoaks-18-mahasiswa-papua-tewas-iezN",
+    "https://nasional.kompas.com/read/2026/12/07/16544031/daftar-8-tersangka-yang-picu-kerusuhan-di-papua"
+  ]
+}
