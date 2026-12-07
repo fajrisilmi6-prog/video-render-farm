@@ -1,0 +1,202 @@
+{
+  "title": "Dikira Ditertawakan, Ternyata Petugas Lebak Minta Maaf",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Kok Bisa Viral?", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologinya Gimana?", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Update Hari Ini", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Kenapa Ramai?", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta & Status Resmi", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Pelajaran Buat Kita", "sky": "#C3B1F0"}
+  ],
+  "sources": [
+    "https://news.detik.com/berita/d-8787596/petugas-samsat-malingping-minta-maaf-bantah-tertawakan-pemotor-berduka",
+    "https://regional.kompas.com/read/2026/12/05/184511478/pria-menangis-malah-ditertawai-petugas-saat-razia-di-lebak-ternyata-baru",
+    "https://newsmaker.tribunnews.com/viral/188868/viral-pria-nangis-depan-petugas-samsat-malingping-ternyata-baru-kehilangan-istri-sehari-sebelumnya"
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-pertanyaan",
+      "title": "Kok Bisa Viral?",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lagi berduka, tapi malah ditertawakan petugas? Kronologinya begini.",
+      "cards": [
+        {"id": "hook-viral", "label": "Video tangisan viral", "sub": "Operasi patuh pajak Lebak", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-jawaban",
+      "title": "Kok Bisa Viral?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ternyata bukan ditilang. Petugasnya sudah minta maaf hari ini.",
+      "cards": [
+        {"id": "hook-maaf", "label": "Sudah minta maaf", "sub": "Bukan karena ditilang", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "krono-razia",
+      "title": "Kronologinya Gimana?",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kamis 3 Desember, petugas gabungan gelar operasi patuh pajak di Lebak.",
+      "cards": [
+        {"id": "krono-operasi", "label": "Operasi patuh pajak", "sub": "Lebak, Kamis 3 Desember", "icon": "search", "primary": true},
+        {"id": "krono-lokasi", "label": "Jalan Bayah-Malingping", "sub": "Desa Karangkamulyan, Cihara", "icon": "target", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "krono-saidin",
+      "title": "Kronologinya Gimana?",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Saidin datang jalan kaki sambil menangis, lalu duduk di pinggir jalan.",
+      "cards": [
+        {"id": "krono-saidin", "label": "Datang sambil menangis", "sub": "Minta izin untuk melintas", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "krono-istri",
+      "title": "Kronologinya Gimana?",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Istrinya baru meninggal sehari sebelumnya, Rabu 2 Desember.",
+      "cards": [
+        {"id": "krono-duka", "label": "Istri wafat 2 Desember", "sub": "Baru meninggal sehari sebelumnya", "icon": "book", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "krono-video",
+      "title": "Kronologinya Gimana?",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Video petugas tertawa di dekatnya pun beredar dan langsung viral.",
+      "cards": [
+        {"id": "krono-video", "label": "Video viral beredar", "sub": "Narasi: ditertawakan petugas", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "update-maaf",
+      "title": "Update Hari Ini",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Hari ini UPTD Samsat Malingping resmi menyampaikan permohonan maaf.",
+      "cards": [
+        {"id": "update-maaf", "label": "Permohonan maaf resmi", "sub": "UPTD Samsat Malingping, 7 Desember", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "update-bantahan",
+      "title": "Update Hari Ini",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mereka bantah menertawakan. Katanya, tidak ada niat mengejek sama sekali.",
+      "cards": [
+        {"id": "update-bantah", "label": "Bantah menertawakan", "sub": "Tidak ada niat mengejek", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "update-satrawi",
+      "title": "Update Hari Ini",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Petugas Satrawi juga minta maaf langsung kepada Saidin.",
+      "cards": [
+        {"id": "update-satrawi", "label": "Satrawi minta maaf", "sub": "Disampaikan langsung ke Saidin", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-kenapa",
+      "title": "Kenapa Ramai?",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Karena dukanya nyata, tapi adegan tertawa terasa nggak pantas dilihat.",
+      "cards": [
+        {"id": "viral-duka", "label": "Duka yang nyata", "sub": "Istri baru wafat sehari", "icon": "spark", "primary": false},
+        {"id": "viral-adegan", "label": "Adegan tertawa viral", "sub": "Terasa tak pantas di mata publik", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-1",
+      "title": "Fakta & Status Resmi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Faktanya, Saidin tidak ditilang dan langsung diizinkan melintas.",
+      "cards": [
+        {"id": "fakta-tidak-ditilang", "label": "Tidak ditilang", "sub": "Langsung diizinkan melintas", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-2",
+      "title": "Fakta & Status Resmi",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Saidin juga bilang tidak menyalahkan petugas di lapangan.",
+      "cards": [
+        {"id": "fakta-maafkan", "label": "Saidin memaafkan", "sub": "Tidak menyalahkan petugas", "icon": "thumbs-up", "primary": false}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-3",
+      "title": "Fakta & Status Resmi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Samsat mengakui masih banyak hal yang perlu diperbaiki di lapangan.",
+      "cards": [
+        {"id": "fakta-perbaiki", "label": "Butuh perbaikan", "sub": "Diakui Samsat Malingping", "icon": "gear", "primary": false}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-penutup",
+      "title": "Pelajaran Buat Kita",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Empati itu penting, apalagi di hari terberat seseorang. Follow @mhfajri_silmi ya!",
+      "cards": [
+        {"id": "cta-empatii", "label": "Empati itu penting", "sub": "Di hari terberat seseorang", "icon": "star", "primary": true, "burst": "SETUJU!"},
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow buat berita viral lainnya", "icon": "thumbs-up", "primary": false}
+      ]
+    }
+  ]
+}
