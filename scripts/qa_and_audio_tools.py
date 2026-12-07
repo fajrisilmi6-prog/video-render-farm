@@ -11,11 +11,15 @@ Usage:
   python3 qa_and_audio_tools.py audio <input.mp4> <out_audio.mp3> <out_wave.json> [fps=30]
   python3 qa_and_audio_tools.py sheet <input.mp4> <out_sheet.png> [fps=2] [cols=8] [rows=6]
   python3 qa_and_audio_tools.py metrics <video.mp4> [--fps 10] [--center 0.5] [--thresh 0.15]
+  python3 qa_and_audio_tools.py loudnorm <in.wav> <out.wav> [--i -16] [--tp -1.5] [--lra 11]
+  python3 qa_and_audio_tools.py silence <audio> [--noise -45dB] [--dur 0.8]
+  python3 qa_and_audio_tools.py loudness <audio>
 """
 import argparse
 import json
 import subprocess
 import sys
+import re
 import numpy as np
 
 
@@ -90,6 +94,67 @@ def measure_metrics(video_path: str, sample_fps: float = 10.0, center_ratio: flo
     )
 
 
+def loudnorm_two_pass(in_path: str, out_path: str, target_i=-16.0, target_tp=-1.5, target_lra=11):
+    """Normalisasi loudness 2-pass (linear) untuk track VO sebelum stitch.
+
+    Pass 1 mengukur statistik, pass 2 menerapkan measured_* persis.
+    Jangan dipakai pada mix berisi lagu (mode /lirik): pump keseluruhan lagu.
+    """
+    base = f"loudnorm=I={target_i}:TP={target_tp}:LRA={target_lra}"
+    proc = subprocess.run(
+        ["ffmpeg", "-i", in_path, "-af", f"{base}:print_format=json", "-f", "null", "-"],
+        capture_output=True, text=True, check=True,
+    )
+    match = re.search(r'"input_i".*?"output_i".*?"target_offset".*?\}', proc.stderr, re.S)
+    if not match:
+        raise RuntimeError("loudnorm pass-1: statistik JSON tidak ditemukan di stderr ffmpeg")
+    def grab(key):
+        m = re.search(rf'"{key}"\s*:\s*"([^"]+)"', proc.stderr)
+        return m.group(1) if m else None
+    measured = {k: grab(k) for k in ("measured_I", "measured_LRA", "measured_TP", "measured_thresh", "offset")}
+    if any(v is None for v in measured.values()):
+        raise RuntimeError(f"loudnorm pass-1: field hilang {measured}")
+    filt = (
+        f"{base}:measured_I={measured['measured_I']}:measured_LRA={measured['measured_LRA']}"
+        f":measured_TP={measured['measured_TP']}:measured_thresh={measured['measured_thresh']}"
+        f":offset={measured['offset']}:linear=true"
+    )
+    subprocess.run(
+        ["ffmpeg", "-y", "-i", in_path, "-af", filt, "-ar", "48000", "-ac", "2", out_path],
+        check=True, capture_output=True,
+    )
+    print(f"[loudnorm] I={target_i} TP={target_tp} LRA={target_lra} -> {out_path}")
+
+
+def silence_report(audio_path: str, noise="-45dB", dur=0.8):
+    """Daftar interval hening >= dur detik (QA jeda VO / kandidat trim)."""
+    proc = subprocess.run(
+        ["ffmpeg", "-i", audio_path, "-af", f"silencedetect=n={noise}:d={dur}", "-f", "null", "-"],
+        capture_output=True, text=True, check=False,
+    )
+    starts = re.findall(r"silence_start: ([0-9.]+)", proc.stderr)
+    ends = re.findall(r"silence_end: ([0-9.]+)", proc.stderr)
+    pairs = list(zip(starts, ends))
+    for s, e in pairs:
+        print(f"  silence {float(s):.2f}s - {float(e):.2f}s ({float(e)-float(s):.2f}s)")
+    print(f"[silence] {len(pairs)} interval >= {dur}s pada {noise}: {audio_path}")
+    return pairs
+
+
+def loudness_report(audio_path: str):
+    """Ringkasan EBU R128 via ebur128: integrated, loudness range, true peak."""
+    proc = subprocess.run(
+        ["ffmpeg", "-nostats", "-i", audio_path, "-filter_complex", "ebur128", "-f", "null", "-"],
+        capture_output=True, text=True, check=False,
+    )
+    block = proc.stderr.rsplit("Summary:", 1)[-1] if "Summary:" in proc.stderr else proc.stderr[-1500:]
+    for line in block.splitlines():
+        if re.search(r"I:|LRA:|True peak|Peak:", line):
+            print(" ", line.strip())
+    if "Summary:" not in proc.stderr:
+        raise RuntimeError("ebur128: ringkasan tidak ditemukan (file audio valid?)")
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         print(__doc__)
@@ -115,6 +180,24 @@ if __name__ == "__main__":
         parser.add_argument("--thresh", type=float, default=0.15)
         args = parser.parse_args(sys.argv[2:])
         measure_metrics(args.video, sample_fps=args.fps, center_ratio=args.center, thresh=args.thresh)
+    elif cmd == "loudnorm":
+        parser = argparse.ArgumentParser()
+        parser.add_argument("input")
+        parser.add_argument("output")
+        parser.add_argument("--i", type=float, default=-16.0)
+        parser.add_argument("--tp", type=float, default=-1.5)
+        parser.add_argument("--lra", type=float, default=11)
+        args = parser.parse_args(sys.argv[2:])
+        loudnorm_two_pass(args.input, args.output, args.i, args.tp, args.lra)
+    elif cmd == "silence":
+        parser = argparse.ArgumentParser()
+        parser.add_argument("audio")
+        parser.add_argument("--noise", default="-45dB")
+        parser.add_argument("--dur", type=float, default=0.8)
+        args = parser.parse_args(sys.argv[2:])
+        silence_report(args.audio, args.noise, args.dur)
+    elif cmd == "loudness":
+        loudness_report(sys.argv[2])
     else:
         print(f"Unknown command: {cmd}")
         sys.exit(1)

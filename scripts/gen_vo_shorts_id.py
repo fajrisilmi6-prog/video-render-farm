@@ -21,75 +21,25 @@ import asyncio
 import json
 import re
 import shutil
-import subprocess
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _vo_common import TICKS_PER_MS, probe_duration, run, synthesize_words, write_json
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = ROOT / "skills" / "remotion-shorts-id"
 WORK = ROOT / "work" / "shorts-id"
-TICKS_PER_MS = 10_000
 SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 
 
-def run(cmd, capture=False):
-    return subprocess.run(
-        cmd,
-        check=True,
-        stdout=subprocess.PIPE if capture else subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-    )
-
-
-def probe_duration(path):
-    result = run(
-        [
-            "ffprobe",
-            "-v",
-            "error",
-            "-show_entries",
-            "format=duration",
-            "-of",
-            "default=nw=1:nk=1",
-            str(path),
-        ],
-        capture=True,
-    )
-    return float(result.stdout.decode("utf-8").strip())
-
-
-def write_json(path, payload):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
 async def synthesize_scene(index, scene, voice):
-    import edge_tts
-
     text = (scene.get("speech") or scene.get("narration") or "").strip()
     if not text:
         raise ValueError(f"Scene {index + 1} tidak punya narration/speech")
-
     scene_path = WORK / f"scene_{index + 1:02d}.mp3"
-    boundaries = []
-    communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary")
-
-    with scene_path.open("wb") as audio_file:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                audio_file.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                start_ms = int(chunk["offset"]) // TICKS_PER_MS
-                duration_ms = int(chunk["duration"]) // TICKS_PER_MS
-                boundaries.append(
-                    {
-                        "text": chunk["text"],
-                        "start_ms": start_ms,
-                        "end_ms": start_ms + duration_ms,
-                    }
-                )
-
-    duration = probe_duration(scene_path)
-    print(f"  scene {index + 1}: {duration:.3f}s · {len(boundaries)} kata · {text}")
+    duration, boundaries = await synthesize_words(text, voice, scene_path, label=f"scene {index + 1}")
+    print(f"  scene {index + 1}: {duration:.3f}s \u00b7 {len(boundaries)} kata \u00b7 {text}")
     return scene_path, duration, boundaries
 
 

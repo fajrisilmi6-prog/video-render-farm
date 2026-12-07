@@ -11,96 +11,26 @@ Output: skills/remotion-explainer/public/vo.mp3
 import argparse
 import asyncio
 import json
-import subprocess
 import sys
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _vo_common import TICKS_PER_MS, combine_audio, probe_duration, run, synthesize_words, write_json
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_DIR = ROOT / "skills" / "remotion-explainer" / "public"
 WORK_DIR = ROOT / "work" / "remotion-vo"
-TICKS_PER_MS = 10_000
-
-
-def run(cmd, capture=False):
-    return subprocess.run(
-        cmd,
-        check=True,
-        stdout=subprocess.PIPE if capture else subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-    )
-
-
-def probe_duration(path):
-    result = run(
-        [
-            "ffprobe",
-            "-v",
-            "error",
-            "-show_entries",
-            "format=duration",
-            "-of",
-            "default=nw=1:nk=1",
-            str(path),
-        ],
-        capture=True,
-    )
-    return float(result.stdout.decode("utf-8").strip())
-
-
-def write_json(path, payload):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
 
 
 async def synthesize_scene(index, scene, voice, gap_seconds):
-    import edge_tts
-
     text = (scene.get("narration") or scene.get("voice") or scene.get("text") or "").strip()
     if not text:
         raise ValueError(f"Scene {index + 1} tidak punya narasi (field 'narration')")
-
     scene_path = WORK_DIR / f"scene_{index + 1:02d}.mp3"
-    boundary_chunks = []
-
-    # Edge-TTS sesekali menutup koneksi sebelum audio (close 1006 / rate-limit).
-    # Retry beberapa kali sebelum menyerah; gagal total tetap error agar run terlihat gagal.
-    last_exc = None
-    for attempt in range(4):
-        boundary_chunks = []
-        if scene_path.exists():
-            scene_path.unlink()
-        communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary")
-        try:
-            with scene_path.open("wb") as audio_file:
-                async for chunk in communicate.stream():
-                    if chunk["type"] == "audio":
-                        audio_file.write(chunk["data"])
-                    elif chunk["type"] == "WordBoundary":
-                        start_ms = int(chunk["offset"]) // TICKS_PER_MS
-                        duration_ms = int(chunk["duration"]) // TICKS_PER_MS
-                        boundary_chunks.append(
-                            {
-                                "text": chunk["text"],
-                                "start_ms": start_ms,
-                                "end_ms": start_ms + duration_ms,
-                            }
-                        )
-            if scene_path.stat().st_size > 0 and boundary_chunks:
-                break
-            raise RuntimeError("Edge-TTS menghasilkan audio kosong")
-        except Exception as exc:  # ponytail: retry transient TTS, jangan gagalkan job di percobaan pertama
-            last_exc = exc
-            print(f"  scene {index + 1} attempt {attempt + 1} gagal: {type(exc).__name__}: {exc}", file=sys.stderr)
-            await asyncio.sleep(2 * (attempt + 1))
-    else:
-        raise RuntimeError(f"Edge-TTS scene {index + 1} gagal setelah retry: {last_exc}") from last_exc
-
-    duration = probe_duration(scene_path)
-    print(f"  scene {index + 1}: {duration:.3f}s · {len(boundary_chunks)} kata · {text}")
-    return scene_path, duration, boundary_chunks
+    duration, words = await synthesize_words(text, voice, scene_path, label=f"scene {index + 1}")
+    print(f"  scene {index + 1}: {duration:.3f}s \u00b7 {len(words)} kata \u00b7 {text}")
+    return scene_path, duration, words
 
 
 async def generate(config, voice):

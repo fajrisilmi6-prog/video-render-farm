@@ -26,6 +26,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: render-${{ inputs.job_name }}
+  cancel-in-progress: false
+
 env:
   DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
@@ -95,6 +99,55 @@ jobs:
           fi
           echo "NO_TTS=$NO_TTS" >> "$GITHUB_ENV"
           echo "Mode audio: $([ "$NO_TTS" = true ] && echo 'TANPA TTS (musik asli)' || echo 'TTS edge-tts')"
+
+      - name: Gate determinisme & pin cartoon
+        if: env.IS_REMOTION == 'true'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, pathlib, re, sys
+          kind = os.environ.get("JOB_KIND", "")
+          roots = {
+              "cartoon_3d_short": [pathlib.Path("skills/cartoon-3d-short/src")],
+              "three_dynamic": [pathlib.Path("skills/remotion-three-engine/src")],
+              "explainer": [pathlib.Path("skills/remotion-explainer/src")],
+              "shorts_id": [pathlib.Path("skills/remotion-shorts-id/src")],
+              "shorts_skill": [pathlib.Path("skills/remotion-shorts-skill/skills/remotion-shorts-skill/template/src")],
+              "ui_lyric": [pathlib.Path("skills/ui-lyric-engine/src")],
+          }
+          pattern = re.compile(r"\b(?:useFrame|requestAnimationFrame|Date\.now|Math\.random|setInterval|setTimeout)\b")
+          def strip_comments(text):
+              text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+              return "\n".join(line.split("//", 1)[0] for line in text.splitlines())
+          hits = []
+          for root in roots.get(kind, []):
+              if not root.exists():
+                  continue
+              for path in sorted(root.rglob("*")):
+                  if path.suffix not in {".ts", ".tsx", ".js", ".jsx"} or not path.is_file():
+                      continue
+                  raw_lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
+                  code_lines = strip_comments("\n".join(raw_lines)).splitlines()
+                  for number, code in enumerate(code_lines, 1):
+                      if pattern.search(code):
+                          hits.append(f"{path}:{number}: {raw_lines[number - 1].strip() if number <= len(raw_lines) else code.strip()}")
+          if hits:
+              print("\n".join(hits))
+              sys.exit("::error::Pelanggaran determinisme terdeteksi. Animasi render wajib murni useCurrentFrame/useVideoConfig.")
+          print(f"Determinisme OK untuk kind={kind}")
+          PY
+          if [ "$JOB_KIND" = "cartoon_3d_short" ]; then
+            PIN="$(python3 -c "import json; print(json.load(open('skills/cartoon-3d-short/package.json'))['dependencies'].get('@react-three/postprocessing',''))")"
+            # Pin juga boleh berada di devDependencies pada perubahan masa depan.
+            if [ -z "$PIN" ]; then
+              PIN="$(python3 -c "import json; d=json.load(open('skills/cartoon-3d-short/package.json')); print(d.get('devDependencies',{}).get('@react-three/postprocessing',''))")"
+            fi
+            if [ "$PIN" != "3.0.4" ]; then
+              echo "::error::@react-three/postprocessing cartoon wajib persis 3.0.4 (ditemukan: ${PIN:-kosong})"
+              exit 1
+            fi
+            echo "Pin @react-three/postprocessing@3.0.4 OK"
+          fi
 
       - name: Guard audio repo & path lokal
         run: |

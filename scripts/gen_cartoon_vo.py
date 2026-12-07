@@ -18,8 +18,11 @@ import argparse
 import asyncio
 import json
 import math
-import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _vo_common import TICKS_PER_MS, combine_audio, probe_duration, run, synthesize_words, write_json
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "skills" / "cartoon-3d-short" / "public"
@@ -27,93 +30,14 @@ SRC = ROOT / "skills" / "cartoon-3d-short" / "src"
 DEBUG = ROOT / "work" / "cartoon-vo"
 
 FPS = 30
-TICKS_PER_MS = 10_000
 LEAD = 0.20
 PAD = 0.30
 TAIL = 0.50
 VOICES = ("id-ID-ArdiNeural", "id-ID-GadisNeural")
 
 
-def run(cmd, capture=False):
-    return subprocess.run(
-        cmd,
-        check=True,
-        stdout=subprocess.PIPE if capture else subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-    )
-
-
-def probe_duration(path):
-    result = run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=nw=1:nk=1", str(path)],
-        capture=True,
-    )
-    return float(result.stdout.decode("utf-8").strip())
-
-
-def write_json(path, payload):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
 async def synthesize(text, voice, path):
-    import edge_tts
-
-    last_error = None
-    for attempt in range(1, 5):
-        words = []
-        try:
-            communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary")
-            with path.open("wb") as handle:
-                async for chunk in communicate.stream():
-                    if chunk["type"] == "audio":
-                        handle.write(chunk["data"])
-                    elif chunk["type"] == "WordBoundary":
-                        start_ms = int(chunk["offset"]) // TICKS_PER_MS
-                        duration_ms = int(chunk["duration"]) // TICKS_PER_MS
-                        words.append({
-                            "text": chunk["text"],
-                            "start_ms": start_ms,
-                            "end_ms": start_ms + duration_ms,
-                        })
-            return probe_duration(path), words
-        except Exception as exc:
-            last_error = exc
-            print(f"  edge-tts attempt {attempt}/4 gagal ({exc.__class__.__name__}): {exc}")
-            if attempt < 4:
-                await asyncio.sleep(1.5 * attempt)
-    raise last_error
-
-
-def combine_audio(paths, starts, total_duration, wav_path):
-    inputs = []
-    for path in paths:
-        inputs.extend(["-i", str(path)])
-
-    filters = []
-    labels = []
-    for index, (_, start) in enumerate(zip(paths, starts)):
-        delay_ms = int(round(start * 1000))
-        label = f"v{index}"
-        filters.append(
-            f"[{index}:a]aresample=48000,"
-            f"aformat=sample_rates=48000:channel_layouts=stereo,"
-            f"adelay={delay_ms}|{delay_ms}[{label}]"
-        )
-        labels.append(f"[{label}]")
-    filters.append(
-        "".join(labels)
-        + f"amix=inputs={len(paths)}:duration=longest:normalize=0,"
-        + f"apad,atrim=duration={total_duration:.3f},alimiter=limit=0.95[vo]"
-    )
-    run([
-        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-        *inputs,
-        "-filter_complex", ";".join(filters),
-        "-map", "[vo]",
-        "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(wav_path),
-    ])
+    return await synthesize_words(text, voice, path)
 
 
 async def generate(job_dir, voice_override):

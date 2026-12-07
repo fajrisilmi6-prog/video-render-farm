@@ -19,45 +19,16 @@ import argparse
 import asyncio
 import copy
 import json
-import subprocess
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _vo_common import TICKS_PER_MS, probe_duration, run, synthesize_words, write_json
 
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "work" / "shorts-skill"
-TICKS_PER_MS = 10_000
 LEAD = 0.25
 PAD = 0.35
-
-
-def run(cmd, capture=False):
-    return subprocess.run(
-        cmd,
-        check=True,
-        stdout=subprocess.PIPE if capture else subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-    )
-
-
-def probe_duration(path):
-    result = run(
-        [
-            "ffprobe",
-            "-v",
-            "error",
-            "-show_entries",
-            "format=duration",
-            "-of",
-            "default=nw=1:nk=1",
-            str(path),
-        ],
-        capture=True,
-    )
-    return float(result.stdout.decode("utf-8").strip())
-
-
-def write_json(path, payload):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def scene_text(scene):
@@ -86,25 +57,7 @@ def scene_text(scene):
 
 
 async def synthesize(text, voice, path):
-    import edge_tts
-
-    boundaries = []
-    communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary")
-    with path.open("wb") as audio_file:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                audio_file.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                start_ms = int(chunk["offset"]) // TICKS_PER_MS
-                duration_ms = int(chunk["duration"]) // TICKS_PER_MS
-                boundaries.append(
-                    {
-                        "text": chunk["text"],
-                        "start_ms": start_ms,
-                        "end_ms": start_ms + duration_ms,
-                    }
-                )
-    return probe_duration(path), boundaries
+    return await synthesize_words(text, voice, path)
 
 
 def combine_audio(paths, starts, total_duration, out_path):

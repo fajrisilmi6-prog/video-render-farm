@@ -13,6 +13,8 @@ Repo: `fajrisilmi6-prog/video-render-farm` · Branch utama: `main` · Renderer: 
 1. **Zero Local Render:** Mini server hanya memiliki RAM 1.8 GiB. DILARANG keras menjalankan render Remotion/FFmpeg berat secara lokal (`npm install`, Chromium, `npx remotion render`). Semua encode MP4 1080x1920 30fps WAJIB dijalankan melalui GitHub Actions (`render.yml`). Tugas lokal hanya: menulis file, compile/typecheck ringan tanpa render, `git push`, memicu `gh workflow run`, lalu memantau hasil.
 2. **Manajemen Aset Lokal:** Jika user memberikan path file lokal (misal `/home/fajri/Music/lagu.mp3` atau gambar referensi), WAJIB jalankan `python3 scripts/stage_audio.py --job <job> --from <path-lokal>` agar file disalin ke `public/` di dalam repo dan ikut di-commit/push. DILARANG hardcode path lokal `/home/fajri/...` di dalam kode Remotion / JSON.
 3. **Layanan Sistem Inti:** Jangan matikan atau ubah `ssh`, `tailscaled`, `9router.service`, atau `hermes-gateway.service`.
+4. **Determinisme Frame (Hard Rule):** Semua pose, kamera, partikel, dan audio visual di dalam komposisi wajib menjadi fungsi murni dari `useCurrentFrame()` / `useVideoConfig()`. DILARANG `useFrame`, `requestAnimationFrame`, animasi/transition CSS atau Tailwind `animate-*` yang berjalan sendiri, `Date.now()`, `Math.random()`, timer, dan state mutabel antar-frame di kode render. Keacakan hanya boleh berasal dari seed/detik frame yang eksplisit. `interpolate()`/`spring()` wajib memberi clamp atau rentang output yang disengaja. Workflow `render.yml` menjalankan gate grep atas pelanggaran ini pada source engine yang dirender.
+5. **Versi Engine Terkunci per Kind:** Jangan mengganti versi Remotion/React/Three lintas engine dalam satu perubahan tanpa lockfile dan smoke render. Khusus cartoon, `@react-three/postprocessing` wajib persis `3.0.4`; workflow memverifikasi pin ini sebelum install/render.
 
 ---
 
@@ -96,9 +98,31 @@ Engine: `skills/remotion-three-engine/` (`kind: three_dynamic`, template `Cinema
 ---
 
 ## 5. Mode Lain yang Tetap Didukung
-- **Mode 1 — Cartoon 3D Short (`cartoon_3d_short`):** template kloning bean/toon di `skills/cartoon-3d-short/` dengan voiceover `edge-tts` dan postprocessing dipin `@react-three/postprocessing@3.0.4`.
+- **Mode 1 — Cartoon 3D Short (`cartoon_3d_short`):** template kloning bean/toon di `skills/cartoon-3d-short/` dengan voiceover `edge-tts` dan postprocessing dipin `@react-three/postprocessing@3.0.4`. Data preset ekspresi/kamera/acting ada di `skills/cartoon-3d-short/presets/`; ekspresi wajah memakai `Expr` pada `toon.ts` (runtime: `src/_bridge/toon.ts`, sumber template: `templates/bridge/toon.ts` — keduanya wajib sinkron).
 - **Mode 2 — Explainer 2D Lain (`shorts_id`, `shorts_skill`):** generator VO terpisah untuk shorts edukasi singkat.
 - **Mode 3 — UI Lyric Motion (`ui_lyric`):** engine UI lirik 9:16 (`skills/ui-lyric-engine/`) untuk mockup Spotify/iOS/Notepad tanpa VO.
+- **Kandidat masa depan (belum kind produksi):** `hyperframes_html`, `motlab_canvas`, dan `anatomy_reveal` hanya boleh naik setelah spike terukur di `ubuntu-latest` CPU-only membuktikan biaya, determinisme, dan kontrak output `1080x1920 30fps`. Jangan menambahkan dependensi runtime baru atau mengganti engine hanya berdasarkan benchmark vendor. Detail keputusan: `docs/RESEARCH_THREADS_2026-12-07.md`.
+
+---
+
+<!-- REA-VIDEO-PATCH:START -->
+```yaml
+source_video: "belum ada analisis referensi"
+source_sha256: "-"
+analyzed_at: "-"
+pacing_cut_per_min: 24
+avg_shot_seconds: "2.50"
+shot_length_range_seconds: "1.40-4.00"
+subtitle_style: "kata per kata, kata aktif kuning #FACC15, maks 5 kata, font bold tanpa watermark"
+color_scale: "day cerah: sky #8fc9f2, ground #93c96f, aksen #FACC15; golden opsional #ffc47c/#8a6f8a"
+hook_audio_pattern: "0-2s hook visual + VO langsung, jeda 0.25s antar scene, BGM -16 dB, SFX -20 dB"
+evidence:
+  pacing: "default internal — belum ada referensi"
+  subtitle: "default internal — belum ada referensi"
+  audio: "default internal — belum ada referensi"
+  color: "default internal — belum ada referensi"
+```
+<!-- REA-VIDEO-PATCH:END -->
 
 ---
 
@@ -121,3 +145,9 @@ Engine: `skills/remotion-three-engine/` (`kind: three_dynamic`, template `Cinema
    - **Command & mode** yang dijalankan
    - **File yang diperbarui** (job brief / config / kode)
    - **Status & Run ID GitHub Actions**
+
+---
+
+## 8. Arsitektur Riset Threads 2026-12-07
+
+Keputusan adopsi dari 14 repo sumber didokumentasikan di `docs/RESEARCH_THREADS_2026-12-07.md`. Ringkasnya: Remotion yang ada tetap fondasi produksi; preset cartoon diadopsi sebagai data, helper VO dipusatkan di `scripts/_vo_common.py`, dan QA audio memakai subcommand `loudnorm`, `silence`, serta `loudness` di `scripts/qa_and_audio_tools.py`. Hyperframes, Motlab, Anatomy Reveal, three.quarks, dan Rapier tetap kandidat bersyarat/per-job sampai spike runner membuktikan kelayakannya. Hairline dan Tweakpane tidak menjadi dependensi runtime render. Library particle/physics bila dipakai per-job wajib memakai delta/step tetap dan seed eksplisit agar frame yang sama menghasilkan gambar yang sama.

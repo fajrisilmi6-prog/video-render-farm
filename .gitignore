@@ -9,6 +9,21 @@ work/
 skills/remotion-explainer/public/vo.mp3
 skills/remotion-explainer/public/job_props.json
 skills/remotion-explainer/public/word_timestamps.json
+# Artefak generate cartoon/three: dibuat ulang runner dari job JSON.
+skills/cartoon-3d-short/public/audio_duration.json
+skills/cartoon-3d-short/public/cartoon_job.json
+skills/cartoon-3d-short/public/scene_timings.json
+skills/cartoon-3d-short/public/word_timestamps.json
+skills/cartoon-3d-short/public/voice.wav
+skills/cartoon-3d-short/src/duration.json
+skills/remotion-three-engine/public/audio_duration.json
+skills/remotion-three-engine/public/render_mode.json
+skills/remotion-three-engine/public/scene_timings.json
+skills/remotion-three-engine/public/word_timestamps.json
+skills/remotion-three-engine/public/vo.mp3
+skills/remotion-three-engine/public/vo.wav
+skills/remotion-three-engine/src/data/camera_plan.json
+skills/remotion-three-engine/src/data/songConfig.json
 skills/remotion-shorts-id/out/
 skills/remotion-shorts-id/.cache/
 skills/remotion-shorts-id/temp/
