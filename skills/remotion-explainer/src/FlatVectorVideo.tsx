@@ -659,8 +659,12 @@ export const FlatVectorVideo: React.FC<FlatExplainerProps> = (props) => {
   const localFrame = Math.max(0, Math.round(((tMs - scene.startMs) / 1000) * fps));
   const cardDelay = scene.cards.length > 1 ? 14 : 0;
 
-  const mascotLeft = scene.chapter === 2 ? 60 : 64;
-  const mascotTop = 815;
+  const mascotLeft = 64;
+  // Ground contact: sepatu (viewBox y≈394, skala 380/300) harus napak di
+  // garis bukit belakang landscape.svg pada x≈254 (bawah maskot) ≈ y 1401.
+  // top 815 -> sepatu di 1314, melayang ≈84px. top 890 -> sepatu di 1389,
+  // napak ±12px di atas garis bukit (aman, tidak tenggelam).
+  const mascotTop = 890;
 
   const handle = props.profile?.handle ?? '@mhfajri_silmi';
 
@@ -681,6 +685,16 @@ export const FlatVectorVideo: React.FC<FlatExplainerProps> = (props) => {
       />
 
       <div style={{position: 'absolute', left: mascotLeft, top: mascotTop}}>
+        {/* bayangan tanah di bawah sepatu — tanpa ini maskot selalu terlihat melayang */}
+        <svg
+          width={380}
+          height={44}
+          viewBox="0 0 300 36"
+          style={{position: 'absolute', left: 0, top: 470, overflow: 'visible'}}
+          aria-hidden
+        >
+          <ellipse cx="152" cy="18" rx="128" ry="13" fill="#1B2A49" opacity="0.28" />
+        </svg>
         <Mascot pose={scene.pose} frame={frame} fps={fps} speaking={speaking} width={380} />
       </div>
 
