@@ -1,38 +1,69 @@
 <!--
-  ponytail: landscape statis untuk FlatVectorVideo.
-  Matahari berputar dan awan melayang digambar sebagai React/SVG dinamis di FlatVectorVideo.tsx.
+  ponytail: landscape perkantoran untuk FlatVectorVideo (job berita-silva-malang-2026).
+  Dinding di belakang, lantai di bawah garis y=1400 — maskot napak di garis ini.
+  Matahari/awan tidak digambar di sini (sky tetap div warnai per bab di FlatVectorVideo).
   Piagam: semua elemen vektor, outline #1B2A49 tebal, tanpa gradien.
 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-label="Latar bukit datar">
-  <path
-    d="M0 1450 C 180 1380, 360 1330, 540 1385 C 720 1440, 900 1410, 1080 1365 L1080 1920 L0 1920 Z"
-    fill="#7BC043"
-    stroke="#1B2A49"
-    stroke-width="5"
-    stroke-linejoin="round"
-  />
-  <path
-    d="M0 1600 C 260 1545, 520 1570, 1080 1520 L1080 1920 L0 1920 Z"
-    fill="#68AC39"
-  />
-  <g stroke="#1B2A49" stroke-width="4" stroke-linecap="round">
-    <!-- pohon pertama kiri -->
-    <path d="M120 1450 L120 1365" fill="none" />
-    <circle cx="120" cy="1335" r="42" fill="#3F8E2E" />
-    <circle cx="93" cy="1358" r="34" fill="#7BC043" />
-    <circle cx="120" cy="1310" r="10" fill="#3F8E2E" />
-    <!-- pohon kedua kanan bawah -->
-    <path d="M940 1505 L940 1425" fill="none" />
-    <circle cx="940" cy="1398" r="38" fill="#7BC043" />
-    <circle cx="915" cy="1418" r="30" fill="#3F8E2E" />
-    <circle cx="963" cy="1418" r="30" fill="#3F8E2E" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-label="Latar kantor datar">
+  <!-- lantai: dari y=1400 ke bawah -->
+  <rect x="0" y="1400" width="1080" height="520" fill="#C9A227" />
+  <path d="M0 1400 L1080 1400" fill="none" stroke="#1B2A49" stroke-width="5" />
+  <!-- papan lantai -->
+  <g stroke="#1B2A49" stroke-width="4">
+    <path d="M0 1500 L1080 1500" fill="none" />
+    <path d="M0 1610 L1080 1610" fill="none" />
+    <path d="M270 1400 L270 1920" fill="none" />
+    <path d="M540 1500 L540 1920" fill="none" />
+    <path d="M810 1610 L810 1920" fill="none" />
   </g>
-  <!-- rumah kecil kanan -->
+
+  <!-- jam dinding -->
   <g stroke="#1B2A49" stroke-width="4" stroke-linejoin="round">
-    <rect x="800" y="1438" width="170" height="115" rx="14" fill="#FFFFFF" />
-    <path d="M782 1442 L885 1376 L988 1442 Z" fill="#F5A623" />
-    <rect x="855" y="1482" width="58" height="72" rx="10" fill="#1B2A49" />
-    <rect x="815" y="1462" width="27" height="27" rx="8" fill="#FFE48A" />
-    <rect x="928" y="1462" width="27" height="27" rx="8" fill="#FFE48A" />
+    <circle cx="540" cy="470" r="52" fill="#FFFFFF" />
+    <path d="M540 470 L540 436" fill="none" stroke-linecap="round" />
+    <path d="M540 470 L522 482" fill="none" stroke-linecap="round" />
+  </g>
+
+  <!-- jendela kantor dengan pemandangan kota -->
+  <g stroke="#1B2A49" stroke-width="4" stroke-linejoin="round">
+    <rect x="650" y="330" width="330" height="310" rx="18" fill="#8FD3F4" />
+    <rect x="678" y="478" width="52" height="162" fill="#A9B4E8" />
+    <rect x="742" y="432" width="64" height="208" fill="#C3B1F0" />
+    <rect x="818" y="498" width="44" height="142" fill="#8FD3F4" />
+    <rect x="874" y="456" width="56" height="184" fill="#A9B4E8" />
+    <path d="M650 640 L980 640" fill="none" />
+    <path d="M815 330 L815 640" fill="none" />
+    <path d="M650 485 L980 485" fill="none" />
+  </g>
+
+  <!-- papan tulis / whiteboard -->
+  <g stroke="#1B2A49" stroke-width="4" stroke-linejoin="round">
+    <rect x="96" y="330" width="400" height="300" rx="16" fill="#FFFFFF" />
+    <path d="M126 392 L336 392 M126 442 L306 442 M126 492 L356 492 M126 542 L276 542" fill="none" stroke-linecap="round" />
+    <circle cx="416" cy="566" r="14" fill="#FFD23F" />
+    <path d="M96 630 L96 720 M496 630 L496 720" fill="none" />
+  </g>
+
+  <!-- tanaman pot pojok kiri -->
+  <g stroke="#1B2A49" stroke-width="4" stroke-linejoin="round">
+    <path d="M52 1330 L180 1330 L164 1400 L68 1400 Z" fill="#F5A623" />
+    <path d="M116 1330 C100 1280 84 1250 62 1226 M116 1330 C116 1278 118 1248 116 1216 M116 1330 C132 1280 148 1250 170 1226" fill="none" stroke-linecap="round" />
+    <circle cx="58" cy="1216" r="22" fill="#7BC043" />
+    <circle cx="116" cy="1200" r="26" fill="#3F8E2E" />
+    <circle cx="174" cy="1216" r="22" fill="#7BC043" />
+  </g>
+
+  <!-- meja kerja kanan -->
+  <g stroke="#1B2A49" stroke-width="4" stroke-linejoin="round">
+    <rect x="812" y="1080" width="220" height="30" rx="12" fill="#FFFFFF" />
+    <rect x="832" y="1110" width="20" height="290" fill="#1B2A49" />
+    <rect x="992" y="1110" width="20" height="290" fill="#1B2A49" />
+    <rect x="848" y="988" width="92" height="92" rx="14" fill="#1B2A49" />
+    <rect x="858" y="998" width="72" height="54" rx="8" fill="#8FD3F4" />
+    <path d="M880 1008 L916 1008 M880 1026 L902 1026" fill="none" stroke-linecap="round" />
+    <path d="M848 1080 L940 1080" fill="none" stroke="#1B2A49" />
+    <rect x="872" y="1062" width="44" height="18" rx="8" fill="#C8C8C8" />
+    <rect x="962" y="1042" width="10" height="38" rx="5" fill="#F5A623" />
+    <rect x="886" y="1030" width="10" height="32" rx="5" fill="#FFD23F" />
   </g>
 </svg>

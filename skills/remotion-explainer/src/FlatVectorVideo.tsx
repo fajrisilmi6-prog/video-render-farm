@@ -660,10 +660,10 @@ export const FlatVectorVideo: React.FC<FlatExplainerProps> = (props) => {
   const cardDelay = scene.cards.length > 1 ? 14 : 0;
 
   const mascotLeft = 64;
-  // Ground contact: sepatu (viewBox y≈394, skala 380/300) harus napak di
-  // garis bukit belakang landscape.svg pada x≈254 (bawah maskot) ≈ y 1401.
-  // top 815 -> sepatu di 1314, melayang ≈84px. top 890 -> sepatu di 1389,
-  // napak ±12px di atas garis bukit (aman, tidak tenggelam).
+  // Ground contact per job: sepatu maskot (viewBox y≈394, skala 380/300 ≈ +499px
+  // dari top) harus napak tepat di garis batas lantai landscape job ini.
+  // Job kantor ini batas lantainya y=1400 -> top 890 menaruh sepatu di 1389
+  // (napak ±11px di atas garis). Job lain pakai batasnya sendiri.
   const mascotTop = 890;
 
   const handle = props.profile?.handle ?? '@mhfajri_silmi';
