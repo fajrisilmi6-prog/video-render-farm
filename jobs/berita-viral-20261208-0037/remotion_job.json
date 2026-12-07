@@ -1,0 +1,190 @@
+{
+  "title": "Polri Ungkap Skema Pergantian Presiden di Kasus Makar",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "sources": [
+    "https://news.detik.com/berita/d-8787689/polri-ungkap-listyo-dkk-siapkan-skema-presiden-wafat-dan-pemakzulan",
+    "https://nasional.kompas.com/read/2026/12/07/22580101/total-86-senpi-disita-dalam-kasus-makar-sebagian-tanpa-surat-izin"
+  ],
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Ada Apa Hari Ini?", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Temuan Polri", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Barangnya Disita", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Kenapa Heboh?", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Status Resmi", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Kamu Ikut Pantau?", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline",
+      "title": "Ada Apa Hari Ini?",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Polri ungkap skema pergantian presiden!",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Polri ungkap skema pergantian presiden", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-kasus",
+      "title": "Ada Apa Hari Ini?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kasus makar Listyo Sigit dkk meledak lagi malam ini.",
+      "cards": [
+        {"id": "hook-kasus", "label": "Listyo Sigit dkk", "sub": "Kasus makar meledak lagi", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "temuan-dokumen",
+      "title": "Temuan Polri",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Polri temukan dokumen evaluasi bertanggal 4 Juni 2026.",
+      "cards": [
+        {"id": "temuan-1", "label": "Dokumen 4 Juni 2026", "sub": "Dari laptop saksi", "icon": "file", "primary": true},
+        {"id": "temuan-2", "label": "Bukti digital disita", "sub": "Di laptop saksi", "icon": "folder", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "temuan-skema",
+      "title": "Temuan Polri",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Isinya dua skema: presiden mangkat, dan impeachment.",
+      "cards": [
+        {"id": "skema-1", "label": "Skema 1: presiden mangkat", "sub": "Skema pergantian presiden", "icon": "target", "primary": true},
+        {"id": "skema-2", "label": "Skema 2: impeachment", "sub": "Pemakzulan presiden", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "temuan-rapat",
+      "title": "Temuan Polri",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sebelumnya, rapat para tersangka tercatat 3 Oktober 2024.",
+      "cards": [
+        {"id": "rapat-2024", "label": "Rapat 3 Okt 2024", "sub": "Dokumen rapat ditemukan", "icon": "file", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "sita-senpi",
+      "title": "Barangnya Disita",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Polri sita 86 senjata api dari penggeledahan kasus ini.",
+      "cards": [
+        {"id": "sita-86", "label": "86 senjata api", "sub": "Hasil penggeledahan Polri", "icon": "shield", "primary": true},
+        {"id": "sita-19", "label": "19 pucuk dari Listyo", "sub": "Dari tersangka Listyo Sigit", "icon": "target", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "sita-peluru",
+      "title": "Barangnya Disita",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Selain itu, disita 21.832 peluru tajam dan 24 peluru karet.",
+      "cards": [
+        {"id": "peluru", "label": "21.832 peluru tajam", "sub": "Plus 24 peluru karet", "icon": "gear", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "sita-izin",
+      "title": "Barangnya Disita",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sebagian senjata bersurat, sebagian lain tidak berizin.",
+      "cards": [
+        {"id": "izin", "label": "Sebagian tanpa izin", "sub": "Masih didalami Polri", "icon": "search", "primary": false}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-enam",
+      "title": "Kenapa Heboh?",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Total enam tersangka kini ditetapkan Polri di kasus ini.",
+      "cards": [
+        {"id": "enam", "label": "6 tersangka", "sub": "Ditetapkan Polri", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-asal",
+      "title": "Kenapa Heboh?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kasus ini berkembang dari dugaan penyadapan ilegal.",
+      "cards": [
+        {"id": "asal", "label": "Dugaan penyadapan ilegal", "sub": "Pengembangan kasus awal", "icon": "video", "primary": false}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-motif",
+      "title": "Status Resmi",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Polri: motif diduga mempertahankan jabatan Kapolri demi konstelasi politik.",
+      "cards": [
+        {"id": "motif", "label": "Motif diduga Polri", "sub": "Pertahankan jabatan Kapolri", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-status",
+      "title": "Status Resmi",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kaitannya senpi masih materi penyidikan, belum dibuka Polri.",
+      "cards": [
+        {"id": "status", "label": "Masih penyidikan", "sub": "Belum dibuka ke publik", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-penutup",
+      "title": "Kamu Ikut Pantau?",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kasus masih berjalan, kita pantau bersama. Follow @mhfajri_silmi, klik link di bio!",
+      "cards": [
+        {"id": "cta-pantau", "label": "Pantau terus!", "sub": "Klik link di bio", "icon": "star", "primary": true, "burst": "LANJUT!"},
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow buat lanjutannya", "icon": "thumbs-up", "primary": false}
+      ]
+    }
+  ]
+}
