@@ -1,0 +1,225 @@
+{
+  "title": "Kasus Silva Malang: Polda Ambil Alih",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Kasus Silva Malang?", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi Singkatnya", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Perkembangannya", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Makanya Diambil Alih?", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Polda Janji Tuntas", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Kawal Bareng, Damai", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-pertanyaan",
+      "title": "Kasus Silva Malang?",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Masih ingat kasus Silva, siswi SMAN 7 Malang? Ternyata ada babak baru.",
+      "cards": [
+        {"id": "hook-baru", "label": "Ada babak baru!", "sub": "Polda Jatim ambil alih", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-tragis",
+      "title": "Kasus Silva Malang?",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Silva tewas diduga dianiaya, 25 November 2026 lalu di Malang.",
+      "cards": [
+        {"id": "hook-tragis", "label": "25 Nov 2026", "sub": "Silva meninggal di Malang", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "krono-1-jemput",
+      "title": "Kronologi Singkatnya",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Korban diduga dijemput dari rumah, lalu dibawa ke lokasi kejadian.",
+      "cards": [
+        {"id": "krono-jemput", "label": "Dijemput pelaku", "sub": "Dari rumah korban", "icon": "message", "primary": true},
+        {"id": "krono-lokasi", "label": "Dibawa ke lokasi", "sub": "Kawasan Madyopuro", "icon": "folder", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "krono-2-aniaya",
+      "title": "Kronologi Singkatnya",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Di sana, korban diduga dianiaya bersama sampai tak sadarkan diri.",
+      "cards": [
+        {"id": "krono-aniaya", "label": "Diduga dianiaya", "sub": "Oleh banyak orang", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "krono-3-rs",
+      "title": "Kronologi Singkatnya",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Korban dibawa ke Rumah Sakit Lavalette, lalu dinyatakan meninggal.",
+      "cards": [
+        {"id": "krono-rs", "label": "RS Lavalette", "sub": "Setelah diperiksa, wafat", "icon": "book", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "krono-4-motif",
+      "title": "Kronologi Singkatnya",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Polisi menyebut ada rasa sakit hati salah satu pelaku ke korban.",
+      "cards": [
+        {"id": "krono-motif", "label": "Sakit hati", "sub": "Motif awal dugaan", "icon": "search", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "kembang-1-empat",
+      "title": "Perkembangannya",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Awalnya empat remaja putri ditetapkan sebagai ABH, 27 November.",
+      "cards": [
+        {"id": "kembang-empat", "label": "4 ABH", "sub": "27 Nov 2026", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "kembang-2-baru",
+      "title": "Perkembangannya",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "30 November, gelar perkara menetapkan empat tersangka baru.",
+      "cards": [
+        {"id": "kembang-baru", "label": "4 tersangka baru", "sub": "Gelar perkara 30 Nov", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "kembang-3-delapan",
+      "title": "Perkembangannya",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Totalnya sekarang delapan tersangka di kasus ini.",
+      "cards": [
+        {"id": "kembang-delapan", "label": "Total 8 tersangka", "sub": "Kasus Silva Malang", "icon": "check", "primary": true, "burst": "UPDATE!"}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "alih-pertanyaan",
+      "title": "Makanya Diambil Alih?",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kenapa Polda Jatim yang ambil alih penyidikannya?",
+      "cards": [
+        {"id": "alih-video", "label": "Video viral dibedah", "sub": "Bukti dari rekaman", "icon": "video", "primary": false},
+        {"id": "alih-bukti", "label": "Fakta lapangan", "sub": "Penyidik dalami", "icon": "folder", "primary": false}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "alih-solusi",
+      "title": "Makanya Diambil Alih?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ditres PPA Polda Jatim kini tangani kasus ini langsung.",
+      "cards": [
+        {"id": "alih-polda", "label": "Polda Jatim", "sub": "Ditres PPA dan PPO", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "polda-1-rencana",
+      "title": "Polda Janji Tuntas",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kapolda menyebut kasus ini mengarah ke pembunuhan berencana.",
+      "cards": [
+        {"id": "polda-rencana", "label": "Pembunuhan berencana", "sub": "Sedang didalami", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "polda-2-laki",
+      "title": "Polda Janji Tuntas",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Empat tersangka baru laki-laki, tiga kekasih pelaku perempuan.",
+      "cards": [
+        {"id": "polda-laki", "label": "4 tersangka baru", "sub": "3 kekasih pelaku", "icon": "message", "primary": false}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "polda-3-dua-kasus",
+      "title": "Polda Janji Tuntas",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dua laporan baru: Kabupaten Malang dan kafe Jalan Kahuripan.",
+      "cards": [
+        {"id": "polda-dua", "label": "2 LP baru", "sub": "Kab. Malang + Kahuripan", "icon": "file", "primary": false}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "polda-4-biar",
+      "title": "Polda Janji Tuntas",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Diam di lokasi pun bisa kena pasal, kata Kapolda Jatim.",
+      "cards": [
+        {"id": "polda-biar", "label": "Membiarkan pun kena", "sub": "Pasal pembiaran", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-kawal",
+      "title": "Kawal Bareng, Damai",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kawal prosesnya, jaga Malang tetap kondusif. Semoga adil untuk Silva.",
+      "cards": [
+        {"id": "cta-kawal", "label": "Kawal proses hukum", "sub": "Jaga Malang kondusif", "icon": "shield", "primary": true, "burst": "DAMAI!"},
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow buat update lain", "icon": "thumbs-up", "primary": false}
+      ]
+    }
+  ],
+  "sources": [
+    "https://pojoksatu.id/nasional/kapolda-jatim-sebut-kasus-kematian-silvia-mengarah-ke-pembunuhan-berencana-empat-tersangka-baru-diamankan",
+    "https://www.cna.id/indonesia/siswi-sman-7-malang-silva-8-tersangka-53651",
+    "https://www.liputan6.com/regional/read/8346003/membidik-pasal-pembunuhan-berencana-di-kasus-silva"
+  ]
+}
