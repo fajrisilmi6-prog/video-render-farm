@@ -1,0 +1,212 @@
+{
+  "title": "Getaran Toba Bukan Gempa: Sumber Belum Pasti",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Berita Hari Ini", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi Getaran", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Hasil Pengamatan", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Kenapa Ramai", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta dan Status", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Penutup", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-toba-tagline",
+      "title": "Berita Hari Ini",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Getaran misterius di Toba viral, dan BMKG menegaskan ini bukan gempa.",
+      "cards": [
+        {"id": "hook-toba", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Getaran misterius di Toba viral; BMKG pastikan bukan gempa", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-video-warga",
+      "title": "Kronologi Getaran",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Warga merekam suara panjang dan getaran yang terasa di dalam rumah.",
+      "cards": [
+        {"id": "video-warga", "label": "Video warga viral", "sub": "Suara dan getaran di dalam rumah", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-lokasi",
+      "title": "Kronologi Getaran",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Laporan datang dari kawasan Bonatua Lunasi, Kabupaten Toba, Sumatera Utara.",
+      "cards": [
+        {"id": "lokasi-toba", "label": "Kabupaten Toba", "sub": "Bonatua Lunasi · Sumatera Utara", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-penelitian",
+      "title": "Kronologi Getaran",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "BMKG meneliti lokasi bersama pemerintah daerah dan tim perguruan tinggi.",
+      "cards": [
+        {"id": "tim-penelitian", "label": "Tim gabungan", "sub": "BMKG · Pemda · perguruan tinggi", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "pengamatan-tiga-desa",
+      "title": "Hasil Pengamatan",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pengamatan lanjutan dilakukan di tiga desa pada awal Desember.",
+      "cards": [
+        {"id": "tiga-desa", "label": "3 desa diteliti", "sub": "Lumban Partoruan · Silamosik I dan II", "icon": "folder", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "pengamatan-empat-titik",
+      "title": "Hasil Pengamatan",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pola rekaman dari empat titik pengukuran terlihat mirip.",
+      "cards": [
+        {"id": "empat-titik", "label": "4 titik pengukuran", "sub": "Pola rekaman menunjukkan kemiripan", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "pengamatan-arah-utara",
+      "title": "Hasil Pengamatan",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Arah sumber terindikasi dari utara Desa Lumban Partoruan.",
+      "cards": [
+        {"id": "arah-utara", "label": "Indikasi arah: utara", "sub": "Desa Lumban Partoruan", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-video-menyebar",
+      "title": "Kenapa Ramai",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Video warga menyebar di media sosial, memicu rasa penasaran.",
+      "cards": [
+        {"id": "viral-video", "label": "Viral di media sosial", "sub": "Warga merekam fenomena", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-sumber-misterius",
+      "title": "Kenapa Ramai",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Suaranya menyerupai mesin, sementara penyebabnya belum diketahui.",
+      "cards": [
+        {"id": "sumber-belum-diketahui", "label": "Masih jadi misteri", "sub": "Sumber getaran belum dipastikan", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-bukan-gempa",
+      "title": "Fakta dan Status",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "BMKG memastikan getaran ini tidak terkait gempa tektonik atau vulkanik.",
+      "cards": [
+        {"id": "status-bmkg", "label": "Bukan gempa", "sub": "Tidak terkait aktivitas tektonik atau vulkanik", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-sumber-belum-pasti",
+      "title": "Fakta dan Status",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Arah utara masih indikasi; sumber penyebab belum disimpulkan.",
+      "cards": [
+        {"id": "sumber-terbuka", "label": "Sumber belum pasti", "sub": "Arah utara masih indikasi", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-tanah-lunak",
+      "title": "Fakta dan Status",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tim mencatat lapisan lempung dan sedimen di wilayah terdampak.",
+      "cards": [
+        {"id": "tanah-sedimen", "label": "Lapisan tanah", "sub": "Lempung dan sedimen ditemukan", "icon": "folder", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-jangan-spekulasi",
+      "title": "Fakta dan Status",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jangan ubah indikasi menjadi kepastian atau klaim penyebab final.",
+      "cards": [
+        {"id": "hindari-spekulasi", "label": "Pisahkan fakta dan dugaan", "sub": "Penyebab belum dipastikan", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-imbauan-resmi",
+      "title": "Fakta dan Status",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "BPBD meminta warga tetap tenang dan mengikuti kanal resmi BMKG.",
+      "cards": [
+        {"id": "imbauan-bmkg", "label": "Pantau kanal resmi", "sub": "BPBD meminta warga tetap tenang", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-fakta-follow",
+      "title": "Penutup",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kami rangkum fakta, bukan spekulasi. Follow @mhfajri_silmi untuk berita Indonesia terverifikasi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk berita terverifikasi", "icon": "thumbs-up", "primary": true, "burst": "FOLLOW!"}
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.detik.com/sumut/berita/d-8789142/bmkg-pastikan-getaran-misterius-di-toba-tak-berhubungan-dengan-gempa-bumi",
+    "https://www.waspada.id/berita/getaran-misterius-di-toba-terungkap-bmkg-temukan-indikasi-sumber-dari-kawasan-pegunungan",
+    "https://www.thejakartapost.com/indonesia/2026/12/07/toba-vibration-caused-by-soft-soil-not-seismic-activities-bmkg",
+    "https://medan.kompas.com/read/2026/12/03/180805078/getaran-dan-suara-misterius-di-toba-sudah-empat-bulan-bmkg-pasang-sensor-di"
+  ]
+}
