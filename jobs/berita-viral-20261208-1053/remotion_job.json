@@ -1,0 +1,223 @@
+{
+  "title": "Viral Jukir Bojonggede: Kembalian Rp50 Ribu",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "sources": [
+    "https://news.detik.com/berita/d-8788019/wanita-bogor-nangis-usai-dimaki-jukir-tak-mau-beri-kembalian-parkir-rp-50-ribu",
+    "https://bandung.kompas.com/read/2026/12/08/091224378/modus-jukir-liar-di-bojonggede-terima-rp-50000-langsung-masuk-tas-ngotot",
+    "https://www.tribunnews.com/regional/7921916/ngotot-ngaku-diberi-rp2000-padahal-rp50-ribu-jukir-di-bojonggede-kini-kena-batunya?ct=pilihanuntukmu-article&m=widget-pilihanuntukmu&s=www.tribunnews.com"
+  ],
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Kembalian Rp50 Ribu", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi Bojonggede", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Penanganan Terbaru", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Mengapa Jadi Viral?", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta dan Status Resmi", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Kesimpulan dan Follow", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline",
+      "title": "Kembalian Rp50 Ribu",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Video cekcok uang parkir lima puluh ribu ini viral di Bojonggede.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Video cekcok uang kembalian parkir viral di Bojonggede", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-video",
+      "title": "Kronologi Bojonggede",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Video itu memperlihatkan pelanggan menagih uang kembalian parkirnya.",
+      "cards": [
+        {"id": "kronologi-tuntut-kembalian", "label": "Meminta uang kembalian", "sub": "Cekcok terekam dan tersebar", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-nominal",
+      "title": "Kronologi Bojonggede",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jukir bersikeras hanya menerima dua ribu rupiah, bukan lima puluh ribu.",
+      "cards": [
+        {"id": "kronologi-dua-ribu", "label": "Dua ribu atau lima puluh ribu?", "sub": "Keterangan yang dipersoalkan", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-uang-ditemukan",
+      "title": "Kronologi Bojonggede",
+      "pose": "surprised",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Setelah isi tas dikeluarkan, uang lima puluh ribu itu ditemukan.",
+      "cards": [
+        {"id": "kronologi-uang-ketemu", "label": "Uang Rp50.000 ditemukan", "sub": "Setelah isi tas diperiksa", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "waktu-lokasi",
+      "title": "Penanganan Terbaru",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Peristiwa ini terjadi Minggu, enam Desember, di Bojonggede.",
+      "cards": [
+        {"id": "lokasi-bogor", "label": "Bojonggede, Kabupaten Bogor", "sub": "Minggu, 6 Desember 2026", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "pengunjung-menangis",
+      "title": "Penanganan Terbaru",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pelanggan menangis setelah diduga dibentak saat meminta kembalian.",
+      "cards": [
+        {"id": "pelanggan-menangis", "label": "Pelanggan menangis", "sub": "Saat meminta uang kembaliannya", "icon": "message", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "kapolsek-konfirmasi",
+      "title": "Penanganan Terbaru",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kapolsek membenarkan kejadian; jukir berdalih tidak mengetahui nominal uang.",
+      "cards": [
+        {"id": "konfirmasi-kapolsek", "label": "Kapolsek membenarkan kejadian", "sub": "Jukir berdalih tak tahu nominal", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "video-viral",
+      "title": "Mengapa Jadi Viral?",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Video cekcok tersebut beredar luas dan viral di media sosial.",
+      "cards": [
+        {"id": "video-beredar", "label": "Video ramai beredar", "sub": "Peristiwa jadi sorotan publik", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "sorotan-kembalian",
+      "title": "Mengapa Jadi Viral?",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sorotan tertuju pada uang kembalian dan sikap juru parkir.",
+      "cards": [
+        {"id": "sorotan-publik", "label": "Uang kembalian dan sikap", "sub": "Dua hal yang disorot", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "status-jukir",
+      "title": "Mengapa Jadi Viral?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dishub Bogor memastikan jukir itu bukan petugas resmi.",
+      "cards": [
+        {"id": "jukir-tidak-resmi", "label": "Bukan petugas resmi Dishub", "sub": "Dikonfirmasi Dishub Kabupaten Bogor", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-uang",
+      "title": "Fakta dan Status Resmi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kompas melaporkan uang lima puluh ribu ditemukan setelah tas diperiksa.",
+      "cards": [
+        {"id": "fakta-uang-ditemukan", "label": "Uang Rp50.000 ditemukan", "sub": "Diberitakan Kompas.com", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "mediasi-polisi",
+      "title": "Fakta dan Status Resmi",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Polisi menyebut persoalan telah dimediasi bersama manajemen toko.",
+      "cards": [
+        {"id": "fakta-mediasi", "label": "Persoalan dimediasi", "sub": "Bersama manajemen toko", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "jukir-dilarang",
+      "title": "Fakta dan Status Resmi",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jukir itu dilarang bekerja di lokasi dan telah meminta maaf.",
+      "cards": [
+        {"id": "fakta-larangan", "label": "Dilarang bekerja di lokasi", "sub": "Jukir juga telah meminta maaf", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "pembinaan-dishub",
+      "title": "Fakta dan Status Resmi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dishub menyatakan telah melakukan pembinaan dan penertiban.",
+      "cards": [
+        {"id": "fakta-pembinaan", "label": "Pembinaan dan penertiban", "sub": "Tindak lanjut Dishub", "icon": "check", "primary": false}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "kesimpulan-terverifikasi",
+      "title": "Kesimpulan dan Follow",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ringkasnya: uang ditemukan, mediasi dilakukan, dan jukir dilarang bekerja di sana.",
+      "cards": [
+        {"id": "kesimpulan-status", "label": "Uang ditemukan, lalu dimediasi", "sub": "Jukir dilarang bekerja di lokasi", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Kesimpulan dan Follow",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi untuk ringkasan berita Indonesia yang terverifikasi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk berita terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}
