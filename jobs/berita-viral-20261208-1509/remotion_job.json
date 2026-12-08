@@ -1,0 +1,174 @@
+{
+  "title": "Viral Warga Tidur di Trotoar Pecenongan, Pramono Minta Penanganan Humanis",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "sources": [
+    "https://news.detik.com/berita/d-8788279/pramono-minta-gelandangan-tidur-di-trotoar-depan-hotel-jakpus-ditertibkan",
+    "https://megapolitan.kompas.com/read/2026/12/08/14541751/gelandangan-di-trotoar-depan-hotel-jakpus-akan-ditertibkan-warga-diminta",
+    "https://jakarta.tribunnews.com/jakarta/448138/viral-di-medsos-tunawisma-tidur-di-trotoar-pecenongan-pramono-perintahkan-wali-kota-tertibkan"
+  ],
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Warga Tidur di Trotoar", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi Unggahan", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Respons Pemprov", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Dampak dan Empati", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta dan Status", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Pantau Tindak Lanjut", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline",
+      "title": "Warga Tidur di Trotoar",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Unggahan warga tidur di trotoar Pecenongan ramai dibahas, dan Pemprov DKI menjanjikan penanganan manusiawi.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Warga tidur di trotoar Pecenongan, Jakarta Pusat", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "lokasi-pecenongan",
+      "title": "Warga Tidur di Trotoar",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lokasinya di kawasan Hotel Luminor, Jalan Pecenongan, Gambir, Jakarta Pusat.",
+      "cards": [
+        {"id": "lokasi", "label": "Pecenongan, Jakarta Pusat", "sub": "Depan Hotel Luminor, kawasan Gambir", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-trotoar",
+      "title": "Kronologi Unggahan",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Foto yang beredar menunjukkan sejumlah orang tidur beralaskan kardus dan tikar di trotoar.",
+      "cards": [
+        {"id": "foto-trotoar", "label": "Kardus dan tikar", "sub": "Terlihat dalam unggahan warga", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "keluarga-anak",
+      "title": "Kronologi Unggahan",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Satu keluarga terlihat di sana bersama anak-anak, termasuk seorang bayi.",
+      "cards": [
+        {"id": "keluarga", "label": "Ada anak dan bayi", "sub": "Terlihat di salah satu keluarga", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "respons-pramono",
+      "title": "Respons Pemprov",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Gubernur DKI Pramono Anung mengatakan ia telah melihat unggahan tersebut.",
+      "cards": [
+        {"id": "pramono-melihat", "label": "Pramono sudah melihat", "sub": "Unggahan yang ramai dibahas", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "penertiban-humanis",
+      "title": "Respons Pemprov",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ia meminta wali kota setempat menertibkan lokasi dan mengutamakan pendekatan humanis.",
+      "cards": [
+        {"id": "penertiban", "label": "Penertiban diminta", "sub": "Tetap dengan pendekatan humanis", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "ruang-publik-sosial",
+      "title": "Dampak dan Empati",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Peristiwa ini menyorot ketertiban ruang publik sekaligus perlindungan bagi warga rentan.",
+      "cards": [
+        {"id": "dua-sisi", "label": "Ruang publik dan sosial", "sub": "Dua sisi yang perlu ditangani", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "jangan-menyimpulkan",
+      "title": "Dampak dan Empati",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Unggahan singkat belum menjelaskan seluruh kondisi dan kebutuhan keluarga yang terlihat.",
+      "cards": [
+        {"id": "konteks-terbatas", "label": "Jangan menyimpulkan", "sub": "Unggahan bukan gambaran utuh", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "dinsos-dprd",
+      "title": "Fakta dan Status",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kompas juga melaporkan DPRD DKI mendorong Dinas Sosial menindaklanjuti persoalan ini.",
+      "cards": [
+        {"id": "dprd-dinsos", "label": "Dinsos diminta menindaklanjuti", "sub": "Dorongan anggota DPRD DKI", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "panti-sosial",
+      "title": "Fakta dan Status",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Komisi E menyebut panti sosial sedang diperkuat untuk penampungan dan pembinaan sementara.",
+      "cards": [
+        {"id": "panti-sosial", "label": "Panti sosial diperkuat", "sub": "Penampungan dan pembinaan sementara", "icon": "book", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "pantau-tindak-lanjut",
+      "title": "Pantau Tindak Lanjut",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pantau tindak lanjutnya: layanan sosial dan penanganan manusiawi harus berjalan bersama.",
+      "cards": [
+        {"id": "tindak-lanjut", "label": "Kawal tindak lanjut", "sub": "Layanan sosial dan pendekatan humanis", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Pantau Tindak Lanjut",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi untuk rangkuman berita terverifikasi dan perkembangan berikutnya.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk kabar terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}
