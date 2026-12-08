@@ -11,12 +11,36 @@
   },
   "cta": "Follow @mhfajri_silmi",
   "chapters": [
-    {"id": 0, "title": "Berita Hari Ini", "sky": "#8FD3F4"},
-    {"id": 1, "title": "Kronologi Singkat", "sky": "#C3B1F0"},
-    {"id": 2, "title": "Perkembangan Terbaru", "sky": "#FFD3A5"},
-    {"id": 3, "title": "Kenapa Jadi Viral", "sky": "#A9B4E8"},
-    {"id": 4, "title": "Fakta Terverifikasi", "sky": "#8FD3F4"},
-    {"id": 5, "title": "Penutup & CTA", "sky": "#C3B1F0"}
+    {
+      "id": 0,
+      "title": "Berita Hari Ini",
+      "sky": "#8FD3F4"
+    },
+    {
+      "id": 1,
+      "title": "Kronologi Singkat",
+      "sky": "#C3B1F0"
+    },
+    {
+      "id": 2,
+      "title": "Perkembangan Terbaru",
+      "sky": "#FFD3A5"
+    },
+    {
+      "id": 3,
+      "title": "Kenapa Jadi Viral",
+      "sky": "#A9B4E8"
+    },
+    {
+      "id": 4,
+      "title": "Fakta Terverifikasi",
+      "sky": "#8FD3F4"
+    },
+    {
+      "id": 5,
+      "title": "Penutup & CTA",
+      "sky": "#C3B1F0"
+    }
   ],
   "scenes": [
     {
@@ -28,7 +52,13 @@
       "theme": "light",
       "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Bahlil pasti harga BBM subsidi tak naik jelang Nataru.",
       "cards": [
-        {"id": "hook-bbm", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "BBM subsidi tetap harga", "icon": "target", "primary": true}
+        {
+          "id": "hook-bbm",
+          "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+          "sub": "BBM subsidi tetap harga",
+          "icon": "target",
+          "primary": true
+        }
       ]
     },
     {
@@ -41,7 +71,13 @@
       "theme": "light",
       "narration": "Berita ini tersebar pada Selasa, 8 Desember 2026.",
       "cards": [
-        {"id": "tgl", "label": "8 Desember 2026", "sub": "Selasa, 8 Desember", "icon": "bolt", "primary": true}
+        {
+          "id": "tgl",
+          "label": "8 Desember 2026",
+          "sub": "Selasa, 8 Desember",
+          "icon": "bolt",
+          "primary": true
+        }
       ]
     },
     {
@@ -54,7 +90,13 @@
       "theme": "light",
       "narration": "Bahlil dan Presiden Prabowo rapat terbatas di Istana Merdeka Jakarta.",
       "cards": [
-        {"id": "istana", "label": "Istana Merdeka", "sub": "Jakarta, 8 Desember", "icon": "folder", "primary": false}
+        {
+          "id": "istana",
+          "label": "Istana Merdeka",
+          "sub": "Jakarta, 8 Desember",
+          "icon": "folder",
+          "primary": false
+        }
       ]
     },
     {
@@ -67,7 +109,13 @@
       "theme": "light",
       "narration": "Keputusan akhir: BBM subsidi tidak naik sampai 31 Desember 2026.",
       "cards": [
-        {"id": "keputusan", "label": "Sampai 31 Desember", "sub": "Tidak ada kenaikan BBM subsidi", "icon": "check", "primary": true}
+        {
+          "id": "keputusan",
+          "label": "Sampai 31 Desember",
+          "sub": "Tidak ada kenaikan BBM subsidi",
+          "icon": "check",
+          "primary": true
+        }
       ]
     },
     {
@@ -79,8 +127,15 @@
       "theme": "light",
       "narration": "Stok BBM rata-rata lebih dari 20 hari dan LPG lebih dari 30 hari.",
       "cards": [
-        {"id": "stok", "label": "BBM > 20 hari", "sub": "LPG > 30 hari", "icon": "bolt", "primary": true}
-      ]
+        {
+          "id": "stok",
+          "label": "BBM > 20 hari",
+          "sub": "LPG > 30 hari",
+          "icon": "bolt",
+          "primary": true
+        }
+      ],
+      "flow": true
     },
     {
       "chapter": 2,
@@ -91,8 +146,15 @@
       "theme": "light",
       "narration": "Harga BBM untuk kebutuhan industri tetap mengikuti mekanisme pasar.",
       "cards": [
-        {"id": "industri", "label": "Industri ikut pasar", "sub": "Subsidi tidak ikut", "icon": "gear", "primary": false}
-      ]
+        {
+          "id": "industri",
+          "label": "Industri ikut pasar",
+          "sub": "Subsidi tidak ikut",
+          "icon": "gear",
+          "primary": false
+        }
+      ],
+      "flow": true
     },
     {
       "chapter": 3,
@@ -103,7 +165,13 @@
       "theme": "light",
       "narration": "Banyak warganet cemas soal harga BBM menjelang Nataru.",
       "cards": [
-        {"id": "viral-cemas", "label": "Warganet cemas", "sub": "Harga BBM Nataru", "icon": "message", "primary": true}
+        {
+          "id": "viral-cemas",
+          "label": "Warganet cemas",
+          "sub": "Harga BBM Nataru",
+          "icon": "message",
+          "primary": true
+        }
       ]
     },
     {
@@ -115,7 +183,13 @@
       "theme": "light",
       "narration": "Jawaban Bahlil memang meyakinkan: pasokan aman tanpa kenaikan harga subsidi.",
       "cards": [
-        {"id": "viral-yakin", "label": "Pasokan aman", "sub": "Subsidi tidak naik", "icon": "check", "primary": false}
+        {
+          "id": "viral-yakin",
+          "label": "Pasokan aman",
+          "sub": "Subsidi tidak naik",
+          "icon": "check",
+          "primary": false
+        }
       ]
     },
     {
@@ -127,7 +201,13 @@
       "theme": "light",
       "narration": "Fakta: pemerintah pastikan BBM subsidi tak naik hingga 31 Desember 2026.",
       "cards": [
-        {"id": "fakta", "label": "BBM subsidi tak naik", "sub": "Sampai 31 Desember 2026", "icon": "shield", "primary": true}
+        {
+          "id": "fakta",
+          "label": "BBM subsidi tak naik",
+          "sub": "Sampai 31 Desember 2026",
+          "icon": "shield",
+          "primary": true
+        }
       ]
     },
     {
@@ -139,7 +219,13 @@
       "theme": "light",
       "narration": "Kabar ini merumit dari laporan Bahlil di Istana Merdeka, disebar detik dan detikFinance.",
       "cards": [
-        {"id": "fakta-src", "label": "Sumber: bakom.go.id · detik", "sub": "2 outlet independen", "icon": "file", "primary": false}
+        {
+          "id": "fakta-src",
+          "label": "Sumber: bakom.go.id · detik",
+          "sub": "2 outlet independen",
+          "icon": "file",
+          "primary": false
+        }
       ]
     },
     {
@@ -151,7 +237,14 @@
       "theme": "light",
       "narration": "Catat fakta jadi, dan ikuti @mhfajri_silmi untuk berita selanjutnya.",
       "cards": [
-        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow buat lanjutannya", "icon": "thumbs-up", "primary": true, "burst": "FOLLOW!"}
+        {
+          "id": "cta-follow",
+          "label": "@mhfajri_silmi",
+          "sub": "Follow buat lanjutannya",
+          "icon": "thumbs-up",
+          "primary": true,
+          "burst": "FOLLOW!"
+        }
       ]
     }
   ],
