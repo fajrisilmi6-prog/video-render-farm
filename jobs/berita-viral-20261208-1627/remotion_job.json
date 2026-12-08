@@ -1,0 +1,214 @@
+{
+  "title": "Proyeksi 127,78 Juta Pergerakan saat Nataru",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "sources": [
+    "https://nasional.kompas.com/read/2026/12/08/13053321/12778-juta-orang-diprediksi-bepergian-saat-natal-tahun-baru-mayoritas-di",
+    "https://www.antaranews.com/berita/5906187/pemerintah-prediksi-mobilitas-masyarakat-saat-nataru-12778-juta-orang",
+    "https://news.detik.com/berita/d-8788443/127-7-juta-warga-diprediksi-bepergian-saat-libur-natal-dan-tahun-baru"
+  ],
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Proyeksi Mobilitas Nataru", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Angka Perkiraan", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Empat Gelombang", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Antisipasi Kepadatan", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta dan Status", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Pantau Sebelum Berangkat", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline",
+      "title": "Proyeksi Mobilitas Nataru",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Proyeksi mobilitas Nataru 127,78 juta, pemerintah memetakan empat gelombang puncak.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Proyeksi 127,78 juta pergerakan dan empat gelombang Nataru", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "angka-sugiono",
+      "title": "Angka Perkiraan",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Usai rapat koordinasi, Menko PMK Sugiono menyampaikan proyeksi mobilitas Nataru pada Selasa, delapan Desember.",
+      "cards": [
+        {"id": "angka-sugiono", "label": "Sugiono sampaikan proyeksi", "sub": "Rapat koordinasi, 8 Desember 2026", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "bukan-realisasi",
+      "title": "Angka Perkiraan",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Angka 127,78 juta adalah perkiraan pergerakan, bukan hitungan perjalanan yang sudah terjadi.",
+      "cards": [
+        {"id": "bukan-realisasi", "label": "Masih proyeksi", "sub": "Bukan jumlah perjalanan terealisasi", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "periode-nataru",
+      "title": "Empat Gelombang",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Proyeksi ini mencakup libur Natal 2026 dan Tahun Baru 2027.",
+      "cards": [
+        {"id": "periode-nataru", "label": "Natal 2026 – Tahun Baru 2027", "sub": "Periode mobilitas yang dipetakan", "icon": "book", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "mayoritas-jawa",
+      "title": "Empat Gelombang",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sebagian besar pergerakan diperkirakan terkonsentrasi di Pulau Jawa.",
+      "cards": [
+        {"id": "mayoritas-jawa", "label": "Mayoritas di Pulau Jawa", "sub": "Perkiraan pemerintah", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "pra-natal",
+      "title": "Empat Gelombang",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Puncak pertama diprediksi menjelang Natal, 23 sampai 24 Desember.",
+      "cards": [
+        {"id": "pra-natal", "label": "23–24 Desember", "sub": "Gelombang menjelang Natal", "icon": "star", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "pasca-natal",
+      "title": "Empat Gelombang",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Setelah Natal, periode ramai berikutnya diperkirakan 27 sampai 28 Desember.",
+      "cards": [
+        {"id": "pasca-natal", "label": "27–28 Desember", "sub": "Gelombang setelah Natal", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "pra-tahun-baru",
+      "title": "Empat Gelombang",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Menjelang Tahun Baru, puncak lain diperkirakan 30 sampai 31 Desember.",
+      "cards": [
+        {"id": "pra-tahun-baru", "label": "30–31 Desember", "sub": "Gelombang menjelang Tahun Baru", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "pasca-tahun-baru",
+      "title": "Empat Gelombang",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Arus pasca-Tahun Baru diperkirakan kembali ramai pada 3 sampai 4 Januari.",
+      "cards": [
+        {"id": "pasca-tahun-baru", "label": "3–4 Januari 2027", "sub": "Gelombang setelah Tahun Baru", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "empat-periode",
+      "title": "Antisipasi Kepadatan",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Empat periode ini jadi fokus pemerintah untuk mengantisipasi lonjakan perjalanan.",
+      "cards": [
+        {"id": "empat-periode", "label": "Antisipasi empat gelombang", "sub": "Bukan hanya satu tanggal ramai", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "posko-layanan",
+      "title": "Antisipasi Kepadatan",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sugiono meminta posko layanan di sepanjang jalur Nataru berfungsi baik.",
+      "cards": [
+        {"id": "posko-layanan", "label": "Posko layanan", "sub": "Diminta berfungsi baik", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "buffer-zone",
+      "title": "Antisipasi Kepadatan",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Buffer zone disorot untuk mengurangi penumpukan kendaraan di pelabuhan penyeberangan.",
+      "cards": [
+        {"id": "buffer-zone", "label": "Buffer zone", "sub": "Cegah penumpukan di pelabuhan", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fasilitas-dasar",
+      "title": "Fakta dan Status",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tempat istirahat dan toilet juga masuk layanan dasar yang perlu disiapkan.",
+      "cards": [
+        {"id": "fasilitas-dasar", "label": "Fasilitas dasar", "sub": "Tempat istirahat dan toilet", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "status-proyeksi",
+      "title": "Fakta dan Status",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Fakta terverifikasi: ini masih proyeksi pemerintah, bukan angka realisasi perjalanan.",
+      "cards": [
+        {"id": "status-proyeksi", "label": "Status: masih perkiraan", "sub": "Bukan realisasi perjalanan", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Pantau Sebelum Berangkat",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Cek pembaruan sebelum berangkat. Follow @mhfajri_silmi untuk berita terverifikasi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk rangkuman berita terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}
