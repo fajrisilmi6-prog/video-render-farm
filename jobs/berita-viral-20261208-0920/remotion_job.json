@@ -1,0 +1,199 @@
+{
+  "title": "TikTok Shop Wrapped 2026 Lagi Ramai",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "sources": [
+    "https://www.tvonenews.com/amp/lifestyle/trend/482383-viral-tiktok-shop-wrapped-2026-bisa-lihat-total-belanja-hingga-karakter-checkou?page=all",
+    "https://solobalapan.jawapos.com/entertainment/2612080012/tiktok-shop-punya-wrapped-2026-pengguna-bisa-intip-rekap-belanja-dan-kepribadiannya",
+    "https://www.industry.co.id/read/160267/tokopedia-dan-tiktok-shop-gelar-promo-guncang-1212-dorong-produk-lokal-lewat-discovery-commerce",
+    "https://x.com/TikTokShop_IDN/status/2129909178307407992"
+  ],
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "TikTok Shop Wrapped", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Isi Rekap Belanja", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Cara Melihat Hasilnya", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Yang Bikin Penasaran", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Promo dan Batasan", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Bagikan dengan Bijak", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline",
+      "title": "TikTok Shop Wrapped",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? TikTok Shop Wrapped bikin warganet membuka total belanja setahun.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "TikTok Shop Wrapped bikin total belanja jadi sorotan", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "akses-aplikasi",
+      "title": "TikTok Shop Wrapped",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "tvOne menjelaskan, Wrapped bisa dicari di TikTok tanpa aplikasi tambahan.",
+      "cards": [
+        {"id": "akses-tiktok", "label": "Cari lewat aplikasi TikTok", "sub": "Tidak perlu aplikasi tambahan", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "jumlah-pesanan",
+      "title": "Isi Rekap Belanja",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Rangkuman menampilkan jumlah pesanan, total pengeluaran, dan kategori favorit.",
+      "cards": [
+        {"id": "rekap-pesanan", "label": "Pesanan dan pengeluaran", "sub": "Rekap aktivitas belanja setahun", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "karakter-belanja",
+      "title": "Isi Rekap Belanja",
+      "pose": "happy",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Karakter belanja menggambarkan kebiasaan pengguna berdasarkan riwayat transaksi.",
+      "cards": [
+        {"id": "rekap-karakter", "label": "Karakter belanja", "sub": "Dibentuk dari kebiasaan akun", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "kolaborasi-tahilalats",
+      "title": "Cara Melihat Hasilnya",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Solo Balapan menyebut kolaborasi TikTok Shop dengan komik Tahilalats.",
+      "cards": [
+        {"id": "kolaborasi", "label": "Kolaborasi Tahilalats", "sub": "Karakter visual untuk rekap", "icon": "star", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "panduan-pencarian",
+      "title": "Cara Melihat Hasilnya",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Akurat mencatat, cari fitur lewat pencarian dan pilih banner Wrapped.",
+      "cards": [
+        {"id": "total-belanja", "label": "Pencarian lalu pilih banner", "sub": "Ikuti langkah pada layar", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "buka-aplikasi",
+      "title": "Yang Bikin Penasaran",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Buka TikTok memakai akun yang biasa digunakan untuk belanja.",
+      "cards": [
+        {"id": "akun-belanja", "label": "Pakai akun belanja", "sub": "Buka aplikasi TikTok", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "cari-wrapped",
+      "title": "Yang Bikin Penasaran",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Cari TikTok Shop Wrapped 2026 lewat kolom pencarian aplikasi.",
+      "cards": [
+        {"id": "cari-fitur", "label": "Cari TikTok Shop Wrapped", "sub": "Ketik di kolom pencarian", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "ikuti-petunjuk",
+      "title": "Yang Bikin Penasaran",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pilih banner yang muncul, lalu ikuti petunjuk di layar.",
+      "cards": [
+        {"id": "buka-banner", "label": "Buka banner Wrapped", "sub": "Ikuti langkah pada layar", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "data-akun",
+      "title": "Promo dan Batasan",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tampilan rekap dapat berbeda, tergantung akun dan data yang tersedia.",
+      "cards": [
+        {"id": "data-berbeda", "label": "Hasil bisa berbeda", "sub": "Tergantung akun dan data", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "promo-duabelas-duabelas",
+      "title": "Promo dan Batasan",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Promo Guncang 12.12 berlangsung dari satu sampai dua belas Desember.",
+      "cards": [
+        {"id": "promo-1212", "label": "Promo 1–12 Desember", "sub": "Promo Guncang 12.12", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "voucher-ketentuan",
+      "title": "Promo dan Batasan",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Voucher diskon hingga Rp1,2 juta ditawarkan; cek ketentuan promonya.",
+      "cards": [
+        {"id": "voucher-maksimal", "label": "Voucher hingga Rp1,2 juta", "sub": "Cek syarat di aplikasi", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "ramai-dibagikan",
+      "title": "Bagikan dengan Bijak",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Outlet menyebut tren ini ramai dibicarakan; cek nominal sebelum unggah.",
+      "cards": [
+        {"id": "ramai-di-media-sosial", "label": "Ramai dibicarakan", "sub": "Cek nominal sebelum berbagi", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Bagikan dengan Bijak",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi untuk ringkasan berita terverifikasi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk berita terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}
