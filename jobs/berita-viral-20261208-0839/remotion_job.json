@@ -1,0 +1,214 @@
+{
+  "title": "PSEL Palembang, Target Sampah Tiga Tahun",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "sources": [
+    "https://www.setneg.go.id/baca/index/sambutan_presiden_pada_peresmian_pabrik_pengelolaan_sampah_menjadi_energi_listrik_psel_kota_palembang",
+    "https://setneg.go.id/baca/index/presiden_prabowo_resmikan_psel_palembang_ubah_sampah_menjadi_energi_listrik",
+    "https://www.antaranews.com/berita/5904155/resmikan-psel-palembang-prabowo-harap-masalah-sampah-tuntas-3-tahun",
+    "https://nasional.kompas.com/read/2026/12/07/16230421/sampah-ganggu-pariwisata-prabowo-siapa-yang-mau-datang-ke-indonesia-kalau",
+    "https://www.liputan6.com/news/read/8350026/prabowo-siapa-mau-datang-ke-indonesia-kalau-jorok-dan-banyak-sampah",
+    "https://www.liputan6.com/news/read/8350252/sampah-tak-cukup-diangkut-bakom-dorong-daerah-tiru-inovasi-psel",
+    "https://www.ntvnews.id/news/01129641/prabowo-sampah-tak-terkelola-bisa-rusak-pariwisata-dan-citra-indonesia"
+  ],
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "PSEL Palembang", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Peresmian 7 Desember", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Cara Kerja PSEL", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Target Tiga Tahun", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Mengapa Jadi Sorotan", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Pantau Realisasinya", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline",
+      "title": "PSEL Palembang",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Prabowo resmikan PSEL Palembang, target sampah nasional tuntas tiga tahun.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "PSEL Palembang dan target sampah tiga tahun", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-pabrik",
+      "title": "PSEL Palembang",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ini fasilitas pengolahan sampah menjadi energi listrik di Palembang.",
+      "cards": [
+        {"id": "hook-psel", "label": "Sampah jadi energi listrik", "sub": "PSEL Palembang", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "peresmian-tanggal",
+      "title": "Peresmian 7 Desember",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Presiden Prabowo meresmikan operasional PSEL pada Senin, 7 Desember 2026.",
+      "cards": [
+        {"id": "tanggal-resmi", "label": "Diresmikan 7 Desember 2026", "sub": "Peresmian operasional PSEL", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "peresmian-lokasi",
+      "title": "Peresmian 7 Desember",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lokasinya di Kelurahan Keramasan, Kecamatan Kertapati, Kota Palembang.",
+      "cards": [
+        {"id": "lokasi-keramasan", "label": "Keramasan, Kertapati", "sub": "Kota Palembang, Sumatera Selatan", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cara-kerja",
+      "title": "Cara Kerja PSEL",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "PSEL mengolah sampah menjadi energi listrik, sesuai nama fasilitasnya.",
+      "cards": [
+        {"id": "fungsi-psel", "label": "Sampah → energi listrik", "sub": "Fungsi PSEL Palembang", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "masalah-perkotaan",
+      "title": "Cara Kerja PSEL",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pemerintah menyebutnya salah satu upaya menangani sampah perkotaan.",
+      "cards": [
+        {"id": "upaya-perkotaan", "label": "Atasi sampah kota", "sub": "Salah satu langkah pemerintah", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "sampah-diolah",
+      "title": "Cara Kerja PSEL",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Prabowo mengatakan sampah harus diolah agar tak merusak lingkungan.",
+      "cards": [
+        {"id": "olah-sampah", "label": "Sampah harus diolah", "sub": "Pernyataan Presiden", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "rencana-psel-lain",
+      "title": "Target Tiga Tahun",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Presiden berharap PSEL lain diresmikan mulai 2027 hingga 2028.",
+      "cards": [
+        {"id": "rencana-2027-2028", "label": "PSEL berikutnya", "sub": "Diharapkan mulai 2027–2028", "icon": "upload", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "target-nasional",
+      "title": "Target Tiga Tahun",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Target yang diumumkan: persoalan sampah Indonesia tuntas dalam tiga tahun.",
+      "cards": [
+        {"id": "target-tiga-tahun", "label": "Target: 3 tahun", "sub": "Persoalan sampah nasional", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "alat-desa",
+      "title": "Target Tiga Tahun",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ia juga merencanakan alat pengolahan sampah untuk setiap desa.",
+      "cards": [
+        {"id": "alat-per-desa", "label": "Rencana alat per desa", "sub": "Diumumkan dalam pidato", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "dampak-pariwisata",
+      "title": "Mengapa Jadi Sorotan",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Prabowo mengingatkan, sampah dapat merusak daya tarik pariwisata.",
+      "cards": [
+        {"id": "pariwisata", "label": "Sampah dan pariwisata", "sub": "Peringatan dalam pidato", "icon": "star", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "dampak-lingkungan",
+      "title": "Mengapa Jadi Sorotan",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dalam pidatonya, ia mengaitkan sampah dengan penyakit serta bencana.",
+      "cards": [
+        {"id": "risiko-sampah", "label": "Penyakit dan bencana", "sub": "Risiko yang disebut Presiden", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "batas-target",
+      "title": "Mengapa Jadi Sorotan",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Catat, target tiga tahun belum berarti masalah selesai sekarang.",
+      "cards": [
+        {"id": "target-bukan-hasil", "label": "Target, bukan capaian", "sub": "Perlu dibuktikan di lapangan", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "pantau-realisasi",
+      "title": "Pantau Realisasinya",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Perhatikan realisasinya: fasilitas beroperasi dan sampah benar-benar terolah.",
+      "cards": [
+        {"id": "cek-realisasi", "label": "Pantau realisasi", "sub": "Operasi dan pengolahan nyata", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Pantau Realisasinya",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi untuk berita Indonesia yang diperiksa faktanya.",
+      "cards": [
+        {"id": "cta-update", "label": "@mhfajri_silmi", "sub": "Follow untuk update terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}
