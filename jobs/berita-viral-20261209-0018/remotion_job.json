@@ -1,0 +1,217 @@
+{
+  "title": "Trulek Jawa Dinyatakan Punah",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Berita Hari Ini", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi Singkat", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Perkembangan Terbaru", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Kenapa Jadi Viral", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta Terverifikasi", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Penutup & CTA", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-trulek-jawa",
+      "title": "Berita Hari Ini",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Trulek Jawa kini viral setelah dinyatakan punah.",
+      "cards": [
+        {"id": "hook-trulek", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Trulek Jawa dinyatakan punah", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-status",
+      "title": "Kronologi Singkat",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Burung endemik Jawa ini resmi dinyatakan punah dalam daftar IUCN.",
+      "cards": [
+        {"id": "status-iucn", "label": "Status: Extinct", "sub": "Daftar Merah IUCN 2026", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-waktu",
+      "title": "Kronologi Singkat",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kabar ini ramai dibicarakan pada 8 Desember 2026.",
+      "cards": [
+        {"id": "tanggal-tren", "label": "Ramai 8 Desember", "sub": "Topik konservasi ramai dibaca", "icon": "bolt", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-nama",
+      "title": "Kronologi Singkat",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Spesies bernama Vanellus macropterus ini diketahui pasti berasal dari Pulau Jawa.",
+      "cards": [
+        {"id": "nama-ilmiah", "label": "Vanellus macropterus", "sub": "Endemik Pulau Jawa", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-terakhir",
+      "title": "Kronologi Singkat",
+      "pose": "inviting",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Terakhir tercatat pada 1939, lalu pencarian intensif berlangsung puluhan tahun.",
+      "cards": [
+        {"id": "rekam-terakhir", "label": "Catatan terakhir: 1939", "sub": "Pencarian tanpa hasil", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-bukti",
+      "title": "Kronologi Singkat",
+      "pose": "crossed",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Penyisiran pantai, muara, dan rawa tak menemukan catatan atau foto.",
+      "cards": [
+        {"id": "bukti-pengamatan", "label": "Tak ada bukti baru", "sub": "Klaim lama tidak terverifikasi", "icon": "check", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-iucn",
+      "title": "Perkembangan Terbaru",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "IUCN menilai status Extinct pada penilaian tahun 2026.",
+      "cards": [
+        {"id": "penilaian-2026", "label": "Penilaian IUCN 2026", "sub": "Kategori terbaru: Extinct", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-birdlife",
+      "title": "Perkembangan Terbaru",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Penilaian dilakukan oleh mitra IUCN bernama BirdLife International.",
+      "cards": [
+        {"id": "mitra-birdlife", "label": "BirdLife International", "sub": "Mitra penilai IUCN", "icon": "book", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-statuslama",
+      "title": "Perkembangan Terbaru",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pada asesmen terdahulu, kategorinya Critically Endangered pada 2012.",
+      "cards": [
+        {"id": "status-lama", "label": "Kategori 2012: Critically Endangered", "sub": "Dinilai Extinct pada asesmen 2026", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-dikenal",
+      "title": "Kenapa Jadi Viral",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Burung ini jarang dikenal publik, jadi kabarnya memicu pertanyaan warganet.",
+      "cards": [
+        {"id": "jarang-dikenal", "label": "Jarang dikenal publik", "sub": "Warganet mempertanyakan kabar", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-bukti",
+      "title": "Kenapa Jadi Viral",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Klaim penampakan lama bermunculan, tetapi tak disertai bukti pendukung.",
+      "cards": [
+        {"id": "cek-bukti", "label": "Cek bukti dulu", "sub": "Sejarah satwa perlu tepat", "icon": "search", "primary": false}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-dampak",
+      "title": "Kenapa Jadi Viral",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kerusakan habitat luas kemungkinan mendorong penurunan spesies ini.",
+      "cards": [
+        {"id": "dampak-habitat", "label": "Kerusakan habitat", "sub": "Dinilai berperan dalam penurunan", "icon": "folder", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-ringkas",
+      "title": "Fakta Terverifikasi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Fakta inti: status IUCN, catatan terakhir 1939, dan endemik Jawa.",
+      "cards": [
+        {"id": "fakta-inti", "label": "Fakta inti", "sub": "IUCN · 1939 · Jawa", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-ancaman",
+      "title": "Fakta Terverifikasi",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tekanan perburuan mungkin ikut memperparah penurunan tersebut.",
+      "cards": [
+        {"id": "fakta-ancaman", "label": "Tekanan perburuan", "sub": "Mungkin memperparah penurunan", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-penutup",
+      "title": "Penutup & CTA",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jadi, berita ini bukan sekadar viral. Catat statusnya, dan sebar informasi benar. Follow @mhfajri_silmi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Ikuti berita terverifikasi", "icon": "thumbs-up", "primary": true, "burst": "FOLLOW!"}
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.iucnredlist.org/species/22693962/285261245/pdf",
+    "https://www.kompas.com/tren/read/2026/12/08/200000965/tak-terlihat-selama-87-tahun-burung-trulek-jawa-kini-dinyatakan-punah",
+    "https://www.kompas.id/artikel/kisah-kepunahan-burung-trulek-jawa",
+    "https://www.detik.com/edu/detikpedia/d-8786744/burung-trulek-jawa-resmi-dinyatakan-punah-diperkirakan-ini-sebabnya",
+    "https://katadata.co.id/ekonomi-hijau/investasi-hijau/6b1640916e490/burung-trulek-jawa-punah-pencarian-puluhan-tahun-tanpa-hasil",
+    "https://www.kompas.com/tren",
+    "https://datazone.birdlife.org/species/factsheet/javan-lapwing-vanellus-macropterus/summary"
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "title": "Mogok Tahu-Tempe Jabar: Dua Laporan",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "sources": [
+    "https://www.detik.com/jabar/bisnis/d-8788231/perajin-tahu-tempe-mulai-mogok-produksi-3-hari-harga-bakal-naik",
+    "https://www.cnbcindonesia.com/news/20261208104200-4-791905/pabrik-tahu-tempe-di-jabar-umumkan-batal-mogok-produksi",
+    "https://bandung.kompas.com/read/2026/12/08/113255478/mogok-produksi-tahu-tempe-pedagang-dan-irt-di-bandung-dihantui-kenaikan",
+    "https://www.antaranews.com/berita/5905919/bapanas-dampingi-perajin-tahu-tempe-atasi-tekanan-biaya-produksi",
+    "https://www.cnbcindonesia.com/news/20261208105300-4-791911/pabrik-tahu-tempe-di-jabar-resmi-naikkan-harga-jadi-segini"
+  ],
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Dua Kabar Berbeda", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Laporan di Lapangan", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Status Terbaru", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Dampak ke Pasar", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta dan Respons", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Pantau Perkembangan", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline",
+      "title": "Dua Kabar Berbeda",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Mogok tahu-tempe Jawa Barat, tapi laporan lapangan dan klarifikasi organisasi berbeda.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Mogok tahu-tempe Jabar: laporan lapangan dan klarifikasi berbeda", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "laporan-cibuntu",
+      "title": "Laporan di Lapangan",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Detik mencatat ratusan tempat produksi Cibuntu tutup pada Selasa.",
+      "cards": [
+        {"id": "laporan-detik", "label": "Cibuntu, Bandung", "sub": "Ratusan tempat produksi dilaporkan tutup", "icon": "folder", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "klarifikasi-puskopti",
+      "title": "Laporan di Lapangan",
+      "pose": "surprised",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "CNBC mengutip Puskopti Jabar: organisasinya menyatakan tidak ikut mogok.",
+      "cards": [
+        {"id": "klarifikasi-puskopti", "label": "Puskopti Jabar: tidak mogok", "sub": "Klarifikasi yang dikutip CNBC", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cakupan-berita",
+      "title": "Status Terbaru",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jadi, jangan anggap semua perajin Jawa Barat berhenti produksi.",
+      "cards": [
+        {"id": "cakupan", "label": "Jangan digeneralisasi", "sub": "Laporan punya cakupan berbeda", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "stok-bandung",
+      "title": "Dampak ke Pasar",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kompas melaporkan pedagang Bandung masih menjual stok produksi malam sebelumnya.",
+      "cards": [
+        {"id": "stok-malam", "label": "Stok malam sebelumnya", "sub": "Masih dijual pedagang Bandung", "icon": "folder", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "pasokan-diperkirakan",
+      "title": "Dampak ke Pasar",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kompas menyebut pasokan diperkirakan terhenti selama aksi delapan sampai sepuluh Desember.",
+      "cards": [
+        {"id": "pasokan", "label": "Pasokan diperkirakan terhenti", "sub": "8–10 Desember di wilayah terdampak", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "beban-biaya",
+      "title": "Dampak ke Pasar",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Perajin menyebut kedelai, plastik, BBM, serta distribusi menekan biaya produksi.",
+      "cards": [
+        {"id": "biaya", "label": "Biaya produksi tertekan", "sub": "Kedelai, plastik, BBM, distribusi", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "stok-nasional",
+      "title": "Fakta dan Respons",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Bapanas menyatakan stok kedelai nasional memadai.",
+      "cards": [
+        {"id": "stok-nasional", "label": "Stok nasional memadai", "sub": "Pernyataan Bapanas, 8 Desember", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "harga-importir",
+      "title": "Fakta dan Respons",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Harga importir menurut Bapanas Rp11.300 sampai Rp11.400 per kilogram.",
+      "cards": [
+        {"id": "harga-importir", "label": "Rp11.300–Rp11.400/kg", "sub": "Harga di tingkat importir", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "harga-perajin",
+      "title": "Fakta dan Respons",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Detik menyebut harga kedelai tingkat perajin mencapai Rp12.100 per kilogram.",
+      "cards": [
+        {"id": "harga-perajin", "label": "Rp12.100/kg", "sub": "Harga tingkat perajin, menurut Detik", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "beda-tingkat-harga",
+      "title": "Fakta dan Respons",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Harga importir dan perajin berbeda tingkat, jadi jangan dibaca sama.",
+      "cards": [
+        {"id": "beda-harga", "label": "Beda tingkat harga", "sub": "Importir bukan harga perajin", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "respons-pemerintah",
+      "title": "Fakta dan Respons",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Wamentan mengimbau perajin tetap berproduksi; pemerintah memantau rantai pasok.",
+      "cards": [
+        {"id": "respons", "label": "Produksi tetap diimbau", "sub": "Rantai pasok dipantau pemerintah", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "penyesuaian-harga",
+      "title": "Fakta dan Respons",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "CNBC melaporkan Puskopti menginstruksikan kenaikan harga sepuluh sampai dua puluh persen sejak tujuh Desember.",
+      "cards": [
+        {"id": "kenaikan", "label": "Kenaikan 10–20%", "sub": "Instruksi Puskopti Jabar sejak 7 Desember", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "pantau-lokal",
+      "title": "Pantau Perkembangan",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pantau kondisi tiap pasar; stok dan keputusan produksi bisa berbeda.",
+      "cards": [
+        {"id": "cek-pasar", "label": "Cek kondisi setempat", "sub": "Ikuti pembaruan sumber tepercaya", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Pantau Perkembangan",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi untuk rangkuman berita terverifikasi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk berita terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}
