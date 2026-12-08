@@ -1,0 +1,203 @@
+{
+  "title": "Kenapa Malam Tetap Gerah Saat Musim Hujan?",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "dateLabel": "RABU, 9 DESEMBER 2026",
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "chapters": [
+    {"id": 0, "title": "Gerah Meski Hujan", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Keluhan dan Kondisi", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Penjelasan Cuaca", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Faktor dan Dampak", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta Terverifikasi", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Penutup", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline-gerah",
+      "title": "Gerah Meski Hujan",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Malam tetap gerah meski musim hujan sudah datang.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Malam tetap gerah meski musim hujan datang", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "keluhan-ramai",
+      "title": "Keluhan dan Kondisi",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Keluhan malam gerah ramai di media sosial, bahkan membuat sebagian orang sulit tidur.",
+      "cards": [
+        {"id": "keluhan-gerah", "label": "Keluhan malam gerah", "sub": "Ramai dibicarakan warganet", "icon": "message", "primary": true},
+        {"id": "sulit-tidur", "label": "Sulit tidur", "sub": "Udara terasa pengap", "icon": "search", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "hujan-bukan-jaminan",
+      "title": "Keluhan dan Kondisi",
+      "pose": "inviting",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Meski hujan turun, udara malam belum tentu langsung terasa sejuk.",
+      "cards": [
+        {"id": "hujan-turun", "label": "Hujan turun", "sub": "Malam tetap bisa gerah", "icon": "bolt", "primary": true},
+        {"id": "suhu-udara", "label": "Suhu tak selalu tinggi", "sub": "Sensasi gerah bukan angka suhu", "icon": "search", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "kelembapan-tinggi",
+      "title": "Penjelasan Cuaca",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Menurut prakirawan BMKG Jakarta, kelembapan tinggi membuat keringat sulit menguap.",
+      "cards": [
+        {"id": "kelembapan", "label": "Kelembapan tinggi", "sub": "Keringat lebih sulit menguap", "icon": "book", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tubuh-lepas-panas",
+      "title": "Penjelasan Cuaca",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tubuh jadi lebih lambat melepas panas, sehingga udara terasa gerah.",
+      "cards": [
+        {"id": "pelepasan-panas", "label": "Panas tubuh tertahan", "sub": "Rasa gerah meningkat", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "awan-malam",
+      "title": "Penjelasan Cuaca",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Awan malam dapat menghambat pelepasan panas dari permukaan bumi.",
+      "cards": [
+        {"id": "tutupan-awan", "label": "Awan malam", "sub": "Pendinginan permukaan melambat", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "angin-lemah",
+      "title": "Faktor dan Dampak",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Angin lemah mengurangi pertukaran udara dekat permukaan.",
+      "cards": [
+        {"id": "angin-lemah", "label": "Angin lemah", "sub": "Udara dekat permukaan bertukar lebih lambat", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "tiga-faktor",
+      "title": "Faktor dan Dampak",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kelembapan, awan, dan angin dapat bekerja bersama memicu rasa pengap.",
+      "cards": [
+        {"id": "tiga-faktor", "label": "Tiga faktor cuaca", "sub": "Kelembapan · awan · angin", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-istirahat",
+      "title": "Faktor dan Dampak",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Keluhan ini dekat dengan keseharian, karena sebagian orang sulit beristirahat.",
+      "cards": [
+        {"id": "dampak-istirahat", "label": "Mengganggu istirahat", "sub": "Keluhan muncul di malam hari", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "tren-kompas",
+      "title": "Fakta Terverifikasi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kompas mencatat topik malam gerah menjadi bacaan teratas kanal Tren selama 24 jam.",
+      "cards": [
+        {"id": "teratas-kompas", "label": "Teratas 24 jam", "sub": "Kanal Tren Kompas", "icon": "star", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-suhu",
+      "title": "Fakta Terverifikasi",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Fakta pentingnya: udara dapat terasa gerah meski suhu tidak selalu tinggi.",
+      "cards": [
+        {"id": "fakta-suhu", "label": "Gerah bukan selalu ekstrem", "sub": "Suhu udara tak selalu tinggi", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "cek-silang-ntb",
+      "title": "Fakta Terverifikasi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Di NTB, prakirawan BMKG juga menyebut kelembapan, tutupan awan, dan angin lemah.",
+      "cards": [
+        {"id": "cek-silang", "label": "Cek silang BMKG", "sub": "Penjelasan serupa di NTB", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "kondisi-fluktuatif",
+      "title": "Penutup",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Rasa gerah bisa muncul fluktuatif selama musim hujan.",
+      "cards": [
+        {"id": "fluktuatif", "label": "Bisa berubah-ubah", "sub": "Rasa gerah sepanjang musim hujan", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow-komentar",
+      "title": "Penutup",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tulis kota kamu di komentar. Follow @mhfajri_silmi untuk rangkuman berita terverifikasi.",
+      "cards": [
+        {"id": "cta-komentar", "label": "Cerita kotamu", "sub": "Tulis kondisi cuaca malam ini", "icon": "message", "primary": false},
+        {"id": "cta-follow", "label": "Follow @mhfajri_silmi", "sub": "Rangkuman berita terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.kompas.com/tren/read/2026/12/08/103000465/sudah-musim-hujan-tapi-malam-hari-panas-dan-gerah-bmkg-ungkap-penyebabnya",
+    "https://www.kompas.com/tren/read/2026/12/09/053000365/-populer-tren-penyebab-malam-hari-gerah-saat-musim-hujan-3-skenario",
+    "https://ntbsatu.com/daerah-ntb/malindaratnayu/musim-hujan-sudah-tiba-mengapa-cuaca-di-ntb-masih-terasa-panas-dan-gerah/",
+    "https://radarjogja.jawapos.com/jogja/2612070032/sudah-masuk-musim-hujan-tapi-malam-di-jogja-masih-terasa-gerah-ini-penjelasan-bmkg"
+  ]
+}
