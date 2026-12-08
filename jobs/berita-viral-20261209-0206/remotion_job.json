@@ -1,0 +1,225 @@
+{
+  "title": "Drama Isenmulang vs Persija: Dua Gol Dianulir",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Duel Dramatis", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi Laga", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Hasil Akhir", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Kenapa Ramai", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta Terverifikasi", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Penutup", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline-persija",
+      "title": "Duel Dramatis",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Persija tumbang setelah hujan dan dua gol dianulir.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Persija tumbang setelah hujan dan dua gol dianulir", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-kompetisi",
+      "title": "Kronologi Laga",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Laga pekan ke-13 digelar di Palangka Raya, markas Isenmulang.",
+      "cards": [
+        {"id": "kompetisi", "label": "Pekan ke-13", "sub": "Super League 2026–2027", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-klub",
+      "title": "Kronologi Laga",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Isenmulang menjamu Persija pada Selasa malam.",
+      "cards": [
+        {"id": "klub-lokasi", "label": "Isenmulang vs Persija", "sub": "Stadion Tuah Pahoe · Palangka Raya", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-gol-offside",
+      "title": "Kronologi Laga",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kwon Chang-hoon sempat mencetak gol, tetapi dianulir karena offside.",
+      "cards": [
+        {"id": "offside", "label": "Gol dianulir", "sub": "Kwon Chang-hoon · offside", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-hujan",
+      "title": "Kronologi Laga",
+      "pose": "surprised",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Usai turun minum, hujan deras menghentikan laga sementara.",
+      "cards": [
+        {"id": "hujan", "label": "Laga terhenti", "sub": "Hujan deras mengguyur stadion", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-jeda",
+      "title": "Kronologi Laga",
+      "pose": "inviting",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pertandingan berlanjut setelah tertunda hampir setengah jam.",
+      "cards": [
+        {"id": "jeda", "label": "Jeda cuaca", "sub": "Laga kembali dilanjutkan", "icon": "check", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-var",
+      "title": "Hasil Akhir",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Satu gol Persija lainnya dianulir setelah tinjauan VAR.",
+      "cards": [
+        {"id": "var", "label": "Gol kedua batal", "sub": "Wasit meninjau VAR", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-kiper",
+      "title": "Hasil Akhir",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Detik: Ivan Mamut dinilai mengganggu kiper saat duel udara.",
+      "cards": [
+        {"id": "var-detail", "label": "Duel udara", "sub": "Dinilai mengganggu pergerakan kiper", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "hasil-akhir",
+      "title": "Hasil Akhir",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Brayen Pondaag mencetak gol penentu; Isenmulang akhirnya menang satu-nol.",
+      "cards": [
+        {"id": "skor", "label": "Isenmulang menang 1–0", "sub": "Gol penentu: Brayen Pondaag", "icon": "star", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-klasemen",
+      "title": "Kenapa Ramai",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Persija mengoleksi dua puluh enam poin, terpaut dua angka dari Persita.",
+      "cards": [
+        {"id": "klasemen", "label": "26 poin", "sub": "Persita terpaut dua angka", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-persita",
+      "title": "Kenapa Ramai",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kekalahan membuat posisi puncak Persija terancam.",
+      "cards": [
+        {"id": "persita", "label": "Puncak terancam", "sub": "Persita bisa mengejar", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "kenapa-dramatis",
+      "title": "Kenapa Ramai",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Drama cuaca, dua gol dianulir, dan gol telat bikin laga disorot.",
+      "cards": [
+        {"id": "drama", "label": "Drama sampai akhir", "sub": "Hujan · VAR · gol penentu", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "kenapa-terpopuler",
+      "title": "Kenapa Ramai",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Laga ini masuk daftar terpopuler Detikcom dini hari ini.",
+      "cards": [
+        {"id": "tren", "label": "Terpopuler Detikcom", "sub": "Tercatat pada 9 Desember dini hari", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-skor",
+      "title": "Fakta Terverifikasi",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Hasil terverifikasi: Isenmulang menang satu-nol, golnya dicetak Brayen Pondaag.",
+      "cards": [
+        {"id": "fakta-skor", "label": "Skor akhir 1–0", "sub": "Pencetak gol: Brayen Pondaag", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-dua-gol",
+      "title": "Fakta Terverifikasi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dua gol Persija dianulir: satu offside, satu setelah tinjauan VAR.",
+      "cards": [
+        {"id": "fakta-gol", "label": "Dua gol dianulir", "sub": "Offside · tinjauan VAR", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Penutup",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi untuk rangkuman berita terverifikasi dan update Indonesia.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk berita terverifikasi", "icon": "thumbs-up", "primary": true, "burst": "FOLLOW!"}
+      ]
+    }
+  ],
+  "sources": [
+    "https://bola.kompas.com/read/2026/12/08/22285208/hasil-isenmulang-vs-persija-1-0-brayen-pondaag-jadi-pembeda-2-gol-dianulir",
+    "https://sport.detik.com/sepakbola/liga-indonesia/d-8789358/hasil-super-league-persija-kalah-0-1-dari-isenmulang",
+    "https://www.detik.com/terpopuler"
+  ]
+}
