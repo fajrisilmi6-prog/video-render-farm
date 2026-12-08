@@ -1,0 +1,199 @@
+{
+  "title": "Rupiah di Sekitar Rp18.400, BI Jaga Stabilitas",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "sources": [
+    "https://money.kompas.com/read/2026/12/08/183800826/rupiah-melemah-ke-rp-18.400-investor-sebut-indonesia-makin-seksi",
+    "https://www.cnbcindonesia.com/market/20261208182358-17-792175/dolar-sempat-tembus-rp18400-prabowo-beri-pesan-ini-buat-bi",
+    "https://www.cnnindonesia.com/ekonomi/20261208154559-78-1436370/rupiah-loyo-ke-rp18402-per-dolar-as"
+  ],
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Rupiah Jadi Sorotan", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi dan Data", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Angka dan Acuan", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Penjelasan BI", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Respons Resmi", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Pantau dan Ikuti", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline-rupiah",
+      "title": "Rupiah Jadi Sorotan",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Rupiah bergerak di sekitar Rp18.400 per dolar AS.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Rupiah di sekitar Rp18.400 per dolar AS", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-sorotan",
+      "title": "Kronologi dan Data",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pada Selasa, rupiah kembali menjadi sorotan dalam pemberitaan ekonomi nasional.",
+      "cards": [
+        {"id": "sorotan-selasa", "label": "Sorotan kurs Selasa", "sub": "Pemberitaan ekonomi nasional", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-acuan",
+      "title": "Kronologi dan Data",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kompas merujuk data Bloomberg; CNBC menggunakan acuan Refinitiv.",
+      "cards": [
+        {"id": "acuan-data", "label": "Acuan data berbeda", "sub": "Bloomberg · Refinitiv", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-selisih",
+      "title": "Kronologi dan Data",
+      "pose": "crossed",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Karena acuannya berbeda, laporan penutupan mereka memuat angka yang tidak sama.",
+      "cards": [
+        {"id": "selisih-laporan", "label": "Cek konteks sumber", "sub": "Angka penutupan berbeda", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "acuan-kisaran",
+      "title": "Angka dan Acuan",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Berita hari ini menempatkan rupiah di sekitar Rp18.400 per dolar AS.",
+      "cards": [
+        {"id": "kisaran-kurs", "label": "Sekitar Rp18.400", "sub": "Per dolar AS", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "acuan-waktu",
+      "title": "Angka dan Acuan",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Nilai kurs yang dikutip juga mengikuti sumber dan waktu pencatatan.",
+      "cards": [
+        {"id": "waktu-pencatatan", "label": "Waktu pencatatan", "sub": "Bandingkan acuan yang sama", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "acuan-konteks",
+      "title": "Angka dan Acuan",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jangan samakan angka dari acuan berbeda tanpa memeriksa konteksnya.",
+      "cards": [
+        {"id": "cek-konteks", "label": "Jangan salah baca", "sub": "Periksa konteks sumber", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "penjelasan-sentimen",
+      "title": "Penjelasan BI",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Bank Indonesia menyebut sentimen global dan domestik ikut memengaruhi rupiah.",
+      "cards": [
+        {"id": "sentimen-pasar", "label": "Sentimen pasar", "sub": "Faktor global dan domestik", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "penjelasan-fundamental",
+      "title": "Penjelasan BI",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Gubernur BI Destry Damayanti menilai fundamental ekonomi Indonesia masih cukup baik.",
+      "cards": [
+        {"id": "fundamental-ekonomi", "label": "Fundamental ekonomi", "sub": "Dinilai cukup baik oleh BI", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "penjelasan-confidence",
+      "title": "Penjelasan BI",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ia mengatakan kepercayaan pasar penting untuk menjaga stabilitas nilai tukar.",
+      "cards": [
+        {"id": "kepercayaan-pasar", "label": "Kepercayaan pasar", "sub": "Penting bagi stabilitas rupiah", "icon": "thumbs-up", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "respons-presiden",
+      "title": "Respons Resmi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Menurut Destry, Presiden Prabowo meminta BI terus menjaga stabilitas rupiah.",
+      "cards": [
+        {"id": "pesan-presiden", "label": "Pesan Presiden", "sub": "BI jaga stabilitas kurs", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "respons-bi",
+      "title": "Respons Resmi",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "BI menyatakan akan tetap berada di pasar untuk menjaga kestabilan kurs.",
+      "cards": [
+        {"id": "respons-bi", "label": "Respons BI", "sub": "Tetap berada di pasar", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "respons-inflow",
+      "title": "Respons Resmi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "BI menyebut aliran modal melalui SBN dan SRBI mencapai US$14,13 miliar.",
+      "cards": [
+        {"id": "arus-modal", "label": "Arus modal masuk", "sub": "US$14,13 miliar · SBN dan SRBI", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Pantau dan Ikuti",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pantau kurs dari sumber jelas. Follow @mhfajri_silmi untuk rangkuman berita terverifikasi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk berita terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}
