@@ -1,0 +1,211 @@
+{
+  "title": "Viral Kerbau Lepas di Caringin, Bogor: Fakta dan Penanganan",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "sources": [
+    "https://bandung.kompas.com/read/2026/12/08/162522178/viral-kerbau-ngamuk-dan-kabur-di-caringin-bogor-sempat-seruduk-emak-emak",
+    "https://news.detik.com/berita/d-8788755/kerbau-ngamuk-saat-mau-disembelih-di-bogor-seruduk-warga-hingga-masuk-pabrik",
+    "https://bogor.tribunnews.com/bogor-raya/325889/kabur-saat-akan-disembelih-seekor-kerbau-seruduk-warga-caringin-bogor-hingga-tersungkur"
+  ],
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Kerbau Lepas di Caringin", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi Kejadian", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Penanganan Terbaru", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Video Ramai, Warga Terdampak", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta dan Status", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Ikuti Kabar Terverifikasi", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline-kerbau-caringin",
+      "title": "Kerbau Lepas di Caringin",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Video kerbau lepas di Caringin Bogor ramai setelah seekor kerbau menyeruduk warga.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Viral kerbau lepas di Caringin, Bogor", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-tanggal-lokasi",
+      "title": "Kronologi Kejadian",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Peristiwa ini terjadi di Kecamatan Caringin, Kabupaten Bogor.",
+      "cards": [
+        {"id": "tanggal-lokasi", "label": "Caringin, Kabupaten Bogor", "sub": "Kerbau lepas dan menyeruduk warga", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-rencana-selamatan",
+      "title": "Kronologi Kejadian",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kerbau kabur saat hendak disembelih untuk acara selamatan, menurut keterangan warga.",
+      "cards": [
+        {"id": "rencana-selamatan", "label": "Rencana selamatan", "sub": "Menurut keterangan warga", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-warga-terseruduk",
+      "title": "Kronologi Kejadian",
+      "pose": "surprised",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kerbau berlari dari belakang lalu menyeruduk seorang perempuan di pinggir jalan.",
+      "cards": [
+        {"id": "warga-terseruduk", "label": "Warga terseruduk", "sub": "Dibantu warga di sekitar", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-pabrik",
+      "title": "Penanganan Terbaru",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kerbau sempat masuk ke area pabrik sekitar, menurut laporan media.",
+      "cards": [
+        {"id": "kerbau-masuk-pabrik", "label": "Sempat masuk pabrik", "sub": "Dilaporkan media setempat", "icon": "folder", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-damkar",
+      "title": "Penanganan Terbaru",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Damkar Kabupaten Bogor menerima laporan dan mengerahkan petugas ke lokasi.",
+      "cards": [
+        {"id": "damkar-dikerahkan", "label": "Damkar menerima laporan", "sub": "Petugas dikerahkan ke lokasi", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-pawang",
+      "title": "Penanganan Terbaru",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Saat petugas tiba, kerbau sudah dibawa pawang dan dijinakkan.",
+      "cards": [
+        {"id": "kerbau-ditangani", "label": "Sudah ditangani pawang", "sub": "Kerbau dibawa sebelum Damkar tiba", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-video",
+      "title": "Video Ramai, Warga Terdampak",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Video yang beredar memperlihatkan kerbau berlari ke arah seorang perempuan.",
+      "cards": [
+        {"id": "video-beredar", "label": "Video yang beredar", "sub": "Kerbau berlari ke arah perempuan", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-warga-terjatuh",
+      "title": "Video Ramai, Warga Terdampak",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Perempuan itu terjatuh setelah terseruduk, lalu dibantu warga sekitar.",
+      "cards": [
+        {"id": "warga-dibantu", "label": "Warga terjatuh", "sub": "Dibantu warga sekitar", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-media-sosial",
+      "title": "Video Ramai, Warga Terdampak",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Rekaman kejadian menyebar di media sosial dan menjadi sorotan.",
+      "cards": [
+        {"id": "sorotan-media-sosial", "label": "Ramai di media sosial", "sub": "Rekaman kejadian menyebar", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-lintas-outlet",
+      "title": "Fakta dan Status",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kompas, Detik, dan Tribun melaporkan kejadian ini di Caringin, Bogor.",
+      "cards": [
+        {"id": "tiga-outlet", "label": "Tiga outlet melaporkan", "sub": "Kompas · Detik · Tribun", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-status-damkar",
+      "title": "Fakta dan Status",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kepala Damkar Yudi Santosa mengatakan pawang mengevakuasi kerbau sebelum petugas tiba.",
+      "cards": [
+        {"id": "status-damkar", "label": "Status dari Damkar Bogor", "sub": "Pawang mengevakuasi kerbau", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-keterangan-warga",
+      "title": "Fakta dan Status",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Rencana penyembelihan untuk selamatan disebut berdasarkan keterangan warga.",
+      "cards": [
+        {"id": "keterangan-warga", "label": "Keterangan warga", "sub": "Hendak disembelih untuk selamatan", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-batas-informasi",
+      "title": "Fakta dan Status",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Artikel yang diperiksa tidak merinci kondisi medis warga yang terseruduk.",
+      "cards": [
+        {"id": "batas-informasi", "label": "Kondisi tidak dirinci", "sub": "Artikel tak memuat detail medis", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Ikuti Kabar Terverifikasi",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ikuti kabar terverifikasi dan pembaruan setempat. Follow @mhfajri_silmi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk berita terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}
