@@ -1,0 +1,224 @@
+{
+  "title": "CPNS 2026 Tembus 886 Ribu, Belum Semua Submit",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "chapters": [
+    {"id": 0, "title": "Angka yang Ramai", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Angka dan Status", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Instansi Teratas", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Kenapa Disorot?", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Cek Fakta BKN", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Pantau Tenggat", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-cpns-viral",
+      "title": "Angka yang Ramai",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Seleksi CPNS 2026 tembus 886 ribu pelamar, tetapi belum semuanya submit.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "CPNS 2026: pelamar tembus 886 ribu", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "angka-total",
+      "title": "Angka dan Status",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "BKN mencatat 886.583 orang memilih formasi per 8 Desember, pukul 09.30 WIB.",
+      "cards": [
+        {"id": "angka-total", "label": "886.583 pelamar", "sub": "Sudah memilih formasi", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "status-formasi",
+      "title": "Angka dan Status",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jumlah itu belum berarti seluruh pendaftar sudah menyelesaikan proses.",
+      "cards": [
+        {"id": "status-belum", "label": "Belum semua selesai", "sub": "Memilih formasi bukan berarti submit", "icon": "file", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "status-submit",
+      "title": "Angka dan Status",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Yang sudah submit baru 359.451 orang, menurut data BKN.",
+      "cards": [
+        {"id": "status-submit", "label": "359.451 submit", "sub": "Data BKN pukul 09.30 WIB", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "status-tenggat",
+      "title": "Angka dan Status",
+      "pose": "inviting",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pendaftaran CPNS dijadwalkan berlangsung sampai 21 Desember 2026.",
+      "cards": [
+        {"id": "status-tenggat", "label": "Tutup 21 Desember", "sub": "Jadwal pendaftaran CPNS 2026", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "instansi-kemenhut",
+      "title": "Instansi Teratas",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kementerian Kehutanan menjadi instansi dengan pelamar terbanyak.",
+      "cards": [
+        {"id": "instansi-kemenhut", "label": "Kemenhut teratas", "sub": "146.865 pelamar", "icon": "star", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "instansi-kemenhut-submit",
+      "title": "Instansi Teratas",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tercatat 146.865 pelamar; 64.802 di antaranya sudah submit.",
+      "cards": [
+        {"id": "instansi-kemenhut-submit", "label": "64.802 sudah submit", "sub": "Pelamar Kementerian Kehutanan", "icon": "check", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "instansi-kemenimipas",
+      "title": "Instansi Teratas",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Urutan kedua ditempati Kementerian Imigrasi dan Pemasyarakatan.",
+      "cards": [
+        {"id": "instansi-kemenimipas", "label": "Kemenimipas nomor dua", "sub": "Peminat terbanyak berikutnya", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "instansi-kemenimipas-submit",
+      "title": "Instansi Teratas",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jumlah pelamarnya 114.674, sementara 48.644 sudah submit.",
+      "cards": [
+        {"id": "instansi-kemenimipas-submit", "label": "114.674 pelamar", "sub": "48.644 sudah submit", "icon": "message", "primary": false}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-sorotan",
+      "title": "Kenapa Disorot?",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Angka total mendekati sejuta membuat seleksi jadi sorotan.",
+      "cards": [
+        {"id": "dampak-sorotan", "label": "Sorotan CPNS", "sub": "886 ribu sudah memilih formasi", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-beda-angka",
+      "title": "Kenapa Disorot?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pelamar berarti sudah memilih formasi, belum tentu mengirim pendaftaran.",
+      "cards": [
+        {"id": "dampak-pilih", "label": "Pilih formasi", "sub": "Belum tentu sudah terkirim", "icon": "folder", "primary": false}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-bedakan",
+      "title": "Kenapa Disorot?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jadi, bedakan angka pemilih formasi dengan yang sudah submit.",
+      "cards": [
+        {"id": "dampak-bedakan", "label": "Cek status submit", "sub": "Tahap pendaftaran berbeda", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-imbauan",
+      "title": "Cek Fakta BKN",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "BKN mengimbau cek syarat jabatan serta kesesuaian dokumen.",
+      "cards": [
+        {"id": "fakta-imbauan", "label": "Imbauan BKN", "sub": "Periksa syarat dan dokumen", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-waktu",
+      "title": "Cek Fakta BKN",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pembaruan ini berlaku per pukul 09.30 WIB, 8 Desember.",
+      "cards": [
+        {"id": "fakta-waktu", "label": "Data bertanggal", "sub": "8 Desember · 09.30 WIB", "icon": "check", "primary": false}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-tenggat",
+      "title": "Pantau Tenggat",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Cek jadwal di SSCASN, jangan menunggu sampai mendekati tenggat.",
+      "cards": [
+        {"id": "cta-tenggat", "label": "Pantau jadwal", "sub": "SSCASN BKN · tenggat 21 Desember", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Pantau Tenggat",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi untuk rangkuman berita terverifikasi.",
+      "cards": [
+        {"id": "cta-handle", "label": "@mhfajri_silmi", "sub": "Follow untuk kabar terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.detik.com/edu/detikpedia/d-8788322/pelamar-cpns-2026-tembus-886-ribu-kemenhut-dan-kemenimipas-terbanyak",
+    "https://www.liputan6.com/bisnis/read/8350414/pendaftar-cpns-2026-capai-886583-ini-instansi-paling-diminati",
+    "https://www.tribunnews.com/nasional/7922063/update-cpns-2026-per-8-desember-jumlah-pelamar-tembus-886-ribu-bin-catat-submit-paling-sedikit"
+  ]
+}
