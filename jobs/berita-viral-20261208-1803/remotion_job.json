@@ -1,0 +1,198 @@
+{
+  "title": "Banjir Bener Meriah: 20 Desa Terisolasi",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "sources": [
+    "https://news.detik.com/berita/d-8788548/20-desa-terisolasi-dampak-banjir-bener-meriah-tetapkan-status-tanggap-darurat",
+    "https://regional.kompas.com/read/2026/12/08/150547978/banjir-bandang-bener-meriah-aceh-20-desa-terisolasi-dan-22-ruas-jalan",
+    "https://aceh.antaranews.com/berita/415931/bpbd-catat-20-desa-di-bener-meriah-aceh-terisolir-akibat-banjir-bandang"
+  ],
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "20 Desa Terisolasi", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi Bencana", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Perkembangan Akses", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Dampak ke Warga", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta dan Status", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Pantau Perkembangan", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline-bener-meriah",
+      "title": "20 Desa Terisolasi",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Banjir bandang di Bener Meriah membuat 20 desa terisolasi, dan akses bantuan masih terganggu.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Banjir Aceh: 20 desa terisolasi", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-bencana",
+      "title": "Kronologi Bencana",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Banjir bandang dan longsor melanda Bener Meriah sejak Sabtu, lima Desember.",
+      "cards": [
+        {"id": "kronologi-awal", "label": "Sejak 5 Desember", "sub": "Banjir bandang dan longsor", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "data-titik-bencana",
+      "title": "Kronologi Bencana",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Laporan terakhir BPBD mencatat 70 titik bencana hingga Senin, tujuh Desember.",
+      "cards": [
+        {"id": "titik-bencana", "label": "70 titik bencana", "sub": "Laporan BPBD hingga 7 Desember", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "desa-terisolasi",
+      "title": "Perkembangan Akses",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Laporan Selasa menyebut 20 desa masih terisolasi akibat banjir dan longsor.",
+      "cards": [
+        {"id": "desa-terisolasi", "label": "20 desa terisolasi", "sub": "Bener Meriah, Aceh", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "ruas-jalan",
+      "title": "Perkembangan Akses",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dari 22 ruas jalan terputus, baru dua ruas dilaporkan tertangani.",
+      "cards": [
+        {"id": "ruas-jalan", "label": "22 ruas terputus", "sub": "2 ruas dilaporkan tertangani", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "jembatan-rusak",
+      "title": "Perkembangan Akses",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sembilan titik jembatan rusak juga dilaporkan belum mendapatkan penanganan.",
+      "cards": [
+        {"id": "jembatan-rusak", "label": "9 titik jembatan rusak", "sub": "Belum dilaporkan tertangani", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "desa-kecamatan",
+      "title": "Dampak ke Warga",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Bencana berdampak pada 38 desa yang tersebar di sepuluh kecamatan.",
+      "cards": [
+        {"id": "desa-kecamatan", "label": "38 desa terdampak", "sub": "Tersebar di 10 kecamatan", "icon": "folder", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "warga-terdampak",
+      "title": "Dampak ke Warga",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "BPBD melaporkan 28.460 warga terdampak, berdasarkan pendataan sementara.",
+      "cards": [
+        {"id": "warga-terdampak", "label": "28.460 warga terdampak", "sub": "Pendataan sementara BPBD", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "jalur-logistik",
+      "title": "Dampak ke Warga",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jalur nasional Bireuen–Takengon terganggu, menghambat mobilitas dan distribusi bantuan.",
+      "cards": [
+        {"id": "jalur-logistik", "label": "Bireuen–Takengon", "sub": "Mobilitas dan logistik terganggu", "icon": "download", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "fasilitas-terdampak",
+      "title": "Dampak ke Warga",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sarana air bersih dan sejumlah fasilitas publik juga dilaporkan mengalami kerusakan.",
+      "cards": [
+        {"id": "fasilitas-terdampak", "label": "Fasilitas ikut terdampak", "sub": "Air bersih dan fasilitas publik", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "pemicu-hujan",
+      "title": "Fakta dan Status",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "BPBD menyebut hujan berintensitas tinggi memicu banjir dan tanah longsor.",
+      "cards": [
+        {"id": "pemicu-hujan", "label": "Hujan berintensitas tinggi", "sub": "Pemicu banjir dan longsor", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "status-darurat",
+      "title": "Fakta dan Status",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pemkab menetapkan status tanggap darurat 14 hari, berlaku enam sampai 19 Desember 2026.",
+      "cards": [
+        {"id": "status-darurat", "label": "Tanggap darurat · 14 hari", "sub": "6–19 Desember 2026", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "catatan-data",
+      "title": "Fakta dan Status",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Angka ini berasal dari laporan BPBD; kondisi akses dapat berubah selama penanganan.",
+      "cards": [
+        {"id": "catatan-data", "label": "Data laporan BPBD", "sub": "Kondisi akses dapat berubah", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Pantau Perkembangan",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ikuti pembaruan dari sumber resmi. Follow @mhfajri_silmi untuk berita terverifikasi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk berita terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}
