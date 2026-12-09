@@ -1,0 +1,199 @@
+{
+  "title": "Viral Mbah Sri Ginem: Konteks Pasar Krebet",
+  "template": "flat_vector",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Kisah Viral Madiun", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi Singkat", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Perkembangan Terbaru", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Simpati dan Kekhawatiran", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta dan Respons Resmi", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Cek Konteks Sebelum Menilai", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline",
+      "title": "Kisah Viral Madiun",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Video Mbah Sri Ginem berjualan di tengah jalan Madiun viral, tapi ada konteks penting.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Video viral Mbah Sri Ginem di Madiun", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-video",
+      "title": "Kronologi Singkat",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Rekaman viral memperlihatkan Mbah Sri Ginem menggoreng di badan jalan.",
+      "cards": [
+        {"id": "kronologi-video", "label": "Berjualan di badan jalan", "sub": "Pasar Krebet, Madiun", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-lokasi",
+      "title": "Kronologi Singkat",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lokasinya Pasar Krebet, Desa Krebet, Kecamatan Pilangkenceng, Madiun.",
+      "cards": [
+        {"id": "kronologi-lokasi", "label": "Desa Krebet", "sub": "Kecamatan Pilangkenceng, Madiun", "icon": "target", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "pasaran-wage",
+      "title": "Perkembangan Terbaru",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Momen itu terjadi saat pasaran Wage, tiap lima hari.",
+      "cards": [
+        {"id": "pasaran-wage", "label": "Hanya saat pasaran Wage", "sub": "Berlangsung setiap lima hari", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "pedagang-lain",
+      "title": "Perkembangan Terbaru",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kades menyebut, saat itu banyak pedagang lain turut berjualan.",
+      "cards": [
+        {"id": "pedagang-lain", "label": "Pasar tumpah", "sub": "Pedagang lain juga memenuhi ruas jalan", "icon": "folder", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "menunggu-dagangan",
+      "title": "Perkembangan Terbaru",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sri kadang bertahan setelah pedagang lain pulang, menunggu dagangan terjual.",
+      "cards": [
+        {"id": "menunggu-dagangan", "label": "Menunggu dagangan habis", "sub": "Penjelasan Kepala Desa Krebet", "icon": "message", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "pindah-pinggir",
+      "title": "Perkembangan Terbaru",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kemudian, ia melanjutkan jualan di pinggir jalan.",
+      "cards": [
+        {"id": "pindah-pinggir", "label": "Berlanjut di tepi jalan", "sub": "Di luar momen pasar tumpah", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "polisi-aturlalin",
+      "title": "Perkembangan Terbaru",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kompas melaporkan Satlantas Polres Madiun ikut mengatur arus kendaraan.",
+      "cards": [
+        {"id": "polisi-aturlalin", "label": "Polisi atur lalu lintas", "sub": "Di sekitar lokasi berjualan", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "imbauan-lokasi-aman",
+      "title": "Perkembangan Terbaru",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Petugas meminta Sri berjualan di lokasi yang lebih aman.",
+      "cards": [
+        {"id": "imbauan-lokasi-aman", "label": "Imbauan petugas", "sub": "Pilih tempat yang lebih aman", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "simpati",
+      "title": "Simpati dan Kekhawatiran",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Perjuangannya mencari nafkah mengundang empati warganet.",
+      "cards": [
+        {"id": "simpati", "label": "Perjuangan mencari nafkah", "sub": "Mengundang empati publik", "icon": "star", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "keselamatan",
+      "title": "Simpati dan Kekhawatiran",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Warga juga khawatir soal keselamatan Sri dan pengguna jalan.",
+      "cards": [
+        {"id": "keselamatan", "label": "Ada risiko keselamatan", "sub": "Bagi pedagang dan pengguna jalan", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-usia",
+      "title": "Fakta dan Respons Resmi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kompas menyebut Sri Ginem berusia 65 tahun dan tinggal di Krebet.",
+      "cards": [
+        {"id": "fakta-usia", "label": "Usia 65 tahun", "sub": "Warga Desa Krebet, Madiun", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-wage",
+      "title": "Fakta dan Respons Resmi",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ia mengaku jualan di tengah jalan hanya saat pasaran Wage.",
+      "cards": [
+        {"id": "fakta-wage", "label": "Bukan setiap hari", "sub": "Di tengah jalan hanya saat Wage", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Cek Konteks Sebelum Menilai",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lihat konteks lengkap sebelum menilai. Follow @mhfajri_silmi untuk berita terverifikasi.",
+      "cards": [
+        {"id": "cta-konteks", "label": "Cari konteks utuh", "sub": "Jangan menilai dari potongan", "icon": "search", "primary": true},
+        {"id": "cta-handle", "label": "@mhfajri_silmi", "sub": "Follow untuk berita terverifikasi", "icon": "thumbs-up", "primary": false}
+      ]
+    }
+  ],
+  "sources": [
+    "https://surabaya.kompas.com/read/2026/12/09/084223078/kisah-mbah-sri-ginem-penjual-gorengan-yang-viral-karena-berjualan-di-tengah",
+    "https://food.detik.com/info-kuliner/d-8786688/viral-penjual-gorengan-di-madiun-buka-lapak-di-tengah-jalan-raya",
+    "https://madiun.inews.id/read/735192/viral-video-pedagang-lansia-di-madiun-jualan-di-tengah-jalan-ini-penjelasan-kades"
+  ]
+}
