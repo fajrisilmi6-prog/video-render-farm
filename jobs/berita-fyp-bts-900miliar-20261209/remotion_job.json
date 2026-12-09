@@ -1,0 +1,100 @@
+{
+  "title": "BTS 3 Hari di Jakarta = Rp900 Miliar",
+  "template": "flat_vector",
+  "tagline": "Tiket BTS habis 1 jam. Ekonomi Jakarta bergerak.",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Angka Besar", "sky": "#FFD3A5"},
+    {"id": 1, "title": "Dari Mana Angkanya", "sky": "#8FD3F4"},
+    {"id": 2, "title": "Kenapa Penting", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-bts",
+      "title": "Tiga Hari, Sembilan Ratus Miliar",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tiga hari BTS di Jakarta ditarget tembus Rp900 miliar. Angkanya bukan klikbait.",
+      "cards": [
+        {"id": "hook-bts", "label": "Rp900 miliar · 3 hari", "sub": "Proyeksi Gubernur Pramono Anung", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "fakta-tiket",
+      "title": "Tiket Habis Satu Jam",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tiket tiga hari konser habis dalam waktu satu jam saat penjualan dibuka.",
+      "cards": [
+        {"id": "tiket-habis", "label": "Sold out · 1 jam", "sub": "26, 27, 29 Desember 2026", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "angka-harian",
+      "title": "Rp300 Miliar per Hari",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Proyeksinya lebih dari Rp300 miliar per hari mengalir ke ekonomi Jakarta.",
+      "cards": [
+        {"id": "angka-harian", "label": "> Rp300 M / hari", "sub": "× 3 hari konser", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "penonton-asing",
+      "title": "15 Ribu Penonton Asing",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Setiap hari diperkirakan 15 ribu penonton dari luar negeri datang ke Jakarta.",
+      "cards": [
+        {"id": "penonton-asing", "label": "15.000 / hari", "sub": "Penonton asing ke Jakarta", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "konteks-singapura",
+      "title": "Dulu ke Singapura, Kini ke Jakarta",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dulu penggemar Jakarta rela terbang ke Singapura. Kini BTS main di Gelora Bung Karno.",
+      "cards": [
+        {"id": "konteks", "label": "GBK, Jakarta", "sub": "Terminal BTS kini di Jakarta", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-diskusi",
+      "title": "Follow untuk Update",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi untuk update terverifikasi. Menurutmu angka ini realistis?",
+      "cards": [
+        {"id": "cta", "label": "Follow @mhfajri_silmi", "sub": "Berita terverifikasi, tanpa clickbait", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ],
+  "sources": [
+    "https://megapolitan.kompas.com/read/2026/12/09/12450031/konser-bts-3-hari-di-jakarta-diproyeksi-berdampak-ekonomi-rp-900-miliar",
+    "https://news.detik.com/berita/d-8789864/konser-bts-3-hari-di-jakarta-pramono-bidik-dampak-ekonomi-rp-900-m",
+    "https://jakarta.bisnis.com/read/20261209/77/2028148/pramono-perkirakan-konser-bts-beri-dampak-ekonomi-rp900-miliar-ke-jakarta"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "title": "Pabrik Baterai EV Karawang Resmi Beroperasi",
+  "template": "flat_vector",
+  "tagline": "Indonesia kini punya pabrik baterai mobil listrik sendiri.",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Resmi Beroperasi", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Skala Produksi", "sky": "#FFD3A5"},
+    {"id": 2, "title": "Target Berikutnya", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-baterai",
+      "title": "Pabrik Baterai Resmi Jalan",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pabrik baterai kendaraan listrik di Karawang resmi beroperasi hari ini.",
+      "cards": [
+        {"id": "hook-baterai", "label": "Karawang · resmi beroperasi", "sub": "Diresmikan Presiden Prabowo", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "angka-investasi",
+      "title": "Investasi Rp7 Triliun",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Investasinya sekitar Rp7 triliun, dibangun konsorsium CATL bersama IBC.",
+      "cards": [
+        {"id": "investasi", "label": "± Rp7 triliun", "sub": "PT CATIB · konsorsium CATL–IBC", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kapasitas-awal",
+      "title": "Kapasitas 6,9 GWh",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kapasitas awalnya 6,9 gigawatt-hour per tahun, cukup untuk 300 ribu mobil listrik.",
+      "cards": [
+        {"id": "kapasitas", "label": "6,9 GWh / tahun", "sub": "± 300.000 mobil listrik", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "produk",
+      "title": "Sel hingga Paket Baterai",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pabrik memproduksi sel baterai, modul, sampai paket baterai untuk mobil dan motor listrik.",
+      "cards": [
+        {"id": "produk", "label": "Sel → modul → paket", "sub": "Mobil, motor, kapal, panel surya", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "target-ekspansi",
+      "title": "Target 15 GWh di 2027",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pemerintah menargetkan tambahan 9 sampai 10 GWh pada 2027, totalnya 15 GWh.",
+      "cards": [
+        {"id": "ekspansi", "label": "Target 15 GWh", "sub": "Ekspansi 2027 · rampung 2028", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-diskusi",
+      "title": "Follow untuk Update Industri",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi untuk update industri terverifikasi. Siap pakai mobil listrik?",
+      "cards": [
+        {"id": "cta", "label": "Follow @mhfajri_silmi", "sub": "Berita energi & AI terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.cnnindonesia.com/otomotif/20261209144310-579-1436777/pabrik-baterai-kendaraan-listrik-rp7-triliun-diresmikan-di-karawang",
+    "https://otomotif.kompas.com/read/2026/12/09/141003215/prabowo-resmikan-pabrik-baterai-catl-karawang-pasok-300000-mobil",
+    "https://www.liputan6.com/bisnis/read/8351214/modal-awal-us-670-juta-pabrik-baterai-ev-karawang-resmi-beroperasi"
+  ]
+}
