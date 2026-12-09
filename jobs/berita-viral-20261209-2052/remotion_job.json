@@ -1,0 +1,214 @@
+{
+  "title": "Dugaan Kekerasan terhadap Pedagang di Ancol",
+  "template": "flat_vector",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Sorotan Baru di Ancol", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi yang Dilaporkan", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Perkembangan Penyelidikan", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Kenapa Video Ramai", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta dan Status Resmi", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Ikuti Update Terverifikasi", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline-ancol",
+      "title": "Dugaan Kekerasan di Ancol",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Video dugaan kekerasan terhadap pedagang di Ancol viral; polisi masih menyelidiki.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Dugaan kekerasan, polisi menyelidiki", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-status-dugaan",
+      "title": "Status Masih Dugaan",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Perlu dibedakan: dugaan yang viral belum menjadi kesimpulan resmi.",
+      "cards": [
+        {"id": "status-dugaan", "label": "Masih dugaan", "sub": "Belum ada kesimpulan resmi", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-waktu-lokasi",
+      "title": "Kronologi yang Dilaporkan",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Laporan dugaan kekerasan melibatkan pedagang di kawasan Ancol, Jakarta Utara.",
+      "cards": [
+        {"id": "lokasi-ancol", "label": "Ancol, Jakarta Utara", "sub": "Peristiwa dilaporkan akhir November", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-laporan-polisi",
+      "title": "Laporan Ditangani Polisi",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Polsek Pademangan menangani laporan dari pihak korban.",
+      "cards": [
+        {"id": "laporan-polsek", "label": "Polsek Pademangan", "sub": "Laporan ditangani polisi", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-rekaman",
+      "title": "Rekaman yang Beredar",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Rekaman memperlihatkan cekcok; polisi menyebut video gabungan beberapa potongan.",
+      "cards": [
+        {"id": "rekaman-potongan", "label": "Video gabungan potongan", "sub": "Konteks masih diselidiki", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-saksi",
+      "title": "Pemeriksaan Saksi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Polisi telah memeriksa sekitar tujuh saksi dari kedua pihak.",
+      "cards": [
+        {"id": "tujuh-saksi", "label": "Sekitar tujuh saksi", "sub": "Dari korban dan terlapor", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-visum",
+      "title": "Visum Masih Didalami",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Penyidik mendalami hasil visum dan berencana meminta keterangan dokter.",
+      "cards": [
+        {"id": "visum-dokter", "label": "Visum didalami", "sub": "Dokter direncanakan dimintai keterangan", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-cctv",
+      "title": "Kendala Rekaman CCTV",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Menurut polisi, CCTV tidak tersedia di ruang tertutup tempat kejadian.",
+      "cards": [
+        {"id": "cctv-lokasi", "label": "CCTV tak tersedia", "sub": "Keterangan penyidik", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-sorotan",
+      "title": "Sorotan pada Penertiban",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Video viral memicu sorotan atas penertiban pedagang di kawasan wisata.",
+      "cards": [
+        {"id": "viral-sorotan", "label": "Ramai di media sosial", "sub": "Sorotan terhadap penertiban pedagang", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "viral-konteks-utuh",
+      "title": "Konteks Perlu Lengkap",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Menurut polisi, video gabungan potongan; konteksnya masih didalami.",
+      "cards": [
+        {"id": "konteks-bukti", "label": "Periksa konteks lengkap", "sub": "Bukti dan keterangan sedang dikumpulkan", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "status-gubernur-humanis",
+      "title": "Pesan Gubernur DKI",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Gubernur Pramono meminta penertiban dilakukan secara humanis.",
+      "cards": [
+        {"id": "pesan-humanis", "label": "Penertiban humanis", "sub": "Pesan Gubernur DKI", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "status-teguran-bersyarat",
+      "title": "Teguran Bersyarat",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jika terbukti berlebihan, manajemen Ancol diminta ditegur.",
+      "cards": [
+        {"id": "teguran-ancol", "label": "Teguran jika terbukti", "sub": "Pernyataan Gubernur Pramono", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "status-verifikasi-ancol",
+      "title": "Verifikasi Internal Ancol",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Manajemen Ancol menyatakan sedang menelusuri dan memverifikasi laporan.",
+      "cards": [
+        {"id": "verifikasi-internal", "label": "Verifikasi internal", "sub": "Pernyataan manajemen Ancol", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "status-penyelidikan-terbaru",
+      "title": "Status Penyelidikan",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Status terakhir: polisi masih menyelidiki; belum ada kesimpulan resmi.",
+      "cards": [
+        {"id": "status-terkini", "label": "Masih diselidiki", "sub": "Belum ada kesimpulan resmi", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow-terverifikasi",
+      "title": "Ikuti Update Terverifikasi",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ikuti @mhfajri_silmi untuk rangkuman berita terverifikasi lainnya.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Berita terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ],
+  "sources": [
+    "https://news.detik.com/berita/d-8790707/viral-pedagang-kebab-diduga-dikeroyok-sekuriti-ancol-polisi-selidiki",
+    "https://megapolitan.kompas.com/read/2026/12/09/16230211/pedagang-kebab-di-ancol-diduga-dikeroyok-sekuriti-polisi-periksa-7-saksi",
+    "https://megapolitan.kompas.com/read/2026/12/09/18091161/pkl-diduga-dikeroyok-sekuriti-pramono-bakal-tegur-ancol-manajemen-tak",
+    "https://www.tvonenews.com/berita/nasional/482802-polisi-dalami-dugaan-penganiayaan-pedagang-kebab-oleh-sekuriti-di-ancol",
+    "https://www.antaranews.com/berita/5909967/pram-ingatkan-jajaran-untuk-bersikap-humanis-saat-lakukan-penertiban",
+    "https://www.liputan6.com/news/read/8351474/pramono-buka-suara-sekuriti-ancol-diduga-aniaya-pkl"
+  ]
+}
