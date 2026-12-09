@@ -1,0 +1,94 @@
+{
+  "title": "Subsidi Rp1.000 T, AI Hemat Rp400 T?!",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Rp1.000 Triliun?!", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Fakta Inti Perlinsos", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Kamu Desil Berapa?", "sky": "#FFD3A5"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-angka",
+      "title": "Rp1.000 Triliun?!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Subsidi tembus Rp1.000 triliun setahun, AI diklaim bisa hemat Rp400 triliun?!",
+      "cards": [
+        {"id": "hook-angka", "label": "Rp1.000 T → hemat Rp400 T", "sub": "Klaim Luhut soal Perlinsos Digital", "icon": "target", "primary": true, "burst": "Rp400T!"}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-salah-sasaran",
+      "title": "Kenapa Bisa Bocor?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Penyebabnya, penyaluran bantuan lama ditaksir lebih dari 45 persen salah sasaran.",
+      "cards": [
+        {"id": "fakta-salah", "label": "45%+ salah sasaran", "sub": "Data lama by name by address", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-sistem",
+      "title": "Jawaban: Perlinsos Digital",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Perlinsos Digital menjawab dengan AI dan face recognition, 30 juta keluarga lebih sudah masuk.",
+      "cards": [
+        {"id": "fakta-keluarga", "label": "30 juta+ keluarga", "sub": "2 juta agen Perlinsos", "icon": "folder", "primary": true},
+        {"id": "fakta-wajah", "label": "Face recognition AI", "sub": "Verifikasi penerima bansos", "icon": "check", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-dampak",
+      "title": "Dampaknya Buat Kamu",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Data desil satu sampai sepuluh diperbarui dinamis, prioritas desil satu sampai empat.",
+      "cards": [
+        {"id": "fakta-desil", "label": "Desil 1–4 prioritas", "sub": "Subsidi barang ke tunai langsung", "icon": "bolt", "primary": true, "burst": "TAJAM!"},
+        {"id": "fakta-tunai", "label": "Langsung ke orang", "sub": "Bukan lagi ke produk", "icon": "thumbs-up", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-warganet",
+      "title": "Kamu Desil Berapa?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Di kampungmu, bansos selama ini paling sering salah sasaran ke siapa?",
+      "cards": [
+        {"id": "tanya-sasaran", "label": "Sering salah sasaran?", "sub": "Ceritain di komentar", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-desil",
+      "title": "Kamu Desil Berapa?",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi buat update kebijakan, kamu di desil berapa sekarang?",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Klik link di bio", "icon": "star", "primary": true, "burst": "FOLLOW!"},
+        {"id": "cta-kreator", "label": "Kreator!", "sub": "Update kebijakan tiap hari", "icon": "thumbs-up", "primary": false}
+      ]
+    }
+  ]
+}
