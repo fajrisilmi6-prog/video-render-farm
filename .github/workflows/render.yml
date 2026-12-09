@@ -24,13 +24,13 @@ on:
         type: boolean
 
       render_scale:
-        description: 'Skala output untuk job 3D (1=1080p, 1.3333=2K vertikal)'
+        description: 'Skala output untuk job 3D (1=1080p, 1.3333333333333333=2K vertikal)'
         required: false
         default: '1'
         type: choice
         options:
           - '1'
-          - '1.3333'
+          - '1.3333333333333333'
 
 permissions:
   contents: read
@@ -69,8 +69,8 @@ jobs:
           set -euo pipefail
           SCALE="${RENDER_SCALE:-1}"
           case "$SCALE" in
-            1|1.3333) ;;
-            *) echo "::error::render_scale harus 1 atau 1.3333 (diterima: $SCALE)"; exit 1 ;;
+            1|1.3333333333333333) ;;
+            *) echo "::error::render_scale harus 1 atau 1.3333333333333333 (diterima: $SCALE)"; exit 1 ;;
           esac
           echo "RENDER_SCALE=$SCALE" >> "$GITHUB_ENV"
           echo "Render scale: $SCALE"
@@ -550,7 +550,7 @@ jobs:
           npx tsc --noEmit
           mkdir -p ../../work/raw
           SCALE="${RENDER_SCALE:-1}"
-          # CRF 16 mempertahankan detail visual; scale 1.3333 menghasilkan 1440x2560
+          # CRF 16 mempertahankan detail visual; scale 1.3333333333333333 menghasilkan 1440x2560
           # dari composition 1080x1920 tanpa mengubah durasi/FPS.
           RENDER_ARGS=(--scale "$SCALE" --gl=angle --crf 16)
           # GitHub Actions tidak punya GPU, jadi angle dicoba dulu lalu fallback
@@ -805,7 +805,7 @@ jobs:
           import json, os, subprocess
           path = 'work/final.mp4'
           scale = os.environ.get('RENDER_SCALE', '1')
-          expected = (1440, 2560) if scale == '1.3333' else (1080, 1920)
+          expected = (1440, 2560) if scale == '1.3333333333333333' else (1080, 1920)
           result = subprocess.run(
               ['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', path],
               check=True, capture_output=True, text=True,
