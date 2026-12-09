@@ -1,0 +1,210 @@
+{
+  "title": "Viral: Pagar SDN 1 Keban Dibongkar untuk Hajatan",
+  "template": "flat_vector",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Pagar Sekolah Viral", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi Pembongkaran", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Rencana Hajatan", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Kenapa Jadi Polemik", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Keterangan dan Perbaikan", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Pendapat dan Update", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline-keban",
+      "title": "Pagar Sekolah Jadi Sorotan",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Pagar SDN 1 Keban dibongkar demi akses hajatan yang mengundang Rhoma Irama.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Pagar sekolah dibuka untuk akses hajatan", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-video-viral",
+      "title": "Video Pembongkaran Ramai",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Video pembongkaran pagar ini ramai dibahas di TikTok.",
+      "cards": [
+        {"id": "video-viral", "label": "Viral di TikTok", "sub": "Pagar SDN 1 Keban dibongkar", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-lokasi",
+      "title": "Lokasi Kejadian",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lokasinya SDN 1 Keban, Kecamatan Sanga Desa, Musi Banyuasin.",
+      "cards": [
+        {"id": "lokasi-sekolah", "label": "SDN 1 Keban", "sub": "Sanga Desa, Musi Banyuasin", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-panjang-pagar",
+      "title": "Bagian Pagar yang Dibongkar",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Camat membenarkan sekitar lima sampai enam meter pagar dibongkar.",
+      "cards": [
+        {"id": "ukuran-pagar", "label": "Sekitar 5–6 meter", "sub": "Bagian pagar dibuka", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-akses",
+      "title": "Akses Kendaraan Peralatan",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pembukaan akses memudahkan kendaraan membawa peralatan hajatan.",
+      "cards": [
+        {"id": "akses-peralatan", "label": "Akses kendaraan", "sub": "Membawa peralatan acara", "icon": "upload", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "rencana-tanggal-acara",
+      "title": "Rencana Acara di Sekolah",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Acara direncanakan di lapangan sekolah, dengan resepsi tujuh belas Desember.",
+      "cards": [
+        {"id": "tanggal-resepsi", "label": "Resepsi 17 Desember", "sub": "Direncanakan di lapangan sekolah", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "rencana-pengisi-acara",
+      "title": "Rhoma Irama dan Soneta",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Resepsi disebut menghadirkan Rhoma Irama bersama grup Soneta.",
+      "cards": [
+        {"id": "rhoma-soneta", "label": "Rhoma Irama + Soneta", "sub": "Rencana pengisi acara", "icon": "star", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "perkembangan-surat-teguran",
+      "title": "Surat Teguran Diterbitkan",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Disdikbud Muba menerbitkan surat teguran kepada kepala sekolah.",
+      "cards": [
+        {"id": "teguran-resmi", "label": "Surat teguran terbit", "sub": "Untuk kepala SDN 1 Keban", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "alasan-penertiban-aset",
+      "title": "Penertiban Aset Sekolah",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dinas menyebut izin awal hanya untuk peminjaman halaman sekolah.",
+      "cards": [
+        {"id": "izin-halaman", "label": "Izin awal: pinjam halaman", "sub": "Pembongkaran pagar tak dibahas", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-tidak-dibahas",
+      "title": "Keterangan Disdikbud",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pembongkaran pagar tidak dibahas dalam kesepakatan awal, menurut Disdikbud.",
+      "cards": [
+        {"id": "klarifikasi-dinas", "label": "Tidak dibahas di awal", "sub": "Keterangan Disdikbud Muba", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-komunikasi-camat",
+      "title": "Keterangan Camat",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Camat mengatakan sebelumnya ada komunikasi antara sekolah dan tuan rumah.",
+      "cards": [
+        {"id": "komunikasi-pihak", "label": "Ada komunikasi", "sub": "Sekolah dan pihak hajatan", "icon": "message", "primary": false}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-janji-perbaikan",
+      "title": "Janji Membangun Kembali",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pihak hajatan disebut berjanji membangun kembali pagar setelah acara.",
+      "cards": [
+        {"id": "janji-pagar", "label": "Pagar akan dibangun kembali", "sub": "Komitmen setelah acara", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "status-perbaikan-pagar",
+      "title": "Permintaan Perbaikan",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dinas meminta pagar segera diperbaiki, sementara teguran sudah diterbitkan.",
+      "cards": [
+        {"id": "status-perbaikan", "label": "Perbaikan diminta", "sub": "Surat teguran sudah terbit", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "penutup-pertanyaan",
+      "title": "Fasilitas Sekolah untuk Umum",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Menurutmu, apa aturan tepat untuk acara di fasilitas sekolah? Tulis pendapatmu.",
+      "cards": [
+        {"id": "cta-opini", "label": "Bagaimana menurutmu?", "sub": "Tulis pendapat di komentar", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Ikuti untuk Update",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi untuk rangkuman berita terverifikasi lainnya.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Ikuti berita Indonesia", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ],
+  "sources": [
+    "https://sumsel.tribunnews.com/sumsel/1038097/viral-pagar-sdn-1-keban-muba-dibongkar-demi-hajatan-yang-hadirkan-rhoma-irama-kepsek-ditegur",
+    "https://sumsel.idntimes.com/news/sumatra-selatan/viral-pagar-sdn-1-keban-dibongkar-untuk-hajatan-undang-rhoma-irama-00-6zz13-mllz28"
+  ]
+}
