@@ -1,0 +1,200 @@
+{
+  "title": "Peresmian Pabrik Baterai EV Karawang",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "chapters": [
+    {"id": 0, "title": "Hook Hari Ini", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Skala Ekosistem", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Mengapa Ramai", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Angka dan Status", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Kesimpulan", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline",
+      "title": "Pabrik Baterai EV Karawang",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Pabrik baterai EV di Karawang resmi diresmikan!",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Pabrik baterai EV Karawang diresmikan", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-lokasi-tanggal",
+      "title": "Peresmian Hari Ini",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Peresmian berlangsung Rabu, sembilan Desember, di Karawang, Jawa Barat.",
+      "cards": [
+        {"id": "lokasi-peresmian", "label": "Resmi di Karawang", "sub": "Rabu, 9 Desember 2026", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-groundbreaking",
+      "title": "Awal Pembangunan",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pembangunan dimulai lewat peletakan batu pertama pada Juni 2025.",
+      "cards": [
+        {"id": "groundbreaking", "label": "Dimulai Juni 2025", "sub": "Peletakan batu pertama", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-peresmian",
+      "title": "Peresmian dalam 1,5 Tahun",
+      "pose": "happy",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kurang dari satu setengah tahun kemudian, pabrik sel baterai ini diresmikan.",
+      "cards": [
+        {"id": "durasi-pembangunan", "label": "Sekitar 1 tahun 5 bulan", "sub": "Dari peletakan batu pertama", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-konsorsium",
+      "title": "Kolaborasi Industri",
+      "pose": "inviting",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Proyek ini melibatkan ANTAM, IBC, konsorsium CBL, serta CATL.",
+      "cards": [
+        {"id": "konsorsium", "label": "ANTAM · IBC · CBL · CATL", "sub": "Kolaborasi Indonesia dan Tiongkok", "icon": "target", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "ekosistem-halmahera",
+      "title": "Smelter HPAL Halmahera",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Di acara yang sama, peletakan batu pertama Smelter HPAL di Halmahera Timur dilakukan secara simbolis.",
+      "cards": [
+        {"id": "smelter-hpal", "label": "Groundbreaking Smelter", "sub": "Halmahera Timur · simbolis", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "ekosistem-enam-proyek",
+      "title": "Satu Ekosistem Terpadu",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Fasilitas Karawang menjadi satu bagian dari enam proyek ekosistem baterai terintegrasi.",
+      "cards": [
+        {"id": "enam-proyek", "label": "Enam proyek", "sub": "Dari tambang hingga daur ulang", "icon": "folder", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "ramai-trending",
+      "title": "Masuk Trending Liputan6",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pabrik Karawang masuk daftar Trending Liputan6 pada siang sembilan Desember.",
+      "cards": [
+        {"id": "trending-liputan6", "label": "Trending Liputan6", "sub": "Tercatat 12:51 WIB, 9 Desember", "icon": "star", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "ramai-penggunaan",
+      "title": "Baterai untuk EV dan Energi",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Produknya diarahkan untuk kendaraan listrik dan sistem penyimpanan energi.",
+      "cards": [
+        {"id": "penggunaan-baterai", "label": "Kendaraan listrik", "sub": "Juga untuk penyimpanan energi", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-kapasitas-awal",
+      "title": "Kapasitas Awal",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Liputan6 dan CNBC melaporkan kapasitas awal 6,9 GWh per tahun.",
+      "cards": [
+        {"id": "kapasitas-awal", "label": "6,9 GWh per tahun", "sub": "Kapasitas awal", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-kapasitas-target",
+      "title": "Target Kapasitas",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kapasitasnya direncanakan meningkat bertahap hingga 15 GWh per tahun.",
+      "cards": [
+        {"id": "kapasitas-target", "label": "Target pengembangan", "sub": "Hingga 15 GWh per tahun", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-investasi-lingkup",
+      "title": "Nilai Enam Proyek",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Rp105,19 triliun mencakup enam proyek; ekosistem ditargetkan rampung Desember 2028.",
+      "cards": [
+        {"id": "nilai-ekosistem", "label": "Total ekosistem", "sub": "6 proyek · target Desember 2028", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "kesimpulan-status",
+      "title": "Status Proyek",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Peresmian terjadi sekarang; kapasitas penuh dan proyek terkait masih bertahap.",
+      "cards": [
+        {"id": "status-proyek", "label": "Peresmian ≠ kapasitas penuh", "sub": "Pengembangan berlangsung bertahap", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Ikuti untuk Update",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ikuti @mhfajri_silmi untuk rangkuman berita Indonesia yang terverifikasi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk update terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.liputan6.com/bisnis/read/8351168/prabowo-resmikan-pabrik-baterai-mobil-listrik-rp-10519-triliun",
+    "https://nasional.kompas.com/read/2026/12/09/13013161/prabowo-resmikan-pabrik-baterai-kendaraan-listrik-di-karawang",
+    "https://www.antaranews.com/berita/5908995/presiden-prabowo-resmikan-pabrik-baterai-ev-di-karawang",
+    "https://www.cnbcindonesia.com/news/20261209122801-4-792357/sah-prabowo-resmikan-operasi-pabrik-baterai-ev-ke-3-di-karawang"
+  ]
+}
