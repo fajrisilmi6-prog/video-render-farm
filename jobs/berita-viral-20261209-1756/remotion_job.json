@@ -1,0 +1,210 @@
+{
+  "title": "Viral di Solo: KA Batara Kresna Berhenti karena Bus BST",
+  "template": "flat_vector",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Video Kereta Viral", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi di Solo", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Bus dan Kereta", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Kenapa Ramai Dibahas", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta dari KAI", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Update dan CTA", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline-batara-kresna",
+      "title": "Batara Kresna Jadi Sorotan",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Kereta Batara Kresna viral setelah berhenti dekat bus BST.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Batara Kresna berhenti dekat bus BST", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-video-viral",
+      "title": "Video di Jalan Slamet Riyadi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Video kereta berhenti di Jalan Slamet Riyadi ramai dibahas.",
+      "cards": [
+        {"id": "video-viral", "label": "Video viral", "sub": "Jalan Slamet Riyadi, Solo", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-tanggal",
+      "title": "Kronologi di Solo",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Peristiwa terjadi Sabtu, 5 Desember, di Rel Bengkong.",
+      "cards": [
+        {"id": "tanggal-kejadian", "label": "Sabtu, 5 Desember", "sub": "Rel Bengkong, Purwosari", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-ka-530",
+      "title": "Perjalanan KA 530",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "KA 530 melintas dari Purwosari menuju Wonogiri pukul sembilan pagi.",
+      "cards": [
+        {"id": "jadwal-kereta", "label": "KA 530 · pukul 09.00", "sub": "Purwosari menuju Wonogiri", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-jpl-76",
+      "title": "Lokasi Perlintasan",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lokasinya JPL 76, perlintasan Rel Bengkong, kawasan Purwosari.",
+      "cards": [
+        {"id": "lokasi-jpl", "label": "JPL 76", "sub": "Rel Bengkong, Purwosari", "icon": "search", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-batas-aman",
+      "title": "Posisi Bus BST",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Bus BST belum sepenuhnya melewati garis batas aman perlintasan.",
+      "cards": [
+        {"id": "bus-batas-aman", "label": "Bus belum melewati batas", "sub": "Bagian belakang masih di area perlintasan", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-kereta-berhenti",
+      "title": "Kereta Berhenti Sesaat",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Masinis menghentikan kereta sesaat, sementara petugas mengatur lalu lintas.",
+      "cards": [
+        {"id": "kereta-berhenti", "label": "Kereta berhenti sesaat", "sub": "Petugas membantu mengatur lalu lintas", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-kereta-lanjut",
+      "title": "Kereta Melanjutkan Perjalanan",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Setelah bus melewati batas aman, kereta lanjut berjalan dengan selamat.",
+      "cards": [
+        {"id": "kereta-lanjut", "label": "Perjalanan dilanjutkan", "sub": "Kereta kembali berjalan dengan aman", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-video-ramai",
+      "title": "Mengapa Video Jadi Sorotan",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Video membuat kereta tampak berhenti di tengah lalu lintas kota.",
+      "cards": [
+        {"id": "alasan-viral", "label": "Momen tak biasa", "sub": "Kereta berhenti di jalan perkotaan", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-bukan-tabrakan",
+      "title": "Bukan Tabrakan",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "KAI memastikan kejadian ini bukan tabrakan antara kereta dan bus.",
+      "cards": [
+        {"id": "fakta-tabrakan", "label": "Tidak terjadi tabrakan", "sub": "Keterangan KAI Daop 6", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-korban-kerusakan",
+      "title": "Tidak Ada Korban",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "KAI juga memastikan tidak ada kerusakan pada bus maupun kereta.",
+      "cards": [
+        {"id": "fakta-kerusakan", "label": "Tidak ada kerusakan", "sub": "Tidak ada korban jiwa atau terluka", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-penyebab",
+      "title": "Penyebab Kereta Berhenti",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Penyebabnya, bagian belakang bus belum melewati batas aman.",
+      "cards": [
+        {"id": "fakta-penyebab", "label": "Jaga batas aman", "sub": "Bagian belakang bus masih dekat rel", "icon": "target", "primary": false}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-bantuan-petugas",
+      "title": "Petugas Mengatur Lalu Lintas",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Petugas membantu bus melewati garis aman, lalu kereta melanjutkan perjalanan.",
+      "cards": [
+        {"id": "fakta-petugas", "label": "Arus diatur petugas", "sub": "Bus melewati batas aman", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "update-koordinasi-kai",
+      "title": "Tindak Lanjut KAI",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "KAI menyatakan akan berkoordinasi dengan operator BST soal batas aman.",
+      "cards": [
+        {"id": "update-kai", "label": "Koordinasi dengan BST", "sub": "Imbauan memperhatikan batas aman", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Ikuti untuk Update",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ikuti @mhfajri_silmi untuk rangkuman berita terbaru yang terverifikasi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk berita Indonesia", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ],
+  "sources": [
+    "https://travel.detik.com/travel-news/d-8790345/cuma-di-solo-viral-kereta-api-terpaksa-ngalah-sama-bus-kota",
+    "https://regional.kompas.com/read/2026/12/08/113916678/viral-video-ka-batara-kresna-berhenti-di-jalan-slamet-riyadi-solo-begini"
+  ]
+}
