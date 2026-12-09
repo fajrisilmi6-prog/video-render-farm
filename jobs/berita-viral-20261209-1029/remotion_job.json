@@ -26,7 +26,7 @@
       "pose": "surprised",
       "type": "flat_card",
       "theme": "light",
-      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Video Mbah Sri Ginem berjualan di tengah jalan Madiun viral, tapi ada konteks penting.",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Mbah Sri Ginem viral berjualan di tengah jalan. Ada konteks penting.",
       "cards": [
         {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Video viral Mbah Sri Ginem di Madiun", "icon": "spark", "primary": true}
       ]
