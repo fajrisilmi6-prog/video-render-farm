@@ -107,9 +107,9 @@ Engine: `skills/remotion-three-engine/` (`kind: three_dynamic`, template `Cinema
 
 <!-- REA-VIDEO-PATCH:START -->
 ```yaml
-source_video: "belum ada analisis referensi"
+source_video: "audit TikTok trending ID + AI radar 9 Des 2026 (monid run 01M9DQF47DBZGP4PM64KQ8FSSH) — bukan satu video sumber"
 source_sha256: "-"
-analyzed_at: "-"
+analyzed_at: "2026-12-09"
 pacing_cut_per_min: 24
 avg_shot_seconds: "2.50"
 shot_length_range_seconds: "1.40-4.00"
@@ -117,10 +117,10 @@ subtitle_style: "kata per kata, kata aktif kuning #FACC15, maks 5 kata, font bol
 color_scale: "day cerah: sky #8fc9f2, ground #93c96f, aksen #FACC15; golden opsional #ffc47c/#8a6f8a"
 hook_audio_pattern: "0-2s hook visual + VO langsung, jeda 0.25s antar scene, BGM -16 dB, SFX -20 dB"
 evidence:
-  pacing: "default internal — belum ada referensi"
-  subtitle: "default internal — belum ada referensi"
-  audio: "default internal — belum ada referensi"
-  color: "default internal — belum ada referensi"
+  pacing: "TikTok ID trending 9 Des 2026: median durasi 17,5 dtk; ≤15 dtk engagement median 14,32%; pacing internal 2,50 dtk/shot dipertahankan"
+  subtitle: "default internal static chunk 4-6 kata (DESIGN.md §2); tren memakai kata-aktif — kandidat queue, belum diadopsi"
+  audio: "BGM -16 dB + SFX -20 dB diterapkan di cartoon/three_dynamic/explainer sejak 2026-12-09 (scripts/gen_bgm_sfx.py untuk explainer); evidence pola: monid music chart 9 Des 2026"
+  color: "audit render 9 Des 2026: visual flat_vector 6/10 vs tren; hook angka raksasa + maskot persona tetap fajri diterapkan"
 ```
 <!-- REA-VIDEO-PATCH:END -->
 

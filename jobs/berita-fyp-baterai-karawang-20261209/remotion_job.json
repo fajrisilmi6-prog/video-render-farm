@@ -1,6 +1,7 @@
 {
   "title": "Pabrik Baterai EV Karawang Resmi Beroperasi",
   "template": "flat_vector",
+  "persona": "fajri",
   "tagline": "Indonesia kini punya pabrik baterai mobil listrik sendiri.",
   "voice": "id-ID-ArdiNeural",
   "gap_seconds": 0.15,
@@ -23,9 +24,9 @@
       "pose": "surprised",
       "type": "flat_card",
       "theme": "light",
-      "narration": "Pabrik baterai kendaraan listrik di Karawang resmi beroperasi hari ini.",
+      "narration": "Indonesia resmi punya pabrik baterai mobil listrik. Di Karawang.",
       "cards": [
-        {"id": "hook-baterai", "label": "Karawang · resmi beroperasi", "sub": "Diresmikan Presiden Prabowo", "icon": "spark", "primary": true}
+        {"id": "hook-baterai", "label": "Karawang · resmi beroperasi", "sub": "Diresmikan Presiden Prabowo", "icon": "spark", "primary": true, "heroNumber": "6,9", "heroUnit": "GWh / tahun"}
       ]
     },
     {
@@ -35,7 +36,7 @@
       "pose": "pointing",
       "type": "flat_card",
       "theme": "light",
-      "narration": "Investasinya sekitar Rp7 triliun, dibangun konsorsium CATL bersama IBC.",
+      "narration": "Investasinya Rp7 triliun, konsorsium CATL dan IBC.",
       "cards": [
         {"id": "investasi", "label": "± Rp7 triliun", "sub": "PT CATIB · konsorsium CATL–IBC", "icon": "target", "primary": true}
       ]
@@ -48,7 +49,7 @@
       "flow": true,
       "type": "flat_card",
       "theme": "light",
-      "narration": "Kapasitas awalnya 6,9 gigawatt-hour per tahun, cukup untuk 300 ribu mobil listrik.",
+      "narration": "Kapasitasnya cukup untuk 300 ribu mobil listrik.",
       "cards": [
         {"id": "kapasitas", "label": "6,9 GWh / tahun", "sub": "± 300.000 mobil listrik", "icon": "bolt", "primary": true}
       ]
@@ -61,7 +62,7 @@
       "flow": true,
       "type": "flat_card",
       "theme": "light",
-      "narration": "Pabrik memproduksi sel baterai, modul, sampai paket baterai untuk mobil dan motor listrik.",
+      "narration": "Dari sel baterai sampai paket baterai lengkap.",
       "cards": [
         {"id": "produk", "label": "Sel → modul → paket", "sub": "Mobil, motor, kapal, panel surya", "icon": "search", "primary": true}
       ]
@@ -74,7 +75,7 @@
       "flow": true,
       "type": "flat_card",
       "theme": "light",
-      "narration": "Pemerintah menargetkan tambahan 9 sampai 10 GWh pada 2027, totalnya 15 GWh.",
+      "narration": "Targetnya 15 GWh di 2027.",
       "cards": [
         {"id": "ekspansi", "label": "Target 15 GWh", "sub": "Ekspansi 2027 · rampung 2028", "icon": "check", "primary": true}
       ]
@@ -86,7 +87,7 @@
       "pose": "pointing",
       "type": "flat_card",
       "theme": "light",
-      "narration": "Follow @mhfajri_silmi untuk update industri terverifikasi. Siap pakai mobil listrik?",
+      "narration": "Follow @mhfajri_silmi. Siap pakai mobil listrik?",
       "cards": [
         {"id": "cta", "label": "Follow @mhfajri_silmi", "sub": "Berita energi & AI terverifikasi", "icon": "thumbs-up", "primary": true}
       ]

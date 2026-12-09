@@ -1,6 +1,7 @@
 {
   "title": "BTS 3 Hari di Jakarta = Rp900 Miliar",
   "template": "flat_vector",
+  "persona": "fajri",
   "tagline": "Tiket BTS habis 1 jam. Ekonomi Jakarta bergerak.",
   "voice": "id-ID-ArdiNeural",
   "gap_seconds": 0.15,
@@ -23,9 +24,9 @@
       "pose": "surprised",
       "type": "flat_card",
       "theme": "light",
-      "narration": "Tiga hari BTS di Jakarta ditarget tembus Rp900 miliar. Angkanya bukan klikbait.",
+      "narration": "Tiga hari BTS di Jakarta ditarget tembus Rp900 miliar. Bukan klikbait.",
       "cards": [
-        {"id": "hook-bts", "label": "Rp900 miliar · 3 hari", "sub": "Proyeksi Gubernur Pramono Anung", "icon": "spark", "primary": true}
+        {"id": "hook-bts", "label": "Rp900 miliar · 3 hari", "sub": "Proyeksi Gubernur Pramono Anung", "icon": "spark", "primary": true, "heroNumber": "900", "heroUnit": "M / 3 hari"}
       ]
     },
     {
@@ -35,7 +36,7 @@
       "pose": "pointing",
       "type": "flat_card",
       "theme": "light",
-      "narration": "Tiket tiga hari konser habis dalam waktu satu jam saat penjualan dibuka.",
+      "narration": "Tiket tiga hari habis dalam satu jam.",
       "cards": [
         {"id": "tiket-habis", "label": "Sold out · 1 jam", "sub": "26, 27, 29 Desember 2026", "icon": "target", "primary": true}
       ]
@@ -48,7 +49,7 @@
       "flow": true,
       "type": "flat_card",
       "theme": "light",
-      "narration": "Proyeksinya lebih dari Rp300 miliar per hari mengalir ke ekonomi Jakarta.",
+      "narration": "Lebih dari Rp300 miliar per hari ke ekonomi Jakarta.",
       "cards": [
         {"id": "angka-harian", "label": "> Rp300 M / hari", "sub": "× 3 hari konser", "icon": "bolt", "primary": true}
       ]
@@ -61,7 +62,7 @@
       "flow": true,
       "type": "flat_card",
       "theme": "light",
-      "narration": "Setiap hari diperkirakan 15 ribu penonton dari luar negeri datang ke Jakarta.",
+      "narration": "15 ribu penonton luar negeri per hari datang.",
       "cards": [
         {"id": "penonton-asing", "label": "15.000 / hari", "sub": "Penonton asing ke Jakarta", "icon": "search", "primary": true}
       ]
@@ -74,7 +75,7 @@
       "flow": true,
       "type": "flat_card",
       "theme": "light",
-      "narration": "Dulu penggemar Jakarta rela terbang ke Singapura. Kini BTS main di Gelora Bung Karno.",
+      "narration": "Dulu fans terbang ke Singapura. Kini GBK.",
       "cards": [
         {"id": "konteks", "label": "GBK, Jakarta", "sub": "Terminal BTS kini di Jakarta", "icon": "check", "primary": true}
       ]
@@ -86,7 +87,7 @@
       "pose": "pointing",
       "type": "flat_card",
       "theme": "light",
-      "narration": "Follow @mhfajri_silmi untuk update terverifikasi. Menurutmu angka ini realistis?",
+      "narration": "Follow @mhfajri_silmi. Menurutmu realistis?",
       "cards": [
         {"id": "cta", "label": "Follow @mhfajri_silmi", "sub": "Berita terverifikasi, tanpa clickbait", "icon": "thumbs-up", "primary": true}
       ]

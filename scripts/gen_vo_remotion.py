@@ -143,6 +143,8 @@ async def generate(config, voice):
         "chapters": config.get("chapters") or [],
         "profile": config.get("profile"),
         "cta": config.get("cta"),
+        # Maskot tetap + hook angka raksasa (flat_vector). Default persona fajri bila job tidak menyebut.
+        "persona": config.get("persona", "fajri"),
     }
 
     write_json(PUBLIC_DIR / "word_timestamps.json", words)

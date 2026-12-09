@@ -33,6 +33,10 @@ export type FlatCard = {
   highlight?: boolean;
   triggerWord?: string;
   burst?: string;
+  /** Angka raksasa hook (scene 0): font besar di frame pertama agar hook terbaca tanpa suara. */
+  heroNumber?: string;
+  /** Teks kecil di samping angka raksasa, mis. "miliar / 3 hari". */
+  heroUnit?: string;
 };
 
 export type FlatScene = {
@@ -69,6 +73,8 @@ export type FlatExplainerProps = {
     bio?: string;
   };
   cta?: string;
+  /** Maskot tetap untuk semua video berita (2026-12-09). Default "fajri". */
+  persona?: string;
 };
 
 export type CardIconName =
@@ -258,7 +264,16 @@ const Mascot: React.FC<{
   fps: number;
   speaking: boolean;
   width?: number;
-}> = ({pose, frame, fps, speaking, width = 380}) => {
+  /** Identitas maskot tetap semua video berita (2026-12-09): "fajri" = satu persona. */
+  persona?: string;
+}> = ({pose, frame, fps, speaking, width = 380, persona}) => {
+  const isFajri = persona === 'fajri';
+  // Palet persona Fajri: kulit sawo matang, rambut hitam pekat, jas navy, kemeja putih, dasi lime.
+  const skin = isFajri ? '#B07A4E' : '#C9976B';
+  const hair = '#141414';
+  const suit = isFajri ? '#1B2A49' : '#17171F';
+  const shirt = '#FFFFFF';
+  const tie = isFajri ? '#B8F266' : '#FFD23F';
   const breath = Math.sin((frame / fps) * Math.PI * 2 * 0.9) * 2;
   const blinkCycle = Math.floor(frame / (fps * 3.5));
   const inBlink = (frame % (fps * 3.5)) < 4 && blinkCycle % 2 === 0;
@@ -292,20 +307,20 @@ const Mascot: React.FC<{
         {/* badan */}
         <path
           d="M86 206 Q150 190 214 206 L228 344 Q150 360 72 344 Z"
-          fill="#17171F"
+          fill={suit}
           stroke="#1B2A49"
           strokeWidth="4"
           strokeLinejoin="round"
         />
-        <path d="M126 208 L150 278 L174 208 L164 336 L136 336 Z" fill="#FFFFFF" stroke="#1B2A49" strokeWidth="3.5" strokeLinejoin="round" />
-        <path d="M150 222 L140 234 L150 306 L160 234 Z" fill="#FFD23F" stroke="#1B2A49" strokeWidth="3" strokeLinejoin="round" />
+        <path d="M126 208 L150 278 L174 208 L164 336 L136 336 Z" fill={shirt} stroke="#1B2A49" strokeWidth="3.5" strokeLinejoin="round" />
+        <path d="M150 222 L140 234 L150 306 L160 234 Z" fill={tie} stroke="#1B2A49" strokeWidth="3" strokeLinejoin="round" />
         <path d="M96 224 Q110 260 104 320" fill="none" stroke="#3A3A4A" strokeWidth="3.5" strokeLinecap="round" />
         <path d="M204 224 Q190 260 196 320" fill="none" stroke="#3A3A4A" strokeWidth="3.5" strokeLinecap="round" />
         <rect x="182" y="248" width="24" height="14" rx="4" fill="#FFFFFF" stroke="#1B2A49" strokeWidth="3" />
 
         {/* lengan dinamis */}
-        <path d={poseArm.left} fill="none" stroke="#17171F" strokeWidth="34" strokeLinecap="round" />
-        <path d={poseArm.right} fill="none" stroke="#17171F" strokeWidth="34" strokeLinecap="round" />
+        <path d={poseArm.left} fill="none" stroke={suit} strokeWidth="34" strokeLinecap="round" />
+        <path d={poseArm.right} fill="none" stroke={suit} strokeWidth="34" strokeLinecap="round" />
         <path d={poseArm.left} fill="none" stroke="#1B2A49" strokeWidth="38" strokeLinecap="round" opacity="0.12" />
         <circle cx={poseArm.leftHand[0]} cy={poseArm.leftHand[1]} r="15" fill="#C68863" stroke="#1B2A49" strokeWidth="4" />
         <circle cx={poseArm.rightHand[0]} cy={poseArm.rightHand[1]} r="15" fill="#C68863" stroke="#1B2A49" strokeWidth="4" />
@@ -316,14 +331,14 @@ const Mascot: React.FC<{
         {/* kepala */}
         <path
           d="M78 108 Q78 44 150 44 Q222 44 222 108 Q222 172 150 180 Q78 172 78 108 Z"
-          fill="#C9976B"
+          fill={skin}
           stroke="#1B2A49"
           strokeWidth="4"
           strokeLinejoin="round"
         />
         <path
           d="M74 104 Q70 36 150 32 Q232 34 228 100 Q210 58 168 56 Q120 62 104 82 Q86 96 74 104 Z"
-          fill="#141414"
+          fill={hair}
           stroke="#1B2A49"
           strokeWidth="4"
           strokeLinejoin="round"
@@ -450,21 +465,24 @@ const Card: React.FC<{
   frame: number;
   fps: number;
   style?: React.CSSProperties;
-}> = ({card, localFrame, frame, fps, style}) => {
+  hero?: boolean;
+}> = ({card, localFrame, frame, fps, style, hero = false}) => {
   const pop = spring({frame: Math.max(0, localFrame), fps, config: {damping: 12, stiffness: 220, mass: 0.9}});
   const scale = interpolate(pop, [0, 1], [0.6, 1]);
   const overshoot = 1 + 0.08 * Math.sin(Math.min(1, Math.max(0, localFrame / 10)) * Math.PI);
   const burstScale = card.burst ? 1 + 0.08 * Math.sin((frame / 30) * Math.PI * 2) : 1;
   const primaryBg = card.primary ? '#FFD23F' : '#FFFFFF';
+  // Frame 0 hook fix (2026-12-09): hero card memakai angka raksasa, bukan label 34px.
+  const heroScale = hero ? interpolate(clamp01(localFrame / 8), [0, 1], [0.5, 1]) : 1;
   return (
     <div
       style={{
-        transform: `scale(${scale * overshoot * burstScale})`,
+        transform: `scale(${scale * overshoot * burstScale * heroScale})`,
         opacity: clamp01(localFrame / 6),
         background: primaryBg,
         border: card.highlight ? '5px solid #F5A623' : '4px solid #1B2A49',
         borderRadius: 28,
-        padding: '22px 24px',
+        padding: hero ? '30px 28px' : '22px 24px',
         boxSizing: 'border-box',
         display: 'flex',
         alignItems: 'center',
@@ -475,8 +493,8 @@ const Card: React.FC<{
     >
       <div
         style={{
-          width: 78,
-          height: 78,
+          width: hero ? 92 : 78,
+          height: hero ? 92 : 78,
           borderRadius: 22,
           background: '#FFFFFF',
           border: '3.5px solid #1B2A49',
@@ -486,21 +504,55 @@ const Card: React.FC<{
           flexShrink: 0,
         }}
       >
-        <Icon name={card.icon} size={52} />
+        <Icon name={card.icon} size={hero ? 64 : 52} />
       </div>
       <div style={{minWidth: 0, flex: 1}}>
-        <div
-          style={{
-            fontFamily: jakarta,
-            fontSize: 34,
-            fontWeight: 800,
-            lineHeight: 1.05,
-            color: '#1B2A49',
-            letterSpacing: '-0.01em',
-          }}
-        >
-          {card.label}
-        </div>
+        {hero && card.heroNumber ? (
+          <>
+            <div
+              style={{
+                fontFamily: jakarta,
+                fontSize: 92,
+                fontWeight: 900,
+                lineHeight: 0.95,
+                color: '#1B2A49',
+                letterSpacing: '-0.02em',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {card.heroNumber}
+              {card.heroUnit ? (
+                <span style={{fontSize: 40, fontWeight: 800, marginLeft: 12}}>{card.heroUnit}</span>
+              ) : null}
+            </div>
+            <div
+              style={{
+                marginTop: 2,
+                fontFamily: jakarta,
+                fontSize: 34,
+                fontWeight: 800,
+                lineHeight: 1.05,
+                color: '#1B2A49',
+                letterSpacing: '-0.01em',
+              }}
+            >
+              {card.label}
+            </div>
+          </>
+        ) : (
+          <div
+            style={{
+              fontFamily: jakarta,
+              fontSize: 34,
+              fontWeight: 800,
+              lineHeight: 1.05,
+              color: '#1B2A49',
+              letterSpacing: '-0.01em',
+            }}
+          >
+            {card.label}
+          </div>
+        )}
         {card.sub ? (
           <div
             style={{
@@ -695,7 +747,7 @@ export const FlatVectorVideo: React.FC<FlatExplainerProps> = (props) => {
         >
           <ellipse cx="152" cy="18" rx="128" ry="13" fill="#1B2A49" opacity="0.28" />
         </svg>
-        <Mascot pose={scene.pose} frame={frame} fps={fps} speaking={speaking} width={380} />
+        <Mascot pose={scene.pose} frame={frame} fps={fps} speaking={speaking} width={380} persona={props.persona ?? 'fajri'} />
       </div>
 
       <TopPill title={chapter.title} chapter={scene.chapter} totalChapters={chapters.length} />
@@ -703,7 +755,7 @@ export const FlatVectorVideo: React.FC<FlatExplainerProps> = (props) => {
       <div style={{position: 'absolute', left: 470, top: 575, width: 540}}>
         {scene.cards.map((card, i) => (
           <div key={card.id} style={{marginBottom: i < scene.cards.length - 1 ? 22 : 0}}>
-            <Card card={card} localFrame={localFrame - i * cardDelay} frame={frame} fps={fps} />
+            <Card card={card} localFrame={localFrame - i * cardDelay} frame={frame} fps={fps} hero={sceneIndex === 0 && i === 0} />
           </div>
         ))}
 

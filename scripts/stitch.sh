@@ -81,6 +81,13 @@ if [ -n "$VO_TRACK" ] || [ -n "$VOICE" ]; then
     SRC="$VOICE"
     echo "== mix voiceover: $(basename "$SRC") =="
   fi
+  # Input opsional ke-5: bed.wav / sfx_mix.wav dari scripts/gen_bgm_sfx.py
+  # (jalur explainer). 6=bed, 7=sfx -> kalau tidak ada, fallback ke perilaku lama.
+  BED_TRACK="${5:-}"
+  SFX_TRACK="${6:-}"
+  if [ -z "$BED_TRACK" ] || [ ! -f "$BED_TRACK" ]; then BED_TRACK=""; fi
+  if [ -z "$SFX_TRACK" ] || [ ! -f "$SFX_TRACK" ]; then SFX_TRACK=""; fi
+  echo "BGM/SFX: bed=${BED_TRACK:-<tidak ada>} sfx=${SFX_TRACK:-<tidak ada>}"
   BGM_LEVEL="${BGM_VOLUME:-0.12}"
   VO_LEVEL="${VO_VOLUME:-1.35}"
 
@@ -96,10 +103,18 @@ print(max(0.0, d-1.0))
 PY
   )"
 
-  ffmpeg -y -hide_banner -loglevel error -i "$STITCHED" -i "$SRC" \
-    -filter_complex "[0:a]volume=${BGM_LEVEL},afade=t=out:st=${FADE_ST}:d=1[bgm];[1:a]volume=${VO_LEVEL}[vo];[bgm][vo]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]" \
-    -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 \
-    -movflags +faststart "$OUT"
+  if [ -n "$BED_TRACK" ] && [ -n "$SFX_TRACK" ]; then
+    # Jalur baru (explainer 2026-12-09): bed+sfx sudah di-dB-kan LALU di-mix.
+    ffmpeg -y -hide_banner -loglevel error -i "$STITCHED" -i "$SRC" -i "$BED_TRACK" -i "$SFX_TRACK" \
+      -filter_complex "[1:a]volume=${VO_LEVEL}[vo];[2:a]volume=1.0,afade=t=out:st=${FADE_ST}:d=1[bed];[3:a]volume=1.0[sfx];[vo][bed][sfx]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]" \
+      -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 \
+      -movflags +faststart "$OUT"
+  else
+    ffmpeg -y -hide_banner -loglevel error -i "$STITCHED" -i "$SRC" \
+      -filter_complex "[0:a]volume=${BGM_LEVEL},afade=t=out:st=${FADE_ST}:d=1[bgm];[1:a]volume=${VO_LEVEL}[vo];[bgm][vo]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]" \
+      -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 \
+      -movflags +faststart "$OUT"
+  fi
 else
   cp "$STITCHED" "$OUT"
 fi

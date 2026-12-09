@@ -24,13 +24,13 @@ on:
         type: boolean
 
       render_scale:
-        description: 'Skala output untuk job 3D (1=1080p, 1.3333333333333333=2K vertikal)'
+        description: 'Resolusi output job 3D: 1080p (default) atau 2k (1440x2560)'
         required: false
-        default: '1'
+        default: '1080p'
         type: choice
         options:
-          - '1'
-          - '1.3333333333333333'
+          - '1080p'
+          - '2k'
 
 permissions:
   contents: read
@@ -67,13 +67,17 @@ jobs:
           RENDER_SCALE: ${{ inputs.render_scale }}
         run: |
           set -euo pipefail
-          SCALE="${RENDER_SCALE:-1}"
-          case "$SCALE" in
-            1|1.3333333333333333) ;;
-            *) echo "::error::render_scale harus 1 atau 1.3333333333333333 (diterima: $SCALE)"; exit 1 ;;
+          # Enum 1080p|2k (2026-12-09): nilai float scale mentah RENTAN truncasi
+          # (1.3333 -> tinggi 2559.936 -> render 2K gagal). Petakan di sini saja.
+          case "${RENDER_SCALE:-1080p}" in
+            1080p) SCALE="1" ; EXPECTED="1080x1920" ;;
+            2k)    SCALE="1.3333333333333333" ; EXPECTED="1440x2560" ;;
+            *) echo "::error::render_scale harus 1080p atau 2k (diterima: $RENDER_SCALE)"; exit 1 ;;
           esac
-          echo "RENDER_SCALE=$SCALE" >> "$GITHUB_ENV"
-          echo "Render scale: $SCALE"
+          echo "RENDER_SCALE_VALUE=$SCALE" >> "$GITHUB_ENV"
+          echo "RENDER_SCALE_LABEL=${RENDER_SCALE:-1080p}" >> "$GITHUB_ENV"
+          echo "EXPECTED_DIMS=$EXPECTED" >> "$GITHUB_ENV"
+          echo "Render scale: ${RENDER_SCALE:-1080p} -> $SCALE ($EXPECTED)"
 
       - name: Deteksi jenis job
         run: |
@@ -224,6 +228,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          # Cache npm hanya valid bila lockfile ada di repo (shorts-id).
+          # Engine lain tanpa lockfile: cache dihapus agar tidak miss tak perlu.
+          cache: ${{ hashFiles('skills/remotion-shorts-id/package-lock.json') != '' && 'npm' || '' }}
+          cache-dependency-path: skills/remotion-shorts-id/package-lock.json
 
       - name: Install dependensi Python
         run: |
@@ -549,7 +557,7 @@ jobs:
           npm install
           npx tsc --noEmit
           mkdir -p ../../work/raw
-          SCALE="${RENDER_SCALE:-1}"
+          SCALE="${RENDER_SCALE_VALUE:-1}"
           # CRF 16 mempertahankan detail visual; scale 1.3333333333333333 menghasilkan 1440x2560
           # dari composition 1080x1920 tanpa mengubah durasi/FPS.
           RENDER_ARGS=(--scale "$SCALE" --gl=angle --crf 16)
@@ -742,6 +750,18 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+      - name: BGM bed + SFX ganti-scene (explainer)
+        if: env.JOB_KIND == 'explainer'
+        run: |
+          set -euo pipefail
+          TIMELINE="work/remotion-vo/timeline.json"
+          if [ -f "$TIMELINE" ]; then
+            DUR="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 skills/remotion-explainer/public/vo.mp3)"
+            python3 scripts/gen_bgm_sfx.py --timeline "$TIMELINE" --duration "$DUR"
+          else
+            echo "Tidak ada timeline di $TIMELINE - BGM/SFX dilewati"
+          fi
+
       - name: Mix VO ke final.mp4 via stitch.sh (Remotion lain)
         if: env.IS_REMOTION == 'true' && env.JOB_KIND != 'cartoon_3d_short' && env.JOB_KIND != 'ui_lyric'
         run: |
@@ -792,7 +812,11 @@ jobs:
           test -s "$VO" || { echo "::error::VO tidak ada: $VO"; exit 1; }
           mkdir -p work/raw-silent
           ffmpeg -y -hide_banner -loglevel error -i "$RAW" -map 0:v:0 -c:v copy -an work/raw-silent/video.mp4
-          bash scripts/stitch.sh "jobs/$JOB" work/raw-silent work/final.mp4 "$VO"
+          if [ "$JOB_KIND" = "explainer" ] && [ -f work/bgm_sfx/bed.wav ] && [ -f work/bgm_sfx/sfx_mix.wav ]; then
+            bash scripts/stitch.sh "jobs/$JOB" work/raw-silent work/final.mp4 "$VO" work/bgm_sfx/bed.wav work/bgm_sfx/sfx_mix.wav
+          else
+            bash scripts/stitch.sh "jobs/$JOB" work/raw-silent work/final.mp4 "$VO"
+          fi
           echo "FINAL_VOICE=$VO" >> "$GITHUB_ENV"
 
       - name: 'QC final video (three_dynamic: resolution, fps, audio, duration)'
@@ -804,8 +828,8 @@ jobs:
           python3 - <<'PY'
           import json, os, subprocess
           path = 'work/final.mp4'
-          scale = os.environ.get('RENDER_SCALE', '1')
-          expected = (1440, 2560) if scale == '1.3333333333333333' else (1080, 1920)
+          scale = os.environ.get('RENDER_SCALE_LABEL', '1080p')
+          expected = (1440, 2560) if scale == '2k' else (1080, 1920)
           result = subprocess.run(
               ['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', path],
               check=True, capture_output=True, text=True,
@@ -825,6 +849,42 @@ jobs:
           if duration <= 1:
               raise SystemExit(f'QC gagal: durasi final tidak valid ({duration}s)')
           print(f'QC final OK: {actual[0]}x{actual[1]} @30fps, audio tersedia, {duration:.2f}s')
+          PY
+
+      - name: 'QC final video (explainer: resolution, fps, audio, duration)'
+        if: env.JOB_KIND == 'explainer'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, subprocess, sys
+          path = 'work/final.mp4'
+          result = subprocess.run(
+              ['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', path],
+              check=True, capture_output=True, text=True,
+          )
+          probe = json.loads(result.stdout)
+          streams = probe.get('streams', [])
+          video = next((s for s in streams if s.get('codec_type') == 'video'), None)
+          audio = next((s for s in streams if s.get('codec_type') == 'audio'), None)
+          problems = []
+          if video is None:
+              problems.append('tidak ada video stream')
+          else:
+              dims = (video.get('width'), video.get('height'))
+              if dims != (1080, 1920):
+                  problems.append(f'resolusi {dims}, seharusnya (1080, 1920)')
+              if video.get('avg_frame_rate') != '30/1':
+                  problems.append(f"FPS {video.get('avg_frame_rate')}, seharusnya 30/1")
+          if audio is None:
+              problems.append('tidak ada audio stream')
+          duration = float(probe.get('format', {}).get('duration') or 0)
+          if duration <= 1:
+              problems.append(f'durasi final tidak valid ({duration}s)')
+          if problems:
+              for p in problems:
+                  print(f'::error::QC explainer gagal: {p}')
+              sys.exit(1)
+          print(f'QC explainer OK: 1080x1920 @30fps, audio tersedia, {duration:.2f}s')
           PY
 
       - name: QA sheet (three_dynamic)
