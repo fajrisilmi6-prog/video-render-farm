@@ -1,0 +1,201 @@
+{
+  "title": "Fahry Jatinegara Viral Lagi, Pramono Dukung Pendidikannya",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "dateLabel": "RABU, 9 DESEMBER 2026",
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Fahry Viral Lagi", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Awal Cerita", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Perkembangan Terbaru", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Kenapa Ramai", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta Terverifikasi", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Penutup", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline-fahry",
+      "title": "Fahry Viral Lagi",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Fahry dari Jatinegara kembali viral karena fasih berbahasa Inggris.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Fahry Jatinegara viral lagi karena bahasa Inggrisnya", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-tegur-rel",
+      "title": "Awal Cerita",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Video itu memperlihatkan Fahry memperingatkan kreator Amerika Brent Timm di rel aktif.",
+      "cards": [
+        {"id": "tegur-rel", "label": "Mengingatkan di rel aktif", "sub": "Kreator Amerika Brent Timm", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-berbincang",
+      "title": "Awal Cerita",
+      "pose": "inviting",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Setelah menepi saat kereta melintas, mereka berbincang dan Fahry mengenalkan keluarganya.",
+      "cards": [
+        {"id": "berbincang", "label": "Berbincang setelah menepi", "sub": "Fahry mengenalkan keluarganya", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-video-viral",
+      "title": "Awal Cerita",
+      "pose": "happy",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Brent mengunggah video itu; percakapan mereka kemudian ramai di media sosial.",
+      "cards": [
+        {"id": "unggahan", "label": "Video ramai di media sosial", "sub": "Diunggah kreator Brent Timm", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "rekaman-lama",
+      "title": "Perkembangan Terbaru",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Menurut Fahry, video tersebut direkam sekitar dua tahun lalu, lalu viral belakangan.",
+      "cards": [
+        {"id": "rekaman-dua-tahun", "label": "Rekaman sekitar dua tahun lalu", "sub": "Menurut Fahry", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "pertemuan-balai-kota",
+      "title": "Perkembangan Terbaru",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kisah viral itu membawanya bertemu Gubernur DKI Pramono Anung di Balai Kota.",
+      "cards": [
+        {"id": "bertemu-pramono", "label": "Bertemu Pramono Anung", "sub": "Balai Kota DKI · 7 Desember", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "belajar-mandiri",
+      "title": "Perkembangan Terbaru",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Fahry bercerita, ia belajar bahasa Inggris sendiri lewat film sejak kecil.",
+      "cards": [
+        {"id": "belajar-sendiri", "label": "Belajar secara mandiri", "sub": "Film dan konten berbahasa Inggris", "icon": "book", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "kenapa-keberanian",
+      "title": "Kenapa Ramai",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Keberanian, keramahan, dan percakapan bahasa Inggrisnya menarik perhatian warganet.",
+      "cards": [
+        {"id": "daya-tarik", "label": "Berani dan ramah", "sub": "Percakapan Inggrisnya disorot", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-pendidikan",
+      "title": "Kenapa Ramai",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Perhatian publik meluas ke cerita belajar mandiri dan dukungan untuk pendidikannya.",
+      "cards": [
+        {"id": "dampak", "label": "Belajar mandiri jadi sorotan", "sub": "Publik juga membahas pendidikannya", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-dukungan-pendidikan",
+      "title": "Fakta Terverifikasi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "ANTARA melaporkan Pramono menyatakan dukungan pendidikan Fahry hingga perguruan tinggi.",
+      "cards": [
+        {"id": "dukungan-kuliah", "label": "Dukungan pendidikan", "sub": "Sampai jenjang perguruan tinggi", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-kjmu",
+      "title": "Fakta Terverifikasi",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "KJMU masih dibicarakan sebagai kemungkinan, belum dinyatakan telah diterima.",
+      "cards": [
+        {"id": "status-kjmu", "label": "KJMU masih kemungkinan", "sub": "Belum disebut sudah diterima", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-rencana-smk",
+      "title": "Fakta Terverifikasi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Fahry berencana lanjut ke SMK; ia tertarik jurusan teknik, tetapi masih memilih bidang.",
+      "cards": [
+        {"id": "rencana-smk", "label": "Rencana lanjut ke SMK", "sub": "Tertarik teknik · bidang belum dipilih", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-kronologi",
+      "title": "Fakta Terverifikasi",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Video direkam dua tahun lalu; pertemuan Fahry dengan Pramono berlangsung pada 7 Desember.",
+      "cards": [
+        {"id": "cek-kronologi", "label": "Dua momen berbeda", "sub": "Video lama · pertemuan 7 Desember", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Penutup",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Untuk berita viral yang faktanya sudah dicek, follow @mhfajri_silmi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk berita terverifikasi", "icon": "thumbs-up", "primary": true, "burst": "FOLLOW!"}
+      ]
+    }
+  ],
+  "sources": [
+    "https://megapolitan.kompas.com/read/2026/12/08/05480241/fahry-bocah-pinggir-rel-jago-bahasa-inggris-kini-menatap-mimpi-kuliah-di",
+    "https://www.detik.com/edu/edutainment/d-8788218/fahry-viral-belajar-bahasa-inggris-otodidak-pramono-semoga-diterima-lpdp-jakarta",
+    "https://www.antaranews.com/berita/5903599/dki-beri-dukungan-pendidikan-fahry-hingga-jenjang-perguruan-tinggi",
+    "https://www.cnnindonesia.com/nasional/20261208071414-20-1436105/dki-akan-dukung-fahry-bocah-pinggir-rel-jago-english-sampai-kuliah"
+  ]
+}
