@@ -1,0 +1,199 @@
+{
+  "title": "Banjir Bener Meriah: 28.460 Jiwa Terdampak",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "dateLabel": "RABU, 9 DESEMBER 2026",
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Banjir Aceh", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Awal Bencana", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Data Terbaru", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Dampak ke Warga", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta dan Status", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Penutup", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-bener-meriah",
+      "title": "Banjir Aceh",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Banjir Bener Meriah berdampak pada puluhan ribu warga.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Banjir Bener Meriah: 28.460 jiwa terdampak", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "awal-tanggal-lokasi",
+      "title": "Awal Bencana",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Banjir bandang dan longsor melanda Bener Meriah sejak lima Desember.",
+      "cards": [
+        {"id": "awal-bencana", "label": "Bencana sejak 5 Desember", "sub": "Bener Meriah, Aceh", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "awal-hujan-akses",
+      "title": "Awal Bencana",
+      "pose": "surprised",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Hujan deras memicu bencana dan memutus sejumlah akses utama.",
+      "cards": [
+        {"id": "akses-utama", "label": "Hujan deras, akses terganggu", "sub": "Jalan dan jembatan terdampak", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "data-jumlah-terdampak",
+      "title": "Data Terbaru",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Data BPBD hingga delapan Desember pukul sepuluh malam mencatat 28.460 jiwa terdampak.",
+      "cards": [
+        {"id": "jumlah-terdampak", "label": "28.460 jiwa terdampak", "sub": "Data BPBD · 8 Desember, 22.00 WIB", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "data-sebaran",
+      "title": "Data Terbaru",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dampaknya meluas ke banyak kampung di wilayah tersebut.",
+      "cards": [
+        {"id": "sebaran-kampung", "label": "Dampak meluas ke banyak kampung", "sub": "Di wilayah Bener Meriah", "icon": "folder", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "data-kampung-terisolasi",
+      "title": "Data Terbaru",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dua puluh kampung masih terisolasi menurut laporan BPBD terbaru.",
+      "cards": [
+        {"id": "kampung-terisolasi", "label": "20 kampung terisolasi", "sub": "Pembaruan laporan BPBD", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-jadi-sorotan",
+      "title": "Dampak ke Warga",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Yang membuatnya jadi sorotan: dampak meluas, sementara akses terputus.",
+      "cards": [
+        {"id": "dampak-meluas", "label": "Dampak meluas", "sub": "Puluhan kampung terdampak", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-jalan-jembatan",
+      "title": "Dampak ke Warga",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kerusakan jalan dan jembatan mengganggu akses warga di sejumlah wilayah.",
+      "cards": [
+        {"id": "kerusakan-akses", "label": "Akses warga terganggu", "sub": "Jalan dan jembatan terdampak", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-logistik",
+      "title": "Dampak ke Warga",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Akses terganggu dapat menghambat mobilitas warga serta distribusi bantuan.",
+      "cards": [
+        {"id": "mobilitas-logistik", "label": "Mobilitas ikut terdampak", "sub": "Distribusi bantuan bisa terhambat", "icon": "upload", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-air-bersih",
+      "title": "Dampak ke Warga",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sarana air bersih pun terdampak; 23 titik tercatat mengalami kerusakan.",
+      "cards": [
+        {"id": "sarana-air-bersih", "label": "23 titik air bersih rusak", "sub": "Data BPBD per 8 Desember", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-konfirmasi-angka",
+      "title": "Fakta dan Status",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Angka 28.460 juga dilaporkan ANTARA berdasarkan pembaruan BNPB.",
+      "cards": [
+        {"id": "konfirmasi-angka", "label": "Angka dikonfirmasi", "sub": "BPBD · BNPB melalui ANTARA", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-status-darurat",
+      "title": "Fakta dan Status",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Status tanggap darurat berlaku enam sampai sembilan belas Desember.",
+      "cards": [
+        {"id": "status-darurat", "label": "Tanggap darurat", "sub": "6–19 Desember 2026", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-batas-data",
+      "title": "Fakta dan Status",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Angka dalam rangkuman ini merujuk pembaruan BPBD per delapan Desember.",
+      "cards": [
+        {"id": "tanggal-data", "label": "Data bertanggal", "sub": "BPBD · 8 Desember 2026", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Penutup",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ikuti kabar selanjutnya dan follow @mhfajri_silmi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk update terverifikasi", "icon": "thumbs-up", "primary": true, "burst": "FOLLOW!"}
+      ]
+    }
+  ],
+  "sources": [
+    "https://regional.kompas.com/read/2026/12/09/053000778/update-terbaru-bencana-di-bener-meriah-28.460-jiwa-terdampak-57-kampung",
+    "https://www.antaranews.com/berita/5907331/bnpb-jumlah-penyintas-banjir-bener-meriah-bertambah-jadi-28460-jiwa",
+    "https://aceh.antaranews.com/berita/415931/bpbd-catat-20-desa-di-bener-meriah-aceh-terisolir-akibat-banjir-bandang"
+  ]
+}
