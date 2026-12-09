@@ -1,0 +1,199 @@
+{
+  "title": "Viral Isu Rujukan Puskesmas: Klarifikasi Kemenkes",
+  "template": "flat_vector",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Isu Rujukan Viral", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Awal Polemik", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Klarifikasi Kemenkes", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Kapan Harus Dirujuk?", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta dan Status Resmi", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Kesimpulan dan CTA", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline-rujukan",
+      "title": "Isu Rujukan Puskesmas",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Isu larangan rujukan Puskesmas viral, begini klarifikasi Kemenkes.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Klarifikasi isu rujukan Puskesmas", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "hook-isu-viral",
+      "title": "Narasi yang Beredar",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Beredar narasi bahwa pasien tak bisa dirujuk ke rumah sakit.",
+      "cards": [
+        {"id": "isu-viral", "label": "Narasi viral", "sub": "Klaim: rujukan Puskesmas dibatasi", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-pernyataan",
+      "title": "Awal Polemik",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Polemik muncul usai pernyataan soal menekan angka rujukan.",
+      "cards": [
+        {"id": "awal-polemik", "label": "Pernyataan soal rujukan", "sub": "Memicu perbincangan publik", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-lokakarya",
+      "title": "Konteks Pernyataan",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pernyataan disampaikan di lokakarya ILP Kemenkes, 1 Desember.",
+      "cards": [
+        {"id": "lokakarya-ilp", "label": "Lokakarya ILP", "sub": "Kemenkes · 1 Desember 2026", "icon": "book", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-klarifikasi",
+      "title": "Klarifikasi Terbaru",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pada 9 Desember, Wamenkes Dante memberi klarifikasi publik.",
+      "cards": [
+        {"id": "klarifikasi-dante", "label": "Dante klarifikasi", "sub": "Wamenkes · 9 Desember 2026", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-bukan-dibatasi",
+      "title": "Penegasan Kemenkes",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kemenkes menegaskan tidak ada pembatasan rujukan dari Puskesmas.",
+      "cards": [
+        {"id": "tidak-ada-pembatasan", "label": "Tidak ada pembatasan", "sub": "Penegasan Wamenkes Dante", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "perkembangan-pasien-dirujuk",
+      "title": "Pasien Tetap Dirujuk",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pasien yang membutuhkan rumah sakit tetap harus dirujuk.",
+      "cards": [
+        {"id": "pasien-dirujuk", "label": "Butuh rumah sakit?", "sub": "Rujukan tetap diberikan", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-kondisi-terkendali",
+      "title": "Perawatan di Layanan Primer",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Diabetes atau hipertensi terkendali dapat dipantau di Puskesmas.",
+      "cards": [
+        {"id": "layanan-primer", "label": "Diabetes atau hipertensi", "sub": "Jika terkendali, dapat dipantau di Puskesmas", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "dampak-komplikasi",
+      "title": "Komplikasi Perlu Dirujuk",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Komplikasi atau layanan tak tersedia? Pasien harus dirujuk tepat waktu.",
+      "cards": [
+        {"id": "rujukan-tepat-waktu", "label": "Rujuk tepat waktu", "sub": "Jika ada komplikasi atau butuh layanan lanjut", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-keselamatan-pasien",
+      "title": "Akses dan Keselamatan",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Isu ini menyangkut akses layanan dan keselamatan pasien.",
+      "cards": [
+        {"id": "keselamatan-pasien", "label": "Keselamatan pasien", "sub": "Penanganan tak boleh terlambat", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-administrasi",
+      "title": "Rujukan Tak Boleh Dipersulit",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Puskesmas tidak boleh mempersulit rujukan, termasuk administrasi.",
+      "cards": [
+        {"id": "administrasi", "label": "Jangan persulit rujukan", "sub": "Termasuk proses administrasi", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-tujuan-layanan",
+      "title": "Fokus Layanan Primer",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kemenkes mendorong layanan primer menangani pasien sesuai kemampuannya.",
+      "cards": [
+        {"id": "fokus-layanan", "label": "Penanganan tepat", "sub": "Sesuai kemampuan layanan primer", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "kesimpulan-status-resmi",
+      "title": "Status Klarifikasi",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Klarifikasi resmi terbaru dalam sumber ini terbit 9 Desember.",
+      "cards": [
+        {"id": "status-klarifikasi", "label": "Klarifikasi 9 Desember", "sub": "Rujukan tetap sesuai kebutuhan medis", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Ikuti untuk Update",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ikuti @mhfajri_silmi untuk berita Indonesia terverifikasi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk rangkuman berita terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ],
+  "sources": [
+    "https://nasional.kompas.com/read/2026/12/09/15440081/wamenkes-kemenkes-tidak-batasi-rujukan-puskesmas-ke-rumah-sakit",
+    "https://health.detik.com/berita-detikhealth/d-8789615/viral-pembatasan-rujukan-puskesmas-ke-rs-kemenkes-beri-penjelasan",
+    "https://kemkes.go.id/id/hampir-sembilan-puluh-persen-puskesmas-terapkan-ilp-kemenkes-dorong-penanganan-pasien-lebih-tuntas-tanpa-rujukan"
+  ]
+}
