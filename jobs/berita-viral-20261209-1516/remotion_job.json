@@ -1,0 +1,200 @@
+{
+  "title": "Konser BTS Jakarta: Proyeksi Dampak Ekonomi Rp900 Miliar",
+  "template": "flat_vector",
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Konser BTS Jadi Sorotan", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Jadwal dan Lokasi", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Proyeksi Ekonomi", "sky": "#FFD3A5"},
+    {"id": 3, "title": "Kenapa Ramai Dibahas", "sky": "#A9B4E8"},
+    {"id": 4, "title": "Fakta dan Batas Klaim", "sky": "#8FD3F4"},
+    {"id": 5, "title": "Kesimpulan dan Update", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tagline-bts",
+      "title": "Konser BTS Jakarta",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Konser BTS di Jakarta jadi sorotan.",
+      "cards": [
+        {"id": "hook-tagline", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Konser BTS Jakarta: proyeksi dampak ekonomi Rp900 miliar", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kronologi-pernyataan",
+      "title": "Pernyataan Gubernur DKI",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Gubernur DKI Pramono Anung menyampaikan proyeksi ini pada 9 Desember.",
+      "cards": [
+        {"id": "tanggal-pernyataan", "label": "Pernyataan 9 Desember", "sub": "Pramono Anung · Gubernur DKI", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "jadwal-konser",
+      "title": "Jadwal Pertunjukan",
+      "pose": "pointing",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Konser dijadwalkan berlangsung pada 26, 27, dan 29 Desember 2026.",
+      "cards": [
+        {"id": "jadwal", "label": "26 · 27 · 29 Desember 2026", "sub": "Tiga hari pertunjukan", "icon": "video", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "lokasi-konser",
+      "title": "Lokasi Konser",
+      "pose": "neutral",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lokasinya Stadion Utama Gelora Bung Karno, Jakarta.",
+      "cards": [
+        {"id": "lokasi", "label": "SUGBK, Jakarta", "sub": "Stadion Utama Gelora Bung Karno", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "klaim-penjualan-tiket",
+      "title": "Antusiasme Penonton",
+      "pose": "surprised",
+      "flow": true,
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pramono menyebut tiket tiga hari ludes kurang dari satu jam.",
+      "cards": [
+        {"id": "tiket-ludes", "label": "Tiket diklaim ludes", "sub": "Menurut Pramono · kurang dari 1 jam", "icon": "star", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "proyeksi-harian",
+      "title": "Proyeksi Dampak Harian",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ia memproyeksikan dampak ekonomi lebih dari Rp300 miliar per hari.",
+      "cards": [
+        {"id": "harian", "label": "Di atas Rp300 miliar per hari", "sub": "Proyeksi Gubernur DKI", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "proyeksi-total",
+      "title": "Proyeksi Tiga Hari",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Untuk tiga hari, total proyeksinya sekitar Rp900 miliar.",
+      "cards": [
+        {"id": "total-proyeksi", "label": "Sekitar Rp900 miliar", "sub": "Proyeksi tiga hari · bukan realisasi", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "penonton-asing",
+      "title": "Perkiraan Penonton Asing",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pramono memperkirakan sekitar 15 ribu penonton asing datang setiap hari.",
+      "cards": [
+        {"id": "penonton-asing", "label": "15 ribu penonton asing per hari", "sub": "Perkiraan Pramono", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "alasan-ramai",
+      "title": "Kenapa Jadi Sorotan",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Penjualan tiket yang cepat dan skala proyeksi menarik perhatian publik.",
+      "cards": [
+        {"id": "alasan-sorotan", "label": "Kenapa ramai dibahas?", "sub": "Tiket cepat ludes dan proyeksi besar", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 3,
+      "chunkId": "harap-dampak-ekonomi",
+      "title": "Harapan untuk Ekonomi Jakarta",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Gubernur berharap konser internasional ikut menggerakkan ekonomi Jakarta.",
+      "cards": [
+        {"id": "ekonomi-jakarta", "label": "Ekonomi Jakarta", "sub": "Harapan dampak dari konser internasional", "icon": "gear", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "status-proyeksi",
+      "title": "Bedakan Proyeksi dan Realisasi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Penting, Rp900 miliar masih proyeksi, bukan pemasukan yang sudah tercatat.",
+      "cards": [
+        {"id": "belum-realisasi", "label": "Masih proyeksi", "sub": "Belum pemasukan aktual", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 4,
+      "chunkId": "status-acara",
+      "title": "Konser Belum Berlangsung",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Konser dijadwalkan mendatang, sehingga realisasi ekonominya belum bisa dihitung.",
+      "cards": [
+        {"id": "status-konser", "label": "Konser belum berlangsung", "sub": "Realisasi ekonomi menyusul acara", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "sumber-perkiraan",
+      "title": "Asal Angka yang Disebut",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Angka tiket dan penonton asing itu disampaikan oleh Gubernur DKI.",
+      "cards": [
+        {"id": "atribusi-angka", "label": "Angka dari pernyataan gubernur", "sub": "Bukan hasil audit setelah konser", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 5,
+      "chunkId": "cta-follow",
+      "title": "Ikuti untuk Update",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Ikuti @mhfajri_silmi untuk rangkuman berita Indonesia yang terverifikasi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Follow untuk berita Indonesia terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ],
+  "sources": [
+    "https://news.detik.com/berita/d-8789864/konser-bts-3-hari-di-jakarta-pramono-bidik-dampak-ekonomi-rp-900-m",
+    "https://megapolitan.kompas.com/read/2026/12/09/12450031/konser-bts-3-hari-di-jakarta-diproyeksi-berdampak-ekonomi-rp-900-miliar",
+    "https://www.liputan6.com/news/read/8351163/pramono-targetkan-rp-900-m-dari-konser-bts"
+  ]
+}
