@@ -23,6 +23,15 @@ on:
         default: false
         type: boolean
 
+      render_scale:
+        description: 'Skala output untuk job 3D (1=1080p, 1.3333=2K vertikal)'
+        required: false
+        default: '1'
+        type: choice
+        options:
+          - '1'
+          - '1.3333'
+
 permissions:
   contents: read
 
@@ -52,6 +61,19 @@ jobs:
             exit 1
           fi
           ls -la "jobs/$JOB"
+
+      - name: Validasi skala render
+        env:
+          RENDER_SCALE: ${{ inputs.render_scale }}
+        run: |
+          set -euo pipefail
+          SCALE="${RENDER_SCALE:-1}"
+          case "$SCALE" in
+            1|1.3333) ;;
+            *) echo "::error::render_scale harus 1 atau 1.3333 (diterima: $SCALE)"; exit 1 ;;
+          esac
+          echo "RENDER_SCALE=$SCALE" >> "$GITHUB_ENV"
+          echo "Render scale: $SCALE"
 
       - name: Deteksi jenis job
         run: |
@@ -527,13 +549,17 @@ jobs:
           npm install
           npx tsc --noEmit
           mkdir -p ../../work/raw
-          # Render mentah; work/final.mp4 dibuat stitch.sh setelah audio dibuang.
+          SCALE="${RENDER_SCALE:-1}"
+          # CRF 16 mempertahankan detail visual; scale 1.3333 menghasilkan 1440x2560
+          # dari composition 1080x1920 tanpa mengubah durasi/FPS.
+          RENDER_ARGS=(--scale "$SCALE" --gl=angle --crf 16)
           # GitHub Actions tidak punya GPU, jadi angle dicoba dulu lalu fallback
           # ke swangle (SwiftShader-on-ANGLE) bila WebGL context gagal.
-          if ! npx remotion render src/index.ts MainComposition ../../work/raw/three.mp4 --scale 1 --gl=angle; then
+          if ! npx remotion render src/index.ts MainComposition ../../work/raw/three.mp4 "${RENDER_ARGS[@]}"; then
             echo "ERROR: --gl=angle gagal (runner tanpa GPU). Fallback ke --gl=swangle."
             rm -f ../../work/raw/three.mp4
-            npx remotion render src/index.ts MainComposition ../../work/raw/three.mp4 --scale 1 --gl=swangle
+            RENDER_ARGS=(--scale "$SCALE" --gl=swangle --crf 16)
+            npx remotion render src/index.ts MainComposition ../../work/raw/three.mp4 "${RENDER_ARGS[@]}"
           fi
 
       # ---------------- cartoon-3d-short (claude-animated-shorts engine) ----------------
@@ -731,6 +757,7 @@ jobs:
             test -s "$RAW" || { echo "::error::Video mentah tidak ada: $RAW"; exit 1; }
             test -s "$AUDIO" || { echo "::error::Audio asli tidak ada: $AUDIO"; exit 1; }
             VDUR="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$RAW")"
+            python3 -c 'import sys; d=float(sys.argv[1]); assert d > 1, f"Durasi tidak valid: {d}"; print(f"Durasi raw OK: {d:.2f}s")' "$VDUR"
             ffmpeg -y -hide_banner -loglevel error -i "$RAW" -i "$AUDIO" \
               -filter_complex "[1:a]apad=pad_dur=2,volume=1.0[a]" \
               -map 0:v:0 -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 \
@@ -767,6 +794,38 @@ jobs:
           ffmpeg -y -hide_banner -loglevel error -i "$RAW" -map 0:v:0 -c:v copy -an work/raw-silent/video.mp4
           bash scripts/stitch.sh "jobs/$JOB" work/raw-silent work/final.mp4 "$VO"
           echo "FINAL_VOICE=$VO" >> "$GITHUB_ENV"
+
+      - name: 'QC final video (three_dynamic: resolution, fps, audio, duration)'
+        if: env.JOB_KIND == 'three_dynamic'
+        env:
+          RENDER_SCALE: ${{ inputs.render_scale }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess
+          path = 'work/final.mp4'
+          scale = os.environ.get('RENDER_SCALE', '1')
+          expected = (1440, 2560) if scale == '1.3333' else (1080, 1920)
+          result = subprocess.run(
+              ['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', path],
+              check=True, capture_output=True, text=True,
+          )
+          probe = json.loads(result.stdout)
+          streams = probe.get('streams', [])
+          video = next((s for s in streams if s.get('codec_type') == 'video'), None)
+          audio = next((s for s in streams if s.get('codec_type') == 'audio'), None)
+          if video is None or audio is None:
+              raise SystemExit('QC gagal: video atau audio stream tidak ditemukan')
+          actual = (video.get('width'), video.get('height'))
+          if actual != expected:
+              raise SystemExit(f'QC gagal: resolusi {actual}, seharusnya {expected}')
+          if video.get('avg_frame_rate') != '30/1':
+              raise SystemExit(f"QC gagal: FPS {video.get('avg_frame_rate')}, seharusnya 30/1")
+          duration = float(probe.get('format', {}).get('duration') or video.get('duration') or 0)
+          if duration <= 1:
+              raise SystemExit(f'QC gagal: durasi final tidak valid ({duration}s)')
+          print(f'QC final OK: {actual[0]}x{actual[1]} @30fps, audio tersedia, {duration:.2f}s')
+          PY
 
       - name: QA sheet (three_dynamic)
         if: env.JOB_KIND == 'three_dynamic'

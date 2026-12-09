@@ -1,7 +1,8 @@
 # WORKFLOW: CINEMATIC 3D VS CODE KINETIC LYRIC VIDEO
 
 ## Target
-- Format: **1080x1920**, **30fps**
+- Komposisi sumber: **1080x1920**, **30fps**
+- Final render job ini: **1440x2560** (`--scale 1.3333`), H.264 CRF 16; `render_scale=1` tetap tersedia untuk preview 1080p
 - Engine: **Remotion Three (three_dynamic)**
 - Gaya: **Cinematic 3D + VS Code / TypeScript “code-as-lyrics”**
 - CTA: **follow @mhfajri_silmi**
