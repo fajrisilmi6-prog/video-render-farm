@@ -1,0 +1,170 @@
+{
+  "title": "BSU 2026: Rp600 Ribu Cair setelah 14 Desember?!",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {
+      "id": 0,
+      "title": "Rp600 Ribu Sekaligus?!",
+      "sky": "#8FD3F4"
+    },
+    {
+      "id": 1,
+      "title": "Fakta Inti BSU 2026",
+      "sky": "#C3B1F0"
+    },
+    {
+      "id": 2,
+      "title": "Kamu Dapat BSU?!",
+      "sky": "#FFD3A5"
+    }
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-angka",
+      "title": "Rp600 Ribu Sekaligus?!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "BSU 2026 resmi Rp600 ribu sekaligus, cair setelah 14 Desember?!",
+      "cards": [
+        {
+          "id": "hook-angka",
+          "label": "Rp600 ribu · sekaligus",
+          "sub": "Permenaker 18/2026, berlaku 4 Desember",
+          "icon": "target",
+          "primary": true,
+          "burst": "600RB!",
+          "heroNumber": "600",
+          "heroUnit": "rb"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-angka",
+      "title": "Sumber Resminya Jelas",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kemnaker tegaskan Rp600 ribu sekali bayar. Total tetap Rp900 ribu, sisanya Januari.",
+      "cards": [
+        {
+          "id": "fakta-total",
+          "label": "Total tetap Rp900 ribu",
+          "sub": "Rp600 ribu dulu, Rp300 ribu Januari",
+          "icon": "folder",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-syarat",
+      "title": "Syarat Penerima BSU",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Syaratnya peserta BPJS aktif sampai Agustus 2026, gaji maksimal Rp3,5 juta.",
+      "cards": [
+        {
+          "id": "fakta-syarat",
+          "label": "Gaji ≤ Rp3,5 juta",
+          "sub": "Aktif BPJS sampai Agustus 2026",
+          "icon": "shield",
+          "primary": true
+        },
+        {
+          "id": "fakta-pengecekan",
+          "label": "Cek di bsu.kemnaker.go.id",
+          "sub": "Hanya link resmi, jangan klik yang lain",
+          "icon": "search",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-dampak",
+      "title": "Jadwal Pencairan BSU",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pencairan ditarget mulai sesudah 14 Desember, menjelang Natal. Cek situs resmi aja.",
+      "cards": [
+        {
+          "id": "fakta-jadwal",
+          "label": "Mulai sesudah 14 Des 2026",
+          "sub": "Bakalnya cair menjelang Natal",
+          "icon": "bolt",
+          "primary": true,
+          "burst": "CAIR!"
+        },
+        {
+          "id": "fakta-waspada",
+          "label": "Waspada penipuan OTP",
+          "sub": "Tidak pernah minta kode rahasia",
+          "icon": "check",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-warganet",
+      "title": "Kamu Dapat BSU?!",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kamu sudah cek namamu di bsu.kemnaker.go.id? Muncul, atau masih abu-abu?",
+      "cards": [
+        {
+          "id": "tanya-status",
+          "label": "Nama kamu muncul?",
+          "sub": "Ceritain di komentar",
+          "icon": "message",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-bsu",
+      "title": "Kamu Dapat BSU?!",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi buat update BSU. Namamu sudah muncul sebagai penerima?",
+      "cards": [
+        {
+          "id": "cta-follow",
+          "label": "@mhfajri_silmi",
+          "sub": "Klik link di bio",
+          "icon": "star",
+          "primary": true,
+          "burst": "FOLLOW!"
+        },
+        {
+          "id": "cta-kreator",
+          "label": "Kreator!",
+          "sub": "Update kebijakan tiap hari",
+          "icon": "thumbs-up",
+          "primary": false
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://kemnaker.go.id/news/detail/kemnaker-jelaskan-ketentuan-terbaru-bsu-2026",
+    "https://www.detik.com/bali/bisnis/d-8786861/mengapa-bsu-2026-dipangkas-jadi-rp-600-ribu-ini-alasan-pemerintah"
+  ]
+}
