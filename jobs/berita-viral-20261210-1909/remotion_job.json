@@ -1,0 +1,96 @@
+{
+  "title": "1 Penumpang Kolaps, TNI Menolong di Soetta",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Penumpang Kolaps", "sky": "#FFD3A5"},
+    {"id": 1, "title": "Kolaps di Terminal 3", "sky": "#8FD3F4"},
+    {"id": 2, "title": "Klarifikasi Keluarga", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "soetta-hook-penumpang-kolaps",
+      "title": "Penumpang Kolaps",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "1 penumpang kolaps di Soetta; personel TNI menolongnya di Terminal 3.",
+      "cards": [
+        {"id": "soetta-hook", "label": "Penumpang kolaps", "sub": "Personel TNI memberi pertolongan · Soetta", "icon": "shield", "primary": true, "heroNumber": "1", "heroUnit": "ORANG"}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "soetta-waktu-lokasi",
+      "title": "Kolaps di Terminal 3",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Rabu malam, 9 Desember, penumpang kolaps di Terminal 3 Soetta.",
+      "cards": [
+        {"id": "soetta-waktu", "label": "9 Desember 2026", "sub": "Check-in Terminal 3 · Soetta", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "soetta-pertolongan-cpr",
+      "title": "Pertolongan Pertama",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Di Check-in Island F, personel memberi CPR dan meminta bantuan medis.",
+      "cards": [
+        {"id": "soetta-cpr", "label": "CPR di lokasi", "sub": "Petugas kesehatan diminta datang", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "soetta-klarifikasi-hamil",
+      "title": "Klarifikasi Keluarga",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Keluarga memastikan penumpang itu tidak sedang hamil.",
+      "cards": [
+        {"id": "soetta-klarifikasi", "label": "Tidak sedang hamil", "sub": "Klarifikasi pihak keluarga", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "soetta-riwayat-rujukan",
+      "title": "Dirujuk ke RS Sitanala",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Keluarga menyebut riwayat penyakit dalam; ambulans membawanya ke RSUP Dr. Sitanala.",
+      "cards": [
+        {"id": "soetta-rujukan", "label": "RSUP Dr. Sitanala", "sub": "Dirujuk dengan ambulans", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "soetta-cta-darurat",
+      "title": "Siapa yang Dihubungi?",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Saat darurat di bandara, siapa yang pertama kamu hubungi? Follow @mhfajri_silmi.",
+      "cards": [
+        {"id": "soetta-cta", "label": "Siapa dihubungi pertama?", "sub": "Follow @mhfajri_silmi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ],
+  "sources": [
+    "https://megapolitan.kompas.com/read/2026/12/10/15411961/viral-penumpang-kolaps-di-bandara-soekarno-hatta-prajurit-tni-beri",
+    "https://www.liputan6.com/regional/read/8352134/manajemen-soekarno-hatta-buka-suara-soal-penumpang-pingsan-di-terminal-3"
+  ]
+}
