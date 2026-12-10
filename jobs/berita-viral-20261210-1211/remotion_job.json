@@ -1,0 +1,97 @@
+{
+  "title": "Awan Panas Semeru Meluncur 3 Kilometer",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Awan Panas 3 KM", "sky": "#FFD3A5"},
+    {"id": 1, "title": "Pukul 05.05 WIB", "sky": "#8FD3F4"},
+    {"id": 2, "title": "Waspada Besuk Kobokan", "sky": "#C3B1F0"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "semeru-hook-3km",
+      "title": "Awan Panas 3 KM",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "3 kilometer awan panas Semeru meluncur pagi ini; statusnya masih Siaga.",
+      "cards": [
+        {"id": "semeru-hook", "label": "Awan panas guguran", "sub": "Semeru · arah tenggara", "icon": "spark", "primary": true, "heroNumber": "3", "heroUnit": "KM"}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "semeru-waktu-arah",
+      "title": "Pukul 05.05 WIB",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Laporan pos pengamatan menyebut luncuran terjadi pukul 05.05 WIB, mengarah ke tenggara.",
+      "cards": [
+        {"id": "semeru-waktu", "label": "05.05 WIB", "sub": "10 Desember 2026 · Besuk Kobokan", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "semeru-kolom-abu",
+      "title": "Kolom Abu 500 Meter",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kolom abu teramati sekitar 500 meter di atas puncak.",
+      "cards": [
+        {"id": "semeru-abu", "label": "≈ 500 meter", "sub": "Di atas puncak", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "semeru-kondisi-warga",
+      "title": "Kondisi Permukiman",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "BPBD menyebut luncuran berhenti; permukiman terdekat masih dalam kondisi aman.",
+      "cards": [
+        {"id": "semeru-kondisi", "label": "Luncuran berhenti", "sub": "Permukiman terdekat dilaporkan aman", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "semeru-status-siaga",
+      "title": "Level III · Siaga",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Status tetap Level III; warga diminta jauhi sektor tenggara Besuk Kobokan.",
+      "cards": [
+        {"id": "semeru-siaga", "label": "Level III · Siaga", "sub": "Jauhi sektor tenggara Besuk Kobokan", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "semeru-cta",
+      "title": "Tetap Waspada",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kamu tinggal dekat aliran sungai Semeru? Follow @mhfajri_silmi untuk update terverifikasi.",
+      "cards": [
+        {"id": "semeru-follow", "label": "Follow @mhfajri_silmi", "sub": "Update berita terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ],
+  "sources": [
+    "https://surabaya.kompas.com/read/2026/12/10/063707478/semeru-erupsi-dan-luncurkan-awan-panas-3-km-warga-diminta-jauhi-besuk",
+    "https://jatim.antaranews.com/berita/1129247/awan-panas-guguran-semeru-kembali-meluncur-sejauh-3-kilometer",
+    "https://www.detik.com/jatim/berita/d-8791272/gunung-semeru-luncurkan-awan-panas-guguran-sejauh-3-kilometer"
+  ]
+}
