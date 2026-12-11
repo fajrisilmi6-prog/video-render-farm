@@ -1,0 +1,96 @@
+{
+  "title": "Indonesia Catat Rekor Dunia Pertama Juara ASEAN Cup",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "persona": "fajri",
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Rekor Bersejarah", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Fakta di Lapangan", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Sejarah Berlanjut", "sky": "#FFD3A5"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-rekor",
+      "title": "Rekor Bersejarah",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Indonesia catat rekor dunia pertama juara ASEAN Cup hari ini!",
+      "cards": [
+        {"id": "hero-gwr", "label": "Pertama di Dunia", "sub": "Guinness World Records", "icon": "star", "primary": true, "heroNumber": "1", "heroUnit": "REKOR DUNIA"}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-angka",
+      "title": "Fakta di Lapangan",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Guinness resmi akui Indonesia pemenang perdana turnamen FIFA Asia Tenggara.",
+      "cards": [
+        {"id": "fakta-gwr", "label": "Kategori: Perdana", "sub": "Resmi di bawah naungan FIFA", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-final",
+      "title": "Fakta di Lapangan",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Final lawan Thailand drama 4-2 lewat adu penalti di GBK.",
+      "cards": [
+        {"id": "fakta-final", "label": "Skor Akhir 2-2", "sub": "Penalti 4-2 untuk Indonesia", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-dampak",
+      "title": "Fakta di Lapangan",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Puasa gelar 35 tahun berakhir, Erick Thohir targetkan Piala Dunia 2030.",
+      "cards": [
+        {"id": "fakta-dampak", "label": "Emas SEA Games 1991", "sub": "Target Kualifikasi Dunia 2030", "icon": "check", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-lolos",
+      "title": "Sejarah Berlanjut",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kapan menurutmu Timnas lolos Putaran Ketiga Kualifikasi Dunia?",
+      "cards": [
+        {"id": "tanya-kualif", "label": "Putaran Ketiga 2027", "sub": "Jawab di komentar", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-follow",
+      "title": "Sejarah Berlanjut",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi untuk update sepak bola Indonesia.",
+      "cards": [
+        {"id": "cta-ig", "label": "@mhfajri_silmi", "sub": "Klik follow untuk lanjutannya", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.cnnindonesia.com/olahraga/20261210155309-142-1437267/timnas-indonesia-masuk-guinness-world-record-usai-juara-fifa-asean-cup",
+    "https://bola.kompas.com/read/2026/12/10/16511318/timnas-indonesia-raih-guinness-world-records-usai-juara-fifa-asean-cup-2026"
+  ]
+}
