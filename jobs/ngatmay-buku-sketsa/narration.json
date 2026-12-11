@@ -1,0 +1,14 @@
+{
+  "template": "sketchbook",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "rate": "+15%",
+  "caption_mode": "bottom",
+  "caption_accent": "#FFDF2F",
+  "segments": [
+    {"id": "p1", "text": "Bayangin kamu punya ide. Waktunya mepet banget. Tiba-tiba ada notifikasi. Klien minta video promo besok pagi harus tayang."},
+    {"id": "p2", "text": "Cara lama bikin video. Biasanya kamu harus buka editor cari aset, satu lalu nunggu render."},
+    {"id": "p4", "text": "Ngatmay AI: ceritakan ide, otomatis jadi video 9:16 siap pakai."},
+    {"id": "cta", "text": "Gak perlu repot edit manual. Coba sekarang. Follow @mhfajri_silmi."}
+  ]
+}

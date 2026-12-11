@@ -273,12 +273,18 @@ async def generate(job_dir, voice_override):
     if theme_path.exists():
         theme_config = json.loads(theme_path.read_text(encoding="utf-8"))
         template = theme_config.get("template")
-        if template not in (None, "diorama_tekno_news"):
+        if template not in (None, "diorama_tekno_news", "sketchbook"):
             raise SystemExit(f"Template job tidak didukung: {template}")
         if isinstance(theme_config.get("captions"), bool):
             render_mode["captions"] = theme_config["captions"]
         if template:
             render_mode["template"] = template
+    template_arg = (config.get("template") if isinstance(config, dict) else None)
+    if isinstance(template_arg, str) and template_arg.strip():
+        merged = template_arg.strip()
+        if merged not in ("diorama_tekno_news", "sketchbook"):
+            raise SystemExit(f"Template job tidak didukung: {merged}")
+        render_mode["template"] = merged
     write_json(PUBLIC / "render_mode.json", render_mode)
     write_json(PUBLIC / "audio_duration.json", {"duration": round(actual_duration, 3)})
     write_json(

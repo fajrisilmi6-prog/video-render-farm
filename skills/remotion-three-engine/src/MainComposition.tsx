@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from '
 import {ThreeCanvas} from '@remotion/three';
 import ActiveScene from './ActiveScene';
 import SvgMotionScene, {type SvgMotionSceneData} from './SvgMotionScene';
+import Sketchbook from './Sketchbook';
 import DioramaTeknoNews from './DioramaTeknoNews';
 import svgSceneJson from '../public/job-assets/svg_scene.json';
 import Cinematic3DVSCode from './Cinematic3DVSCode';
@@ -27,6 +28,7 @@ const captionMode = renderMode.caption_mode ?? 'bottom';
 const captionAccent = renderMode.caption_accent ?? '#FACC15';
 // Template terkunci Standar Visual B (data-driven dari src/data/songConfig.json).
 const useCinematicTemplate = renderMode.template === 'cinematic_3d_vscode';
+const useSketchbookTemplate = renderMode.template === 'sketchbook';
 
 const findSceneIndex = (items: SceneTiming[], frame: number) => {
   if (items.length === 0) return 0;
@@ -44,6 +46,9 @@ export const MainComposition: React.FC<ThreeProps> = () => {
   // /lirik & /vscode: template Cinematic 3D VS Code (audio + end-card include).
   if (useCinematicTemplate) {
     return <Cinematic3DVSCode />;
+  }
+  if (useSketchbookTemplate) {
+    return <Sketchbook scenes={scenes} words={words} />;
   }
   if (renderMode.template === 'diorama_tekno_news') {
     return <DioramaTeknoNews />;
