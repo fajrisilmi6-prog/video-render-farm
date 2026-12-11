@@ -84,7 +84,40 @@ const Satellite: React.FC<{panelOpen: number; dishSweep: number; spin: number}> 
     new GLTFLoader()
       .loadAsync(staticFile(MODEL_URL))
       .then((g) => {
-        if (!cancelled) setGltf({scene: g.scene});
+        if (cancelled) return;
+        // Exporter Sculta dapat menulis material dengan wireframe/alpha/cull
+        // yang membuat mesh tak terlihat solid di Three.js (hanya edges).
+        // Paksa material standar solid: warna asli dipertahankan, sisanya
+        // dinormalkan; geometry LineSegments (edges) disembunyikan.
+        let meshCount = 0;
+        g.scene.traverse((obj: THREE.Object3D) => {
+          const o = obj as THREE.Object3D & {
+            isMesh?: boolean;
+            isLine?: boolean;
+            isLineSegments?: boolean;
+          };
+          if (o.isLine || o.isLineSegments) {
+            o.visible = false;
+            return;
+          }
+          if (o.isMesh) {
+            meshCount += 1;
+            const mesh = obj as THREE.Mesh;
+            const src = Array.isArray(mesh.material)
+              ? (mesh.material[0] as THREE.MeshStandardMaterial | undefined)
+              : (mesh.material as THREE.MeshStandardMaterial | undefined);
+            const c = src?.color;
+            mesh.material = new THREE.MeshStandardMaterial({
+              color: c ? c.clone() : new THREE.Color('#9fb4c8'),
+              metalness: 0.35,
+              roughness: 0.45,
+              flatShading: true,
+              side: THREE.DoubleSide,
+            });
+          }
+        });
+        console.log(`GLB Sculta dimuat: ${meshCount} mesh dipaksa solid`);
+        setGltf({scene: g.scene});
       })
       .catch((err) => {
         console.error('Gagal memuat GLB Sculta', err);
