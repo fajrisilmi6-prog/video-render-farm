@@ -26,12 +26,12 @@ Use this skill when a video should look like a stylized 3D cartoon/story rather 
 A Sculta/BoneDry 3D cartoon story job lives in `jobs/<job-name>/` and contains:
 
 - `narration.json` — required; Indonesian VO segments with stable IDs.
-- `Scene.tsx` — required; imports `BoneDryCharacter` from `./BoneDryCharacter` and composes the 3D scene.
+- `Scene.tsx` — required; imports `BoneDryCharacter` and/or `ScultaModel` from sibling engine modules and composes the 3D scene.
 - `character.bd` — optional; BoneDry rig + animation script. When present, Actions builds `assets/character.glb` and `assets/character-preview.png`.
 - `model.sculta` — optional; Sculta scene script. When present, Actions builds `assets/model.glb`.
 - Other assets — optional; placed under `jobs/<job-name>/assets/`.
 
-The workflow detects jobs as `three_dynamic` when they contain `narration.json` or `song_config.json`. It copies all files in `assets/` into the Three engine's `public/job-assets/` before rendering.
+The workflow detects jobs as `three_dynamic` when they contain `narration.json` or `song_config.json`. It copies all files in `assets/` into the Three engine's `public/job-assets/` and writes an `asset_manifest.json` so scenes can conditionally load model and character files. The BoneDry input ref is pinned to an immutable commit SHA.
 
 ## Build and animation rules
 
@@ -43,6 +43,7 @@ The workflow detects jobs as `three_dynamic` when they contain `narration.json` 
 6. Prefer fewer expressive actions with readable poses over continuous idle motion. Match gestures to the words being spoken.
 7. Use Sculta multi-part named geometry for furniture/props. Do not boolean-merge parts just to make the GLB export.
 8. Keep VO and subtitles in the existing pipeline. Do not add another audio mixer or bypass `scripts/stitch.sh`.
+9. The template's `talk` clip uses BoneDry procedural `lip_sync()`; do not describe it as phoneme-synchronized to edge-tts.
 
 ## Output
 
