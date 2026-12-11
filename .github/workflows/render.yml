@@ -703,6 +703,14 @@ jobs:
           if [ -d "jobs/$JOB/assets" ]; then
             cp -a "jobs/$JOB/assets/." "$ASSET_DIR/"
           fi
+          # Optional Qwen-SVG-inspired vector/timeline overlay for three_dynamic jobs.
+          # A job-root file takes precedence over an assets/svg_scene.json copy.
+          if [ -s "jobs/$JOB/svg_scene.json" ]; then
+            cp "jobs/$JOB/svg_scene.json" "$ASSET_DIR/svg_scene.json"
+            echo "SVG motion scene staged from jobs/$JOB/svg_scene.json"
+          elif [ -s "$ASSET_DIR/svg_scene.json" ]; then
+            echo "SVG motion scene staged from jobs/$JOB/assets/svg_scene.json"
+          fi
 
           SCULTA_ENABLED=false
           CHARACTER_ENABLED=false
