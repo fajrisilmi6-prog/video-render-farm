@@ -70,7 +70,7 @@ const safeAttributes = (attrs: Record<string, SvgScalar> = {}) => {
   const safe: Record<string, SvgScalar> = {};
   for (const [key, value] of Object.entries(attrs)) {
     // Job-authored SVG is declarative only: no event handlers, script URLs or HTML injection.
-    if (/^on/i.test(key) || key === 'dangerouslySetInnerHTML') continue;
+    if (/^on/i.test(key) || key === 'dangerouslySetInnerHTML' || key === 'style' || key === 'href' || key === 'xlinkHref') continue;
     if (typeof value === 'string' && /^\s*javascript:/i.test(value)) continue;
     safe[key] = value;
   }
