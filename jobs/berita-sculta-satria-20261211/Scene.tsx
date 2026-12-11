@@ -119,12 +119,12 @@ const Satellite: React.FC<{panelOpen: number; dishSweep: number; spin: number}> 
     };
   }, [gltf]);
 
-  // Panel Sculta lahir terlipat (skala Y kecil); segmen sensor membukanya dan
-  // dish menyapu halus mengikuti arah pemindaian. Murni fungsi frame.
+  // Panel Sculta lahir terlipat (rotasi sumbu X penuh); segmen sensor
+  // membukanya ke bidang horizontal dan dish menyapu mengikuti arah
+  // pemindaian. Murni fungsi frame lewat prop.
   useLayoutEffect(() => {
     if (layout?.boom) {
-      layout.boom.scale.y = 0.12 + 0.88 * panelOpen;
-      layout.boom.position.y = -0.9 * (1 - panelOpen);
+      layout.boom.rotation.x = (1 - panelOpen) * (Math.PI / 2);
     }
     if (layout?.dish) {
       layout.dish.rotation.y = dishSweep;
@@ -148,16 +148,17 @@ const Satellite: React.FC<{panelOpen: number; dishSweep: number; spin: number}> 
   );
 };
 
-// "Bumi" low-poly di bawah satelit: bolaosphere + atmosfer wireframe.
+// "Bumi" low-poly kecil di bawah satelit: bolaosphere + atmosfer wireframe.
+// Dijaga kecil dan jauh di bawah agar satelit (bintang adegan) tetap dominan.
 const EarthBelow: React.FC<{t: number}> = ({t}) => {
   return (
-    <group position={[0, -3.4, 0]}>
+    <group position={[0, -4.6, -1.2]}>
       <mesh rotation={[0.12, t * 0.05, 0]}>
-        <sphereGeometry args={[3.4, 24, 16]} />
+        <sphereGeometry args={[2.2, 24, 16]} />
         <meshStandardMaterial color="#1D4ED8" flatShading roughness={0.9} />
       </mesh>
       <mesh rotation={[0.12, t * 0.05, 0]} scale={1.06}>
-        <sphereGeometry args={[3.4, 12, 8]} />
+        <sphereGeometry args={[2.2, 12, 8]} />
         <meshBasicMaterial color="#38BDF8" wireframe transparent opacity={0.35} />
       </mesh>
     </group>
