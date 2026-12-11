@@ -640,18 +640,22 @@ jobs:
             exit 1
           }
 
-          mkdir -p "jobs/$JOB/assets"
+          JOB_DIR="$GITHUB_WORKSPACE/jobs/$JOB"
+          OUT_DIR="$JOB_DIR/assets"
+          mkdir -p "$OUT_DIR"
+          # BoneDry resolves relative --out paths against the .bd file directory;
+          # use absolute paths so artifacts always land in jobs/<job>/assets.
           "$BIN" eval --strict \
-            --out "jobs/$JOB/assets/character.glb" \
-            --out "jobs/$JOB/assets/character-preview.png" \
-            "jobs/$JOB/character.bd"
+            --out "$OUT_DIR/character.glb" \
+            --out "$OUT_DIR/character-preview.png" \
+            "$JOB_DIR/character.bd"
 
-          test -s "jobs/$JOB/assets/character.glb" || {
+          test -s "$OUT_DIR/character.glb" || {
             echo "::error::BoneDry tidak menghasilkan character.glb"
             exit 1
           }
           # Pastikan exporter benar-benar menyertakan seluruh clip yang diminta Scene.tsx.
-          python3 - "jobs/$JOB/assets/character.glb" <<'PY'
+          python3 - "$OUT_DIR/character.glb" <<'PY'
           import json
           import struct
           import sys
@@ -671,7 +675,7 @@ jobs:
               raise SystemExit("GLB BoneDry tidak memiliki glTF skins; karakter belum ter-rig")
           print(f"BoneDry GLB valid: skins={len(document['skins'])}, clips={sorted(clips)}")
           PY
-          ls -lh "jobs/$JOB/assets/character.glb" "jobs/$JOB/assets/character-preview.png"
+          ls -lh "$OUT_DIR/character.glb" "$OUT_DIR/character-preview.png"
           echo "BoneDry character siap untuk Three.js / Remotion."
 
       - name: Pasang Scene.tsx & assets job (three)
