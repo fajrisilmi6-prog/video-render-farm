@@ -1,0 +1,17 @@
+{
+  "title": "Kenapa HP Cepat Penuh?",
+  "topic": "Penyebab penyimpanan HP cepat penuh dan cara mengatasi tanpa asal hapus",
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "theme_id": "brand_lime",
+  "duration_target": 48,
+  "target_audience": "pengguna HP Android usia 16-35",
+  "tone": "cepat, jelas, praktis",
+  "requirements": [
+    "Hook menyebut angka 90 persen",
+    "Gunakan stat_reveal untuk angka",
+    "Maksimal tiga poin per scene",
+    "CTA terakhir ke @mhfajri_silmi"
+  ],
+  "sources": []
+}

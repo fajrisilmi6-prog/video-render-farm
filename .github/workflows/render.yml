@@ -1151,6 +1151,7 @@ jobs:
                   print(f'::error::QC explainer gagal: {p}')
               sys.exit(1)
           print(f'QC explainer OK: 1080x1920 @30fps, audio tersedia, {duration:.2f}s')
+          PY
 
       - name: QA sheet (three_dynamic)
         if: env.JOB_KIND == 'three_dynamic'

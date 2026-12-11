@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "title": "Cara Cepat Bikin Video vs Cara Lama",
+  "theme_id": "brand_lime",
+  "variation": "notebook_doodle",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.18,
+  "sources": ["ngatmayai.com gallery clip analysis"],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "kinetic_hook",
+      "narration": "Punya ide video tapi deadline sudah di depan mata.",
+      "kicker": "RELATABLE",
+      "words": ["IDE", "VIDEO", "DEADLINE"],
+      "accentWord": "DEADLINE",
+      "sub": "Cara lama bikin pusing, cara baru cuma butuh menit.",
+      "transition": "whip"
+    },
+    {
+      "id": "problem",
+      "kind": "stat_reveal",
+      "narration": "Sembilan puluh persen creator terjebak: editor, cari aset, atur animasi satu-satu.",
+      "kicker": "BIANG KELUH",
+      "value": "90",
+      "unit": "%",
+      "label": "terjebak cara manual",
+      "note": "Waktu habis untuk yang tidak efisien.",
+      "transition": "zoom"
+    },
+    {
+      "id": "old_way",
+      "kind": "bullet_list",
+      "narration": "Tiga langkah cara lama: buka editor, cari aset di mana-mana, atur animasi frame per frame.",
+      "kicker": "CARA LAMA",
+      "title": "Alur manual yang melelahkan",
+      "items": [
+        {"title": "Buka editor", "desc": "Load project, tunggu rendering preview."},
+        {"title": "Cari aset", "desc": "Stock footage, musik, font — tab terbuka puluhan."},
+        {"title": "Atur animasi", "desc": "Keyframe satu per satu, revisi bolak-balik."}
+      ],
+      "transition": "slide"
+    },
+    {
+      "id": "new_way",
+      "kind": "process_flow",
+      "narration": "Cara baru: masukin topik, AI generate naskah + scene, review, render. Selesai.",
+      "kicker": "CARA BARU",
+      "title": "Alur AI-assisted",
+      "steps": [
+        {"title": "Input topik", "desc": "Satu baris ide, sistem baca konteks."},
+        {"title": "AI generate", "desc": "Naskah, scene plan, VO, subtitle otomatis."},
+        {"title": "Review & render", "desc": "Klik sekali, video jadi di cloud."}
+      ],
+      "transition": "slide"
+    },
+    {
+      "id": "cta",
+      "kind": "cta_follow",
+      "narration": "Mau coba cara cepat bikin video? Follow untuk demo langkah demi langkah.",
+      "kicker": "COBA SEKARANG",
+      "name": "Muhammad Al-Fajri Silmi",
+      "handle": "@mhfajri_silmi",
+      "role": "AI Engineer",
+      "url": "mhfajrisilmi.my.id",
+      "button": "Follow Sekarang",
+      "transition": "fade"
+    }
+  ]
+}

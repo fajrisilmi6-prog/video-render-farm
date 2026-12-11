@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "title": "Ide Mepet Deadline — Ngatmay Buku Sketcha Style",
+  "theme_id": "buku_sketcha",
+  "variation": "notebook_doodle",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.2,
+  "sources": ["ngatmayai.com gallery clip ade825590f807a6881cf728f.mp4 (analisis frame 0-15s, 11 Des 2026)"],
+  "scenes": [
+    {
+      "id": "p1",
+      "kind": "kinetic_hook",
+      "narration": "Ide mepet deadline. Bayangin kamu punya ide video, tapi waktunya mepet banget, tiba-tiba ada notifikasi.",
+      "title": "Ide mepet deadline",
+      "accentWord": "deadline",
+      "kicker": "DEADLINE",
+      "words": ["Ide", "mepet", "deadline"],
+      "illustration": {
+        "mood": "stressed",
+        "elements": ["alarm_clock", "filmstrip"],
+        "bubble": {"type": "thought", "lines": ["Bayangin", "kamu punya", "ide"]}
+      },
+      "transition": "whip"
+    },
+    {
+      "id": "p2",
+      "kind": "bullet_list",
+      "narration": "Masuk klien minta video promo besok pagi harus tayang.",
+      "title": "Cara lama bikin video",
+      "kicker": "KLIEN",
+      "items": [
+        {"title": "Klien", "desc": "Video promo besok pagi"},
+        {"title": "Harus tayang", "desc": "Deadline mepet"}
+      ],
+      "illustration": {
+        "mood": "worried",
+        "elements": ["alarm_clock", "notification"],
+        "box": {"title": "Klien", "desc": "Video promo", "circledWord": "besok pagi"}
+      },
+      "transition": "slide"
+    },
+    {
+      "id": "p3",
+      "kind": "bullet_list",
+      "narration": "Biasanya kamu harus buka editor, cari aset, atur animasi satu per satu, lalu nunggu render.",
+      "title": "Cara lama bikin video",
+      "kicker": "VIDEO",
+      "items": [
+        {"title": "Editor", "desc": "Buka project, load preview"},
+        {"title": "Cari aset", "desc": "Stock footage dan musik"},
+        {"title": "Atur animasi", "desc": "Satu per satu, lalu nunggu render"}
+      ],
+      "illustration": {
+        "mood": "thinking",
+        "elements": ["laptop", "magnifier", "loading_ring"],
+        "bubble": {"type": "speech", "lines": ["Biasanya", "kamu harus"]}
+      },
+      "transition": "slide"
+    },
+    {
+      "id": "p4",
+      "kind": "process_flow",
+      "narration": "Ngatmay AI: ceritakan ide, otomatis jadi video sembilan banding enam belas siap pakai.",
+      "title": "Cara baru bikin video",
+      "kicker": "NGATMAY AI",
+      "steps": [
+        {"title": "Ceritakan ide", "desc": "Satu kalimat topik"},
+        {"title": "Otomatis jadi video", "desc": "Naskah, scene, VO, subtitle"},
+        {"title": "9:16 siap pakai", "desc": "Render di cloud"}
+      ],
+      "illustration": {
+        "mood": "surprised",
+        "elements": [],
+        "bubble": {"type": "speech", "lines": ["otomatis jadi", "video 9:16"]}
+      },
+      "transition": "zoom"
+    },
+    {
+      "id": "cta",
+      "kind": "cta_follow",
+      "narration": "Gak perlu repot edit manual. Coba sekarang, follow Muhammad Al-Fajri Silmi.",
+      "title": "Gak perlu repot edit manual",
+      "kicker": "CTA",
+      "name": "Muhammad Al-Fajri Silmi",
+      "handle": "@mhfajri_silmi",
+      "role": "AI Engineer",
+      "url": "mhfajrisilmi.my.id",
+      "button": "Follow Sekarang",
+      "illustration": {"mood": "surprised", "elements": []},
+      "transition": "fade"
+    }
+  ]
+}

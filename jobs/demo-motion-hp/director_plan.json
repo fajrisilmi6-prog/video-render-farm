@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "title": "Kenapa HP Cepat Penuh?",
+  "theme_id": "brand_lime",
+  "variation": "fallback_local_v1",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.18,
+  "sources": [],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "kinetic_hook",
+      "narration": "Sembilan puluh persen HP terasa penuh, bukan karena fotonya kebanyakan.",
+      "kicker": "CEK DULU",
+      "words": ["HP", "CEPAT", "PENUH?"],
+      "accentWord": "PENUH?",
+      "sub": "Masalahnya sering bersembunyi di cache dan file unduhan.",
+      "transition": "whip"
+    },
+    {
+      "id": "angka",
+      "kind": "stat_reveal",
+      "narration": "Sembilan puluh persen penyimpanan penuh bikin aplikasi lambat, bahkan notifikasi gagal muncul.",
+      "kicker": "BATAS AMAN",
+      "value": "90",
+      "unit": "%",
+      "label": "penyimpanan terisi",
+      "note": "Sisakan ruang kosong agar sistem tetap bisa bernapas.",
+      "transition": "zoom"
+    },
+    {
+      "id": "penyebab",
+      "kind": "bullet_list",
+      "narration": "Tiga biang utamanya: cache aplikasi, video yang numpuk, dan unduhan yang lupa dihapus.",
+      "kicker": "BIANG UTAMANYA",
+      "title": "Yang bikin penuh",
+      "items": [
+        {"title": "Cache aplikasi", "desc": "Menumpuk diam-diam setiap hari."},
+        {"title": "Video lama", "desc": "Satu folder unduhan bisa belasan gigabyte."},
+        {"title": "File duplikat", "desc": "Hasil forward chat berulang kali."}
+      ],
+      "transition": "slide"
+    },
+    {
+      "id": "solusi",
+      "kind": "process_flow",
+      "narration": "Bereskan urutannya: cek kategori penyimpanan, kosongkan cache aplikasi besar, lalu pindahkan video lama.",
+      "kicker": "URUTAN BERSIH",
+      "title": "Bersihkan tiga langkah",
+      "steps": [
+        {"title": "Cek penyimpanan", "desc": "Lihat kategori, jangan asal hapus."},
+        {"title": "Kosongkan cache", "desc": "Mulai dari aplikasi paling besar."},
+        {"title": "Pindah video", "desc": "Simpan ke cloud atau hard drive."}
+      ],
+      "transition": "slide"
+    },
+    {
+      "id": "cta",
+      "kind": "cta_follow",
+      "narration": "Kalau HP-mu masih lemot setelah dibersihkan, follow untuk tips perawatan berikutnya.",
+      "kicker": "LANJUTANNYA",
+      "name": "Muhammad Al-Fajri Silmi",
+      "handle": "@mhfajri_silmi",
+      "role": "AI Engineer",
+      "url": "mhfajrisilmi.my.id",
+      "button": "Follow Sekarang",
+      "transition": "fade"
+    }
+  ]
+}
