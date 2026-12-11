@@ -170,21 +170,23 @@ export const NotebookBox: React.FC<{
 }> = ({box, frame, fps, start}) => {
   const p = drawIn(frame, fps, start, 0.6);
   const textRef = useRef<SVGTextElement>(null);
-  const [circled, setCircled] = useState<{w: number; h: number} | null>(null);
+  const [circled, setCircled] = useState<{x: number; y: number; w: number; h: number} | null>(null);
   React.useLayoutEffect(() => {
     const el = textRef.current;
     if (el && !circled) {
       const b = el.getBBox();
-      if (b.width > 0 && b.height > 0) setCircled({w: b.width, h: b.height});
+      if (b.width > 0 && b.height > 0) setCircled({x: b.x, y: b.y, w: b.width, h: b.height});
     }
   }, [circled]);
   const cp = drawIn(frame, fps, start + fps * 0.45);
+  const cx = circled ? circled.x + circled.w / 2 : -120;
+  const cy = circled ? circled.y + circled.h / 2 : 82;
   const rx = circled ? circled.w / 2 + 22 : 250;
   const ry = circled ? circled.h / 2 + 14 : 34;
   const circleD = [
-    `M ${-245 - rx} 82`,
-    `Q ${-245} ${82 - ry * 2} ${-245 + rx} 82`,
-    `Q ${-245} ${82 + ry * 2} ${-245 - rx} 82`,
+    `M ${cx - rx} ${cy}`,
+    `A ${rx} ${ry} 0 1 1 ${cx + rx} ${cy}`,
+    `A ${rx} ${ry} 0 1 1 ${cx - rx} ${cy}`,
     'Z',
   ].join(' ');
   const evolved = evolvePath(cp, circleD);
