@@ -90,7 +90,9 @@ const renderNode = (node: SvgMotionNode, frame: number): React.ReactNode => {
     props.transform = [attrs.transform, `translate(${x} ${y}) rotate(${rotate}) scale(${scale})`]
       .filter(Boolean)
       .join(' ');
-    props.opacity = valueAt(tracks, 'opacity', frame);
+    if (tracks.some((keyframe) => keyframe.opacity !== undefined)) {
+      props.opacity = valueAt(tracks, 'opacity', frame);
+    }
   }
 
   const children = [
