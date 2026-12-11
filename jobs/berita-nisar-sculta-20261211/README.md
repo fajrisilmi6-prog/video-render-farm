@@ -27,6 +27,8 @@ Batasan yang dijaga naskah: **bukan** prediksi gempa, **bukan** peringatan dini 
 
 Overlay SVG memakai kontrak `svg_scene.json` engine (`version: 1`, keyframe frame integer deterministik). Timing headline/chip di SVG adalah perkiraan frame awal segmen; sumber kebenaran timing tetap `scene_timings.json` dari VO — bila durasi VO bergeser jauh dari perkiraan, QC frame per segmen wajib menangkap headline yang salah segmen.
 
+Prinsip gerak (sintesis paper/repo: Alpizar et al. 2020 signaling; Tversky–Morrison–Bétrancourt 2002; Mayer & Moreno 2003 segmenting; pola `remotion-dev/template-three` + label-billboard adaptasi `pmndrs/drei`): satu sorot per beat, langkah diskrit tertahan (pose satelit per segmen + blend 18 frame, tanpa rotasi kontinu/`useFrame`/`Math.random`), narasi–visual simultan. Sintesis penuh: `/home/fajri/.hermes/cache/scratch/sculta-news-motion/SINTESIS_SCULTA_NEWS_MOTION.md`.
+
 ## Pipeline & perintah
 
 ```bash

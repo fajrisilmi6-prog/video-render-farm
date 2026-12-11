@@ -22,7 +22,9 @@ type SceneProps = {
 const MODEL_URL = 'job-assets/model.glb';
 
 // Posisi kamera yang disengaja per segmen — peralihan diinterpolasi halus
-// antar-segmen (bukan lompat seperti potongan kamera lama).
+// antar-segmen (bukan lompat seperti potongan kamera lama). Pose satelit
+// per segmen juga diskrit (lihat POSES di bawah): gerak kamera kecil per
+// beat lalu diam — bukan rotasi kontinu (Tversky et al.; Mayer segmenting).
 const CAM_POSES: Array<{
   pos: [number, number, number];
   target: [number, number, number];
@@ -37,6 +39,17 @@ const CAM_POSES: Array<{
   {pos: [-6.8, 3.2, 8.6], target: [0, -0.3, 0]},
   // cta: hero akhir yang tenang
   {pos: [5.6, 2.4, 8.0], target: [0.2, 0.1, 0]},
+];
+
+// Pose diskrit satelit per segmen: [tiltX, rotasiY]. Diinterpolasi halus
+// hanya selama 18 frame pertama segmen (blend kamera yang sama), lalu
+// ditahan diam selama segmen — pembaca memproses satu ide per beat.
+const SAT_POSES: Array<[number, number]> = [
+  [0.30, -0.45], // hook: reflektor menghadap kamera-kiri
+  [0.32, -0.15], // bloom: sedikit berputar saat mekar, lalu diam
+  [0.26, 0.35], // sensor: bus + reflektor terlihat, cone menyala
+  [0.38, 0.85], // manfaat: miring lebar ke Bumi
+  [0.30, 1.15], // cta: hero akhir
 ];
 
 const activeIndex = (timings: SceneTiming[], frame: number) => {
@@ -251,10 +264,17 @@ const Nisar: React.FC<{timings: SceneTiming[]}> = ({timings}) => {
       ? 0.86 + progress * 0.14
       : 0.86 + 0.14 + bloomSpring * 0.28;
 
-  // Rotasi lambat kontinu (bukan spin kencang): satelit berputar pelan
-  // agar reflektor dan panel terbaca dari dua sisi.
-  const spinY = t * 0.18;
-  const tilt = 0.32 + Math.sin(t * 0.22) * 0.05;
+  // Pose diskrit per segmen + blend 18 frame di batas segmen (sama seperti
+  // kamera). Tanpa rotasi kontinu: satelit diam selama segmen berjalan.
+  const seg0 = timings[index];
+  const segStart = seg0?.start_frame ?? 0;
+  const blendIn = index > 0 ? clamp01((frame - segStart) / 18) : 1;
+  const poseNow = SAT_POSES[Math.min(index, SAT_POSES.length - 1)] ?? SAT_POSES[0];
+  const posePrev =
+    SAT_POSES[Math.max(0, Math.min(index - 1, SAT_POSES.length - 1))] ??
+    SAT_POSES[0];
+  const tilt = posePrev[0] + (poseNow[0] - posePrev[0]) * blendIn;
+  const spinY = posePrev[1] + (poseNow[1] - posePrev[1]) * blendIn;
 
   // Cone radar menyapu berkala pada segmen sensor (2); redup di segmen lain.
   const radarOn = index === 2;
@@ -288,7 +308,10 @@ const Nisar: React.FC<{timings: SceneTiming[]}> = ({timings}) => {
       </group>
 
       {/* Cone sinyal radar: muncul hanya pada segmen sensor, menyorot dari
-          reflektor ke permukaan. Opacity deterministik dari frame. */}
+          reflektor ke permukaan. Opacity deterministik dari frame. Satu
+          signaling per beat (Alpizar et al.): cone inilah sorotnya di
+          segmen sensor; chip SVG segmen ini dibuat lime agar saling
+          menguatkan, bukan bersaing dengan sorot lain. */}
       {radarOn ? (
         <mesh position={[2.6, -0.7, 0.4]} rotation={[0, 0, -0.9]}>
           <coneGeometry args={[1.15, 5.2, 24, 1, true]} />
