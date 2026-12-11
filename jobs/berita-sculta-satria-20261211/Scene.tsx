@@ -134,12 +134,38 @@ const Satellite: React.FC<{panelOpen: number; dishSweep: number; spin: number}> 
   }, [handle]);
 
   // Center + fit model sekali per aset (fungsi murni dari GLB, bukan dari frame).
+  // Pivot panel dipindah ke tengah bus: exporter Sculta menaruh geometry panel
+  // pada koordinat absolut dengan origin node di (0,0,0), sehingga rotasi
+  // langsung pada node akan mengorbitkan panel menjauhi bus. Dengan menggeser
+  // geometry sebesar -pivot dan menaruh node di pivot, rotasi panel menjadi
+  // engsel yang benar di porosnya.
   const layout = useMemo(() => {
     if (!gltf) return null;
     const box = new THREE.Box3().setFromObject(gltf.scene);
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
     const scale = 3.0 / Math.max(size.x, size.y, size.z, 0.001);
+    const boom = gltf.scene.getObjectByName('boom');
+    const dish = gltf.scene.getObjectByName('dish');
+    const clonedBoom = boom ? (boom.clone(true) as THREE.Object3D) : null;
+    if (clonedBoom) {
+      const boomBox = new THREE.Box3().setFromObject(clonedBoom);
+      const boomCenter = boomBox.getCenter(new THREE.Vector3());
+      const pivot = new THREE.Vector3(0, boomCenter.y, boomCenter.z);
+      clonedBoom.traverse((obj: THREE.Object3D) => {
+        const m = obj as THREE.Object3D & {isMesh?: boolean};
+        if (m.isMesh) {
+          const mesh = obj as THREE.Mesh;
+          mesh.geometry = mesh.geometry.clone();
+          mesh.geometry.translate(-pivot.x, -pivot.y, -pivot.z);
+        }
+      });
+      clonedBoom.position.copy(pivot);
+      clonedBoom.rotation.set(0, 0, 0);
+      clonedBoom.scale.set(1, 1, 1);
+      boom?.parent?.add(clonedBoom);
+      boom.visible = false;
+    }
     return {
       scale,
       offset: [
@@ -147,8 +173,8 @@ const Satellite: React.FC<{panelOpen: number; dishSweep: number; spin: number}> 
         -center.y * scale + 0.35,
         -center.z * scale,
       ] as [number, number, number],
-      boom: gltf.scene.getObjectByName('boom') ?? null,
-      dish: gltf.scene.getObjectByName('dish') ?? null,
+      boom: clonedBoom,
+      dish,
     };
   }, [gltf]);
 
