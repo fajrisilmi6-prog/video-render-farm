@@ -1,0 +1,6 @@
+{
+  "mode": "tts",
+  "captions": true,
+  "audio": "vo.mp3",
+  "template": "diorama_tekno_news"
+}
