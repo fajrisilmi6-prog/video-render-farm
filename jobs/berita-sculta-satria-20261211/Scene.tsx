@@ -147,24 +147,16 @@ const Satellite: React.FC<{panelOpen: number; dishSweep: number; spin: number}> 
     const scale = 3.0 / Math.max(size.x, size.y, size.z, 0.001);
     const boom = gltf.scene.getObjectByName('boom');
     const dish = gltf.scene.getObjectByName('dish');
-    const clonedBoom = boom ? (boom.clone(true) as THREE.Object3D) : null;
-    if (clonedBoom && boom) {
-      const boomBox = new THREE.Box3().setFromObject(clonedBoom);
+    const boomPivot = new THREE.Group();
+    boomPivot.name = 'boomPivot';
+    if (boom) {
+      const boomBox = new THREE.Box3().setFromObject(boom);
       const boomCenter = boomBox.getCenter(new THREE.Vector3());
       const pivot = new THREE.Vector3(0, boomCenter.y, boomCenter.z);
-      clonedBoom.traverse((obj: THREE.Object3D) => {
-        const m = obj as THREE.Object3D & {isMesh?: boolean};
-        if (m.isMesh) {
-          const mesh = obj as THREE.Mesh;
-          mesh.geometry = mesh.geometry.clone();
-          mesh.geometry.translate(-pivot.x, -pivot.y, -pivot.z);
-        }
-      });
-      clonedBoom.position.copy(pivot);
-      clonedBoom.rotation.set(0, 0, 0);
-      clonedBoom.scale.set(1, 1, 1);
-      clonedBoom.parent?.add(clonedBoom);
-      boom.visible = false;
+      boomPivot.position.copy(pivot);
+      gltf.scene.add(boomPivot);
+      boomPivot.attach(boom);
+      boom.visible = true;
     }
     return {
       scale,
@@ -173,7 +165,7 @@ const Satellite: React.FC<{panelOpen: number; dishSweep: number; spin: number}> 
         -center.y * scale + 0.35,
         -center.z * scale,
       ] as [number, number, number],
-      boom: clonedBoom,
+      boom: boomPivot,
       dish,
     };
   }, [gltf]);
