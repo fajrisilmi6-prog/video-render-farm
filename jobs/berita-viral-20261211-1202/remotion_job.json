@@ -1,0 +1,163 @@
+{
+  "title": "19 Hari Truk Sumbu 3 Dilarang Nataru!",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {
+      "id": 0,
+      "title": "19 Hari? Asli?!",
+      "sky": "#8FD3F4"
+    },
+    {
+      "id": 1,
+      "title": "Aturannya Jelas",
+      "sky": "#C3B1F0"
+    },
+    {
+      "id": 2,
+      "title": "Logistik Tetap Jalan?",
+      "sky": "#FFD3A5"
+    }
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-19-hari",
+      "title": "19 Hari? Asli?!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "19 hari truk sumbu 3 dilarang jalan saat Nataru. Tanpa jeda?",
+      "cards": [
+        {
+          "id": "hook-19-hari",
+          "label": "19 hari tanpa window time",
+          "sub": "18 Des 2026 sampai 5 Jan 2027",
+          "icon": "bolt",
+          "primary": true,
+          "burst": "19 HARI!",
+          "heroNumber": "19",
+          "heroUnit": "hari"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-aturan",
+      "title": "Aturannya Jelas",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "SKB Kemenhub, PU, dan Korlantas: 18 Desember-5 Januari, tol dan non-tol.",
+      "cards": [
+        {
+          "id": "fakta-skb",
+          "label": "Sumbu 3+ dilarang melintas",
+          "sub": "Tol dan non-tol, tanpa jeda",
+          "icon": "shield",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-pengecualian",
+      "title": "Aturannya Jelas",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "BBM, uang, ternak, pupuk, pakan, dan barang pokok tetap boleh jalan.",
+      "cards": [
+        {
+          "id": "fakta-bebas",
+          "label": "Barang pokok dikecualikan",
+          "sub": "Wajib surat muatan via SUMBA",
+          "icon": "check",
+          "primary": true
+        },
+        {
+          "id": "fakta-syarat",
+          "label": "Non-ODOL wajib",
+          "sub": "Tidak lebih muatan dan dimensi",
+          "icon": "search",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-dampak",
+      "title": "Aturannya Jelas",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kadin dan dosen PTDI-STTD: biaya kirim bisa naik, harga ikut tertekan.",
+      "cards": [
+        {
+          "id": "fakta-biaya",
+          "label": "Biaya distribusi berpotensi naik",
+          "sub": "Armada kecil, perjalanan bertambah",
+          "icon": "target",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-sopir",
+      "title": "Logistik Tetap Jalan?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kirimanmu ikut berhenti, atau tetap jalan saat truk sumbu 3 dilarang?",
+      "cards": [
+        {
+          "id": "tanya-dampak",
+          "label": "Kirimanmu bagaimana?",
+          "sub": "Ceritain di komentar",
+          "icon": "message",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-truk",
+      "title": "Logistik Tetap Jalan?",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kirimanmu berhenti atau tetap jalan? Follow @mhfajri_silmi buat update Nataru.",
+      "cards": [
+        {
+          "id": "cta-follow",
+          "label": "@mhfajri_silmi",
+          "sub": "Klik link di bio",
+          "icon": "star",
+          "primary": true,
+          "burst": "FOLLOW!"
+        },
+        {
+          "id": "cta-kreator",
+          "label": "Kreator!",
+          "sub": "Update kebijakan tiap hari",
+          "icon": "thumbs-up",
+          "primary": false
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://hubdat.kemenhub.go.id/id/publikasi/pengaturan-operasional-angkutan-barang-pada-periode-libur-natal-2026-dan-tahun-baru-2027/",
+    "https://finance.detik.com/berita-ekonomi-bisnis/d-8788095/hampir-3-pekan-truk-dibatasi-saat-nataru-ini-dampaknya-ke-industri",
+    "https://jakarta.suaramerdeka.com/nasional/13418007008/ramai-ramai-masyarakat-kritik-pelarangan-truk-sumbu-3-nataru-19-hari-rakyat-mau-makan-apa"
+  ]
+}
