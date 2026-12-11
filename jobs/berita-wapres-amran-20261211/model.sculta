@@ -1,50 +1,110 @@
-# Miniatur ruang sidang parlemen untuk video berita.
+# Diorama meja berita: ruang sidang, podium, dokumen, dan bendera.
 units("m")
 
-stage = box(4.6, 2.3, 0.22, at=(0, 0, 0.05))
-  | mat("stage_stone", color=(0.68, 0.71, 0.74), roughness=0.82)
+# Papan kayu bertingkat di atas kertas krem.
+board_base = box(4.60, 3.90, 0.24, at=(0, 0, 0.12))
+  | bevel(all, 0.075, segs=3)
+  | mat("walnut_edge", color=(0.38, 0.23, 0.13), roughness=0.62)
 
-front_step = box(3.8, 0.55, 0.14, at=(0, 1.38, -0.12))
-  | mat("step_stone", color=(0.52, 0.56, 0.61), roughness=0.8)
+board_surface = box(4.42, 3.72, 0.06, at=(0, 0, 0.27))
+  | bevel(all, 0.035, segs=2)
+  | mat("warm_paper", color=(0.90, 0.86, 0.76), roughness=0.92)
 
-back_wall = box(4.2, 0.16, 2.15, at=(0, -0.98, 1.05))
-  | mat("wall_navy", color=(0.055, 0.105, 0.18), roughness=0.88)
+# Miniatur gedung sidang di bagian belakang papan.
+hall_plinth = box(2.72, 1.55, 0.16, at=(0, 0.78, 0.38))
+  | bevel(all, 0.035)
+  | mat("hall_plinth", color=(0.69, 0.52, 0.34), roughness=0.68)
 
-column_left = box(0.22, 0.24, 1.62, at=(-1.55, -0.72, 0.90))
-  | bevel(vertical, 0.035)
-  | mat("column_ivory", color=(0.84, 0.82, 0.75), roughness=0.72)
-
-column_right = box(0.22, 0.24, 1.62, at=(1.55, -0.72, 0.90))
-  | bevel(vertical, 0.035)
-  | mat("column_ivory", color=(0.84, 0.82, 0.75), roughness=0.72)
-
-column_mid_left = box(0.18, 0.22, 1.40, at=(-0.80, -0.78, 0.78))
-  | mat("column_inner", color=(0.72, 0.75, 0.78), roughness=0.75)
-
-column_mid_right = box(0.18, 0.22, 1.40, at=(0.80, -0.78, 0.78))
-  | mat("column_inner", color=(0.72, 0.75, 0.78), roughness=0.75)
-
-roof = box(4.25, 0.52, 0.22, at=(0, -0.92, 1.82))
-  | bevel(top_rim, 0.035)
-  | mat("roof_gold", color=(0.73, 0.56, 0.28), metallic=0.35, roughness=0.48)
-
-podium_base = box(1.08, 0.58, 0.46, at=(0, 0.25, 0.42))
+hall_back = box(2.55, 0.14, 0.86, at=(0, 1.36, 0.88))
   | bevel(vertical, 0.045)
-  | mat("podium_dark", color=(0.07, 0.13, 0.22), roughness=0.55)
+  | mat("hall_back", color=(0.82, 0.77, 0.66), roughness=0.78)
 
-podium_top = box(1.30, 0.74, 0.12, at=(0, 0.22, 0.71))
+hall_roof = box(2.86, 0.36, 0.17, at=(0, 1.29, 1.42))
+  | bevel(top_rim, 0.045)
+  | mat("roof_wood", color=(0.40, 0.26, 0.17), roughness=0.57)
+
+pillar_left_outer = cyl(0.075, 0.66, segs=20, axis=z, at=(-1.02, 0.82, 0.85))
+  | mat("ivory_column", color=(0.91, 0.85, 0.72), roughness=0.68)
+pillar_left_inner = cyl(0.065, 0.61, segs=20, axis=z, at=(-0.60, 0.82, 0.82))
+  | mat("ivory_column", color=(0.91, 0.85, 0.72), roughness=0.68)
+pillar_right_inner = cyl(0.065, 0.61, segs=20, axis=z, at=(0.60, 0.82, 0.82))
+  | mat("ivory_column", color=(0.91, 0.85, 0.72), roughness=0.68)
+pillar_right_outer = cyl(0.075, 0.66, segs=20, axis=z, at=(1.02, 0.82, 0.85))
+  | mat("ivory_column", color=(0.91, 0.85, 0.72), roughness=0.68)
+
+dome = sphere(0.38)
+  | scale(1.12, 0.82, 0.48)
+  | move(0, 1.08, 1.55)
+  | mat("dome_gold", color=(0.78, 0.58, 0.28), metallic=0.25, roughness=0.5)
+
+hall_sign = text3d("MPR RI", height=0.16, depth=0.025)
+  | move(-0.33, 1.44, 0.78)
+  | mat("sign_ink", color=(0.17, 0.20, 0.22), roughness=0.72)
+
+# Podium utama pada foreground.
+podium_base = box(0.90, 0.58, 0.52, at=(0, -0.42, 0.62))
+  | bevel(all, 0.06, segs=2)
+  | mat("podium_walnut", color=(0.38, 0.23, 0.14), roughness=0.55)
+
+podium_top = box(1.13, 0.72, 0.12, at=(0, -0.42, 0.94))
+  | bevel(all, 0.035)
+  | mat("podium_top", color=(0.76, 0.58, 0.35), roughness=0.48)
+
+podium_face = box(0.60, 0.045, 0.23, at=(0, -0.725, 0.62))
+  | bevel(all, 0.02)
+  | mat("podium_face", color=(0.17, 0.24, 0.30), roughness=0.62)
+
+podium_label = text3d("SIDANG", height=0.105, depth=0.018)
+  | move(-0.29, -0.755, 0.57)
+  | mat("label_ivory", color=(0.96, 0.88, 0.70), roughness=0.55)
+
+# Dua medali calon; ikon dan label menjadi penanda visual, bukan foto tokoh.
+amran_medal = cyl(0.36, 0.16, segs=32, axis=z, at=(-1.18, -1.10, 0.39))
+  | bevel(top_rim, 0.025)
+  | mat("amran_orange", color=(0.85, 0.37, 0.19), metallic=0.12, roughness=0.48)
+
+sugiono_medal = cyl(0.36, 0.16, segs=32, axis=z, at=(1.18, -1.10, 0.39))
+  | bevel(top_rim, 0.025)
+  | mat("sugiono_teal", color=(0.23, 0.50, 0.49), metallic=0.12, roughness=0.48)
+
+amran_name = text3d("AMRAN", height=0.11, depth=0.018)
+  | move(-1.48, -1.54, 0.42)
+  | mat("name_ink", color=(0.18, 0.20, 0.20), roughness=0.7)
+
+sugiono_name = text3d("SUGIONO", height=0.11, depth=0.018)
+  | move(0.81, -1.54, 0.42)
+  | mat("name_ink", color=(0.18, 0.20, 0.20), roughness=0.7)
+
+# Berkas ketetapan MPR dan cap dokumen.
+document = box(0.68, 0.90, 0.045, at=(1.66, -0.06, 0.36))
   | bevel(all, 0.025)
-  | mat("podium_top", color=(0.53, 0.32, 0.18), roughness=0.55)
+  | mat("document_ivory", color=(0.96, 0.92, 0.82), roughness=0.9)
 
-podium_mark = text3d("MPR RI", height=0.19, depth=0.035)
-  | move(-0.37, 0.56, 0.49)
-  | mat("mark_gold", color=(0.96, 0.76, 0.32), metallic=0.2, roughness=0.5)
+document_rule_1 = box(0.43, 0.025, 0.012, at=(1.66, -0.02, 0.389))
+  | mat("document_rule", color=(0.43, 0.43, 0.39), roughness=0.9)
+document_rule_2 = box(0.43, 0.025, 0.012, at=(1.66, -0.16, 0.389))
+  | mat("document_rule", color=(0.43, 0.43, 0.39), roughness=0.9)
+document_rule_3 = box(0.33, 0.025, 0.012, at=(1.61, -0.30, 0.389))
+  | mat("document_rule", color=(0.43, 0.43, 0.39), roughness=0.9)
 
-flag_pole = cyl(0.025, 1.55, segs=12, z0=0.0, at=(1.95, 0.42, 0))
-  | mat("flag_pole", color=(0.74, 0.77, 0.82), metallic=0.65, roughness=0.3)
+stamp = cyl(0.12, 0.06, segs=24, axis=z, at=(1.87, -0.36, 0.43))
+  | mat("stamp_red", color=(0.79, 0.16, 0.14), roughness=0.5)
 
-flag_red = box(0.42, 0.035, 0.22, at=(2.17, 0.42, 1.20))
-  | mat("flag_red", color=(0.82, 0.08, 0.12), roughness=0.7)
+# Bendera Merah Putih di sisi papan.
+flag_pole = cyl(0.025, 0.92, segs=16, axis=z, at=(-1.83, 0.28, 0.80))
+  | mat("flag_metal", color=(0.72, 0.69, 0.61), metallic=0.7, roughness=0.3)
 
-flag_white = box(0.42, 0.035, 0.22, at=(2.17, 0.42, 0.98))
-  | mat("flag_white", color=(0.94, 0.94, 0.90), roughness=0.7)
+flag_red = box(0.43, 0.035, 0.22, at=(-1.59, 0.28, 1.12))
+  | mat("flag_red", color=(0.82, 0.12, 0.14), roughness=0.68)
+flag_white = box(0.43, 0.035, 0.22, at=(-1.59, 0.28, 0.90))
+  | mat("flag_white", color=(0.97, 0.94, 0.86), roughness=0.72)
+
+# Lencana konsensus: dua lingkaran bertemu di tengah papan.
+consensus_left = sphere(0.15)
+  | scale(1, 0.65, 0.65)
+  | move(-0.55, -1.78, 0.42)
+  | mat("consensus_gold", color=(0.92, 0.64, 0.24), metallic=0.22, roughness=0.42)
+consensus_right = sphere(0.15)
+  | scale(1, 0.65, 0.65)
+  | move(0.55, -1.78, 0.42)
+  | mat("consensus_teal", color=(0.28, 0.58, 0.55), metallic=0.18, roughness=0.45)
