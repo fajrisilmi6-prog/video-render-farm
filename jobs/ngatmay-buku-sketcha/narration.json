@@ -1,0 +1,14 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "rate": "+15%",
+  "caption_mode": "top_one",
+  "caption_accent": "#FFFFFF",
+  "segments": [
+    {"id": "p1", "text": "Ide mepet deadline. Tiba-tiba ada notifikasi."},
+    {"id": "p2", "text": "Klien minta video promo besok pagi harus tayang."},
+    {"id": "p3", "text": "Cara lama bikin video: buka editor cari aset, satu lalu nunggu render."},
+    {"id": "p4", "text": "Ngatmay AI: ceritakan ide, otomatis jadi video 9:16 siap pakai."},
+    {"id": "cta", "text": "Gak perlu repot edit manual. Coba sekarang follow mh fajri silmi."}
+  ]
+}
