@@ -1,25 +1,22 @@
 # berita-wapres-amran-20261211
 
-## Topik
-Andi Amran Sulaiman resmi dilantik menjadi Wakil Presiden RI untuk sisa masa jabatan 2024–2029 pada Jumat, 11 Desember 2026.
+Tema visual job: **Diorama Tekno-inspired news explainer**.
 
-## Fakta yang dipakai
-- MPR menetapkan Amran melalui musyawarah mufakat, bukan voting.
-- Dua calon yang dipertimbangkan adalah Andi Amran Sulaiman dan Sugiono.
-- Menurut Ketua MPR Ahmad Muzani, Sugiono mempersilakan Amran mengisi jabatan tersebut.
-- MPR menetapkan pelantikan melalui Ketetapan MPR Nomor 5/MPR/2026.
-- Amran mengucapkan sumpah jabatan di hadapan MPR pada 11 Desember 2026.
+Ini bukan salinan aset/brand Ngatmay AI. Job mengadaptasi bahasa visual publik tema Diorama Tekno: kertas krem bertitik, papan diorama kayu, miniatur objek topik, callout berjalur titik, judul dua warna, keyword pill, dan subtitle chunk empat kata dengan highlight oranye.
 
-## Sumber
-1. ANTARA, 11 Desember 2026, 16:17 WIB — https://www.antaranews.com/berita/5915095/andi-amran-sulaiman-jadi-wapres-terpilih-sisa-masa-jabatan-2024-2029
-2. ANTARA Foto, 11 Desember 2026, 17:23 WIB — https://www.antaranews.com/foto/5915295/andi-amran-sulaiman-resmi-sebagai-wakil-presiden-sisa-masa-jabatan-2024-2029
-3. Reuters, 11 Desember 2026 — https://www.reuters.com/world/asia-pacific/indonesia-parliament-picks-agriculture-minister-new-vice-president-2026-12-11/
+## Scene
+- Hook: miniatur ruang sidang dan podium, pengenalan Amran.
+- Mechanism: medali dua calon dan label musyawarah mufakat.
+- Consensus: dua penanda calon dan lencana kesepakatan.
+- Appointment: gedung sidang, dokumen TAP MPR, cap ketetapan.
+- CTA: wide shot papan diorama dan masa jabatan.
 
-## Pipeline
-- `narration.json`: VO Bahasa Indonesia, lima segmen.
-- `model.sculta`: miniatur ruang sidang/podium parlemen.
-- `character.bd`: presenter 3D low-poly, klip idle/talk/walk.
-- `Scene.tsx`: komposisi Three.js, kamera, Sculta model, BoneDry presenter.
-- `svg_scene.json`: headline dan kartu fakta motion graphics.
+## Teknologi
+- Sculta: seluruh papan dan properti diorama 3D.
+- Remotion + Three.js: kamera, lighting dan pergantian framing per segmen.
+- SVG: jalur titik, marker dan aksen vektor.
+- edge-tts: VO Bahasa Indonesia.
+- Subtitle: 4 kata statis per chunk; highlight oranye mengikuti timestamp.
 
-Job kind: `three_dynamic`. Render tetap lewat GitHub Actions `render.yml`.
+## Render
+Job kind `three_dynamic`, mode TTS. Jalankan melalui GitHub Actions `render.yml`.
