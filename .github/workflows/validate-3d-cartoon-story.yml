@@ -46,16 +46,17 @@ jobs:
           git -C "$SRC" checkout --detach FETCH_HEAD
           cargo build --release --locked --no-default-features \
             --manifest-path "$SRC/Cargo.toml" -p bonedry-cli
-          mkdir -p work/character
+          OUT_DIR="$GITHUB_WORKSPACE/work/character"
+          mkdir -p "$OUT_DIR"
           "$SRC/target/release/bonedry" eval --strict \
-            --out work/character/character.glb \
-            --out work/character/character-preview.png \
-            templates/3d-cartoon-story/character.bd
+            --out "$OUT_DIR/character.glb" \
+            --out "$OUT_DIR/character-preview.png" \
+            "$GITHUB_WORKSPACE/templates/3d-cartoon-story/character.bd"
 
       - name: Validate BoneDry GLB rig and animation clips
         run: |
           set -euo pipefail
-          python3 - work/character/character.glb <<'PY'
+          python3 - "$GITHUB_WORKSPACE/work/character/character.glb" <<'PY'
           import json
           import struct
           import sys
@@ -85,10 +86,11 @@ jobs:
           done
           test -n "$PKG" || { echo "::error::Sculta CLI package not found"; exit 1; }
           cargo build --release --locked --manifest-path "$SRC/Cargo.toml" -p "$PKG"
-          mkdir -p work/sculta
+          OUT_DIR="$GITHUB_WORKSPACE/work/sculta"
+          mkdir -p "$OUT_DIR"
           "$SRC/target/release/$BIN" eval --strict --scene \
-            --out work/sculta/model.glb templates/3d-cartoon-story/model.sculta
-          test -s work/sculta/model.glb
+            --out "$OUT_DIR/model.glb" "$GITHUB_WORKSPACE/templates/3d-cartoon-story/model.sculta"
+          test -s "$OUT_DIR/model.glb"
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -101,8 +103,8 @@ jobs:
           ENGINE="skills/remotion-three-engine"
           cp templates/3d-cartoon-story/Scene.tsx "$ENGINE/src/ActiveScene.tsx"
           mkdir -p "$ENGINE/public/job-assets"
-          cp work/character/character.glb "$ENGINE/public/job-assets/character.glb"
-          cp work/sculta/model.glb "$ENGINE/public/job-assets/model.glb"
+          cp "$GITHUB_WORKSPACE/work/character/character.glb" "$ENGINE/public/job-assets/character.glb"
+          cp "$GITHUB_WORKSPACE/work/sculta/model.glb" "$ENGINE/public/job-assets/model.glb"
           printf '{"sculta_model":true,"bonedry_character":true}\n' \
             > "$ENGINE/public/job-assets/asset_manifest.json"
           cd "$ENGINE"
