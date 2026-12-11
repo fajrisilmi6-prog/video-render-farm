@@ -22,6 +22,7 @@
       "illustration": {
         "mood": "surprised",
         "elements": ["notification"],
+        "labels": {"notification": "kabar terbaru"},
         "bubble": {"type": "speech", "lines": ["resmi", "dilantik!"]},
         "reveal": {"notification": "punya wakil presiden baru", "bubble": "resmi dilantik"}
       },
@@ -58,6 +59,7 @@
       "illustration": {
         "mood": "thinking",
         "elements": ["alarm_clock"],
+        "labels": {"alarm_clock": "dua calon"},
         "bubble": {"type": "speech", "lines": ["Amran", "terpilih!"]},
         "reveal": {"bubble": "Amran yang terpilih", "alarm_clock": "Dua calon dipertarungkan"}
       },
@@ -75,9 +77,10 @@
       ],
       "illustration": {
         "mood": "surprised",
-        "elements": ["loading_ring"],
+        "elements": ["alarm_clock"],
+        "labels": {"alarm_clock": "sumpah jabatan"},
         "bubble": {"type": "speech", "lines": ["langsung", "kerja!"]},
-        "reveal": {"bubble": "langsung dikenalkan di sidang kabinet", "loading_ring": "mengucapkan sumpah jabatan"}
+        "reveal": {"bubble": "langsung dikenalkan di sidang kabinet", "alarm_clock": "mengucapkan sumpah jabatan"}
       },
       "transition": "zoom"
     },

@@ -205,9 +205,6 @@ export const NotebookTitle: React.FC<{title: string; accentWord?: string; frame:
   );
 };
 
-const labels: Partial<Record<NotebookElement, string>> = {
-  alarm_clock: 'waktunya mepet', laptop: 'editor', magnifier: 'cari aset', notification: 'notifikasi', loading_ring: 'nunggu render',
-};
 const positions: Record<NotebookElement, [number, number]> = {
   alarm_clock: [330, 660], laptop: [320, 650], magnifier: [770, 650], notification: [770, 920],
   loading_ring: [730, 1000], filmstrip: [660, 660],
@@ -235,8 +232,8 @@ export const NotebookIllustrationView: React.FC<{
         const [x, y] = positions[el];
         return <g key={el} transform={`translate(${x} ${y})`} opacity={drawIn(frame, fps, start)}>
           <NotebookElementIcon element={el} frame={frame} fps={fps} start={start} />
-          {labels[el] ? <text x={0} y={el === 'alarm_clock' ? 153 : 130} textAnchor="middle"
-            fontFamily={patrickHand} fontSize={34} fill={INK}>{labels[el]}</text> : null}
+          {illustration?.labels?.[el] ? <text x={0} y={el === 'alarm_clock' ? 153 : 130} textAnchor="middle"
+            fontFamily={patrickHand} fontSize={34} fill={INK}>{illustration.labels[el]}</text> : null}
         </g>;
       })}
       {illustration?.box ? <NotebookBox box={illustration.box} frame={frame} fps={fps} start={startFor('box', 0.2)} /> : null}

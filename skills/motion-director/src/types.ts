@@ -34,6 +34,8 @@ export type NotebookIllustration = {
   elements?: NotebookElement[];
   page?: number;
   reveal?: Partial<Record<NotebookElement | 'bubble' | 'box', string>>;
+  /** Teks kecil di bawah ikon, per elemen. Bila absent, ikon digambar tanpa label. */
+  labels?: Partial<Record<NotebookElement, string>>;
   bubble?: {type: 'speech' | 'thought'; lines: string[]; icon?: NotebookElement};
   box?: {title: string; desc?: string; circledWord?: string};
 };

@@ -18,6 +18,7 @@
       "illustration": {
         "mood": "stressed",
         "elements": ["alarm_clock"],
+        "labels": {"alarm_clock": "waktunya mepet"},
         "bubble": {"type": "thought", "lines": [], "icon": "filmstrip"},
         "reveal": {"alarm_clock": "tiba-tiba ada notifikasi", "bubble": "Bayangin kamu punya ide video"}
       },
@@ -36,6 +37,7 @@
       "illustration": {
         "mood": "worried",
         "elements": ["notification"],
+        "labels": {"notification": "notifikasi"},
         "box": {"title": "Klien", "desc": "Video promo", "circledWord": "besok pagi"},
         "reveal": {"notification": "Masuk klien", "box": "minta video promo"}
       },
@@ -55,6 +57,7 @@
       "illustration": {
         "mood": "thinking",
         "elements": ["laptop", "magnifier", "loading_ring"],
+        "labels": {"laptop": "editor", "magnifier": "cari aset", "loading_ring": "nunggu render"},
         "bubble": {"type": "speech", "lines": ["Biasanya", "kamu harus"]},
         "reveal": {"laptop": "buka editor", "magnifier": "cari aset", "loading_ring": "nunggu render"}
       },

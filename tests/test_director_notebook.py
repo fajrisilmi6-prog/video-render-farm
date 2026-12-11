@@ -47,6 +47,7 @@ class NotebookValidationTests(unittest.TestCase):
     def test_existing_director_plans_remain_valid(self):
         for job in (
             "demo-motion-hp", "demo-ngatmay-style", "ngatmay-buku-sketcha-motion",
+            "pelantikan-wapres-2026",
         ):
             with self.subTest(job=job):
                 path = ROOT / "jobs" / job / "director_plan.json"
@@ -166,6 +167,22 @@ class NotebookValidationTests(unittest.TestCase):
     def test_elements_accepts_known_names(self):
         self.assert_valid({"elements": list(ELEMENTS)})
         self.assert_valid({"elements": []})
+
+    def test_labels_accepts_known_elements(self):
+        self.assert_valid({"elements": ["laptop"], "labels": {"laptop": "editor"}})
+        self.assert_valid({"labels": {}})
+
+    def test_labels_reject_unknown_keys_or_bad_text(self):
+        for labels in (
+            {"unknown": "x"}, {"": "x"}, {1: "x"}, {("laptop",): "x"},
+            {"laptop": ""}, {"laptop": "  "}, {"laptop": "x" * 41},
+            {"laptop": 1}, {"laptop": None}, {"laptop": []},
+        ):
+            with self.subTest(labels=labels):
+                self.assert_invalid({"labels": labels}, "illustration.labels")
+        for labels in (None, [], ["laptop"], "editor", 1, True):
+            with self.subTest(labels=labels):
+                self.assert_invalid({"labels": labels}, "illustration.labels")
 
     def test_malformed_elements_return_errors_without_type_error(self):
         for elements in (None, "laptop", True, {}, ["unknown"], [None], [1], [[]], [{}], [["laptop"]], ["laptop", {"icon": "filmstrip"}]):

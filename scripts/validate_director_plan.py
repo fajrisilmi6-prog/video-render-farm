@@ -46,6 +46,16 @@ def _illustration(scene, idx, v):
     elements = ill.get("elements", [])
     if not isinstance(elements, list) or any(not isinstance(e, str) or e not in NOTEBOOK_ELEMENTS for e in elements):
         v.err(f"scene[{idx}].illustration.elements tidak dikenal: {elements!r}")
+    if "labels" in ill:
+        labels = ill["labels"]
+        if not isinstance(labels, dict):
+            v.err(f"scene[{idx}].illustration.labels harus object")
+        else:
+            for key, text in labels.items():
+                if not isinstance(key, str) or key not in NOTEBOOK_ELEMENTS:
+                    v.err(f"scene[{idx}].illustration.labels key tidak dikenal: {key!r}")
+                elif not isinstance(text, str) or not text.strip() or len(text) > 40:
+                    v.err(f"scene[{idx}].illustration.labels.{key} harus string tak kosong <=40 karakter")
     bubble = ill.get("bubble")
     bubble_icon = None
     if bubble is not None:
