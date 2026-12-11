@@ -255,11 +255,20 @@ async def generate(job_dir, voice_override):
 
     write_json(PUBLIC / "word_timestamps.json", all_words)
     write_json(PUBLIC / "scene_timings.json", scene_rows)
-    # Mode TTS selalu menyalakan caption; reset bila sebelumnya mode tanpa TTS.
-    write_json(
-        PUBLIC / "render_mode.json",
-        {"mode": "tts", "captions": True, "audio": "vo.mp3"},
-    )
+    # Mode TTS default tetap sama, tetapi job boleh memilih tema komposisi
+    # secara eksplisit melalui jobs/<job>/render_mode.json.
+    render_mode = {"mode": "tts", "captions": True, "audio": "vo.mp3"}
+    theme_path = job_dir / "render_mode.json"
+    if theme_path.exists():
+        theme_config = json.loads(theme_path.read_text(encoding="utf-8"))
+        template = theme_config.get("template")
+        if template not in (None, "diorama_tekno_news"):
+            raise SystemExit(f"Template job tidak didukung: {template}")
+        if isinstance(theme_config.get("captions"), bool):
+            render_mode["captions"] = theme_config["captions"]
+        if template:
+            render_mode["template"] = template
+    write_json(PUBLIC / "render_mode.json", render_mode)
     write_json(PUBLIC / "audio_duration.json", {"duration": round(actual_duration, 3)})
     write_json(
         debug_dir / "timeline.json",
