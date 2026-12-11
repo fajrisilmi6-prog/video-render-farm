@@ -3,6 +3,8 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {interpolate, useCurrentFrame} from 'remotion';
 import BoneDryCharacter from './BoneDryCharacter';
+import ScultaModel from './ScultaModel';
+import assetManifest from '../public/job-assets/asset_manifest.json';
 import type {SceneTiming} from './types';
 
 type SceneProps = {sceneTimings: SceneTiming[]};
@@ -65,26 +67,38 @@ const ThreeCartoonStory: React.FC<SceneProps> = ({sceneTimings}) => {
         <boxGeometry args={[14, 8, 0.25]} />
         <meshStandardMaterial color="#29364d" roughness={0.95} />
       </mesh>
-      <mesh position={[-2.4, -0.45, -0.6]} castShadow>
-        <boxGeometry args={[2.7, 0.16, 1.1]} />
-        <meshStandardMaterial color="#b97842" roughness={0.72} />
-      </mesh>
-      <mesh position={[-2.4, -0.9, -0.6]}>
-        <boxGeometry args={[0.14, 0.95, 0.14]} />
-        <meshStandardMaterial color="#65452f" />
-      </mesh>
-      <mesh position={[-2.4, -0.9, -1.0]}>
-        <boxGeometry args={[0.14, 0.95, 0.14]} />
-        <meshStandardMaterial color="#65452f" />
-      </mesh>
+      {assetManifest.sculta_model ? (
+        <ScultaModel
+          src="job-assets/model.glb"
+          position={[-2.4, -1.2, -0.6]}
+          scale={1}
+        />
+      ) : (
+        <>
+          <mesh position={[-2.4, -0.45, -0.6]} castShadow>
+            <boxGeometry args={[2.7, 0.16, 1.1]} />
+            <meshStandardMaterial color="#b97842" roughness={0.72} />
+          </mesh>
+          <mesh position={[-2.4, -0.9, -0.6]}>
+            <boxGeometry args={[0.14, 0.95, 0.14]} />
+            <meshStandardMaterial color="#65452f" />
+          </mesh>
+          <mesh position={[-2.4, -0.9, -1.0]}>
+            <boxGeometry args={[0.14, 0.95, 0.14]} />
+            <meshStandardMaterial color="#65452f" />
+          </mesh>
+        </>
+      )}
 
-      <BoneDryCharacter
-        src="job-assets/character.glb"
-        clipName={clipName}
-        clipStartFrame={start}
-        position={[0.65, -1.2, 0.2]}
-        scale={1.2}
-      />
+      {assetManifest.bonedry_character ? (
+        <BoneDryCharacter
+          src="job-assets/character.glb"
+          clipName={clipName}
+          clipStartFrame={start}
+          position={[0.65, -1.2, 0.2]}
+          scale={1.2}
+        />
+      ) : null}
     </>
   );
 };
