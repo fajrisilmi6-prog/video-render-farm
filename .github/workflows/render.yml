@@ -559,8 +559,21 @@ jobs:
           echo "Membangun Sculta dari ref: $SCULTA_REF"
           rm -rf "$RUNNER_TEMP/sculta-src"
           git clone --depth 1 --branch "$SCULTA_REF" https://github.com/wrong-nebula/sculta.git "$RUNNER_TEMP/sculta-src"
-          cargo build --release --locked --manifest-path "$RUNNER_TEMP/sculta-src/Cargo.toml" -p sculta-cli
-          SCULTA_BIN="$RUNNER_TEMP/sculta-src/target/release/sculta"
+          # Tag v0.4.6 masih bernama `forma` (crate forma-cli, binary forma);
+          # rename ke `sculta` terjadi sesudahnya di main. Deteksi dari manifest ref terpilih.
+          PKG=""; BIN=""
+          for cand in sculta-cli forma-cli; do
+            if grep -q "^name = \"$cand\"" "$RUNNER_TEMP/sculta-src/crates/$cand/Cargo.toml" 2>/dev/null; then
+              PKG="$cand"; BIN="${cand%-cli}"; break
+            fi
+          done
+          if [ -z "$PKG" ]; then
+            echo "::error::Paket CLI (sculta-cli/forma-cli) tidak ditemukan pada ref $SCULTA_REF"
+            exit 1
+          fi
+          echo "Paket CLI terdeteksi: $PKG (binary: $BIN)"
+          cargo build --release --locked --manifest-path "$RUNNER_TEMP/sculta-src/Cargo.toml" -p "$PKG"
+          SCULTA_BIN="$RUNNER_TEMP/sculta-src/target/release/$BIN"
           "$SCULTA_BIN" --version
           mkdir -p "jobs/$JOB/assets"
           "$SCULTA_BIN" eval --strict --scene \
