@@ -1,4 +1,4 @@
-// Sculta props for the 3D cartoon office template.
+# Sculta props for the 3D cartoon office template.
 units("m")
 
 desk_top = box(2.2, 0.82, 0.12, at=(0, 0, 0.82))
