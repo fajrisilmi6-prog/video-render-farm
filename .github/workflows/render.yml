@@ -708,7 +708,7 @@ jobs:
           if [ -s "jobs/$JOB/svg_scene.json" ]; then
             cp "jobs/$JOB/svg_scene.json" "$ASSET_DIR/svg_scene.json"
             echo "SVG motion scene staged from jobs/$JOB/svg_scene.json"
-          elif [ -s "$ASSET_DIR/svg_scene.json" ]; then
+          elif [ -s "jobs/$JOB/assets/svg_scene.json" ]; then
             echo "SVG motion scene staged from jobs/$JOB/assets/svg_scene.json"
           fi
           python3 - "$ASSET_DIR/svg_scene.json" <<'PY'
