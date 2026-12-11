@@ -40,16 +40,11 @@ const defaultValues: Record<AnimatedProperty, number> = {
   opacity: 1,
 };
 
-const valueAt = (
-  frames: SvgKeyframe[],
-  property: AnimatedProperty,
-  frame: number,
-): number => {
+const valueAt = (frames: SvgKeyframe[], property: AnimatedProperty, frame: number): number => {
   if (frames.length === 0) return defaultValues[property];
   const sorted = [...frames].sort((a, b) => a.frame - b.frame);
   let previousFrame = sorted[0];
   let previousValue = previousFrame[property] ?? defaultValues[property];
-
   if (frame <= previousFrame.frame) return previousValue;
 
   for (let index = 1; index < sorted.length; index += 1) {
@@ -69,7 +64,6 @@ const valueAt = (
 const safeAttributes = (attrs: Record<string, SvgScalar> = {}) => {
   const safe: Record<string, SvgScalar> = {};
   for (const [key, value] of Object.entries(attrs)) {
-    // Job-authored SVG is declarative only: no event handlers, script URLs or HTML injection.
     if (/^on/i.test(key) || key === 'dangerouslySetInnerHTML' || key === 'style' || key === 'href' || key === 'xlinkHref') continue;
     if (typeof value === 'string' && (/^\s*javascript:/i.test(value) || /url\((?!\s*#)/i.test(value))) continue;
     safe[key] = value;
@@ -81,39 +75,49 @@ const renderNode = (node: SvgMotionNode, frame: number): React.ReactNode => {
   const attrs = safeAttributes(node.attrs);
   const props: Record<string, unknown> = {...attrs, key: node.id};
   const tracks = node.keyframes ?? [];
-
   if (tracks.length > 0) {
-    const x = valueAt(tracks, 'x', frame);
-    const y = valueAt(tracks, 'y', frame);
-    const scale = valueAt(tracks, 'scale', frame);
-    const rotate = valueAt(tracks, 'rotate', frame);
-    props.transform = [attrs.transform, `translate(${x} ${y}) rotate(${rotate}) scale(${scale})`]
-      .filter(Boolean)
-      .join(' ');
-    if (tracks.some((keyframe) => keyframe.opacity !== undefined)) {
-      props.opacity = valueAt(tracks, 'opacity', frame);
+    const hasX = tracks.some((keyframe) => keyframe.x !== undefined);
+    const hasY = tracks.some((keyframe) => keyframe.y !== undefined);
+    const hasScale = tracks.some((keyframe) => keyframe.scale !== undefined);
+    const hasRotate = tracks.some((keyframe) => keyframe.rotate !== undefined);
+    const hasOpacity = tracks.some((keyframe) => keyframe.opacity !== undefined);
+
+    // x/y are absolute for positioned SVG nodes; groups and paths use offsets.
+    const supportsAbsolutePosition =
+      node.type !== 'g' &&
+      (Object.prototype.hasOwnProperty.call(attrs, 'x') ||
+        Object.prototype.hasOwnProperty.call(attrs, 'y') ||
+        Object.prototype.hasOwnProperty.call(attrs, 'cx') ||
+        Object.prototype.hasOwnProperty.call(attrs, 'cy'));
+
+    if (supportsAbsolutePosition) {
+      if (hasX && Object.prototype.hasOwnProperty.call(attrs, 'x')) props.x = valueAt(tracks, 'x', frame);
+      if (hasY && Object.prototype.hasOwnProperty.call(attrs, 'y')) props.y = valueAt(tracks, 'y', frame);
+      if (hasX && Object.prototype.hasOwnProperty.call(attrs, 'cx')) props.cx = valueAt(tracks, 'x', frame);
+      if (hasY && Object.prototype.hasOwnProperty.call(attrs, 'cy')) props.cy = valueAt(tracks, 'y', frame);
     }
+
+    const transforms: string[] = [];
+    if (!supportsAbsolutePosition && (hasX || hasY)) {
+      transforms.push(\`translate(\${hasX ? valueAt(tracks, 'x', frame) : 0} \${hasY ? valueAt(tracks, 'y', frame) : 0})\`);
+    }
+    if (hasRotate) transforms.push(\`rotate(\${valueAt(tracks, 'rotate', frame)})\`);
+    if (hasScale) transforms.push(\`scale(\${valueAt(tracks, 'scale', frame)})\`);
+    if (transforms.length > 0) props.transform = [attrs.transform, ...transforms].filter(Boolean).join(' ');
+    if (hasOpacity) props.opacity = valueAt(tracks, 'opacity', frame);
   }
 
   const children = [
     ...(node.text !== undefined ? [node.text] : []),
     ...(node.children ?? []).map((child) => renderNode(child, frame)),
   ];
-
   return createElement(node.type as React.ElementType, props as any, ...children);
 };
 
-/**
- * Renders a declarative SVG scene at the current Remotion frame.
- * Motion is evaluated from explicit keyframes, so seeking and parallel rendering
- * produce the same result for a given frame. No CSS/SMIL runtime animation is used.
- */
+/** Frame-deterministic declarative SVG renderer for Remotion. */
 export const SvgMotionScene: React.FC<{scene: SvgMotionSceneData}> = ({scene}) => {
   const frame = useCurrentFrame();
-  if (!scene || scene.version !== 1 || !Array.isArray(scene.elements) || scene.elements.length === 0) {
-    return null;
-  }
-
+  if (!scene || scene.version !== 1 || !Array.isArray(scene.elements) || scene.elements.length === 0) return null;
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
