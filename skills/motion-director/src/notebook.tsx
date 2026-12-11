@@ -1,7 +1,7 @@
-import React from 'react';
+import React, {useRef, useState} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {evolvePath} from '@remotion/paths';
-import {Circle, Highlight} from '@remotion/rough-notation';
+import {Highlight} from '@remotion/rough-notation';
 import {caveat, patrickHand} from './fonts';
 import {captionAt, cueFrame} from './notebookTimeline.cjs';
 import {clamp01, easeOut} from './primitives';
@@ -169,6 +169,25 @@ export const NotebookBox: React.FC<{
   start: number;
 }> = ({box, frame, fps, start}) => {
   const p = drawIn(frame, fps, start, 0.6);
+  const textRef = useRef<SVGTextElement>(null);
+  const [circled, setCircled] = useState<{w: number; h: number} | null>(null);
+  React.useLayoutEffect(() => {
+    const el = textRef.current;
+    if (el && !circled) {
+      const b = el.getBBox();
+      if (b.width > 0 && b.height > 0) setCircled({w: b.width, h: b.height});
+    }
+  }, [circled]);
+  const cp = drawIn(frame, fps, start + fps * 0.45);
+  const rx = circled ? circled.w / 2 + 22 : 250;
+  const ry = circled ? circled.h / 2 + 14 : 34;
+  const circleD = [
+    `M ${-245 - rx} 82`,
+    `Q ${-245} ${82 - ry * 2} ${-245 + rx} 82`,
+    `Q ${-245} ${82 + ry * 2} ${-245 - rx} 82`,
+    'Z',
+  ].join(' ');
+  const evolved = evolvePath(cp, circleD);
   return (
     <g transform="translate(455 586)" opacity={p}>
       <path d="M-282 -125 Q0 -132 280 -123 L284 123 Q0 131 -284 122 Z" fill={PAPER}
@@ -176,12 +195,11 @@ export const NotebookBox: React.FC<{
       <text x={-245} y={-56} fontFamily={patrickHand} fontSize={66} fill={INK}>{box.title}</text>
       {box.desc ? <text x={-245} y={20} fontFamily={patrickHand} fontSize={46} fill={MUTED}>{box.desc}</text> : null}
       {box.circledWord ? (
-        <foreignObject x={-268} y={38} width={536} height={92}>
-          <div style={{fontFamily: patrickHand, fontSize: 46, color: INK, whiteSpace: 'nowrap', paddingLeft: 36, paddingRight: 60}}>
-            <Circle color="#3477C8" progress={drawIn(frame, fps, start + fps * 0.45)} seed={11}
-              padding={{left: 22, right: 26, top: 8, bottom: 16}} disableMultiStroke>{box.circledWord}</Circle>
-          </div>
-        </foreignObject>
+        <>
+          <text ref={textRef} x={-245} y={96} fontFamily={patrickHand} fontSize={46} fill={INK}>{box.circledWord}</text>
+          <path d={circleD} fill="none" stroke="#3477C8" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round"
+            strokeDasharray={evolved.strokeDasharray} strokeDashoffset={evolved.strokeDashoffset} />
+        </>
       ) : null}
     </g>
   );
