@@ -47,7 +47,7 @@ const ThreeCartoonStory: React.FC<SceneProps> = ({sceneTimings}) => {
 
   // Change the BoneDry clip at scene boundaries; the helper evaluates each clip
   // from its own scene start frame, so rerendering any frame is deterministic.
-  const clipName = index === 0 ? 'idle' : index === 1 ? 'talk' : 'walk';
+  const clipName = index === 0 ? 'idle' : index === 1 ? 'talk' : index === 2 ? 'walk' : 'talk';
 
   return (
     <>
