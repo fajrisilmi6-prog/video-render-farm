@@ -42,7 +42,7 @@ const ensureSketchFonts = (): Promise<void> => {
         try {
           const face = new FontFace(family, `url(${staticFile(file)})`, {weight, style});
           const loaded = await face.load();
-          (document.fonts as FontFaceSet).add(loaded);
+          (document.fonts as unknown as {add: (f: FontFace) => void}).add(loaded);
         } catch {
           // Fallback ke font sistem runner bila file hilang.
         }
