@@ -703,6 +703,44 @@ jobs:
           if [ -d "jobs/$JOB/assets" ]; then
             cp -a "jobs/$JOB/assets/." "$ASSET_DIR/"
           fi
+          # Optional Qwen-SVG-inspired vector/timeline overlay for three_dynamic jobs.
+          # A job-root file takes precedence over an assets/svg_scene.json copy.
+          if [ -s "jobs/$JOB/svg_scene.json" ]; then
+            cp "jobs/$JOB/svg_scene.json" "$ASSET_DIR/svg_scene.json"
+            echo "SVG motion scene staged from jobs/$JOB/svg_scene.json"
+          elif [ -s "$ASSET_DIR/svg_scene.json" ]; then
+            echo "SVG motion scene staged from jobs/$JOB/assets/svg_scene.json"
+          fi
+          python3 - "$ASSET_DIR/svg_scene.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          path = Path(sys.argv[1])
+          doc = json.loads(path.read_text(encoding="utf-8"))
+          if doc.get("version") != 1 or not isinstance(doc.get("elements"), list):
+              raise SystemExit("svg_scene.json harus memiliki version=1 dan elements berupa array")
+          allowed = {"g", "rect", "circle", "ellipse", "line", "path", "polygon", "polyline", "text", "defs", "linearGradient", "radialGradient", "stop", "clipPath"}
+          seen = set()
+          def visit(node):
+              if not isinstance(node, dict) or node.get("type") not in allowed:
+                  raise SystemExit(f"Node SVG tidak valid: {node!r}")
+              node_id = node.get("id")
+              if not isinstance(node_id, str) or not node_id or node_id in seen:
+                  raise SystemExit(f"ID node SVG kosong/duplikat: {node_id!r}")
+              seen.add(node_id)
+              if not isinstance(node.get("attrs", {}), dict):
+                  raise SystemExit(f"attrs harus object: {node_id}")
+              for keyframe in node.get("keyframes", []):
+                  frame = keyframe.get("frame") if isinstance(keyframe, dict) else None
+                  if not isinstance(frame, int) or frame < 0:
+                      raise SystemExit(f"Keyframe frame harus integer >= 0: {node_id}")
+              for child in node.get("children", []):
+                  visit(child)
+          for element in doc["elements"]:
+              visit(element)
+          print(f"SVG scene valid: {len(seen)} node(s)")
+          PY
 
           SCULTA_ENABLED=false
           CHARACTER_ENABLED=false

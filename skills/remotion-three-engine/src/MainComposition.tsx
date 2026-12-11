@@ -2,6 +2,8 @@ import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import ActiveScene from './ActiveScene';
+import SvgMotionScene, {type SvgMotionSceneData} from './SvgMotionScene';
+import svgSceneJson from '../public/job-assets/svg_scene.json';
 import Cinematic3DVSCode from './Cinematic3DVSCode';
 import sceneTimingsJson from '../public/scene_timings.json';
 import wordTimestampsJson from '../public/word_timestamps.json';
@@ -10,6 +12,7 @@ import type {SceneTiming, ThreeProps, WordTimestamp} from './types';
 
 const scenes = sceneTimingsJson as unknown as SceneTiming[];
 const words = wordTimestampsJson as unknown as WordTimestamp[];
+const svgScene = svgSceneJson as unknown as SvgMotionSceneData;
 // Mode /lirik & /vscode: subtitle overlay WAJIB mati (lirik hanya di editor).
 const renderMode = renderModeJson as {captions?: boolean; mode?: string; template?: string};
 const captionsEnabled = renderMode.captions !== false && words.length > 0;
@@ -57,6 +60,9 @@ export const MainComposition: React.FC<ThreeProps> = () => {
       >
         <ActiveScene sceneTimings={scenes} />
       </ThreeCanvas>
+
+      {/* Optional declarative SVG layer: vector titles, labels, diagrams and callouts. */}
+      <SvgMotionScene scene={svgScene} />
 
       {/* CTA badge hanya segmen terakhir (2D overlay) */}
       {activeScene?.id === 'cta' ? (

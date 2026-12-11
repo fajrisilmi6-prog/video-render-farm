@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "viewBox": "0 0 1080 1920",
+  "width": 1080,
+  "height": 1920,
+  "elements": [
+    {
+      "id": "top-label",
+      "type": "text",
+      "attrs": {
+        "x": 84,
+        "y": 250,
+        "fill": "#B8F266",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 34,
+        "fontWeight": 800,
+        "letterSpacing": 3
+      },
+      "text": "AI EXPLAINER",
+      "keyframes": [
+        {"frame": 0, "y": 286, "opacity": 0},
+        {"frame": 18, "y": 250, "opacity": 1}
+      ]
+    },
+    {
+      "id": "headline-panel",
+      "type": "rect",
+      "attrs": {
+        "x": 72,
+        "y": 330,
+        "width": 936,
+        "height": 300,
+        "rx": 28,
+        "fill": "#F6F4EF",
+        "stroke": "#1A1A1A",
+        "strokeWidth": 6
+      },
+      "keyframes": [
+        {"frame": 0, "x": -48, "opacity": 0},
+        {"frame": 20, "x": 0, "opacity": 1}
+      ]
+    },
+    {
+      "id": "headline",
+      "type": "text",
+      "attrs": {
+        "x": 120,
+        "y": 455,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 66,
+        "fontWeight": 900
+      },
+      "text": "Ide jadi visual.",
+      "keyframes": [
+        {"frame": 8, "y": 500, "opacity": 0},
+        {"frame": 26, "y": 455, "opacity": 1}
+      ]
+    },
+    {
+      "id": "accent-line",
+      "type": "path",
+      "attrs": {
+        "d": "M 120 535 L 520 535",
+        "fill": "none",
+        "stroke": "#1A1A1A",
+        "strokeWidth": 12,
+        "strokeLinecap": "round"
+      },
+      "keyframes": [
+        {"frame": 24, "scale": 0.05, "opacity": 0},
+        {"frame": 42, "scale": 1, "opacity": 1}
+      ]
+    },
+    {
+      "id": "brand",
+      "type": "text",
+      "attrs": {
+        "x": 540,
+        "y": 1660,
+        "fill": "#FFFFFF",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 38,
+        "fontWeight": 800,
+        "textAnchor": "middle"
+      },
+      "text": "@mhfajri_silmi",
+      "keyframes": [
+        {"frame": 40, "opacity": 0},
+        {"frame": 58, "opacity": 1}
+      ]
+    }
+  ]
+}
