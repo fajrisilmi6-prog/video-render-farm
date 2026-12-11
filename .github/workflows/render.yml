@@ -136,8 +136,12 @@ jobs:
               echo "::error::character.bd hanya didukung pada job three_dynamic (narration.json atau song_config.json wajib ada)"
               exit 1
             fi
-            if [ ! -s "jobs/$JOB/Scene.tsx" ]; then
-              echo "::error::character.bd membutuhkan jobs/$JOB/Scene.tsx yang memakai BoneDryCharacter"
+            if [ -f "jobs/$JOB/no_tts.json" ] || [ "${{ inputs.no_tts }}" = "true" ]; then
+              echo "::error::BoneDry character scene belum mendukung template no_tts (/lirik atau /vscode)"
+              exit 1
+            fi
+            if [ ! -s "jobs/$JOB/Scene.tsx" ] || ! grep -q "BoneDryCharacter" "jobs/$JOB/Scene.tsx"; then
+              echo "::error::character.bd membutuhkan Scene.tsx kustom yang menggunakan BoneDryCharacter"
               exit 1
             fi
           else
