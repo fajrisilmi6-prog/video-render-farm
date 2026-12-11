@@ -123,6 +123,13 @@ async def generate(job_dir, voice_override):
         if not rate.endswith("%"):
             raise SystemExit(f"rate harus format persen, mis. +20% (dapat: {rate})")
 
+    # Caption preset (opsional). Default "bottom" menjaga perilaku lama.
+    # "top_one" meniru gaya Ngatmay: satu kata aktif dalam pill di area atas.
+    caption_mode = str(config.get("caption_mode") or "bottom").strip() or "bottom"
+    if caption_mode not in ("bottom", "top_one"):
+        raise SystemExit(f"caption_mode tidak dikenal: {caption_mode} (bottom|top_one)")
+    caption_accent = str(config.get("caption_accent") or "#FFFFFF").strip()
+
     job_name = job_dir.name
     debug_dir = DEBUG / job_name
     debug_dir.mkdir(parents=True, exist_ok=True)
@@ -255,9 +262,13 @@ async def generate(job_dir, voice_override):
 
     write_json(PUBLIC / "word_timestamps.json", all_words)
     write_json(PUBLIC / "scene_timings.json", scene_rows)
-    # Mode TTS default tetap sama, tetapi job boleh memilih tema komposisi
-    # secara eksplisit melalui jobs/<job>/render_mode.json.
-    render_mode = {"mode": "tts", "captions": True, "audio": "vo.mp3"}
+    render_mode = {
+        "mode": "tts",
+        "captions": True,
+        "audio": "vo.mp3",
+        "caption_mode": caption_mode,
+        "caption_accent": caption_accent,
+    }
     theme_path = job_dir / "render_mode.json"
     if theme_path.exists():
         theme_config = json.loads(theme_path.read_text(encoding="utf-8"))

@@ -94,7 +94,9 @@ jobs:
       - name: Deteksi jenis job
         run: |
           JOB="${{ inputs.job_name }}"
-          if [ -f "jobs/$JOB/ui_plan.json" ]; then
+          if [ -f "jobs/$JOB/director_request.json" ] || [ -f "jobs/$JOB/director_plan.json" ]; then
+            KIND="motion_director"
+          elif [ -f "jobs/$JOB/ui_plan.json" ]; then
             KIND="ui_lyric"
           elif [ -f "jobs/$JOB/cartoon_job.json" ]; then
             KIND="cartoon_3d_short"
@@ -186,6 +188,7 @@ jobs:
               "shorts_id": [pathlib.Path("skills/remotion-shorts-id/src")],
               "shorts_skill": [pathlib.Path("skills/remotion-shorts-skill/skills/remotion-shorts-skill/template/src")],
               "ui_lyric": [pathlib.Path("skills/ui-lyric-engine/src")],
+              "motion_director": [pathlib.Path("skills/motion-director/src")],
           }
           pattern = re.compile(r"\b(?:useFrame|requestAnimationFrame|Date\.now|Math\.random|setInterval|setTimeout)\b")
           def strip_comments(text):
@@ -316,6 +319,49 @@ jobs:
         run: |
           bash scripts/stitch.sh "jobs/${{ inputs.job_name }}" work/segments work/final.mp4 work/vo/vo_track.wav
           echo "FINAL_VOICE=work/vo/vo_track.wav" >> "$GITHUB_ENV"
+
+      # ---------------- motion-director (generatif, audio-first) ----------------
+
+      - name: Validate director plan (motion-director)
+        if: env.JOB_KIND == 'motion_director'
+        run: |
+          set -euo pipefail
+          JOB="${{ inputs.job_name }}"
+          if [ ! -f "jobs/$JOB/director_plan.json" ]; then
+            echo "::error::director_plan.json belum ada. Generate: python3 scripts/gen_director_plan.py --job jobs/$JOB"
+            exit 1
+          fi
+          python3 scripts/validate_director_plan.py --plan "jobs/$JOB/director_plan.json"
+
+      - name: Generate VO + word timestamps (motion-director)
+        if: env.JOB_KIND == 'motion_director'
+        run: |
+          JOB="${{ inputs.job_name }}"
+          VOICE="${{ inputs.voice }}"
+          EXTRA=""
+          case "$VOICE" in auto*) ;; *) EXTRA="--voice $VOICE" ;; esac
+          python3 scripts/gen_motion_vo.py --job "jobs/$JOB" $EXTRA
+          ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 \
+            skills/motion-director/public/vo.mp3
+
+      - name: Install Remotion (motion-director)
+        if: env.JOB_KIND == 'motion_director'
+        working-directory: skills/motion-director
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check Remotion (motion-director)
+        if: env.JOB_KIND == 'motion_director'
+        working-directory: skills/motion-director
+        run: npx tsc --noEmit
+
+      - name: Render Remotion (motion-director)
+        if: env.JOB_KIND == 'motion_director'
+        working-directory: skills/motion-director
+        run: |
+          set -euo pipefail
+          mkdir -p ../../work/raw
+          npx remotion render src/index.ts MotionDirectorVideo ../../work/raw/motion.mp4 \
+            --props=public/job_props.json
 
       # ---------------- remotion-explainer ----------------
 
@@ -968,6 +1014,14 @@ jobs:
             echo "Tidak ada timeline di $TIMELINE - BGM/SFX dilewati"
           fi
 
+      - name: BGM bed + SFX ganti-scene (motion-director)
+        if: env.JOB_KIND == 'motion_director'
+        run: |
+          set -euo pipefail
+          TIMELINE="work/motion-director-vo/timeline.json"
+          DUR="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 skills/motion-director/public/vo.mp3)"
+          python3 scripts/gen_motion_bgm_sfx.py --timeline "$TIMELINE" --duration "$DUR"
+
       - name: Mix VO ke final.mp4 via stitch.sh (Remotion lain)
         if: env.IS_REMOTION == 'true' && env.JOB_KIND != 'cartoon_3d_short' && env.JOB_KIND != 'ui_lyric'
         run: |
@@ -1009,6 +1063,10 @@ jobs:
               RAW="work/raw/three.mp4"
               VO="skills/remotion-three-engine/public/vo.mp3"
               ;;
+            motion_director)
+              RAW="work/raw/motion.mp4"
+              VO="skills/motion-director/public/vo.mp3"
+              ;;
             *)
               echo "::error::JOB_KIND tidak dikenal: $JOB_KIND"
               exit 1
@@ -1020,6 +1078,8 @@ jobs:
           ffmpeg -y -hide_banner -loglevel error -i "$RAW" -map 0:v:0 -c:v copy -an work/raw-silent/video.mp4
           if [ "$JOB_KIND" = "explainer" ] && [ -f work/bgm_sfx/bed.wav ] && [ -f work/bgm_sfx/sfx_mix.wav ]; then
             bash scripts/stitch.sh "jobs/$JOB" work/raw-silent work/final.mp4 "$VO" work/bgm_sfx/bed.wav work/bgm_sfx/sfx_mix.wav
+          elif [ "$JOB_KIND" = "motion_director" ] && [ -f work/motion-director/bgm_sfx/bed.wav ] && [ -f work/motion-director/bgm_sfx/sfx_mix.wav ]; then
+            bash scripts/stitch.sh "jobs/$JOB" work/raw-silent work/final.mp4 "$VO" work/motion-director/bgm_sfx/bed.wav work/motion-director/bgm_sfx/sfx_mix.wav
           else
             bash scripts/stitch.sh "jobs/$JOB" work/raw-silent work/final.mp4 "$VO"
           fi
@@ -1057,8 +1117,8 @@ jobs:
           print(f'QC final OK: {actual[0]}x{actual[1]} @30fps, audio tersedia, {duration:.2f}s')
           PY
 
-      - name: 'QC final video (explainer: resolution, fps, audio, duration)'
-        if: env.JOB_KIND == 'explainer'
+      - name: 'QC final video (explainer/motion-director: resolution, fps, audio, duration)'
+        if: env.JOB_KIND == 'explainer' || env.JOB_KIND == 'motion_director'
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -1091,7 +1151,6 @@ jobs:
                   print(f'::error::QC explainer gagal: {p}')
               sys.exit(1)
           print(f'QC explainer OK: 1080x1920 @30fps, audio tersedia, {duration:.2f}s')
-          PY
 
       - name: QA sheet (three_dynamic)
         if: env.JOB_KIND == 'three_dynamic'

@@ -1,0 +1,33 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "rate": "+20%",
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Tni latih ratus c p r di bandara soetta. Ini kesiapannya."
+    },
+    {
+      "id": "why",
+      "text": "Latihan ini menyiapkan personel kesehatan menghadapi kondisi darurat penerbangan."
+    },
+    {
+      "id": "card",
+      "text": "Materinya: penanganan serangan jantung, alat bantu napas, sampai evakuasi penumpang."
+    },
+    {
+      "id": "demo",
+      "text": "Mereka berlatih resusitasi jantung paru dengan simulasi langsung."
+    },
+    {
+      "id": "impact",
+      "text": "Tujuannya, respons medis di bandara makin cepat dan terukur."
+    },
+    {
+      "id": "cta",
+      "text": "Menurutmu, pelatihan seperti ini perlu diperluas ke bandara lain? Follow at mh fajri silmi."
+    }
+  ],
+  "caption_mode": "top_one",
+  "caption_accent": "#FFFFFF"
+}

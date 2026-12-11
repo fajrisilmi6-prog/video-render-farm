@@ -15,8 +15,16 @@ const scenes = sceneTimingsJson as unknown as SceneTiming[];
 const words = wordTimestampsJson as unknown as WordTimestamp[];
 const svgScene = svgSceneJson as unknown as SvgMotionSceneData;
 // Mode /lirik & /vscode: subtitle overlay WAJIB mati (lirik hanya di editor).
-const renderMode = renderModeJson as {captions?: boolean; mode?: string; template?: string};
+const renderMode = renderModeJson as {
+  captions?: boolean;
+  caption_accent?: string;
+  caption_mode?: string;
+  mode?: string;
+  template?: string;
+};
 const captionsEnabled = renderMode.captions !== false && words.length > 0;
+const captionMode = renderMode.caption_mode ?? 'bottom';
+const captionAccent = renderMode.caption_accent ?? '#FACC15';
 // Template terkunci Standar Visual B (data-driven dari src/data/songConfig.json).
 const useCinematicTemplate = renderMode.template === 'cinematic_3d_vscode';
 
@@ -104,7 +112,50 @@ export const MainComposition: React.FC<ThreeProps> = () => {
         </div>
       ) : null}
 
-      {captionsEnabled ? (
+      {captionsEnabled && captionMode === 'top_one' ? (
+        <div
+          style={{
+            position: 'absolute',
+            top: 270,
+            left: 0,
+            right: 0,
+            zIndex: 2,
+            display: 'flex',
+            justifyContent: 'center',
+            pointerEvents: 'none',
+          }}
+        >
+          {(() => {
+            const activeWord =
+              activeIndex >= 0 ? visibleWords[activeIndex] : undefined;
+            const show =
+              activeWord && tMs <= activeWord.end_ms + 120 ? activeWord : null;
+            if (!show) return null;
+            return (
+              <div
+                style={{
+                  display: 'inline-block',
+                  padding: '10px 26px',
+                  borderRadius: 26,
+                  background: 'rgba(52, 45, 50, 0.42)',
+                  border: '2px solid rgba(255,255,255,0.22)',
+                  boxShadow: '0 18px 50px rgba(0,0,0,0.28)',
+                  fontFamily: 'DejaVu Sans, sans-serif',
+                  fontSize: 58,
+                  fontWeight: 800,
+                  lineHeight: 1.12,
+                  color: '#FFFFFF',
+                  letterSpacing: '-0.02em',
+                }}
+              >
+                <span style={{color: captionAccent}}>{show.text}</span>
+              </div>
+            );
+          })()}
+        </div>
+      ) : null}
+
+      {captionsEnabled && captionMode !== 'top_one' ? (
       <div
         style={{
           position: 'absolute',
