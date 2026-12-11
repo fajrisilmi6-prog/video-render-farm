@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
+import {AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
 import type {SceneTiming, WordTimestamp} from './types';
 
 const PAPER = '#FCF9F3';
@@ -15,11 +15,43 @@ const RED = '#E63946';
 const PINK = '#F3A6B2';
 const TEAL = '#3AA79C';
 const WHITE = '#FFFFFF';
-const FONT_H = '"DejaVu Sans", "Liberation Sans", Arial, sans-serif';
-const FONT_MARK = '"DejaVu Sans", "Liberation Sans", Arial, sans-serif';
+// Referensi: judul/bubble/caption = marker handwritten tebal; label = sans bold.
+const FONT_H = '"Caveat", "Comic Sans MS", cursive';
+const FONT_MARK = '"Lato", "DejaVu Sans", Arial, sans-serif';
 
 type SketchbookProps = {scenes: SceneTiming[]; words: WordTimestamp[]};
 
+// Font eksplisit: runner Linux tidak punya Caveat/Lato sistem, jadi dimuat
+// dari public/fonts/ (pola sama seperti Cinematic3DVSCode). Tanpa ini canvas
+// diam-diam fallback ke DejaVu Sans.
+const SKETCH_FAMILIES = [
+  {family: 'Caveat', file: 'fonts/Caveat-Bold.ttf', weight: '700', style: 'normal'},
+  {family: 'Lato', file: 'fonts/Lato-Regular.ttf', weight: '400', style: 'normal'},
+  {family: 'Lato', file: 'fonts/Lato-Bold.ttf', weight: '700', style: 'normal'},
+  {family: 'Lato', file: 'fonts/Lato-Black.ttf', weight: '900', style: 'normal'},
+  {family: 'Lato', file: 'fonts/Lato-Italic.ttf', weight: '400', style: 'italic'},
+  {family: 'Lato', file: 'fonts/Lato-BoldItalic.ttf', weight: '700', style: 'italic'},
+];
+let sketchFontPromise: Promise<void> | null = null;
+const ensureSketchFonts = (): Promise<void> => {
+  if (sketchFontPromise) return sketchFontPromise;
+  sketchFontPromise = (async () => {
+    if (typeof document === 'undefined' || !('fonts' in document)) return;
+    await Promise.all(
+      SKETCH_FAMILIES.map(async ({family, file, weight, style}) => {
+        try {
+          const face = new FontFace(family, `url(${staticFile(file)})`, {weight, style});
+          const loaded = await face.load();
+          (document.fonts as FontFaceSet).add(loaded);
+        } catch {
+          // Fallback ke font sistem runner bila file hilang.
+        }
+      }),
+    );
+    await (document.fonts as FontFaceSet).ready;
+  })();
+  return sketchFontPromise;
+};
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const easeOut = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
@@ -92,28 +124,23 @@ function roughRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 
 function drawPaper(ctx: CanvasRenderingContext2D, W: number, H: number) {
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = '#DCD2B8';
+  // Kertas full-bleed seperti referensi: garis dari tepi ke tepi, tanpa bingkai.
+  ctx.fillStyle = '#F6F1E6';
   ctx.fillRect(0, 0, W, H);
 
-  ctx.fillStyle = PAPER;
-  ctx.fillRect(40, 30, W - 80, H - 60);
-  ctx.strokeStyle = PAPER_EDGE;
-  ctx.lineWidth = 4;
-  ctx.strokeRect(40, 30, W - 80, H - 60);
-
-  ctx.strokeStyle = RULE;
-  ctx.lineWidth = 3;
-  for (let y = 170; y <= H - 230; y += 96) {
+  ctx.strokeStyle = '#DDD8C8';
+  ctx.lineWidth = 2.5;
+  for (let y = 60; y <= H - 40; y += 64) {
     ctx.beginPath();
-    ctx.moveTo(150, y);
-    ctx.lineTo(PosX(W, 950), y);
+    ctx.moveTo(10, y);
+    ctx.lineTo(W - 10, y);
     ctx.stroke();
   }
-  ctx.strokeStyle = MARGIN_RED;
+  ctx.strokeStyle = '#E8A6AB';
   ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.moveTo(PosX(W, 150), 30);
-  ctx.lineTo(PosX(W, 150), H - 30);
+  ctx.moveTo(PosX(W, 92), 0);
+  ctx.lineTo(PosX(W, 92), H);
   ctx.stroke();
 }
 
@@ -136,7 +163,7 @@ function drawWasTag(ctx: CanvasRenderingContext2D, W: number, text: string, high
   ctx.roundRect(-tw / 2, -th / 2, tw, th, 12);
   ctx.stroke();
   ctx.fillStyle = INK;
-  ctx.font = '700 34px ' + FONT_MARK;
+  ctx.font = '900 34px ' + FONT_MARK;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, 0, 4);
@@ -144,23 +171,25 @@ function drawWasTag(ctx: CanvasRenderingContext2D, W: number, text: string, high
 }
 
 function drawTitle(ctx: CanvasRenderingContext2D, W: number, text: string, reveal: number, accentWord?: string) {
-  const cx = PosX(W, 540), top = 190;
+  // Referensi: rata kiri mulai tepat di kanan margin merah (x=11%),
+  // stabilo tinggi di belakang teks, huruf marker Caveat tidak rata baseline.
+  const left = PosX(W, 118), top = 190;
   const wordsArr = text.split(' ');
-  let fontSize = 80;
-  ctx.font = '900 ' + fontSize + 'px ' + FONT_H;
-  const maxTitleWidth = PosX(W, 830);
+  const fontSize = 92;
+  ctx.font = '700 ' + fontSize + 'px ' + FONT_H;
+  const maxTitleWidth = PosX(W, 118 + 880);
   const initialWidth = wordsArr.reduce((s, w) => s + ctx.measureText(w + ' ').width, 0);
-  if (initialWidth > maxTitleWidth) {
-    fontSize = Math.max(44, Math.floor(fontSize * maxTitleWidth / initialWidth));
-    ctx.font = '900 ' + fontSize + 'px ' + FONT_H;
-  }
+  const fitSize = initialWidth > maxTitleWidth
+    ? Math.max(44, Math.floor(fontSize * maxTitleWidth / initialWidth))
+    : fontSize;
+  if (fitSize !== fontSize) ctx.font = '700 ' + fitSize + 'px ' + FONT_H;
   const totalW = wordsArr.reduce((s, w) => s + ctx.measureText(w + ' ').width, 0);
-  const bandW = Math.min(maxTitleWidth, totalW + 70);
+  const bandW = Math.min(maxTitleWidth, totalW + 60);
   // highlight band sized to the measured title, inside the paper safe area
-  ctx.fillStyle = HILIGHT_SOFT;
-  ctx.globalAlpha = 0.85 * reveal;
+  ctx.fillStyle = '#F9DC6B';
+  ctx.globalAlpha = 0.9 * reveal;
   ctx.beginPath();
-  ctx.roundRect(cx - bandW / 2, top - 6, bandW, 118, 16);
+  ctx.roundRect(left - 18, top - 14, bandW + 36, fitSize + 30, 16);
   ctx.fill();
   ctx.globalAlpha = 1;
 
@@ -169,23 +198,26 @@ function drawTitle(ctx: CanvasRenderingContext2D, W: number, text: string, revea
   ctx.lineWidth = 3;
   if (reveal > 0.3) {
     ctx.beginPath();
-    ctx.arc(cx - bandW / 2 - 40, top + 92, 46, 0.45 * Math.PI, 1.35 * Math.PI);
+    ctx.arc(left - 40, top + fitSize - 10, 46, 0.45 * Math.PI, 1.35 * Math.PI);
     ctx.stroke();
   }
 
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  let x = cx - totalW / 2;
-  const y = top + 62;
-  wordsArr.forEach((w) => {
+  let x = left;
+  const y = top + fitSize / 2 + 8;
+  wordsArr.forEach((w, wi) => {
     const isAccent = accentWord && accentWord.toLowerCase() === w.toLowerCase();
     const shown = w.length * reveal;
     const shownText = w.slice(0, Math.floor(shown));
     if (shownText) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(((wi * 37) % 5 - 2) * 0.012);
       ctx.fillStyle = isAccent ? RED : INK;
       ctx.globalAlpha = clamp(reveal * 3, 0, 1);
-      ctx.fillText(shownText, x, y);
-      ctx.globalAlpha = 1;
+      ctx.fillText(shownText, 0, 0);
+      ctx.restore();
     }
     x += ctx.measureText(w + ' ').width;
   });
@@ -223,12 +255,19 @@ function drawBubble(ctx: CanvasRenderingContext2D, W: number, x: number, y: numb
 
 function drawSpeechInside(ctx: CanvasRenderingContext2D, W: number, x: number, y: number, lines: string[], color = INK, size = 52) {
   const cx = PosX(W, x);
+  let fontSize = size;
+  ctx.font = 'italic 700 ' + fontSize + 'px ' + FONT_MARK;
+  const widest = lines.reduce((m, ln) => Math.max(m, ctx.measureText(ln).width), 0);
+  const maxBubbleText = PosX(W, 480);
+  if (widest > maxBubbleText) {
+    fontSize = Math.max(30, Math.floor(fontSize * maxBubbleText / widest));
+    ctx.font = 'italic 700 ' + fontSize + 'px ' + FONT_MARK;
+  }
   ctx.fillStyle = color;
-  ctx.font = '900 ' + size + 'px ' + FONT_H;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   lines.forEach((ln, i) => {
-    ctx.fillText(ln, cx, y + (i - (lines.length - 1) / 2) * (size + 18));
+    ctx.fillText(ln, cx, y + (i - (lines.length - 1) / 2) * (fontSize + 18));
   });
 }
 
@@ -279,6 +318,22 @@ function drawStick(ctx: CanvasRenderingContext2D, W: number, x: number, y: numbe
     ctx.stroke();
     ctx.strokeStyle = INK;
     ctx.lineWidth = 7;
+  } else if (mood === 'surprised') {
+    // mahkota merah 3 segitiga persis referensi
+    ctx.fillStyle = RED;
+    ctx.strokeStyle = RED;
+    ctx.lineWidth = 4;
+    [[-34, -52, 22], [-6, -58, 26], [22, -54, 22]].forEach(([bx, by, bh]) => {
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + 11, by - bh);
+      ctx.lineTo(bx + 22, by);
+      ctx.closePath();
+      ctx.fill();
+    });
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 7;
+    ctx.fillStyle = INK;
   } else {
     // small tuft
     ctx.beginPath();
@@ -311,13 +366,15 @@ function drawStick(ctx: CanvasRenderingContext2D, W: number, x: number, y: numbe
     }
     ctx.stroke();
   } else if (mood === 'thinking') {
-    ctx.beginPath(); ctx.arc(-20, eyeY - 2, 4.5, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(20, eyeY - 2, 4.5, 0, Math.PI * 2); ctx.fill();
+    // closed curved eyes (referensi f_001: mata melengkung tertutup)
     ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.moveTo(-14, 32); ctx.lineTo(14, 30); ctx.stroke();
+    ctx.beginPath(); ctx.arc(-20, eyeY - 2, 9, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    ctx.beginPath(); ctx.arc(20, eyeY - 2, 9, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(0, 28, 11, 0, Math.PI * 2); ctx.stroke();
     // ? above
     ctx.fillStyle = INK;
-    ctx.font = '900 56px ' + FONT_H;
+    ctx.font = '700 56px ' + FONT_H;
     ctx.textAlign = 'left';
     ctx.fillText('?', 78, -44);
   } else {
@@ -433,10 +490,10 @@ function drawClientCard(ctx: CanvasRenderingContext2D, W: number, x: number, y: 
 
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   ctx.fillStyle = INK;
-  ctx.font = '900 56px ' + FONT_H;
+  ctx.font = '700 56px ' + FONT_H;
   ctx.fillText('Klien', -225, -88);
-  ctx.font = '600 46px ' + FONT_H;
   ctx.fillStyle = INK_SOFT;
+  ctx.font = '700 52px ' + FONT_H;
   ctx.fillText(typing, -225, -6);
   ctx.restore();
   ctx.globalAlpha = 1;
@@ -462,7 +519,7 @@ function drawNotifyIcon(ctx: CanvasRenderingContext2D, W: number, x: number, y: 
     ctx.strokeStyle = WHITE; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(44, -42, 22, 0, Math.PI * 2); ctx.stroke();
     ctx.fillStyle = WHITE;
-    ctx.font = '900 28px ' + FONT_H;
+    ctx.font = '900 28px ' + FONT_MARK;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('1', 44, -40);
   }
@@ -506,20 +563,20 @@ function drawLoaderRing(ctx: CanvasRenderingContext2D, W: number, x: number, y: 
   const cx = PosX(W, x), cy = y, sc = s * W / 1080;
   ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc);
   ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.lineCap = 'round';
-  // dashed circle rotating slowly
+  // arc terbuka 300 derajat seperti referensi f_030, berputar perlahan
   const rot = localSec * 0.9;
   ctx.rotate(rot);
-  ctx.setLineDash([22, 16]);
-  ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.stroke();
-  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.arc(0, 0, 52, -Math.PI * 0.17, Math.PI * 2 - Math.PI * 0.17);
+  ctx.stroke();
   ctx.restore();
 }
 
 function drawGhostLabel(ctx: CanvasRenderingContext2D, W: number, x: number, y: number, text: string, size: number) {
   const cx = PosX(W, x);
   ctx.save();
-  ctx.globalAlpha = 0.38;
-  ctx.fillStyle = INK_FADED;
+  ctx.globalAlpha = 0.45;
+  ctx.fillStyle = '#9A9A9A';
   ctx.font = '700 ' + size + 'px ' + FONT_H;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(text, cx, y);
@@ -533,13 +590,13 @@ function drawCaptionPill(ctx: CanvasRenderingContext2D, W: number, H: number, te
   const start = Math.max(0, Math.min(activeIdx - maxWords + 1, wordsArr.length - maxWords));
   const shown = wordsArr.slice(start, start + maxWords);
   // font fits
-  let fontSize = 54;
-  ctx.font = '800 ' + fontSize + 'px ' + FONT_H;
+  let fontSize = 60;
+  ctx.font = '700 ' + fontSize + 'px ' + FONT_H;
   const total = shown.reduce((s, w) => s + ctx.measureText(w + ' ').width, 0);
   const maxW = W - 240;
   if (total > maxW) {
     fontSize = Math.floor(fontSize * maxW / total);
-    ctx.font = '800 ' + fontSize + 'px ' + FONT_H;
+    ctx.font = '700 ' + fontSize + 'px ' + FONT_H;
   }
   const padX = 42, padY = 26;
   const pillW = Math.min(W - 140, total + padX * 2);
@@ -575,7 +632,7 @@ function drawCaptionPill(ctx: CanvasRenderingContext2D, W: number, H: number, te
 
 function drawPageNum(ctx: CanvasRenderingContext2D, W: number, H: number, page: number) {
   ctx.fillStyle = '#8E8B7E';
-  ctx.font = '500 38px ' + FONT_H;
+  ctx.font = '700 34px ' + FONT_H;
   ctx.textAlign = 'right';
   ctx.textBaseline = 'bottom';
   ctx.fillText('hal. ' + page, W - 70, H - 80);
@@ -584,6 +641,17 @@ function drawPageNum(ctx: CanvasRenderingContext2D, W: number, H: number, page: 
 const Sketchbook: React.FC<SketchbookProps> = ({scenes, words}) => {
   const frame = useCurrentFrame();
   const {fps, width} = useVideoConfig();
+  // Tahan render sampai font Caveat/Lato selesai dimuat; tanpa ini frame
+  // awal digambar dengan fallback DejaVu dan metrik teks berubah di tengah.
+  const [fontHandle] = React.useState(() => delayRender('Memuat font Sketchbook'));
+  React.useEffect(() => {
+    let cancelled = false;
+    ensureSketchFonts()
+      .then(() => { if (!cancelled) continueRender(fontHandle); })
+      .catch(() => { if (!cancelled) continueRender(fontHandle); });
+    return () => { cancelled = true; };
+  }, [fontHandle]);
+
   const tMs = (frame / fps) * 1000;
   const idx = findSceneIndex(scenes, frame);
   const active = scenes[idx];
@@ -624,29 +692,38 @@ const Sketchbook: React.FC<SketchbookProps> = ({scenes, words}) => {
   const scaleX = (x: number) => PosX(W, x);
 
   if (id === 'p1') {
-    drawWasTag(ctx, W, 'DEADLINE');
     drawTitle(ctx, W, 'Ide mepet deadline', easeOut(localSec / 0.7), 'deadline');
+    drawWasTag(ctx, W, 'DEADLINE');
 
-    // clock appears near ~65% through the spoken words ("...banget.")
-    const clockIn = clamp((frac - 0.62) / 0.18);
+    // beat kata p1: Bayangin(0) kamu(1) punya(2) ide(3) Waktunya(4) mepet(5)
+    // banget(6) Tiba-tiba(7) ada(8) notifikasi(9) Klien(10) minta(11)
+    // video(12) promo(13) besok(14) pagi(15) harus(16) tayang(17)
+    const idxW = activeWordIdx;
+
+    // tokoh kecil kiri-tengah, mood per beat kata
+    const p1Mood: Mood = idxW <= 3 ? 'thinking' : idxW <= 6 ? 'worried' : idxW <= 9 ? 'surprised' : 'thinking';
+    drawStick(ctx, W, 324, 960, 0.72, p1Mood);
+
+    // jam alarm muncul pada kata "banget" (idx 6), menempel di kiri atas
+    const clockIn = clamp((idxW - 5.6) / 1.2);
     if (clockIn > 0) {
       const pop = springBump(clockIn) * (1 + Math.sin(localSec * 6) * 0.02 * clockIn);
       ctx.save();
-      ctx.translate(scaleX(250), 520);
+      ctx.translate(scaleX(280), 548);
       ctx.scale(pop, pop);
-      ctx.translate(-scaleX(250), -520);
-      drawClock(ctx, W, 250, 520, 1, -0.06 + Math.sin(localSec * 2.2) * 0.03);
+      ctx.translate(-scaleX(280), -548);
+      drawClock(ctx, W, 280, 548, 1.15, -0.06 + Math.sin(localSec * 2.2) * 0.03);
       ctx.restore();
-      // yellow tape strips above clock
+      // dua coretan stabilo miring di atas jam (referensi f_008)
       ctx.save();
-      ctx.fillStyle = '#FFE45E';
+      ctx.fillStyle = '#F9DC6B';
       ctx.globalAlpha = 0.9 * clockIn;
       const tx = scaleX(200), ty = 400;
       ctx.translate(tx, ty); ctx.rotate(-0.5);
       ctx.fillRect(-55, -10, 110, 22);
       ctx.restore();
       ctx.save();
-      ctx.fillStyle = '#FFE45E';
+      ctx.fillStyle = '#F9DC6B';
       ctx.globalAlpha = 0.9 * clockIn;
       const tx2 = scaleX(300), ty2 = 400;
       ctx.translate(tx2, ty2); ctx.rotate(0.5);
@@ -659,132 +736,132 @@ const Sketchbook: React.FC<SketchbookProps> = ({scenes, words}) => {
       }
     }
 
-    // character worried + thought bubble (from ~45%)
-    const mood: Mood = frac < 0.45 ? 'surprised' : 'worried';
-    drawStick(ctx, W, 220, 900, 1.15, mood);
-    // question mark beside head when worried
-    if (mood === 'worried') {
+    // tanda tanya di samping kepala saat worried (idx 4-6)
+    if (p1Mood === 'worried') {
       ctx.fillStyle = INK;
-      ctx.font = '900 64px ' + FONT_H;
+      ctx.font = '700 80px ' + FONT_H;
       ctx.textAlign = 'center';
-      ctx.fillText('?', scaleX(330), 880);
-    }
-    // "waktunya mepet" handwritten under clock/left (revealed ~50%)
-    if (frac > 0.5) {
-      const show = Math.floor(((frac - 0.5) / 0.5) * 15);
-      const full = 'waktunya mepet';
-      const part = full.slice(0, Math.max(0, show));
-      ctx.save();
-      ctx.globalAlpha = clamp((frac - 0.5) * 4, 0, 1);
-      ctx.fillStyle = INK;
-      ctx.font = '700 46px ' + FONT_H;
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      // draw with highlight under "mepet" portion when typed
-      ctx.fillText(part, scaleX(170), 745);
-      ctx.restore();
-      if (part.includes('mepet')) {
-        ctx.save();
-        ctx.globalAlpha = 0.85;
-        ctx.fillStyle = HILIGHT_SOFT;
-        const mw = ctx.measureText('mepet').width;
-        ctx.beginPath(); ctx.roundRect(scaleX(170) + ctx.measureText('waktunya ').width - 14, 745 - 30, mw + 28, 60, 10); ctx.fill();
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = INK;
-        ctx.fillText('mepet', scaleX(170) + ctx.measureText('waktunya ').width, 747);
-        ctx.restore();
-      }
+      ctx.fillText('?', scaleX(430), 880);
     }
 
-    // thought bubble with filmstrip from ~30%
-    const bubbleIn = clamp((frac - 0.28) / 0.2);
+    // teks "waktunya mepet" terketik di bawah jam (kata idx 4-5)
+    if (idxW >= 4) {
+      const full = 'waktunya mepet';
+      const typed = idxW >= 5 ? full : 'waktunya ';
+      ctx.save();
+      ctx.fillStyle = INK;
+      ctx.font = '700 52px ' + FONT_H;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(typed, scaleX(108), 758);
+      ctx.restore();
+    }
+
+    // thought bubble + filmstrip pada kata "ide" (idx 3)
+    const bubbleIn = clamp((idxW - 2.6) / 1.2);
     if (bubbleIn > 0) {
       const pop = springBump(bubbleIn);
       ctx.save();
-      ctx.translate(scaleX(660), 760);
+      ctx.translate(scaleX(626), 710);
       ctx.scale(pop, pop);
-      ctx.translate(-scaleX(660), -760);
-      drawBubble(ctx, W, 660, 760, 165, 'thought');
+      ctx.translate(-scaleX(626), -710);
+      drawBubble(ctx, W, 626, 710, 214, 'thought');
       // small trail circles to head
       ctx.fillStyle = WHITE; ctx.strokeStyle = INK; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.arc(scaleX(400), 880, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.arc(scaleX(430), 830, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      drawFilmstrip(ctx, W, 660, 760, 1.15);
+      drawFilmstrip(ctx, W, 626, 710, 1.45);
       ctx.restore();
     }
 
-    // client card + notification from ~85% ("Tiba-tiba ada notifikasi.")
-    const cardIn = clamp((frac - 0.82) / 0.18);
+    // kartu klien + notifikasi pada kata "Klien" (idx 10) s.d. akhir p1
+    const cardIn = clamp((idxW - 9.6) / 1.2);
     if (cardIn > 0) {
       const typedFull = 'Video promo';
-      const typed = typedFull.slice(0, Math.floor(clamp((frac - 0.88) / 0.12) * typedFull.length));
+      const typed = typedFull.slice(0, Math.floor(clamp((idxW - 11.4) / 1.6) * typedFull.length));
       drawClientCard(ctx, W, 500, 1180, 1, typed, clamp(cardIn * 2, 0, 1));
-      if (frac > 0.88) drawNotifyIcon(ctx, W, 875, 1020, 1, true);
+      if (idxW >= 11) drawNotifyIcon(ctx, W, 875, 1020, 1, true);
       drawGhostLabel(ctx, W, 330, 1470, 'notifikasi', 40);
     }
   } else if (id === 'p2' || id === 'p3') {
-    drawWasTag(ctx, W, 'VIDEO');
     drawTitle(ctx, W, 'Cara lama bikin video', easeOut(localSec / 0.7));
+    drawWasTag(ctx, W, 'VIDEO');
+    const idxW = activeWordIdx;
 
-    // faded top row: editor + cari aset
-    const fade = 0.38;
-    ctx.save(); ctx.globalAlpha = fade;
-    drawLaptopSketch(ctx, W, 280, 520, 1.1);
-    drawMagnifier(ctx, W, 760, 520, 1.1);
-    ctx.restore();
-    drawGhostLabel(ctx, W, 280, 680, 'editor', 44);
-    drawGhostLabel(ctx, W, 760, 680, 'cari aset', 44);
+    // beat kata p2: Cara(0) lama(1) bikin(2) video(3) Biasanya(4) kamu(5)
+    // harus(6) buka(7) editor(8) cari(9) aset(10) satu(11) lalu(12)
+    // nunggu(13) render(14)
+    // doodle laptop "editor" samar muncul pada kata "editor" (idx 8)
+    const laptopIn = clamp((idxW - 7.6) / 1.2);
+    if (laptopIn > 0) {
+      ctx.save(); ctx.globalAlpha = 0.35 * laptopIn;
+      drawLaptopSketch(ctx, W, 266, 506, 1.1);
+      ctx.restore();
+      drawGhostLabel(ctx, W, 266, 660, 'editor', 44);
+    }
+    // kaca pembesar "cari aset" samar pada kata "cari" (idx 9)
+    const magIn = clamp((idxW - 8.6) / 1.2);
+    if (magIn > 0) {
+      ctx.save(); ctx.globalAlpha = 0.35 * magIn;
+      drawMagnifier(ctx, W, 600, 520, 1.6);
+      ctx.restore();
+      drawGhostLabel(ctx, W, 600, 690, 'cari aset', 44);
+    }
 
-    // speech bubble appears early ("Biasanya kamu harus")
-    const bubbleIn = clamp((frac - 0.08) / 0.22);
-    const bubbleText: string[] = ['Biasanya kamu', 'harus'];
-    // type-in lines by word progress
-    const shownLines = bubbleText.filter((_, li) => {
-      if (li === 0) return frac > 0.12;
-      return frac > 0.3;
-    });
+    // bubble ucapan "Biasanya kamu harus" pada kata idx 4-6
+    const bubbleIn = clamp((idxW - 3.6) / 1.2);
     if (bubbleIn > 0) {
       const pop = springBump(bubbleIn);
+      const lines: string[] = idxW >= 6 ? ['Biasanya', 'kamu harus'] : idxW >= 4 ? ['Biasanya'] : [];
       ctx.save();
-      ctx.translate(scaleX(700), 900);
+      ctx.translate(scaleX(762), 675);
       ctx.scale(pop, pop);
-      ctx.translate(-scaleX(700), -900);
-      drawBubble(ctx, W, 700, 900, 150, 'speech');
+      ctx.translate(-scaleX(762), -675);
+      drawBubble(ctx, W, 762, 675, 220, 'speech');
       // pointer line to character
       ctx.strokeStyle = INK; ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.moveTo(scaleX(560), 950);
-      ctx.lineTo(scaleX(300), 980);
+      ctx.moveTo(scaleX(560), 730);
+      ctx.lineTo(scaleX(360), 920);
       ctx.stroke();
-      if (shownLines.length) drawSpeechInside(ctx, W, 700, 895, shownLines, INK, 54);
+      if (lines.length) drawSpeechInside(ctx, W, 762, 672, lines, INK, 66);
       ctx.restore();
     }
 
-    drawStick(ctx, W, 230, 1010, 1.15, 'neutral');
-    // loader ring near hand (right side)
-    drawLoaderRing(ctx, W, 420, 1080, 1, localSec);
+    // tokoh netral/bosan menunggu; loading arc pada kata "nunggu render" (idx 13-14)
+    drawStick(ctx, W, 324, 960, 0.72, 'neutral');
+    if (idxW >= 13) {
+      drawLoaderRing(ctx, W, 497, 920, 1.15, localSec);
+    }
   } else if (id === 'p4') {
-    drawWasTag(ctx, W, 'NGATMAY');
     drawTitle(ctx, W, 'Ngatmay AI: video jadi', easeOut(localSec / 0.7));
+    drawWasTag(ctx, W, 'NGATMAY');
+    const idxW = activeWordIdx;
 
-    drawStick(ctx, W, 230, 1010, 1.15, 'surprised');
-    // speech bubble with solution
-    const bubbleIn = clamp((frac - 0.1) / 0.2);
+    drawStick(ctx, W, 324, 960, 0.72, 'surprised');
+    // speech bubble with solution, per beat kata p4:
+    // Ngatmay(0) AI(1) ceritakan(2) ide(3) otomatis(4) jadi(5) video(6) 9:16(7) siap(8) pakai(9)
+    const bubbleIn = clamp((idxW - 1.6) / 1.2);
     if (bubbleIn > 0) {
       const pop = springBump(bubbleIn);
+      const lines: string[] = idxW >= 4 ? ['otomatis jadi', 'video 9:16'] : idxW >= 2 ? ['ceritakan ide,'] : [];
       ctx.save();
-      ctx.translate(scaleX(700), 900);
+      ctx.translate(scaleX(762), 675);
       ctx.scale(pop, pop);
-      ctx.translate(-scaleX(700), -900);
-      drawBubble(ctx, W, 700, 900, 155, 'speech');
+      ctx.translate(-scaleX(762), -675);
+      drawBubble(ctx, W, 762, 675, 220, 'speech');
       ctx.strokeStyle = INK; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.moveTo(scaleX(560), 950); ctx.lineTo(scaleX(300), 980); ctx.stroke();
-      drawSpeechInside(ctx, W, 700, 880, frac > 0.45 ? ['otomatis jadi', 'video 9:16'] : ['ceritakan ide,'], TEAL, 52);
+      ctx.beginPath();
+      ctx.moveTo(scaleX(560), 730);
+      ctx.lineTo(scaleX(360), 920);
+      ctx.stroke();
+      if (lines.length) drawSpeechInside(ctx, W, 762, 672, lines, TEAL, 60);
       ctx.restore();
     }
-    // checklist ticks
+    // checklist ticks, per kata mulai idx 2/5/8
     const items = ['ceritakan ide', 'otomatis jadi video', 'siap pakai'];
+    const starts = [2, 5, 8];
     items.forEach((it, i) => {
-      const appear = clamp((frac - 0.35 - i * 0.18) / 0.12);
+      const appear = clamp((idxW - (starts[i] - 0.4)) / 1.2);
       if (appear <= 0) return;
       const y = 1250 + i * 92;
       ctx.save(); ctx.globalAlpha = appear;
@@ -794,7 +871,7 @@ const Sketchbook: React.FC<SketchbookProps> = ({scenes, words}) => {
       ctx.lineTo(scaleX(212), y + 28);
       ctx.lineTo(scaleX(268), y - 26);
       ctx.stroke();
-      ctx.fillStyle = INK; ctx.font = '700 50px ' + FONT_H;
+      ctx.fillStyle = INK; ctx.font = '700 56px ' + FONT_H;
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillText(it, scaleX(300), y + 4);
       ctx.restore();
@@ -804,7 +881,7 @@ const Sketchbook: React.FC<SketchbookProps> = ({scenes, words}) => {
     // centered title lines
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = INK;
-    ctx.font = '900 84px ' + FONT_H;
+    ctx.font = '700 84px ' + FONT_H;
     const l1 = easeOut(localSec / 0.8);
     if (l1 > 0) {
       ctx.save(); ctx.globalAlpha = l1;
@@ -829,7 +906,7 @@ const Sketchbook: React.FC<SketchbookProps> = ({scenes, words}) => {
     const handleIn = easeOut((localSec - 1.9) / 0.7);
     if (handleIn > 0) {
       const label = '@mhfajri_silmi';
-      ctx.font = '900 62px ' + FONT_H;
+      ctx.font = '700 62px ' + FONT_H;
       const tw = ctx.measureText(label).width + 90;
       const cx = scaleX(540), cy = 860;
       ctx.save();
@@ -857,6 +934,7 @@ const Sketchbook: React.FC<SketchbookProps> = ({scenes, words}) => {
   const dataUrl = tex.toDataURL('image/png');
   return (
     <AbsoluteFill style={{backgroundColor: PAPER}}>
+      <Audio src={staticFile('vo.mp3')} />
       <img src={dataUrl} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'}} alt="" />
     </AbsoluteFill>
   );
