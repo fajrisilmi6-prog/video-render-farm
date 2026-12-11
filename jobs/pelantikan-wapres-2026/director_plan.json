@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "title": "Andi Amran Sulaiman Jadi Wapres Baru — Pelantikan 11 Des 2026",
+  "theme_id": "buku_sketcha",
+  "variation": "notebook_doodle",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.2,
+  "sources": [
+    "Kompas.com 11 Des 2026 — Amran Sulaiman resmi dilantik jadi Wapres di Sidang Paripurna MPR, Gedung Nusantara Senayan; menggantikan Gibran Rakabuming Raka yang mundur 12 Nov 2026",
+    "BBC News Indonesia 10-11 Des 2026 — dipilih melalui musyawarah mufakat, dilantik sekitar pukul 16.00 WIB disaksikan Presiden Prabowo Subianto",
+    "Tempo 11 Des 2026 — langsung diperkenalkan Prabowo dalam Sidang Kabinet Paripurna di Istana Negara hari yang sama"
+  ],
+  "scenes": [
+    {
+      "id": "p1",
+      "kind": "kinetic_hook",
+      "narration": "Indonesia punya wakil presiden baru. Hari ini, Andi Amran Sulaiman resmi dilantik di Gedung MPR Senayan, Jakarta.",
+      "title": "Wapres baru Indonesia",
+      "accentWord": "baru",
+      "kicker": "11 DES 2026",
+      "words": ["Indonesia", "punya", "wapres", "baru"],
+      "illustration": {
+        "mood": "surprised",
+        "elements": ["notification"],
+        "bubble": {"type": "speech", "lines": ["resmi", "dilantik!"]},
+        "reveal": {"notification": "punya wakil presiden baru", "bubble": "resmi dilantik"}
+      },
+      "transition": "whip"
+    },
+    {
+      "id": "p2",
+      "kind": "bullet_list",
+      "narration": "Jabatan wapres kosong setelah Gibran Rakabuming Raka mundur dari posisinya pada dua belas November dua ribu dua puluh enam.",
+      "title": "Kenapa bisa kosong?",
+      "kicker": "GIBRAN MUNDUR",
+      "items": [
+        {"title": "Gibran mundur", "desc": "12 November 2026"},
+        {"title": "Kursi wapres kosong", "desc": "Menunggu pengganti"}
+      ],
+      "illustration": {
+        "mood": "worried",
+        "elements": [],
+        "box": {"title": "Gibran mundur", "desc": "12 November 2026", "circledWord": "kursi wapres kosong"},
+        "reveal": {"box": "Gibran Rakabuming Raka mundur"}
+      },
+      "transition": "slide"
+    },
+    {
+      "id": "p3",
+      "kind": "bullet_list",
+      "narration": "Dua calon dipertarungkan: Andi Amran Sulaiman dan Sugiono. Lewat musyawarah mufakat, Amran yang terpilih.",
+      "title": "Dua calon, satu pilihan",
+      "kicker": "MPR MEMILIH",
+      "items": [
+        {"title": "Andi Amran Sulaiman", "desc": "Menteri Pertanian"},
+        {"title": "Sugiono", "desc": "Calon kedua"}
+      ],
+      "illustration": {
+        "mood": "thinking",
+        "elements": ["alarm_clock"],
+        "bubble": {"type": "speech", "lines": ["Amran", "terpilih!"]},
+        "reveal": {"bubble": "Amran yang terpilih", "alarm_clock": "Dua calon dipertarungkan"}
+      },
+      "transition": "slide"
+    },
+    {
+      "id": "p4",
+      "kind": "process_flow",
+      "narration": "Sore harinya sekitar pukul enam belas, Amran mengucapkan sumpah jabatan di hadapan Presiden Prabowo, lalu langsung dikenalkan di sidang kabinet.",
+      "title": "Langsung kerja",
+      "kicker": "SUMPAH JABATAN",
+      "steps": [
+        {"title": "Sumpah jabatan", "desc": "±16.00 WIB, disaksikan Prabowo"},
+        {"title": "Dikenalkan di sidang kabinet", "desc": "Hari yang sama di Istana Negara"}
+      ],
+      "illustration": {
+        "mood": "surprised",
+        "elements": ["loading_ring"],
+        "bubble": {"type": "speech", "lines": ["langsung", "kerja!"]},
+        "reveal": {"bubble": "langsung dikenalkan di sidang kabinet", "loading_ring": "mengucapkan sumpah jabatan"}
+      },
+      "transition": "zoom"
+    },
+    {
+      "id": "cta",
+      "kind": "cta_follow",
+      "narration": "Amran menjabat untuk sisa masa jabatan sampai dua ribu dua puluh sembilan. Follow Muhammad Al-Fajri Silmi untuk update berikutnya.",
+      "title": "Sisa masa jabatan sampai 2029",
+      "kicker": "CTA",
+      "name": "Muhammad Al-Fajri Silmi",
+      "handle": "@mhfajri_silmi",
+      "role": "AI Engineer",
+      "url": "mhfajrisilmi.my.id",
+      "button": "Follow Sekarang",
+      "illustration": {"mood": "surprised", "elements": []},
+      "transition": "fade"
+    }
+  ]
+}

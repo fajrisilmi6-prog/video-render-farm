@@ -1,0 +1,24 @@
+{
+  "title": "Andi Amran Sulaiman Jadi Wapres Baru — Pelantikan 11 Des 2026",
+  "topic": "Berita pelantikan Andi Amran Sulaiman sebagai Wakil Presiden RI sisa masa jabatan 2024-2029, gaya notebook doodle buku sketcha",
+  "language": "id",
+  "voice": "id-ID-ArdiNeural",
+  "theme_id": "buku_sketcha",
+  "duration_target": 30,
+  "target_audience": "publik umum mengikuti berita nasional",
+  "tone": "informatif, ringkas, hand-drawn notebook",
+  "requirements": [
+    "Scene 1: hook wapres baru + speech bubble 'resmi dilantik!' + ikon notifikasi",
+    "Scene 2: box 'Gibran mundur' + circled 'kursi wapres kosong' + tanggal mundur 12 Nov 2026",
+    "Scene 3: dua calon Amran vs Sugiono + bubble 'Amran terpilih!' + alarm clock",
+    "Scene 4: sumpah jabatan ±16.00 WIB disaksikan Prabowo + langsung sidang kabinet",
+    "Caption pill putih, kata aktif highlight kuning, upcoming abu",
+    "CTA terakhir ke @mhfajri_silmi"
+  ],
+  "sources": [
+    "Kompas.com 11 Des 2026",
+    "BBC News Indonesia 11 Des 2026",
+    "Tempo 11 Des 2026",
+    "ANTARA 11 Des 2026"
+  ]
+}
