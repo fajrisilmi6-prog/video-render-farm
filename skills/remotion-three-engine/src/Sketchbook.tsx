@@ -144,14 +144,23 @@ function drawWasTag(ctx: CanvasRenderingContext2D, W: number, text: string, high
 }
 
 function drawTitle(ctx: CanvasRenderingContext2D, W: number, text: string, reveal: number, accentWord?: string) {
-  const H = 1920;
   const cx = PosX(W, 540), top = 190;
-  // highlight band
+  const wordsArr = text.split(' ');
+  let fontSize = 80;
+  ctx.font = '900 ' + fontSize + 'px ' + FONT_H;
+  const maxTitleWidth = PosX(W, 830);
+  const initialWidth = wordsArr.reduce((s, w) => s + ctx.measureText(w + ' ').width, 0);
+  if (initialWidth > maxTitleWidth) {
+    fontSize = Math.max(44, Math.floor(fontSize * maxTitleWidth / initialWidth));
+    ctx.font = '900 ' + fontSize + 'px ' + FONT_H;
+  }
+  const totalW = wordsArr.reduce((s, w) => s + ctx.measureText(w + ' ').width, 0);
+  const bandW = Math.min(maxTitleWidth, totalW + 70);
+  // highlight band sized to the measured title, inside the paper safe area
   ctx.fillStyle = HILIGHT_SOFT;
   ctx.globalAlpha = 0.85 * reveal;
   ctx.beginPath();
-  const bw = PosX(W, 700);
-  ctx.roundRect(cx - bw / 2 - 30, top - 6, bw + 60, 118, 16);
+  ctx.roundRect(cx - bandW / 2, top - 6, bandW, 118, 16);
   ctx.fill();
   ctx.globalAlpha = 1;
 
@@ -160,15 +169,12 @@ function drawTitle(ctx: CanvasRenderingContext2D, W: number, text: string, revea
   ctx.lineWidth = 3;
   if (reveal > 0.3) {
     ctx.beginPath();
-    ctx.arc(cx - bw / 2 - 40, top + 92, 46, 0.45 * Math.PI, 1.35 * Math.PI);
+    ctx.arc(cx - bandW / 2 - 40, top + 92, 46, 0.45 * Math.PI, 1.35 * Math.PI);
     ctx.stroke();
   }
 
-  const wordsArr = text.split(' ');
-  ctx.font = '900 80px ' + FONT_H;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  const totalW = wordsArr.reduce((s, w) => s + ctx.measureText(w + ' ').width, 0);
   let x = cx - totalW / 2;
   const y = top + 62;
   wordsArr.forEach((w) => {
