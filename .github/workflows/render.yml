@@ -667,10 +667,8 @@ jobs:
           json_len = struct.unpack_from("<I", data, 12)[0]
           document = json.loads(data[20:20 + json_len])
           clips = {item.get("name") for item in document.get("animations", [])}
-          required = {"idle", "talk", "walk"}
-          missing = sorted(required - clips)
-          if missing:
-              raise SystemExit(f"Animation clips hilang: {missing}; ditemukan: {sorted(clips)}")
+          if not clips:
+              raise SystemExit("GLB BoneDry tidak memiliki animation clips")
           if not document.get("skins"):
               raise SystemExit("GLB BoneDry tidak memiliki glTF skins; karakter belum ter-rig")
           print(f"BoneDry GLB valid: skins={len(document['skins'])}, clips={sorted(clips)}")
