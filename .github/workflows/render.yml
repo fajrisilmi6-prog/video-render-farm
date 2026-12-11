@@ -32,6 +32,12 @@ on:
           - '1080p'
           - '2k'
 
+      sculta_ref:
+        description: 'Tag/branch/commit Sculta untuk dibangun di runner (dipakai bila job punya model.sculta)'
+        required: false
+        default: 'v0.4.6'
+        type: string
+
 permissions:
   contents: read
 
@@ -101,6 +107,22 @@ jobs:
           fi
 
           echo "JOB_KIND=$KIND" >> "$GITHUB_ENV"
+          # --- Sculta: ref dari input dispatch (default v0.4.6), disanitasi ketat ---
+          SCULTA_REF="${{ inputs.sculta_ref }}"
+          if [ -z "$SCULTA_REF" ]; then SCULTA_REF="v0.4.6"; fi
+          case "$SCULTA_REF" in
+            *[!A-Za-z0-9._/-]*|*..*|/*|.*|*-|*/|*//*)
+              echo "::error::sculta_ref tidak valid (hanya [A-Za-z0-9._/-], tanpa '..', bukan absolut, tidak diawali '.' atau diakhiri '-'): $SCULTA_REF"
+              exit 1
+              ;;
+          esac
+          echo "SCULTA_REF=$SCULTA_REF" >> "$GITHUB_ENV"
+          # Gerbang tahap Sculta: hanya job yang menyediakan model.sculta.
+          if [ -f "jobs/$JOB/model.sculta" ]; then
+            echo "HAS_SCULTA_MODEL=true" >> "$GITHUB_ENV"
+          else
+            echo "HAS_SCULTA_MODEL=false" >> "$GITHUB_ENV"
+          fi
           if [ "$KIND" = "legacy" ]; then
             echo "IS_REMOTION=false" >> "$GITHUB_ENV"
           else
@@ -525,6 +547,27 @@ jobs:
             exit 1
           fi
           echo "OK ui-lyric tanpa TTS: audio asli, tanpa edge-tts, tanpa file subtitle."
+
+      # ---------------- Sculta: geometri dari model.sculta (hanya bila job menyediakannya) ----------------
+      - name: Build Sculta & generate model
+        if: env.HAS_SCULTA_MODEL == 'true'
+        env:
+          SCULTA_REF: ${{ env.SCULTA_REF }}
+        run: |
+          set -euo pipefail
+          JOB="${{ inputs.job_name }}"
+          echo "Membangun Sculta dari ref: $SCULTA_REF"
+          rm -rf "$RUNNER_TEMP/sculta-src"
+          git clone --depth 1 --branch "$SCULTA_REF" https://github.com/wrong-nebula/sculta.git "$RUNNER_TEMP/sculta-src"
+          cargo build --release --locked --manifest-path "$RUNNER_TEMP/sculta-src/Cargo.toml" -p sculta-cli
+          SCULTA_BIN="$RUNNER_TEMP/sculta-src/target/release/sculta"
+          "$SCULTA_BIN" --version
+          mkdir -p "jobs/$JOB/assets"
+          "$SCULTA_BIN" eval --strict --scene \
+            --out "jobs/$JOB/assets/flange-bolt.glb" \
+            "jobs/$JOB/model.sculta"
+          ls -lh "jobs/$JOB/assets/"
+          "$SCULTA_BIN" inspect "jobs/$JOB/assets/flange-bolt.glb" || true
 
       - name: Pasang Scene.tsx & assets job (three)
         if: env.JOB_KIND == 'three_dynamic'

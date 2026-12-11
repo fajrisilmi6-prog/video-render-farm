@@ -1,0 +1,12 @@
+units("mm")
+
+flange = box(80, 40, 8, z0=0)
+  | mat("anodized_slate", color=(0.35, 0.48, 0.62), metallic=0.8, roughness=0.32)
+  | cut(cyl(10, 24))
+  | cut(cyl(3.2, 24), at=[(-30, -12, 4), (-30, 12, 4), (30, -12, 4), (30, 12, 4)])
+  | bevel(vertical, 3)
+
+_head = cyl(7, 5, segs=6, z0=19)
+_shank = thread(3.4, 4.4, 3.2, 4) | align_z0(8)
+bolt = _head | add(_shank)
+  | mat("titanium", color=(0.74, 0.78, 0.84), metallic=0.85, roughness=0.25)

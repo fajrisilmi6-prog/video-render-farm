@@ -1,0 +1,18 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Part mesin ini digambar pakai kode, bukan di Blender. Hasilnya watertight dan terverifikasi, langsung dari terminal."
+    },
+    {
+      "id": "demo",
+      "text": "Flange baja dengan lima lubang presisi, lalu baut titaniumnya terangkat perlahan dari poros tengahnya."
+    },
+    {
+      "id": "cta",
+      "text": "Geometri dari Sculta, animasi Three.js di Remotion, semua render di GitHub Actions. Follow Instagram mh fajri silmi."
+    }
+  ]
+}
