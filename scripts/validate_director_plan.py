@@ -25,6 +25,10 @@ NOTEBOOK_MOODS = {"neutral", "worried", "thinking", "surprised", "stressed"}
 NOTEBOOK_ELEMENTS = {"alarm_clock", "laptop", "magnifier", "notification", "loading_ring", "filmstrip"}
 
 
+def _normalize_phrase(value):
+    return " ".join("".join(ch if ch.isalnum() else " " for ch in value.lower()).split())
+
+
 def _illustration(scene, idx, v):
     ill = scene.get("illustration")
     if ill is None:
@@ -32,22 +36,33 @@ def _illustration(scene, idx, v):
     if not isinstance(ill, dict):
         v.err(f"scene[{idx}].illustration harus object")
         return
+    if "page" in ill:
+        page = ill["page"]
+        if type(page) is not int or not 1 <= page <= 999:
+            v.err(f"scene[{idx}].illustration.page harus integer 1..999")
     mood = ill.get("mood", "neutral")
     if mood not in NOTEBOOK_MOODS:
         v.err(f"scene[{idx}].illustration.mood tidak dikenal: {mood!r}")
     elements = ill.get("elements", [])
-    if not isinstance(elements, list) or any(e not in NOTEBOOK_ELEMENTS for e in elements):
+    if not isinstance(elements, list) or any(not isinstance(e, str) or e not in NOTEBOOK_ELEMENTS for e in elements):
         v.err(f"scene[{idx}].illustration.elements tidak dikenal: {elements!r}")
     bubble = ill.get("bubble")
+    bubble_icon = None
     if bubble is not None:
         if not isinstance(bubble, dict):
             v.err(f"scene[{idx}].illustration.bubble harus object")
         else:
             if bubble.get("type") not in ("speech", "thought"):
                 v.err(f"scene[{idx}].illustration.bubble.type harus speech/thought")
+            icon = bubble.get("icon")
+            valid_icon = isinstance(icon, str) and icon in NOTEBOOK_ELEMENTS
+            bubble_icon = icon if valid_icon else None
+            if "icon" in bubble and not valid_icon:
+                v.err(f"scene[{idx}].illustration.bubble.icon tidak dikenal: {icon!r}")
             lines = bubble.get("lines")
-            if not isinstance(lines, list) or not (1 <= len(lines) <= 4):
-                v.err(f"scene[{idx}].illustration.bubble.lines harus 1..4 string")
+            min_lines = 0 if valid_icon else 1
+            if not isinstance(lines, list) or not (min_lines <= len(lines) <= 4):
+                v.err(f"scene[{idx}].illustration.bubble.lines harus {min_lines}..4 string")
             elif any(not isinstance(s, str) or not s.strip() or len(s) > 40 for s in lines):
                 v.err(f"scene[{idx}].illustration.bubble.lines berisi string tidak valid")
     box = ill.get("box")
@@ -60,6 +75,29 @@ def _illustration(scene, idx, v):
                 _text(box, "desc", f"{idx}.illustration.box", v, required=False, max_len=90)
             if "circledWord" in box:
                 _text(box, "circledWord", f"{idx}.illustration.box", v, required=False, max_len=40)
+    if "reveal" in ill:
+        reveal = ill["reveal"]
+        if not isinstance(reveal, dict):
+            v.err(f"scene[{idx}].illustration.reveal harus object")
+        else:
+            narration = scene.get("narration")
+            normalized_narration = _normalize_phrase(narration) if isinstance(narration, str) else ""
+            for key, cue in reveal.items():
+                if not isinstance(key, str) or key not in NOTEBOOK_ELEMENTS | {"bubble", "box"}:
+                    v.err(f"scene[{idx}].illustration.reveal key tidak dikenal: {key!r}")
+                    continue
+                if not isinstance(cue, str) or not cue.strip() or len(cue) > 60:
+                    v.err(f"scene[{idx}].illustration.reveal.{key} harus string tak kosong <=60 karakter")
+                    continue
+                if key in {"bubble", "box"} and not isinstance(ill.get(key), dict):
+                    v.err(f"scene[{idx}].illustration.reveal.{key} menunjuk object yang tidak ada")
+                if key in NOTEBOOK_ELEMENTS and key != bubble_icon and (
+                    not isinstance(elements, list) or key not in elements
+                ):
+                    v.err(f"scene[{idx}].illustration.reveal.{key} menunjuk elemen yang tidak ada")
+                normalized_cue = _normalize_phrase(cue)
+                if not normalized_cue or f" {normalized_cue} " not in f" {normalized_narration} ":
+                    v.err(f"scene[{idx}].illustration.reveal.{key} cue tidak ditemukan dalam narration: {cue!r}")
 
 
 class Validator:

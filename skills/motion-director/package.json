@@ -4,7 +4,9 @@
   "private": true,
   "description": "Engine video generatif: director plan JSON -> scene motion -> MP4 1080x1920",
   "scripts": {
-    "render": "remotion render src/index.ts MotionDirectorVideo out/final.mp4"
+    "render": "remotion render src/index.ts MotionDirectorVideo out/final.mp4 --scale 1 --gl=angle",
+    "typecheck": "tsc --noEmit",
+    "test:notebook": "node --test tests/notebookTimeline.test.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.547",

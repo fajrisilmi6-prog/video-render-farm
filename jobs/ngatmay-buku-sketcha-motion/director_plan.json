@@ -17,8 +17,9 @@
       "words": ["Ide", "mepet", "deadline"],
       "illustration": {
         "mood": "stressed",
-        "elements": ["alarm_clock", "filmstrip"],
-        "bubble": {"type": "thought", "lines": ["Bayangin", "kamu punya", "ide"]}
+        "elements": ["alarm_clock"],
+        "bubble": {"type": "thought", "lines": [], "icon": "filmstrip"},
+        "reveal": {"alarm_clock": "tiba-tiba ada notifikasi", "bubble": "Bayangin kamu punya ide video"}
       },
       "transition": "whip"
     },
@@ -34,8 +35,9 @@
       ],
       "illustration": {
         "mood": "worried",
-        "elements": ["alarm_clock", "notification"],
-        "box": {"title": "Klien", "desc": "Video promo", "circledWord": "besok pagi"}
+        "elements": ["notification"],
+        "box": {"title": "Klien", "desc": "Video promo", "circledWord": "besok pagi"},
+        "reveal": {"notification": "Masuk klien", "box": "minta video promo"}
       },
       "transition": "slide"
     },
@@ -53,7 +55,8 @@
       "illustration": {
         "mood": "thinking",
         "elements": ["laptop", "magnifier", "loading_ring"],
-        "bubble": {"type": "speech", "lines": ["Biasanya", "kamu harus"]}
+        "bubble": {"type": "speech", "lines": ["Biasanya", "kamu harus"]},
+        "reveal": {"laptop": "buka editor", "magnifier": "cari aset", "loading_ring": "nunggu render"}
       },
       "transition": "slide"
     },
@@ -71,7 +74,8 @@
       "illustration": {
         "mood": "surprised",
         "elements": [],
-        "bubble": {"type": "speech", "lines": ["otomatis jadi", "video 9:16"]}
+        "bubble": {"type": "speech", "lines": ["otomatis jadi", "video 9:16"]},
+        "reveal": {"bubble": "otomatis jadi video"}
       },
       "transition": "zoom"
     },

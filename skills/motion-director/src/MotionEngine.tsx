@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, CalculateMetadataFunction, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Hud, KineticCaption, SceneAudio} from './caption';
-import {NotebookBackdrop, NotebookCaption, NotebookIllustrationView, NotebookTitle} from './notebook';
+import {NotebookBackdrop, NotebookCaption, NotebookCta, NotebookIllustrationView, NotebookTitle} from './notebook';
 import {SceneEnter, SceneBackdrop} from './primitives';
 import {SceneSwitch} from './scenes';
 import {resolveTheme} from './theme';
@@ -52,7 +52,7 @@ export const MotionDirectorVideo: React.FC<MotionJobProps> = (props) => {
   if (props.themeId === 'buku_sketcha') {
     return (
       <AbsoluteFill style={{backgroundColor: theme.bg}}>
-        <NotebookBackdrop theme={theme} page={index + 1} kicker={scene.kicker} />
+        <NotebookBackdrop theme={theme} page={scene.illustration?.page ?? index + 1} kicker={scene.kicker} />
         <SceneAudio />
         <NotebookTitle
           title={scene.title ?? scene.narration}
@@ -60,7 +60,16 @@ export const MotionDirectorVideo: React.FC<MotionJobProps> = (props) => {
           frame={localFrame}
           fps={fps}
         />
-        <NotebookIllustrationView illustration={scene.illustration} frame={localFrame} fps={fps} />
+        {scene.kind === 'cta_follow' ? <NotebookCta scene={scene} frame={localFrame} fps={fps} illustration={scene.illustration} /> : null}
+        {scene.kind === 'cta_follow' ? null : (
+          <NotebookIllustrationView
+            illustration={scene.illustration}
+            frame={localFrame}
+            fps={fps}
+            words={props.wordTimestamps.filter((w) => w.scene_index === index)}
+            sceneStartMs={scene.startMs ?? 0}
+          />
+        )}
         <NotebookCaption
           tMs={tMs}
           sceneIndex={index}

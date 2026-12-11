@@ -30,8 +30,11 @@ export type NotebookElement =
 /** Ilustrasi notebook per-scene: data, bukan kode. Elemen di-gambar engine deterministik dari frame. */
 export type NotebookIllustration = {
   mood?: NotebookMood;
+  activeMood?: NotebookMood;
   elements?: NotebookElement[];
-  bubble?: {type: 'speech' | 'thought'; lines: string[]};
+  page?: number;
+  reveal?: Partial<Record<NotebookElement | 'bubble' | 'box', string>>;
+  bubble?: {type: 'speech' | 'thought'; lines: string[]; icon?: NotebookElement};
   box?: {title: string; desc?: string; circledWord?: string};
 };
 

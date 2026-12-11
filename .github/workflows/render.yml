@@ -332,6 +332,7 @@ jobs:
             exit 1
           fi
           python3 scripts/validate_director_plan.py --plan "jobs/$JOB/director_plan.json"
+          node --test skills/motion-director/tests/notebookTimeline.test.mjs
 
       - name: Generate VO + word timestamps (motion-director)
         if: env.JOB_KIND == 'motion_director'
@@ -361,7 +362,7 @@ jobs:
           set -euo pipefail
           mkdir -p ../../work/raw
           npx remotion render src/index.ts MotionDirectorVideo ../../work/raw/motion.mp4 \
-            --props=public/job_props.json
+            --props=public/job_props.json --scale 1 --gl=angle
 
       # ---------------- remotion-explainer ----------------
 
@@ -1153,6 +1154,14 @@ jobs:
           print(f'QC explainer OK: 1080x1920 @30fps, audio tersedia, {duration:.2f}s')
           PY
 
+      - name: QA sheet (motion-director notebook)
+        if: env.JOB_KIND == 'motion_director'
+        run: |
+          set -euo pipefail
+          mkdir -p work/qa
+          python3 scripts/qa_and_audio_tools.py sheet work/final.mp4 work/qa/sheet.jpg 0.1 15 3
+          python3 scripts/qa_and_audio_tools.py metrics work/final.mp4 --fps 10 --center 0.5
+
       - name: QA sheet (three_dynamic)
         if: env.JOB_KIND == 'three_dynamic'
         run: |
@@ -1176,6 +1185,15 @@ jobs:
           else
             echo "Skip QA sheet khusus flat_vector (template=$TEMPLATE)."
           fi
+
+      - name: Upload QA sheet (motion-director notebook)
+        if: env.JOB_KIND == 'motion_director'
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_name }}-qa
+          path: work/qa/sheet.jpg
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Upload QA sheet (three_dynamic)
         if: env.JOB_KIND == 'three_dynamic'
