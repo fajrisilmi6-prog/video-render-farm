@@ -30,8 +30,7 @@ export type SvgMotionSceneData = {
   elements: SvgMotionNode[];
 };
 
-const animatedProperties = ['x', 'y', 'scale', 'rotate', 'opacity'] as const;
-type AnimatedProperty = (typeof animatedProperties)[number];
+type AnimatedProperty = 'x' | 'y' | 'scale' | 'rotate' | 'opacity';
 
 const defaultValues: Record<AnimatedProperty, number> = {
   x: 0,
