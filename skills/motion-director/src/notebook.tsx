@@ -176,8 +176,8 @@ export const NotebookBox: React.FC<{
       <text x={-245} y={-56} fontFamily={patrickHand} fontSize={66} fill={INK}>{box.title}</text>
       {box.desc ? <text x={-245} y={20} fontFamily={patrickHand} fontSize={46} fill={MUTED}>{box.desc}</text> : null}
       {box.circledWord ? (
-        <foreignObject x={-262} y={38} width={540} height={92}>
-          <div style={{fontFamily: patrickHand, fontSize: 46, color: INK, whiteSpace: 'nowrap'}}>
+        <foreignObject x={-268} y={38} width={536} height={92}>
+          <div style={{fontFamily: patrickHand, fontSize: 46, color: INK, whiteSpace: 'nowrap', paddingLeft: 36, paddingRight: 60}}>
             <Circle color="#3477C8" progress={drawIn(frame, fps, start + fps * 0.45)} seed={11}>{box.circledWord}</Circle>
           </div>
         </foreignObject>
