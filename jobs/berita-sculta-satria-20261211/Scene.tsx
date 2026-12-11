@@ -148,7 +148,7 @@ const Satellite: React.FC<{panelOpen: number; dishSweep: number; spin: number}> 
     const boom = gltf.scene.getObjectByName('boom');
     const dish = gltf.scene.getObjectByName('dish');
     const clonedBoom = boom ? (boom.clone(true) as THREE.Object3D) : null;
-    if (clonedBoom) {
+    if (clonedBoom && boom) {
       const boomBox = new THREE.Box3().setFromObject(clonedBoom);
       const boomCenter = boomBox.getCenter(new THREE.Vector3());
       const pivot = new THREE.Vector3(0, boomCenter.y, boomCenter.z);
