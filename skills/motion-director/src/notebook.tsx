@@ -204,7 +204,7 @@ const labels: Partial<Record<NotebookElement, string>> = {
   alarm_clock: 'waktunya mepet', laptop: 'editor', magnifier: 'cari aset', notification: 'notifikasi', loading_ring: 'nunggu render',
 };
 const positions: Record<NotebookElement, [number, number]> = {
-  alarm_clock: [310, 605], laptop: [300, 600], magnifier: [720, 620], notification: [760, 900],
+  alarm_clock: [310, 605], laptop: [278, 578], magnifier: [762, 578], notification: [760, 900],
   loading_ring: [720, 980], filmstrip: [660, 660],
 };
 
@@ -256,7 +256,7 @@ export const NotebookCta: React.FC<{scene: CtaFollowScene; frame: number; fps: n
         <div style={{fontSize: 37, marginTop: 22, borderTop: `2px solid ${INK}`, paddingTop: 16}}>{scene.button ?? 'Follow untuk ide berikutnya'}</div>
       </div>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}} opacity={p}>
-        <g transform="translate(760 1050)"><StickFigure mood={illustration?.mood ?? 'surprised'} activeMood={illustration?.activeMood} frame={frame} fps={fps} start={0} /></g>
+        <g transform="translate(832 1102) scale(0.78)"><StickFigure mood={illustration?.mood ?? 'surprised'} activeMood={illustration?.activeMood} frame={frame} fps={fps} start={0} /></g>
       </svg>
     </div>
   );
