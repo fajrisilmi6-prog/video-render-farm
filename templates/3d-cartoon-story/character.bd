@@ -1,0 +1,23 @@
+// Reusable low-poly humanoid for 3D story videos.
+// BoneDry exports this rig plus three named animation clips to character.glb.
+hero = biped_rig("story_hero", res=28, stiffness=0.55, cor=true, mode="cor")
+  | cloth_cape("hoodie", attach="chest", width_top=0.34, width_bottom=0.56, length=0.62, cols=6, rows=7, color=(0.72, 0.12, 0.16))
+  | cloth_hair("hair", attach="head", width=0.13, length=0.30, cols=3, rows=5, color=(0.08, 0.07, 0.09))
+
+idle = hero
+  | animate(name="idle", duration=1.6, fps=30, loop=true)
+  | idle_breathe(amp=0.75)
+  | blink_cycle(interval=2.2, duration=0.14, phase=0.2)
+
+talk = hero
+  | animate(name="talk", duration=2.4, fps=30, loop=true)
+  | idle_breathe(amp=0.45)
+  | blink_cycle(interval=2.2, duration=0.14, phase=0.8)
+  | lip_sync("Halo, selamat datang! Mari kita mulai.", cps=13)
+
+walk = hero
+  | animate(name="walk", duration=1.0, fps=30, loop=true)
+  | walk_cycle(speed=1.25, stride=0.62, step_height=0.10, bounce=0.035)
+
+character = pack_clips([idle, talk, walk])
+  | lint(swept_collision=false)

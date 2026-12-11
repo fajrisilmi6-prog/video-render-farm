@@ -151,3 +151,18 @@ evidence:
 ## 8. Arsitektur Riset Threads 2026-12-07
 
 Keputusan adopsi dari 14 repo sumber didokumentasikan di `docs/RESEARCH_THREADS_2026-12-07.md`. Ringkasnya: Remotion yang ada tetap fondasi produksi; preset cartoon diadopsi sebagai data, helper VO dipusatkan di `scripts/_vo_common.py`, dan QA audio memakai subcommand `loudnorm`, `silence`, serta `loudness` di `scripts/qa_and_audio_tools.py`. Hyperframes, Motlab, Anatomy Reveal, three.quarks, dan Rapier tetap kandidat bersyarat/per-job sampai spike runner membuktikan kelayakannya. Hairline dan Tweakpane tidak menjadi dependensi runtime render. Library particle/physics bila dipakai per-job wajib memakai delta/step tetap dan seed eksplisit agar frame yang sama menghasilkan gambar yang sama.
+
+## 9. Standar Visual C: 3D Cartoon Story (Sculta + BoneDry)
+
+Engine: `skills/remotion-three-engine/` (kind `three_dynamic`) dengan template `templates/3d-cartoon-story/`.
+
+1. **Pembagian engine:** Sculta hanya untuk geometri lingkungan/properti bernama dan statis (`model.sculta` → `model.glb`); BoneDry untuk rigging, skinning dan klip animasi karakter (`character.bd` → `character.glb`); Remotion + Three.js untuk scene, kamera, pemilihan klip, lighting, overlay dan komposisi video.
+2. **Input job:** `narration.json` + `Scene.tsx` wajib; `model.sculta` dan `character.bd` opsional. Job dengan `character.bd` wajib terdeteksi sebagai `three_dynamic`. Jangan mengubah job three_dynamic lama yang tidak memakai BoneDry.
+3. **Reproducible build:** pin `bonedry_ref` ke commit SHA (bukan branch bergerak). BoneDry build hanya jalan saat `character.bd` ada. Validasi output GLB harus memeriksa glTF header, `skins`, dan klip yang diminta scene (minimal `idle`, `talk`, `walk` untuk template).
+4. **Frame determinism:** karakter memakai `THREE.AnimationMixer.setTime((frame - clipStartFrame) / fps)`; dilarang `mixer.update(delta)`, `useFrame`, timer atau wall clock. Kamera dan properti Remotion wajib fungsi murni dari `useCurrentFrame()` / `useVideoConfig()`.
+5. **Asset manifest:** workflow menulis `public/job-assets/asset_manifest.json`; komponen scene hanya memuat GLB yang benar-benar dibuat oleh job. Tidak boleh mengasumsikan setiap job three_dynamic membawa model atau karakter.
+6. **Identitas karakter:** gunakan kembali rig/asset karakter yang sama pada setiap segmen; ganti klip dan acting, bukan mesh/rig. Nama klip pada `Scene.tsx` harus cocok persis dengan nama animation dalam GLB.
+7. **Lip-sync:** BoneDry `lip_sync()` pada template saat ini bersifat procedural dari teks script. Jangan klaim sinkron fonem-per-fonem dengan edge-tts sampai tersedia tahap WordBoundary-to-viseme yang tervalidasi.
+8. **Audio dan render:** tetap gunakan `gen_three_vo.py`, WordBoundary, Remotion, dan tahap mux/stitch existing. Render berat tidak boleh dijalankan di homeserver.
+9. **Review visual:** render pertama adalah hasil uji; cek karakter, orientasi sumbu, framing, klip, material, audio, subtitle dan safe-zone sebelum publish.
+

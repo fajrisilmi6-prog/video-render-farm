@@ -1,0 +1,112 @@
+name: validate-3d-cartoon-story
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/render.yml'
+      - '.github/workflows/validate-3d-cartoon-story.yml'
+      - 'skills/remotion-three-engine/**'
+      - 'skills/sculta-video-maker/**'
+      - 'templates/3d-cartoon-story/**'
+      - 'DESIGN.md'
+      - 'README.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-3d-cartoon-story-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SCULTA_REF: v0.4.6
+      BONEDRY_REF: be28c17cebe86d4c6d7d508c2ac3c9a39c2efabc
+    steps:
+      - name: Checkout video-render-farm
+        uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build BoneDry CLI and export character
+        run: |
+          set -euo pipefail
+          SRC="$RUNNER_TEMP/bonedry-src"
+          git init "$SRC"
+          git -C "$SRC" remote add origin https://github.com/wrong-nebula/bonedry.git
+          git -C "$SRC" fetch --depth 1 origin "$BONEDRY_REF"
+          git -C "$SRC" checkout --detach FETCH_HEAD
+          cargo build --release --locked --no-default-features \
+            --manifest-path "$SRC/Cargo.toml" -p bonedry-cli
+          OUT_DIR="$GITHUB_WORKSPACE/work/character"
+          mkdir -p "$OUT_DIR"
+          "$SRC/target/release/bonedry" eval --strict \
+            --out "$OUT_DIR/character.glb" \
+            --out "$OUT_DIR/character-preview.png" \
+            "$GITHUB_WORKSPACE/templates/3d-cartoon-story/character.bd"
+
+      - name: Validate BoneDry GLB rig and animation clips
+        run: |
+          set -euo pipefail
+          python3 - "$GITHUB_WORKSPACE/work/character/character.glb" <<'PY'
+          import json
+          import struct
+          import sys
+          from pathlib import Path
+
+          data = Path(sys.argv[1]).read_bytes()
+          assert len(data) >= 20 and data[:4] == b"glTF", "invalid GLB header"
+          json_len = struct.unpack_from("<I", data, 12)[0]
+          doc = json.loads(data[20:20 + json_len])
+          clips = {item.get("name") for item in doc.get("animations", [])}
+          required = {"idle", "talk", "walk"}
+          assert required <= clips, f"missing clips: {sorted(required - clips)}; found {sorted(clips)}"
+          assert doc.get("skins"), "GLB has no glTF skin"
+          print(f"valid rig: {len(doc['skins'])} skin(s); clips={sorted(clips)}")
+          PY
+
+      - name: Build Sculta CLI and export office props
+        run: |
+          set -euo pipefail
+          SRC="$RUNNER_TEMP/sculta-src"
+          git clone --depth 1 --branch "$SCULTA_REF" https://github.com/wrong-nebula/sculta.git "$SRC"
+          PKG=""; BIN=""
+          for cand in sculta-cli forma-cli; do
+            if grep -q "^name = \"$cand\"" "$SRC/crates/$cand/Cargo.toml" 2>/dev/null; then
+              PKG="$cand"; BIN="${cand%-cli}"; break
+            fi
+          done
+          test -n "$PKG" || { echo "::error::Sculta CLI package not found"; exit 1; }
+          cargo build --release --locked --manifest-path "$SRC/Cargo.toml" -p "$PKG"
+          OUT_DIR="$GITHUB_WORKSPACE/work/sculta"
+          mkdir -p "$OUT_DIR"
+          "$SRC/target/release/$BIN" eval --strict --scene \
+            --out "$OUT_DIR/model.glb" "$GITHUB_WORKSPACE/templates/3d-cartoon-story/model.sculta"
+          test -s "$OUT_DIR/model.glb"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Type-check Remotion scene and GLB loaders
+        run: |
+          set -euo pipefail
+          ENGINE="skills/remotion-three-engine"
+          cp templates/3d-cartoon-story/Scene.tsx "$ENGINE/src/ActiveScene.tsx"
+          mkdir -p "$ENGINE/public/job-assets"
+          cp "$GITHUB_WORKSPACE/work/character/character.glb" "$ENGINE/public/job-assets/character.glb"
+          cp "$GITHUB_WORKSPACE/work/sculta/model.glb" "$ENGINE/public/job-assets/model.glb"
+          printf '{"sculta_model":true,"bonedry_character":true}\n' \
+            > "$ENGINE/public/job-assets/asset_manifest.json"
+          cd "$ENGINE"
+          npm install --no-audit --no-fund
+          npx tsc --noEmit

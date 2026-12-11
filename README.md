@@ -210,3 +210,19 @@ Semua render terjadi di runner Ubuntu GitHub Actions. Jangan jalankan
 `make_video.py`, `render_lyric.py`, `manim`, `npm install` Remotion,
 `npx remotion render`, Chromium, atau encoding ffmpeg berat di homeserver
 Celeron N3050 / RAM 1,8 GiB.
+
+## 3D Cartoon Story (Sculta + BoneDry)
+
+Untuk video cerita kartun 3D dengan karakter yang berulang, dialog, acting, kamera sinematik dan properti:
+
+- `model.sculta` (opsional) membuat set/properti bernama lewat Sculta → `assets/model.glb`.
+- `character.bd` (opsional) membuat karakter humanoid rigged dan klip animasi lewat BoneDry → `assets/character.glb`.
+- `Scene.tsx` mengatur scene Remotion + Three.js dan memilih nama klip berdasarkan segmen VO.
+- `skills/remotion-three-engine/src/ScultaModel.tsx` memuat GLB set Sculta.
+- `skills/remotion-three-engine/src/BoneDryCharacter.tsx` memuat GLB karakter BoneDry dan mengatur waktu animasi dengan `AnimationMixer.setTime()` berbasis frame.
+
+Template lengkap: [`templates/3d-cartoon-story/`](templates/3d-cartoon-story/README.md). Skill untuk Hermes: [`skills/sculta-video-maker/SKILL.md`](skills/sculta-video-maker/SKILL.md).
+
+Input workflow `bonedry_ref` dipin ke commit SHA agar build karakter reproducible. Gate BoneDry hanya aktif saat folder job memiliki `character.bd`; job yang tidak memakai karakter tidak membangun BoneDry. Build dan render tetap berjalan sepenuhnya di GitHub Actions.
+
+**Batas saat ini:** klip `talk` memakai procedural lip-sync dari teks yang ditulis ke `character.bd`; belum ada konversi fonem WordBoundary edge-tts menjadi viseme akurat. Periksa bentuk karakter/gerak dan komposisi pada hasil render sebelum dipakai untuk publikasi.

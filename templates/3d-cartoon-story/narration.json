@@ -1,0 +1,22 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Pernah bertanya bagaimana sebuah ide sederhana bisa mengubah pekerjaan kita?"
+    },
+    {
+      "id": "explain",
+      "text": "Bayangkan seorang kreator yang dibantu karakter digital untuk menjelaskan setiap langkah."
+    },
+    {
+      "id": "action",
+      "text": "Karakter bergerak, menunjuk objek, dan memperlihatkan contoh secara langsung."
+    },
+    {
+      "id": "cta",
+      "text": "Simpan video ini, dan follow Instagram mh fajri silmi."
+    }
+  ]
+}
