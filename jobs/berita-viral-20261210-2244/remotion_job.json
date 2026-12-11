@@ -1,0 +1,176 @@
+{
+  "template": "flat_vector",
+  "title": "Prajurit TNI Sigap CPR Penumpang Kolaps di Soetta",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer | Instruktur Lab Komputer"
+  },
+  "cta": "Follow @mhfajri_silmi untuk update berita viral terverifikasi",
+  "persona": "fajri",
+  "chapters": [
+    {"id": 0, "title": "Hook", "sky": "#0A1628"},
+    {"id": 1, "title": "Kronologi", "sky": "#102040"},
+    {"id": 2, "title": "Aksi TNI", "sky": "#142850"},
+    {"id": 3, "title": "Klarifikasi", "sky": "#102040"},
+    {"id": 4, "title": "Fakta Medis", "sky": "#142850"},
+    {"id": 5, "title": "Penutup", "sky": "#0A1628"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-01",
+      "title": "Viral di Soetta",
+      "narration": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini? Prajurit TNI sigap CPR penumpang kolaps di Bandara Soetta!",
+      "cards": [
+        {"id": "hook-main", "label": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?", "sub": "Prajurit TNI Selamatkan Nyawa di Soetta", "icon": "target", "primary": true, "heroNumber": "9/12", "heroUnit": "Malam"}
+      ],
+      "pose": "surprised",
+      "flow": false,
+      "startMs": 0,
+      "endMs": 6500
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kron-01",
+      "title": "Kejadian Malam 9 Des",
+      "narration": "Peristiwa terjadi Rabu malam, 9 Desember 2026, di area Check-in Island F, Terminal 3 Bandara Soekarno-Hatta.",
+      "cards": [
+        {"id": "lokasi", "label": "Terminal 3 Soekarno-Hatta", "sub": "Check-in Island F", "icon": "folder"},
+        {"id": "waktu", "label": "Rabu, 9 Desember 2026", "sub": "Malam hari", "icon": "book"}
+      ],
+      "pose": "neutral",
+      "flow": true,
+      "startMs": 6500,
+      "endMs": 13000
+    },
+    {
+      "chapter": 1,
+      "chunkId": "kron-02",
+      "title": "Penumpang Tiba-tiba Kolaps",
+      "narration": "Seorang calon penumpang wanita tiba-tiba tergeletak di lantai, tidak sadarkan diri, mengejutkan penunggu lain.",
+      "cards": [
+        {"id": "kondisi", "label": "Kejadian Mendadak", "sub": "Wanita kolaps di area check-in", "icon": "bolt"}
+      ],
+      "pose": "surprised",
+      "flow": true,
+      "startMs": 13000,
+      "endMs": 19500
+    },
+    {
+      "chapter": 2,
+      "chunkId": "aksi-01",
+      "title": "Prajurit TNI Langsung Bertindak",
+      "narration": "Seorang prajurit TNI yang kebetulan berada di lokasi langsung melakukan CPR — resusitasi jantung paru.",
+      "cards": [
+        {"id": "cpr", "label": "CPR oleh Prajurit TNI", "sub": "Pertolongan pertama instan", "icon": "shield", "primary": true},
+        {"id": "koordinasi", "label": "Koordinasi BBKK", "sub": "Balai Besar Kekarantinaan Kesehatan", "icon": "gear"}
+      ],
+      "pose": "pointing",
+      "flow": true,
+      "startMs": 19500,
+      "endMs": 27000
+    },
+    {
+      "chapter": 2,
+      "chunkId": "aksi-02",
+      "title": "Evakuasi ke RS Sitanala",
+      "narration": "Korban dievakuasi ambulans ke RSUP Dr. Sitanala, Tangerang, untuk penanganan medis lanjutan.",
+      "cards": [
+        {"id": "evakuasi", "label": "Dievakuasi ke RS Sitanala", "sub": "Bantuan medis lanjutan", "icon": "upload"}
+      ],
+      "pose": "neutral",
+      "flow": true,
+      "startMs": 27000,
+      "endMs": 33500
+    },
+    {
+      "chapter": 3,
+      "chunkId": "klar-01",
+      "title": "Klarifikasi Soal Kondisi Hamil",
+      "narration": "Beredar narasi korban hamil, tapi pihak bandara membantah berdasarkan keterangan keluarga.",
+      "cards": [
+        {"id": "hoaks-hamil", "label": "Bukan Hamil", "sub": "Keluarga: riwayat penyakit dalam", "icon": "check", "highlight": true}
+      ],
+      "pose": "crossed",
+      "flow": true,
+      "startMs": 33500,
+      "endMs": 40000
+    },
+    {
+      "chapter": 3,
+      "chunkId": "klar-02",
+      "title": "Penjelasan Pihak Bandara",
+      "narration": "Asdep Komunikasi KC Bandara Soetta, Yudistiawan, memastikan penanganan darurat sudah berjalan cepat dan terkoordinasi.",
+      "cards": [
+        {"id": "respons-bandara", "label": "Respons < 1 Menit", "sub": "Avsec & TNI kerja sama", "icon": "spark"}
+      ],
+      "pose": "inviting",
+      "flow": true,
+      "startMs": 40000,
+      "endMs": 46500
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-01",
+      "title": "Fakta Terverifikasi 3 Sumber",
+      "narration": "Kompas, detik.com, dan Tribunnews melaporkan fakta yang sama: TNI sigap CPR, korban punya riwayat sakit dalam.",
+      "cards": [
+        {"id": "sumber-1", "label": "Kompas Megapolitan", "sub": "10 Des 2026, 15:41 WIB", "icon": "file"},
+        {"id": "sumber-2", "label": "detik.com", "sub": "10 Des 2026, 15:47 WIB", "icon": "file"},
+        {"id": "sumber-3", "label": "Tribunnews", "sub": "10 Des 2026", "icon": "file"}
+      ],
+      "pose": "thumb",
+      "flow": true,
+      "startMs": 46500,
+      "endMs": 54000
+    },
+    {
+      "chapter": 4,
+      "chunkId": "fakta-02",
+      "title": "Pendampingan Keluarga",
+      "narration": "Bandara komitmen mendampingi keluarga selama perawatan dan administrasi di rumah sakit.",
+      "cards": [
+        {"id": "pendampingan", "label": "Pendampingan Penuh", "sub": "Dari evakuasi sampai administrasi", "icon": "thumbs-up"}
+      ],
+      "pose": "happy",
+      "flow": true,
+      "startMs": 54000,
+      "endMs": 60500
+    },
+    {
+      "chapter": 5,
+      "chunkId": "tutup-01",
+      "title": "Aksi Nyata Menyelamatkan Nyawa",
+      "narration": "Aksi cepat prajurit TNI jadi bukti nyata: kesiapan darurat di tempat umum benar-benar menyelamatkan nyawa.",
+      "cards": [
+        {"id": "kesimpulan", "label": "Kesiapan Darurat Nyata", "sub": "TNI + Bandara + BBKK solid", "icon": "star", "primary": true}
+      ],
+      "pose": "pointing",
+      "flow": false,
+      "startMs": 60500,
+      "endMs": 67000
+    },
+    {
+      "chapter": 5,
+      "chunkId": "tutup-02",
+      "title": "Follow @mhfajri_silmi",
+      "narration": "Ikuti kabar terverifikasi lainnya. Follow @mhfajri_silmi.",
+      "cards": [
+        {"id": "cta-card", "label": "Follow @mhfajri_silmi", "sub": "Berita viral terverifikasi tiap hari", "icon": "thumbs-up", "primary": true}
+      ],
+      "pose": "inviting",
+      "flow": false,
+      "startMs": 67000,
+      "endMs": 73000
+    }
+  ],
+  "sources": [
+    "https://megapolitan.kompas.com/read/2026/12/10/15411961/viral-penumpang-kolaps-di-bandara-soekarno-hatta-prajurit-tni-beri",
+    "https://news.detik.com/berita/d-8792045/viral-penumpang-wanita-hamil-pingsan-di-soetta-pihak-bandara-buka-suara",
+    "https://style.tribunnews.com/news/393469/prajurit-tni-sigap-beri-cpr-kepada-calon-penumpang-yang-kolaps-di-bandara-soekarno-hatta"
+  ],
+  "tagline": "Mari Kita Lihat, Ada Apa dengan Indonesia pada Hari Ini?"
+}
