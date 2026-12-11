@@ -99,10 +99,10 @@ const renderNode = (node: SvgMotionNode, frame: number): React.ReactNode => {
 
     const transforms: string[] = [];
     if (!supportsAbsolutePosition && (hasX || hasY)) {
-      transforms.push(\`translate(\${hasX ? valueAt(tracks, 'x', frame) : 0} \${hasY ? valueAt(tracks, 'y', frame) : 0})\`);
+      transforms.push('translate(' + (hasX ? valueAt(tracks, 'x', frame) : 0) + ' ' + (hasY ? valueAt(tracks, 'y', frame) : 0) + ')');
     }
-    if (hasRotate) transforms.push(\`rotate(\${valueAt(tracks, 'rotate', frame)})\`);
-    if (hasScale) transforms.push(\`scale(\${valueAt(tracks, 'scale', frame)})\`);
+    if (hasRotate) transforms.push('rotate(' + valueAt(tracks, 'rotate', frame) + ')');
+    if (hasScale) transforms.push('scale(' + valueAt(tracks, 'scale', frame) + ')');
     if (transforms.length > 0) props.transform = [attrs.transform, ...transforms].filter(Boolean).join(' ');
     if (hasOpacity) props.opacity = valueAt(tracks, 'opacity', frame);
   }
