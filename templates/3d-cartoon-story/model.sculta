@@ -1,0 +1,29 @@
+// Sculta props for the 3D cartoon office template.
+units("m")
+
+desk_top = box(2.2, 0.82, 0.12, at=(0, 0, 0.82))
+  | bevel(top_rim, 0.025)
+  | mat("warm_oak", color=(0.48, 0.25, 0.12), roughness=0.68)
+
+desk_leg_l = box(0.10, 0.72, 0.10, at=(-0.92, 0, 0.40))
+  | mat("dark_wood", color=(0.20, 0.12, 0.08), roughness=0.72)
+
+desk_leg_r = box(0.10, 0.72, 0.10, at=(0.92, 0, 0.40))
+  | mat("dark_wood", color=(0.20, 0.12, 0.08), roughness=0.72)
+
+monitor_frame = box(0.88, 0.07, 0.52, at=(-0.42, 0.18, 1.16))
+  | bevel(all, 0.018)
+  | mat("monitor_shell", color=(0.045, 0.055, 0.075), roughness=0.35)
+
+monitor_screen = box(0.82, 0.012, 0.46, at=(-0.42, 0.135, 1.17))
+  | mat("monitor_glass", color=(0.10, 0.34, 0.54), metallic=0.12, roughness=0.18, emissive=(0.05, 0.18, 0.28), emissive_strength=0.3)
+
+phone_body = box(0.19, 0.36, 0.025, at=(0.52, -0.12, 0.90))
+  | bevel(all, 0.012)
+  | mat("phone_black", color=(0.025, 0.03, 0.04), metallic=0.45, roughness=0.22)
+
+phone_screen = box(0.165, 0.325, 0.008, at=(0.52, -0.12, 0.917))
+  | mat("phone_ui", color=(0.12, 0.52, 0.76), metallic=0.05, roughness=0.22, emissive=(0.04, 0.16, 0.24), emissive_strength=0.35)
+
+mug = cyl(0.055, 0.12, segs=16, z0=0.88, at=(-0.92, -0.18, 0))
+  | mat("ceramic", color=(0.88, 0.84, 0.76), roughness=0.25)
