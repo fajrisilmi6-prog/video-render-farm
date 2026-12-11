@@ -163,7 +163,7 @@ const Satellite: React.FC<{panelOpen: number; dishSweep: number; spin: number}> 
       clonedBoom.position.copy(pivot);
       clonedBoom.rotation.set(0, 0, 0);
       clonedBoom.scale.set(1, 1, 1);
-      boom?.parent?.add(clonedBoom);
+      clonedBoom.parent?.add(clonedBoom);
       boom.visible = false;
     }
     return {
