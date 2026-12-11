@@ -5,11 +5,11 @@ suhu permukaan laut, dan titik panas karhutla real-time; data terintegrasi BMKG
 untuk peringatan dini; prioritas Jabodetabek, Sumatra, Kalimantan.
 
 - `model.sculta` — bus satelit + sensor + sayap panel surya (node `boom`) + dish
-  (node `dish`), satuan mm. Di-build workflow menjadi `assets/satellite.glb`
+  (node `dish`), satuan mm. Di-build workflow menjadi `assets/model.glb`
   via `sculta eval --strict --scene`.
 - `narration.json` — 4 segmen VO Bahasa Indonesia (hook/sensor/manfaat/cta).
   Kata "Nusantara-satu" ditulis terpisah satu agar dilafalkan edge-tts dengan benar.
-- `Scene.tsx` — kontrak three_dynamic: memuat `job-assets/satellite.glb`
+- `Scene.tsx` — kontrak three_dynamic: memuat `job-assets/model.glb`
   (GLTFLoader + delayRender), panel membuka di segmen sensor, dish menyapu,
   kamera berganti per segmen, bumi low-poly di bawah satelit. Semua murni
   `useCurrentFrame()`.

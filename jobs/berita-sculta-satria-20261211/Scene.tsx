@@ -19,7 +19,7 @@ type SceneProps = {
 
 // GLB hasil build Sculta di GitHub Actions dari jobs/<job>/model.sculta
 // (disalin workflow ke public/job-assets/ sebelum render).
-const MODEL_URL = 'job-assets/satellite.glb';
+const MODEL_URL = 'job-assets/model.glb';
 
 // Posisi kamera per segmen berita (hook -> sensor -> manfaat -> cta).
 const CAM_POS: Array<[number, number, number]> = [

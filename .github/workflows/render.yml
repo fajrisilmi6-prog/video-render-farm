@@ -577,10 +577,14 @@ jobs:
           "$SCULTA_BIN" --version
           mkdir -p "jobs/$JOB/assets"
           "$SCULTA_BIN" eval --strict --scene \
-            --out "jobs/$JOB/assets/flange-bolt.glb" \
+            --out "jobs/$JOB/assets/model.glb" \
             "jobs/$JOB/model.sculta"
+          if [ ! -s "jobs/$JOB/assets/model.glb" ]; then
+            echo "::error::GLB hasil Sculta tidak ada/kosong: jobs/$JOB/assets/model.glb"
+            exit 1
+          fi
           ls -lh "jobs/$JOB/assets/"
-          "$SCULTA_BIN" inspect "jobs/$JOB/assets/flange-bolt.glb" || true
+          "$SCULTA_BIN" inspect "jobs/$JOB/assets/model.glb" || true
 
       - name: Pasang Scene.tsx & assets job (three)
         if: env.JOB_KIND == 'three_dynamic'

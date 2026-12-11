@@ -19,7 +19,7 @@ type SceneProps = {
 
 // GLB hasil build Sculta di GitHub Actions dari jobs/<job>/model.sculta
 // (disalin workflow ke public/job-assets/ sebelum render).
-const MODEL_URL = 'job-assets/flange-bolt.glb';
+const MODEL_URL = 'job-assets/model.glb';
 
 const activeIndex = (timings: SceneTiming[], frame: number) => {
   for (let i = 0; i < timings.length; i += 1) {
