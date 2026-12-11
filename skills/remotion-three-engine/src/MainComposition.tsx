@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from '
 import {ThreeCanvas} from '@remotion/three';
 import ActiveScene from './ActiveScene';
 import SvgMotionScene, {type SvgMotionSceneData} from './SvgMotionScene';
+import DioramaTeknoNews from './DioramaTeknoNews';
 import svgSceneJson from '../public/job-assets/svg_scene.json';
 import Cinematic3DVSCode from './Cinematic3DVSCode';
 import sceneTimingsJson from '../public/scene_timings.json';
@@ -35,6 +36,9 @@ export const MainComposition: React.FC<ThreeProps> = () => {
   // /lirik & /vscode: template Cinematic 3D VS Code (audio + end-card include).
   if (useCinematicTemplate) {
     return <Cinematic3DVSCode />;
+  }
+  if (renderMode.template === 'diorama_tekno_news') {
+    return <DioramaTeknoNews />;
   }
 
   const sceneIndex = findSceneIndex(scenes, frame);
