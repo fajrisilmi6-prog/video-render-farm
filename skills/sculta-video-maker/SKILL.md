@@ -45,6 +45,10 @@ The workflow detects jobs as `three_dynamic` when they contain `narration.json` 
 8. Keep VO and subtitles in the existing pipeline. Do not add another audio mixer or bypass `scripts/stitch.sh`.
 9. The template's `talk` clip uses BoneDry procedural `lip_sync()`; do not describe it as phoneme-synchronized to edge-tts.
 
+## SVG overlays
+
+When a 3D story needs editable titles, labels, diagrams, callouts, charts, or infographic panels, use the companion `skills/svg-motion-maker/SKILL.md` and add `svg_scene.json` to the job. Keep SVG as a 2D overlay; keep environments/props in Sculta and rigged acting in BoneDry.
+
 ## Output
 
 Default to 1080 × 1920, 30 fps, H.264/AAC, Indonesian edge-tts VO, readable captions, safe-zone spacing, and final CTA `@mhfajri_silmi`. Use the normal Actions artifact flow.
