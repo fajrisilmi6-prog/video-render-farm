@@ -1,6 +1,6 @@
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {GLTFLoader, type GLTF} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {clone as cloneSkeleton} from 'three/examples/jsm/utils/SkeletonUtils.js';
 import {continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
@@ -38,7 +38,7 @@ export const BoneDryCharacter: React.FC<BoneDryCharacterProps> = ({
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const [handle] = useState(() => delayRender(`Loading BoneDry character: ${src}`));
-  const [gltf, setGltf] = useState<THREE.Group | null>(null);
+  const [gltf, setGltf] = useState<GLTF | null>(null);
   const [loadError, setLoadError] = useState<Error | null>(null);
   const doneRef = useRef(false);
 
@@ -54,7 +54,7 @@ export const BoneDryCharacter: React.FC<BoneDryCharacterProps> = ({
     new GLTFLoader().load(
       staticFile(src),
       (result) => {
-        if (!cancelled) setGltf(result.scene);
+        if (!cancelled) setGltf(result);
         finish();
       },
       undefined,
@@ -73,30 +73,23 @@ export const BoneDryCharacter: React.FC<BoneDryCharacterProps> = ({
   }, [handle, src]);
 
   const characterRoot = useMemo(
-    () => (gltf ? (cloneSkeleton(gltf) as THREE.Group) : null),
+    () => (gltf ? (cloneSkeleton(gltf.scene) as THREE.Group) : null),
     [gltf],
   );
   const mixer = useMemo(
     () => (characterRoot ? new THREE.AnimationMixer(characterRoot) : null),
     [characterRoot],
   );
-  const selectedClip = useMemo(
-    () => undefined,
-    [],
-  );
-
   // Resolve the animation by its exported BoneDry name. Fail loudly rather than
   // silently showing an idle/static character when the job asks for a missing clip.
   const clip = useMemo(() => {
     if (!gltf) return null;
-    return (gltf as THREE.Group & {animations?: THREE.AnimationClip[]}).animations?.find(
-      (item) => item.name === clipName,
-    ) ?? null;
+    return gltf.animations.find((item) => item.name === clipName) ?? null;
   }, [gltf, clipName]);
 
   useLayoutEffect(() => {
     if (!mixer || !characterRoot || !gltf) return;
-    const clips = (gltf as THREE.Group & {animations?: THREE.AnimationClip[]}).animations ?? [];
+    const clips = gltf.animations;
     if (!clip) {
       throw new Error(
         `BoneDry clip "${clipName}" not found. Available clips: ${clips.map((item) => item.name).join(', ') || '(none)'}`,
