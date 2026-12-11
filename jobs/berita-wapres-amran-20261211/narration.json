@@ -1,0 +1,26 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Indonesia punya wakil presiden baru. Pada Jumat, 11 Desember 2026, MPR menetapkan Andi Amran Sulaiman sebagai Wakil Presiden RI untuk sisa masa jabatan 2024 sampai 2029."
+    },
+    {
+      "id": "mechanism",
+      "text": "Pemilihan dilakukan melalui musyawarah mufakat, bukan pemungutan suara. Sebelumnya, Presiden Prabowo mengusulkan dua nama: Amran Sulaiman dan Sugiono."
+    },
+    {
+      "id": "consensus",
+      "text": "Dalam pembicaraan kedua calon, Sugiono mempersilakan Amran mengisi posisi tersebut. Ketua MPR Ahmad Muzani menyebut keduanya ingin menjaga soliditas dan kekompakan pemerintahan."
+    },
+    {
+      "id": "appointment",
+      "text": "Penetapan pelantikan dituangkan dalam Ketetapan MPR Nomor Lima per MPR tahun 2026. Amran kemudian mengucapkan sumpah jabatan di hadapan MPR pada hari yang sama."
+    },
+    {
+      "id": "cta",
+      "text": "Amran akan menjalankan tugas hingga akhir masa jabatan 2024 sampai 2029. Bagaimana pendapatmu? Ikuti update berita Indonesia di mh fajri silmi."
+    }
+  ]
+}
