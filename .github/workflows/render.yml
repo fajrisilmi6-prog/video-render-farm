@@ -38,6 +38,12 @@ on:
         default: 'v0.4.6'
         type: string
 
+      bonedry_ref:
+        description: 'Commit BoneDry yang dipakai untuk rigging dan animasi character.bd'
+        required: false
+        default: 'be28c17cebe86d4c6d7d508c2ac3c9a39c2efabc'
+        type: string
+
 permissions:
   contents: read
 
@@ -122,6 +128,16 @@ jobs:
             echo "HAS_SCULTA_MODEL=true" >> "$GITHUB_ENV"
           else
             echo "HAS_SCULTA_MODEL=false" >> "$GITHUB_ENV"
+          fi
+          # BoneDry bersifat opsional: hanya job three_dynamic yang punya character.bd.
+          if [ -f "jobs/$JOB/character.bd" ]; then
+            echo "HAS_BONEDRY_CHARACTER=true" >> "$GITHUB_ENV"
+            if [ "$KIND" != "three_dynamic" ]; then
+              echo "::error::character.bd hanya didukung pada job three_dynamic (narration.json atau song_config.json wajib ada)"
+              exit 1
+            fi
+          else
+            echo "HAS_BONEDRY_CHARACTER=false" >> "$GITHUB_ENV"
           fi
           if [ "$KIND" = "legacy" ]; then
             echo "IS_REMOTION=false" >> "$GITHUB_ENV"
@@ -585,6 +601,53 @@ jobs:
           fi
           ls -lh "jobs/$JOB/assets/"
           "$SCULTA_BIN" inspect "jobs/$JOB/assets/model.glb" || true
+
+      # ---------------- BoneDry: rigging + procedural character animation ----------------
+
+      - name: Build BoneDry character + animation
+        if: env.JOB_KIND == 'three_dynamic' && env.HAS_BONEDRY_CHARACTER == 'true'
+        env:
+          BONEDRY_REF: ${{ inputs.bonedry_ref }}
+        run: |
+          set -euo pipefail
+          JOB="${{ inputs.job_name }}"
+          if [[ ! "$BONEDRY_REF" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::bonedry_ref harus berupa commit SHA 40 karakter lowercase hex"
+            exit 1
+          fi
+          test -s "jobs/$JOB/character.bd" || {
+            echo "::error::character.bd kosong atau tidak ditemukan"
+            exit 1
+          }
+
+          SRC="$RUNNER_TEMP/bonedry-src"
+          rm -rf "$SRC"
+          git init "$SRC"
+          git -C "$SRC" remote add origin https://github.com/wrong-nebula/bonedry.git
+          git -C "$SRC" fetch --depth 1 origin "$BONEDRY_REF"
+          git -C "$SRC" checkout --detach FETCH_HEAD
+
+          echo "Build BoneDry dari commit $BONEDRY_REF (CLI only; no optional robotics/RL addons)"
+          cargo build --release --locked --no-default-features \
+            --manifest-path "$SRC/Cargo.toml" -p bonedry-cli
+          BIN="$SRC/target/release/bonedry"
+          test -x "$BIN" || {
+            echo "::error::Binary BoneDry tidak ditemukan: $BIN"
+            exit 1
+          }
+
+          mkdir -p "jobs/$JOB/assets"
+          "$BIN" eval --strict \
+            --out "jobs/$JOB/assets/character.glb" \
+            --out "jobs/$JOB/assets/character-preview.png" \
+            "jobs/$JOB/character.bd"
+
+          test -s "jobs/$JOB/assets/character.glb" || {
+            echo "::error::BoneDry tidak menghasilkan character.glb"
+            exit 1
+          }
+          ls -lh "jobs/$JOB/assets/character.glb" "jobs/$JOB/assets/character-preview.png"
+          echo "BoneDry character siap untuk Three.js / Remotion."
 
       - name: Pasang Scene.tsx & assets job (three)
         if: env.JOB_KIND == 'three_dynamic'
