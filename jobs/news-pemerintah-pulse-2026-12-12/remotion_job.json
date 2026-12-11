@@ -1,0 +1,98 @@
+{
+  "title": "WFA Nataru: 23 Des & 4 Jan, Upah Tetap Penuh?!",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "WFA 23 Des & 4 Jan?!", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Fakta Inti WFA", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Kamu WFA Nggak?!", "sky": "#FFD3A5"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-tanggal",
+      "title": "WFA 23 Des & 4 Jan?!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Bisa WFA 23 Desember dan 4 Januari, upah tetap penuh?!",
+      "cards": [
+        {"id": "hook-tanggal", "label": "23 Des + 4 Jan · WFA", "sub": "Upah tetap penuh, cuti aman", "icon": "bolt", "primary": true, "burst": "2 HARI!", "heroNumber": "23", "heroUnit": "Des · WFA"}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-se",
+      "title": "SE Resmi Kemnaker",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kemnaker resmi imbau perusahaan swasta beri WFA dua hari itu.",
+      "cards": [
+        {"id": "fakta-se", "label": "Imbauan resmi Kemnaker", "sub": "SE 10 Des 2026 · berlaku Nataru", "icon": "file", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-konteks",
+      "title": "Cuti Tetap Utuh",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tujuannya urai macet Nataru, tapi tanpa motong cuti tahunanmu.",
+      "cards": [
+        {"id": "fakta-cuti", "label": "Cuti tahunan tetap utuh", "sub": "Buat urai kepadatan Nataru", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-dampak",
+      "title": "Upah Penuh, Tetap Kerja",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Upah tetap penuh, kerja tetap sesuai perjanjian. Sektor esensial tetap masuk.",
+      "cards": [
+        {"id": "fakta-upah", "label": "Upah penuh · tetap kerja", "sub": "Sesuai tugas & perjanjian kerja", "icon": "check", "primary": true},
+        {"id": "fakta-onsite", "label": "Esensial tetap onsite", "sub": "Layanan publik & produksi", "icon": "gear", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-kantor",
+      "title": "Kamu WFA Nggak?!",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kantormu bakal kasih WFA 23 Desember? Atau tetap masuk kantor?",
+      "cards": [
+        {"id": "tanya-kantor", "label": "Kantormu WFA nggak?", "sub": "Ceritain di komentar", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-wfa",
+      "title": "Kamu WFA Nggak?!",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi buat info WFA. 23 Des atau 4 Jan, kamu WFA yang mana?",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Klik link di bio", "icon": "star", "primary": true, "burst": "FOLLOW!"},
+        {"id": "cta-kreator", "label": "Kreator!", "sub": "Update kebijakan tiap hari", "icon": "thumbs-up", "primary": false}
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.kemnaker.go.id/news/detail/kemnaker-imbau-perusahaan-terapkan-wfa-nataru-pada-23-desember-2026-dan-4-januari-2027",
+    "https://finance.detik.com/berita-ekonomi-bisnis/d-8793479/perusahaan-diimbau-terapkan-wfa-23-desember-dan-4-januari"
+  ]
+}
