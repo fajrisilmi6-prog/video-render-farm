@@ -225,4 +225,10 @@ Template lengkap: [`templates/3d-cartoon-story/`](templates/3d-cartoon-story/REA
 
 Input workflow `bonedry_ref` dipin ke commit SHA agar build karakter reproducible. Gate BoneDry hanya aktif saat folder job memiliki `character.bd`; job yang tidak memakai karakter tidak membangun BoneDry. Build dan render tetap berjalan sepenuhnya di GitHub Actions.
 
-**Batas saat ini:** klip `talk` memakai procedural lip-sync dari teks yang ditulis ke `character.bd`; belum ada konversi fonem WordBoundary edge-tts menjadi viseme akurat. Periksa bentuk karakter/gerak dan komposisi pada hasil render sebelum dipakai untuk publikasi.\n\n## SVG Motion Graphics (three_dynamic)\n\nUntuk menambahkan judul vektor, diagram, callout, chart, label, atau kinetic typography di atas scene 3D, tambahkan file opsional `svg_scene.json` ke `jobs/<nama-job>/`. Renderer akan menyalinnya otomatis dan mengomposisikannya di atas scene Three.js.\n\nContoh dan format: [templates/svg-motion/](templates/svg-motion/README.md). Skill Hermes: [skills/svg-motion-maker/SKILL.md](skills/svg-motion-maker/SKILL.md). Integrasi mengadopsi prinsip Qwen-SVG untuk SVG terstruktur dan timeline, tanpa memasang model inference Qwen-SVG atau menambah dependency runtime.\n
+**Batas saat ini:** klip `talk` memakai procedural lip-sync dari teks yang ditulis ke `character.bd`; belum ada konversi fonem WordBoundary edge-tts menjadi viseme akurat. Periksa bentuk karakter/gerak dan komposisi pada hasil render sebelum dipakai untuk publikasi.
+
+## SVG Motion Graphics (three_dynamic)
+
+Untuk menambahkan judul vektor, diagram, callout, chart, label, atau kinetic typography di atas scene 3D, tambahkan file opsional `svg_scene.json` ke `jobs/<nama-job>/`. Renderer akan menyalinnya otomatis dan mengomposisikannya di atas scene Three.js.
+
+Contoh dan format: [templates/svg-motion/](templates/svg-motion/README.md). Skill Hermes: [skills/svg-motion-maker/SKILL.md](skills/svg-motion-maker/SKILL.md). Integrasi mengadopsi prinsip Qwen-SVG untuk SVG terstruktur dan timeline, tanpa memasang model inference Qwen-SVG atau menambah dependency runtime.
