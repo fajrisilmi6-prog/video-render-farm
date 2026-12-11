@@ -1,0 +1,26 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Satelit ini punya payung radar selebar dua belas meter. Namanya NISAR, misi bersama NASA dan ISRO. Ia meluncur tiga puluh Juli dua ribu dua puluh lima."
+    },
+    {
+      "id": "bloom",
+      "text": "Reflektornya mengembang di orbit tujuh belas hari setelah peluncuran, membuka dari lipatan kecil menjadi payung raksasa."
+    },
+    {
+      "id": "sensor",
+      "text": "Radarnya menembus awan dan bekerja siang malam. Ia mengukur pergerakan tanah sampai hitungan sentimeter, bukan memotret dari jauh."
+    },
+    {
+      "id": "manfaat",
+      "text": "Setiap dua belas hari, hampir seluruh daratan dan es terpetakan ulang. Para ilmuwan jadi melihat deformasi gempa, gunung berapi, dan longsor dengan jelas."
+    },
+    {
+      "id": "cta",
+      "text": "Itulah kenapa payung dua belas meter ini penting. Simpan videonya, dan follow Instagram ku di mh fajri silmi."
+    }
+  ]
+}

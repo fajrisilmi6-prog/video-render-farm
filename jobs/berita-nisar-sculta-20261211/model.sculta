@@ -1,0 +1,76 @@
+// NISAR (NASA-ISRO Synthetic Aperture Radar) — geometri hard-surface untuk
+// Sculta -> GLB -> Three.js/Remotion. Skala milimeter; Three.js menormalkan
+// seluruh scene ke ukuran layar. Part yang harus ikut --scene WAJIB bernama
+// tanpa awalan "_" (underscore = lokal, tidak diexport).
+//
+// Siluet khas NISAR: bus oktagonal kecil, boom panjang 9 m, reflektor jejaring
+// berbentuk drum selebar 12 m (diameter terbesar pada misi ini), sayap panel
+// surya biru di kedua sisi bus, antena komunikasi di ujung bus.
+//
+// Semantik Sculta: primitif dipusatkan di at=(x,y,z) bila ada; z0=Z menaruh
+// alas di Z (menimpa Z dari at=). Untuk sub-bagian yang harus tepat menumpang,
+// pakai move(dx,dy,dz) setelah primitif terpusat di origin — pola yang sama
+// dengan job berita-wapres-amran (sphere | move(...)).
+
+units("mm")
+
+// --- Bus utama: oktagonal (8 sisi), tinggi 2400 mm, alas di z=0 -------------
+_core = cyl(1500, 2400, segs=8, z0=0)
+  | bevel(vertical, 120)
+  | mat("bus_white", color=(0.88, 0.89, 0.9), metallic=0.35, roughness=0.45)
+
+// --- Boom panjang ke reflektor (9 m arah +Y, pusat z=1200) -------------------
+_boom_long = box(420, 9000, 420, at=(0, 4500, 1200))
+  | bevel(vertical, 40)
+  | mat("boom_dark", color=(0.18, 0.2, 0.24), metallic=0.6, roughness=0.4)
+
+// --- Reflektor radar: drum selebar 12 m di ujung boom (+Y=9000) -------------
+// Silinder berongga (dinding ~120 mm) dengan lip cone di mulutnya dan hub di
+// pusatnya. Seluruhnya digeser dengan move() agar porosnya tepat di ujung
+// boom; Scene.tsx menskalakan node "reflector" dari poros ini.
+_reflector_shell = cyl(6000, 900, segs=36)
+  | cut(cyl(5880, 1100, segs=36))
+  | bevel(vertical, 60)
+  | move(0, 9000, 1200)
+  | mat("reflector_gold", color=(0.85, 0.65, 0.25), metallic=0.85, roughness=0.3)
+
+_reflector_lip = cone(6150, 5850, 350, segs=36)
+  | move(0, 9000, 1650)
+  | mat("reflector_gold", color=(0.85, 0.65, 0.25), metallic=0.85, roughness=0.3)
+
+_reflector_hub = cyl(900, 500, segs=16)
+  | move(0, 9000, 975)
+  | mat("reflector_gold", color=(0.85, 0.65, 0.25), metallic=0.85, roughness=0.3)
+
+// --- Sayap panel surya biru di kedua sisi bus --------------------------------
+_panel_l = box(2600, 160, 1400, at=(-2800, 0, 1200))
+  | bevel(vertical, 30)
+  | mat("panel_blue", color=(0.08, 0.18, 0.55), metallic=0.65, roughness=0.3)
+
+_panel_r = box(2600, 160, 1400, at=(2800, 0, 1200))
+  | bevel(vertical, 30)
+  | mat("panel_blue", color=(0.08, 0.18, 0.55), metallic=0.65, roughness=0.3)
+
+_yoke_l = box(500, 200, 200, at=(-1350, 0, 1200))
+  | mat("boom_dark", color=(0.18, 0.2, 0.24), metallic=0.6, roughness=0.4)
+
+_yoke_r = box(500, 200, 200, at=(1350, 0, 1200))
+  | mat("boom_dark", color=(0.18, 0.2, 0.24), metallic=0.6, roughness=0.4)
+
+// --- Antena komunikasi kecil di puncak bus ----------------------------------
+_dish_stem = cyl(120, 700, segs=12, z0=2400)
+  | mat("boom_dark", color=(0.18, 0.2, 0.24), metallic=0.6, roughness=0.4)
+
+_dish_cap = cone(500, 200, 350, segs=20, z0=3100)
+  | mat("dish_white", color=(0.9, 0.9, 0.9), metallic=0.3, roughness=0.5)
+
+// --- Part bernama (diexport ke GLB --scene) ---------------------------------
+bus = _core | add(_panel_l) | add(_panel_r) | add(_yoke_l) | add(_yoke_r)
+  | add(_dish_stem) | add(_dish_cap)
+  | mat("bus_white", color=(0.88, 0.89, 0.9), metallic=0.35, roughness=0.45)
+
+boom = _boom_long
+  | mat("boom_dark", color=(0.18, 0.2, 0.24), metallic=0.6, roughness=0.4)
+
+reflector = _reflector_shell | add(_reflector_lip) | add(_reflector_hub)
+  | mat("reflector_gold", color=(0.85, 0.65, 0.25), metallic=0.85, roughness=0.3)

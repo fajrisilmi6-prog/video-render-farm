@@ -1,0 +1,468 @@
+{
+  "version": 1,
+  "viewBox": "0 0 1080 1920",
+  "width": 1080,
+  "height": 1920,
+  "elements": [
+    {
+      "id": "topbar-panel",
+      "type": "rect",
+      "attrs": {
+        "x": 72,
+        "y": 150,
+        "width": 936,
+        "height": 84,
+        "rx": 20,
+        "fill": "#FFFDF7",
+        "stroke": "#1A1A1A",
+        "strokeWidth": 4
+      },
+      "keyframes": [
+        {"frame": 0, "scale": 0.92, "opacity": 0},
+        {"frame": 16, "scale": 1, "opacity": 1}
+      ]
+    },
+    {
+      "id": "topbar-title",
+      "type": "text",
+      "attrs": {
+        "x": 112,
+        "y": 205,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 34,
+        "fontWeight": 800,
+        "letterSpacing": 1
+      },
+      "text": "BERITA SAINS  ·  NISAR",
+      "keyframes": [
+        {"frame": 2, "opacity": 0},
+        {"frame": 18, "opacity": 1}
+      ]
+    },
+    {
+      "id": "topbar-handle-box",
+      "type": "rect",
+      "attrs": {
+        "x": 636,
+        "y": 168,
+        "width": 336,
+        "height": 48,
+        "rx": 24,
+        "fill": "#B8F266",
+        "stroke": "#1A1A1A",
+        "strokeWidth": 3
+      },
+      "keyframes": [
+        {"frame": 4, "opacity": 0},
+        {"frame": 20, "opacity": 1}
+      ]
+    },
+    {
+      "id": "topbar-handle",
+      "type": "text",
+      "attrs": {
+        "x": 804,
+        "y": 202,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 28,
+        "fontWeight": 800,
+        "textAnchor": "middle"
+      },
+      "text": "@mhfajri_silmi",
+      "keyframes": [
+        {"frame": 4, "opacity": 0},
+        {"frame": 20, "opacity": 1}
+      ]
+    },
+    {
+      "id": "headline-panel",
+      "type": "rect",
+      "attrs": {
+        "x": 72,
+        "y": 262,
+        "width": 936,
+        "height": 240,
+        "rx": 24,
+        "fill": "#FFFDF7",
+        "stroke": "#1A1A1A",
+        "strokeWidth": 5
+      },
+      "keyframes": [
+        {"frame": 0, "scale": 0.94, "opacity": 0},
+        {"frame": 20, "scale": 1, "opacity": 1}
+      ]
+    },
+    {
+      "id": "headline-kicker",
+      "type": "text",
+      "attrs": {
+        "x": 120,
+        "y": 322,
+        "fill": "#E0632A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 30,
+        "fontWeight": 800,
+        "letterSpacing": 2
+      },
+      "text": "Satelit radar 12 meter",
+      "keyframes": [
+        {"frame": 4, "opacity": 0},
+        {"frame": 22, "opacity": 1},
+        {"frame": 300, "opacity": 1},
+        {"frame": 306, "opacity": 0}
+      ]
+    },
+    {
+      "id": "headline-hook",
+      "type": "text",
+      "attrs": {
+        "x": 120,
+        "y": 392,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 64,
+        "fontWeight": 900,
+        "letterSpacing": -1
+      },
+      "text": "Payung radar raksasa.",
+      "keyframes": [
+        {"frame": 6, "opacity": 0},
+        {"frame": 24, "opacity": 1},
+        {"frame": 300, "opacity": 1},
+        {"frame": 306, "opacity": 0}
+      ]
+    },
+    {
+      "id": "headline-bloom",
+      "type": "text",
+      "attrs": {
+        "x": 120,
+        "y": 392,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 64,
+        "fontWeight": 900,
+        "letterSpacing": -1
+      },
+      "text": "Ia mekar di orbit.",
+      "keyframes": [
+        {"frame": 300, "opacity": 0},
+        {"frame": 306, "opacity": 0},
+        {"frame": 316, "opacity": 1},
+        {"frame": 540, "opacity": 1},
+        {"frame": 546, "opacity": 0}
+      ]
+    },
+    {
+      "id": "headline-sensor",
+      "type": "text",
+      "attrs": {
+        "x": 120,
+        "y": 392,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 64,
+        "fontWeight": 900,
+        "letterSpacing": -1
+      },
+      "text": "Menembus awan.",
+      "keyframes": [
+        {"frame": 540, "opacity": 0},
+        {"frame": 546, "opacity": 0},
+        {"frame": 556, "opacity": 1},
+        {"frame": 780, "opacity": 1},
+        {"frame": 786, "opacity": 0}
+      ]
+    },
+    {
+      "id": "headline-manfaat",
+      "type": "text",
+      "attrs": {
+        "x": 120,
+        "y": 392,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 64,
+        "fontWeight": 900,
+        "letterSpacing": -1
+      },
+      "text": "Tanah bergerak, terbaca.",
+      "keyframes": [
+        {"frame": 780, "opacity": 0},
+        {"frame": 786, "opacity": 0},
+        {"frame": 796, "opacity": 1},
+        {"frame": 1120, "opacity": 1},
+        {"frame": 1126, "opacity": 0}
+      ]
+    },
+    {
+      "id": "headline-cta",
+      "type": "text",
+      "attrs": {
+        "x": 120,
+        "y": 392,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 64,
+        "fontWeight": 900,
+        "letterSpacing": -1
+      },
+      "text": "Tonton sampai paham.",
+      "keyframes": [
+        {"frame": 1120, "opacity": 0},
+        {"frame": 1126, "opacity": 0},
+        {"frame": 1136, "opacity": 1}
+      ]
+    },
+    {
+      "id": "accent-line",
+      "type": "path",
+      "attrs": {
+        "d": "M 120 438 L 560 438",
+        "fill": "none",
+        "stroke": "#B8F266",
+        "strokeWidth": 14,
+        "strokeLinecap": "round"
+      },
+      "keyframes": [
+        {"frame": 22, "scale": 0.4, "opacity": 0},
+        {"frame": 40, "scale": 1, "opacity": 1}
+      ]
+    },
+    {
+      "id": "stat-12m-box",
+      "type": "rect",
+      "attrs": {
+        "x": 72,
+        "y": 536,
+        "width": 292,
+        "height": 96,
+        "rx": 20,
+        "fill": "#FFFDF7",
+        "stroke": "#1A1A1A",
+        "strokeWidth": 4
+      },
+      "keyframes": [
+        {"frame": 18, "scale": 0.9, "opacity": 0},
+        {"frame": 36, "scale": 1, "opacity": 1}
+      ]
+    },
+    {
+      "id": "stat-12m",
+      "type": "text",
+      "attrs": {
+        "x": 218,
+        "y": 598,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 40,
+        "fontWeight": 900,
+        "textAnchor": "middle"
+      },
+      "text": "12 m",
+      "keyframes": [
+        {"frame": 18, "opacity": 0},
+        {"frame": 36, "opacity": 1}
+      ]
+    },
+    {
+      "id": "stat-12m-label",
+      "type": "text",
+      "attrs": {
+        "x": 218,
+        "y": 630,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 22,
+        "fontWeight": 700,
+        "textAnchor": "middle"
+      },
+      "text": "reflektor radar",
+      "keyframes": [
+        {"frame": 18, "opacity": 0},
+        {"frame": 36, "opacity": 1}
+      ]
+    },
+    {
+      "id": "stat-17-box",
+      "type": "rect",
+      "attrs": {
+        "x": 394,
+        "y": 536,
+        "width": 292,
+        "height": 96,
+        "rx": 20,
+        "fill": "#FFFDF7",
+        "stroke": "#1A1A1A",
+        "strokeWidth": 4
+      },
+      "keyframes": [
+        {"frame": 316, "scale": 0.9, "opacity": 0},
+        {"frame": 334, "scale": 1, "opacity": 1}
+      ]
+    },
+    {
+      "id": "stat-17",
+      "type": "text",
+      "attrs": {
+        "x": 540,
+        "y": 598,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 40,
+        "fontWeight": 900,
+        "textAnchor": "middle"
+      },
+      "text": "17 hari",
+      "keyframes": [
+        {"frame": 316, "opacity": 0},
+        {"frame": 334, "opacity": 1}
+      ]
+    },
+    {
+      "id": "stat-17-label",
+      "type": "text",
+      "attrs": {
+        "x": 540,
+        "y": 630,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 22,
+        "fontWeight": 700,
+        "textAnchor": "middle"
+      },
+      "text": "sampai mekar",
+      "keyframes": [
+        {"frame": 316, "opacity": 0},
+        {"frame": 334, "opacity": 1}
+      ]
+    },
+    {
+      "id": "stat-cm-box",
+      "type": "rect",
+      "attrs": {
+        "x": 716,
+        "y": 536,
+        "width": 292,
+        "height": 96,
+        "rx": 20,
+        "fill": "#FFFDF7",
+        "stroke": "#1A1A1A",
+        "strokeWidth": 4
+      },
+      "keyframes": [
+        {"frame": 556, "scale": 0.9, "opacity": 0},
+        {"frame": 574, "scale": 1, "opacity": 1}
+      ]
+    },
+    {
+      "id": "stat-cm",
+      "type": "text",
+      "attrs": {
+        "x": 862,
+        "y": 598,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 40,
+        "fontWeight": 900,
+        "textAnchor": "middle"
+      },
+      "text": "Sentimeter",
+      "keyframes": [
+        {"frame": 556, "opacity": 0},
+        {"frame": 574, "opacity": 1}
+      ]
+    },
+    {
+      "id": "stat-cm-label",
+      "type": "text",
+      "attrs": {
+        "x": 862,
+        "y": 630,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 22,
+        "fontWeight": 700,
+        "textAnchor": "middle"
+      },
+      "text": "gerakan tanah",
+      "keyframes": [
+        {"frame": 556, "opacity": 0},
+        {"frame": 574, "opacity": 1}
+      ]
+    },
+    {
+      "id": "stat-12d-box",
+      "type": "rect",
+      "attrs": {
+        "x": 72,
+        "y": 650,
+        "width": 292,
+        "height": 96,
+        "rx": 20,
+        "fill": "#FFFDF7",
+        "stroke": "#1A1A1A",
+        "strokeWidth": 4
+      },
+      "keyframes": [
+        {"frame": 796, "scale": 0.9, "opacity": 0},
+        {"frame": 814, "scale": 1, "opacity": 1}
+      ]
+    },
+    {
+      "id": "stat-12d",
+      "type": "text",
+      "attrs": {
+        "x": 218,
+        "y": 712,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 40,
+        "fontWeight": 900,
+        "textAnchor": "middle"
+      },
+      "text": "12 hari",
+      "keyframes": [
+        {"frame": 796, "opacity": 0},
+        {"frame": 814, "opacity": 1}
+      ]
+    },
+    {
+      "id": "stat-12d-label",
+      "type": "text",
+      "attrs": {
+        "x": 218,
+        "y": 744,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 22,
+        "fontWeight": 700,
+        "textAnchor": "middle"
+      },
+      "text": "pemindaian ulang",
+      "keyframes": [
+        {"frame": 796, "opacity": 0},
+        {"frame": 814, "opacity": 1}
+      ]
+    },
+    {
+      "id": "sumber-label",
+      "type": "text",
+      "attrs": {
+        "x": 120,
+        "y": 470,
+        "fill": "#1A1A1A",
+        "fontFamily": "DejaVu Sans, sans-serif",
+        "fontSize": 24,
+        "fontWeight": 700
+      },
+      "text": "Sumber: NASA · JPL · ISRO",
+      "keyframes": [
+        {"frame": 40, "opacity": 0},
+        {"frame": 58, "opacity": 1}
+      ]
+    }
+  ]
+}
