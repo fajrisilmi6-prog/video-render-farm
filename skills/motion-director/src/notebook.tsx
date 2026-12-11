@@ -17,23 +17,26 @@ const drawIn = (frame: number, fps: number, start: number, seconds = 0.45) =>
   easeOut(clamp01((frame - start) / Math.max(1, fps * seconds)));
 
 const MoodFace: React.FC<{mood: NotebookMood}> = ({mood}) => (
-  <g stroke={INK} strokeWidth={4} strokeLinecap="round" fill="none">
+  <g stroke={INK} strokeWidth={3.5} strokeLinecap="round" fill="none">
     {mood === 'surprised' ? (
       <>
-        <circle cx={-14} cy={-58} r={8} />
-        <circle cx={14} cy={-58} r={8} />
-        <ellipse cx={0} cy={-28} rx={9} ry={12} />
+        <circle cx={-12} cy={-50} r={7} />
+        <circle cx={12} cy={-50} r={7} />
+        <ellipse cx={0} cy={-24} rx={8} ry={11} />
       </>
     ) : (
       <>
-        <circle cx={-14} cy={-55} r={3} fill={INK} />
-        <circle cx={14} cy={-55} r={3} fill={INK} />
+        <circle cx={-12} cy={-48} r={2.7} fill={INK} />
+        <circle cx={12} cy={-48} r={2.7} fill={INK} />
         {mood === 'stressed' || mood === 'worried' ? (
           <>
-            <path d="M-24 -70 Q-14 -80 -4 -70 M6 -67 L24 -62" />
-            <path d="M-14 -26 Q-6 -34 0 -27 T14 -27" />
+            <path d="M-21 -62 Q-12 -70 -3 -62 M5 -59 L21 -54" />
+            <path d="M-12 -23 Q-6 -30 0 -24 T12 -24" />
+            <ellipse cx={-26} cy={-34} rx={7} ry={4.5} fill="#F3A8B8" stroke="none" opacity={0.8} />
+            <ellipse cx={26} cy={-34} rx={7} ry={4.5} fill="#F3A8B8" stroke="none" opacity={0.8} />
+            <path d="M38 -66 Q46 -52 38 -44 Q30 -52 38 -66 Z" fill="#7FB3E8" stroke="#3477C8" strokeWidth={2} />
           </>
-        ) : <path d={mood === 'thinking' ? 'M-9 -26 L9 -26' : 'M-12 -30 Q0 -18 12 -30'} />}
+        ) : <path d={mood === 'thinking' ? 'M-8 -23 L8 -23' : 'M-11 -27 Q0 -15 11 -27'} />}
       </>
     )}
   </g>
@@ -44,17 +47,18 @@ export const StickFigure: React.FC<{mood: NotebookMood; frame: number; fps: numb
   const currentMood = frame >= start && activeMood ? activeMood : mood;
   return (
     <g opacity={p}>
+      {/* Pencil-thin sketch body; the inked head carries the expression. */}
       <path d="M0 -6 L0 96 M-52 22 L0 30 L54 18 M0 96 L-30 150 M0 96 L32 148"
-        stroke={INK} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" fill="none"
+        stroke={INK} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" fill="none"
         strokeDasharray={420} strokeDashoffset={420 * (1 - p)} />
-      <circle cx={0} cy={-52} r={46} fill={PAPER} stroke={INK} strokeWidth={6} />
+      <circle cx={0} cy={-52} r={40} fill="#FFFDF8" stroke={INK} strokeWidth={6} />
       <MoodFace mood={currentMood} />
       {currentMood === 'stressed' || currentMood === 'worried' ? (
         <path d="M-30 -87 L-19 -107 L-8 -88 L3 -109 L15 -87 L26 -103 L33 -85"
           fill="none" stroke={RED} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
       ) : null}
       {currentMood === 'thinking' ? (
-        <text x={62} y={-50} fontFamily={patrickHand} fontSize={58} fill={INK}>?</text>
+        <text x={55} y={-44} fontFamily={patrickHand} fontSize={50} fill={INK}>?</text>
       ) : null}
     </g>
   );
@@ -124,15 +128,16 @@ export const NotebookBubble: React.FC<{
 }> = ({bubble, frame, fps, start}) => {
   const p = drawIn(frame, fps, start);
   return (
-    <g transform={`translate(565 742) scale(${0.92 + p * 0.08})`} opacity={p}>
+    <g transform={`translate(765 742) scale(${1.22 + p * 0.08})`} opacity={p}>
       {bubble.type === 'thought' ? <>
         <path d="M-178 -72 Q-184 -130 -108 -126 Q-62 -168 7 -129 Q95 -153 143 -111 Q218 -100 199 -30 Q237 31 176 70 Q146 121 70 100 Q8 146 -54 111 Q-146 131 -165 68 Q-224 37 -190 -21 Q-216 -49 -178 -72 Z"
-          fill="#FFFDF8" stroke={INK} strokeWidth={5} />
-        <circle cx={-178} cy={127} r={20} fill="#FFFDF8" stroke={INK} strokeWidth={5} />
-        <circle cx={-226} cy={163} r={12} fill="#FFFDF8" stroke={INK} strokeWidth={4} />
+          fill="#FFFDF8" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <circle cx={-290} cy={140} r={14} fill="#FFFDF8" stroke={INK} strokeWidth={5} />
+        <circle cx={-340} cy={178} r={9} fill="#FFFDF8" stroke={INK} strokeWidth={4} />
       </> : <>
         <path d="M-199 -97 Q0 -110 199 -95 L199 91 Q29 111 -110 96 L-235 160 L-170 93 L-199 91 Z"
-          fill="#FFFDF8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          fill="#FFFDF8" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M-196 92 L-322 206" stroke={INK} strokeWidth={5} strokeLinecap="round" fill="none" />
       </>}
       {/* Children paint after the opaque bubble so embedded icons cannot disappear behind it. */}
       {bubble.icon ? (
@@ -142,8 +147,8 @@ export const NotebookBubble: React.FC<{
       ) : null}
       {bubble.lines.map((line, i) => (
         <text key={`${line}-${i}`} x={0}
-          y={bubble.icon ? 80 + i * 43 : 15 + (i - (bubble.lines.length - 1) / 2) * 48}
-          textAnchor="middle" fontFamily={patrickHand} fontSize={43} fill={INK}>{line}</text>
+          y={bubble.icon ? 80 + i * 43 : 18 + (i - (bubble.lines.length - 1) / 2) * 96}
+          textAnchor="middle" fontFamily={caveat} fontWeight={700} fontSize={58} fill={INK}>{line}</text>
       ))}
     </g>
   );
@@ -157,15 +162,15 @@ export const NotebookBox: React.FC<{
 }> = ({box, frame, fps, start}) => {
   const p = drawIn(frame, fps, start, 0.6);
   return (
-    <g transform="translate(455 700)" opacity={p}>
+    <g transform="translate(455 586)" opacity={p}>
       <path d="M-282 -125 Q0 -132 280 -123 L284 123 Q0 131 -284 122 Z" fill={PAPER}
         stroke={INK} strokeWidth={5} strokeDasharray={1650} strokeDashoffset={1650 * (1 - p)} />
-      <text x={-245} y={-56} fontFamily={patrickHand} fontSize={58} fill={INK}>{box.title}</text>
-      {box.desc ? <text x={-245} y={8} fontFamily={patrickHand} fontSize={43} fill={MUTED}>{box.desc}</text> : null}
+      <text x={-245} y={-56} fontFamily={patrickHand} fontSize={66} fill={INK}>{box.title}</text>
+      {box.desc ? <text x={-245} y={20} fontFamily={patrickHand} fontSize={46} fill={MUTED}>{box.desc}</text> : null}
       {box.circledWord ? <>
-        <text x={-245} y={83} fontFamily={patrickHand} fontSize={43} fill={INK}>{box.circledWord}</text>
-        <ellipse cx={-135} cy={68} rx={128} ry={37} fill="none" stroke="#3477C8" strokeWidth={5}
-          strokeDasharray={600} strokeDashoffset={600 * (1 - drawIn(frame, fps, start + fps * 0.45))} transform="rotate(-3 -135 68)" />
+        <text x={-245} y={96} fontFamily={patrickHand} fontSize={46} fill={INK}>{box.circledWord}</text>
+        <ellipse cx={-135} cy={81} rx={128} ry={37} fill="none" stroke="#3477C8" strokeWidth={5}
+          strokeDasharray={600} strokeDashoffset={600 * (1 - drawIn(frame, fps, start + fps * 0.45))} transform="rotate(-3 -135 81)" />
       </> : null}
     </g>
   );
@@ -174,14 +179,14 @@ export const NotebookBox: React.FC<{
 export const NotebookBackdrop: React.FC<{theme: MotionTheme; page: number; kicker?: string}> = ({page, kicker}) => (
   <AbsoluteFill style={{backgroundColor: PAPER, overflow: 'hidden'}}>
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
-      {Array.from({length: 28}, (_, i) => 140 + i * 62).map((y) => (
-        <line key={y} x1={125} y1={y} x2={970} y2={y} stroke={LINE} strokeWidth={2} />
+      {Array.from({length: 19}, (_, i) => 106 + i * 106).map((y) => (
+        <line key={y} x1={88} y1={y} x2={1040} y2={y} stroke={LINE} strokeWidth={2} />
       ))}
-      <line x1={125} y1={0} x2={125} y2={1920} stroke={RED} strokeWidth={3} opacity={0.7} />
+      <line x1={178} y1={0} x2={178} y2={1920} stroke={RED} strokeWidth={3} opacity={0.7} />
     </svg>
-    {kicker ? <div style={{position: 'absolute', top: 290, right: 196, padding: '4px 13px',
-      fontFamily: patrickHand, fontSize: 28, color: INK, background: HIGHLIGHT, transform: 'rotate(-2deg)'}}>{kicker}</div> : null}
-    <div style={{position: 'absolute', top: 1270, right: 200, fontFamily: caveat, fontSize: 32, color: MUTED}}>hal. {page}</div>
+    {kicker ? <div style={{position: 'absolute', top: 108, right: 64, padding: '6px 16px',
+      fontFamily: patrickHand, fontSize: 52, color: INK, background: HIGHLIGHT, transform: 'rotate(-2deg)'}}>{kicker}</div> : null}
+    <div style={{position: 'absolute', top: 1608, right: 64, fontFamily: patrickHand, fontSize: 40, color: MUTED}}>hal. {page}</div>
   </AbsoluteFill>
 );
 
@@ -189,11 +194,11 @@ export const NotebookTitle: React.FC<{title: string; accentWord?: string; frame:
   const p = drawIn(frame, fps, 0, 0.4);
   const parts = accentWord && title.includes(accentWord) ? title.split(accentWord) : null;
   return (
-    <div style={{position: 'absolute', left: 148, right: 200, top: 355, opacity: p,
-      transform: `translateY(${(1 - p) * 15}px)`, fontFamily: patrickHand, fontSize: title.length > 23 ? 61 : 71,
-      fontWeight: 400, lineHeight: 1.1, color: INK}}>
-      <span style={{background: HIGHLIGHT, padding: '3px 10px 8px', boxDecorationBreak: 'clone',
-        WebkitBoxDecorationBreak: 'clone', borderRadius: '5px 9px 4px 7px'}}>
+    <div style={{position: 'absolute', left: 196, right: 80, top: 220, opacity: p,
+      transform: `translateY(${(1 - p) * 15}px)`, fontFamily: caveat, fontSize: title.length > 23 ? 84 : 92,
+      fontWeight: 700, lineHeight: 1.15, color: INK}}>
+      <span style={{background: HIGHLIGHT, padding: '4px 14px 10px', boxDecorationBreak: 'clone',
+        WebkitBoxDecorationBreak: 'clone', borderRadius: '3px 8px 4px 7px'}}>
         {parts ? <>{parts[0]}<span style={{color: INK}}>{accentWord}</span>{parts.slice(1).join(accentWord)}</> : title}
       </span>
     </div>
@@ -204,8 +209,8 @@ const labels: Partial<Record<NotebookElement, string>> = {
   alarm_clock: 'waktunya mepet', laptop: 'editor', magnifier: 'cari aset', notification: 'notifikasi', loading_ring: 'nunggu render',
 };
 const positions: Record<NotebookElement, [number, number]> = {
-  alarm_clock: [310, 605], laptop: [278, 578], magnifier: [762, 578], notification: [760, 900],
-  loading_ring: [720, 980], filmstrip: [660, 660],
+  alarm_clock: [330, 660], laptop: [320, 650], magnifier: [770, 650], notification: [770, 920],
+  loading_ring: [730, 1000], filmstrip: [660, 660],
 };
 
 export const NotebookIllustrationView: React.FC<{
@@ -235,7 +240,7 @@ export const NotebookIllustrationView: React.FC<{
         </g>;
       })}
       {illustration?.box ? <NotebookBox box={illustration.box} frame={frame} fps={fps} start={startFor('box', 0.2)} /> : null}
-      <g transform="translate(300 970)"><StickFigure mood={illustration?.mood ?? 'neutral'} activeMood={illustration?.activeMood} frame={frame} fps={fps} start={0} /></g>
+      <g transform="translate(330 1070) scale(1.5)"><StickFigure mood={illustration?.mood ?? 'neutral'} activeMood={illustration?.activeMood} frame={frame} fps={fps} start={0} /></g>
       {bubble ? <NotebookBubble bubble={bubble} frame={frame} fps={fps} start={startFor('bubble', 0.35)} /> : null}
     </svg>
   );
@@ -256,7 +261,7 @@ export const NotebookCta: React.FC<{scene: CtaFollowScene; frame: number; fps: n
         <div style={{fontSize: 37, marginTop: 22, borderTop: `2px solid ${INK}`, paddingTop: 16}}>{scene.button ?? 'Follow untuk ide berikutnya'}</div>
       </div>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}} opacity={p}>
-        <g transform="translate(832 1102) scale(0.78)"><StickFigure mood={illustration?.mood ?? 'surprised'} activeMood={illustration?.activeMood} frame={frame} fps={fps} start={0} /></g>
+        <g transform="translate(760 1210) scale(0.9)"><StickFigure mood={illustration?.mood ?? 'surprised'} activeMood={illustration?.activeMood} frame={frame} fps={fps} start={0} /></g>
       </svg>
     </div>
   );
@@ -266,13 +271,13 @@ export const NotebookCaption: React.FC<{tMs: number; sceneIndex: number; wordTim
   const words = wordTimestamps.filter((w) => w.scene_index === sceneIndex);
   const chunk = captionAt(words, tMs, 5);
   return (
-    <div style={{position: 'absolute', left: 148, right: 200, top: 1160, display: 'flex', justifyContent: 'center', pointerEvents: 'none'}}>
+    <div style={{position: 'absolute', left: 196, right: 130, top: 1505, display: 'flex', justifyContent: 'center', pointerEvents: 'none'}}>
       <div style={{background: '#FFFDF8', border: '2px solid #A49D8E', borderRadius: 23, padding: '10px 16px',
         display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 2px', alignItems: 'center', maxWidth: '100%', boxSizing: 'border-box'}}>
         {chunk.words.length ? chunk.words.map((word, i) => <span key={`${word.start_ms}-${i}`} style={{
-          fontFamily: patrickHand, fontSize: 38, lineHeight: 1.12, padding: '2px 5px', borderRadius: 5,
+          fontFamily: patrickHand, fontSize: 42, lineHeight: 1.12, padding: '2px 5px', borderRadius: 5,
           background: i === chunk.active ? HIGHLIGHT : 'transparent', color: i > chunk.active ? MUTED : INK,
-        }}>{word.text}</span>) : <span style={{fontFamily: patrickHand, fontSize: 34, color: INK}}>{fallback}</span>}
+        }}>{word.text}</span>) : <span style={{fontFamily: patrickHand, fontSize: 38, color: INK}}>{fallback}</span>}
       </div>
     </div>
   );
