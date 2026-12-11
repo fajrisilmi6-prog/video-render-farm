@@ -655,7 +655,9 @@ const NotebookScene: React.FC<SceneProps> = ({sceneTimings}) => {
     camera.add(g);
     g.position.set(0, 0, -10);
     g.rotation.set(0, 0, 0);
-    return () => camera.remove(g);
+    return () => {
+      camera.remove(g);
+    };
   }, [camera]);
 
   return (
