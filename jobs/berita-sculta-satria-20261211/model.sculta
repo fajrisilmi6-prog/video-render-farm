@@ -1,0 +1,22 @@
+units("mm")
+
+_bus = box(900, 900, 1200, z0=0)
+  | bevel(vertical, 60)
+  | mat("bus_alu", color=(0.72, 0.75, 0.8), metallic=0.55, roughness=0.4)
+
+_sensor = cyl(150, 420, segs=24, z0=1200)
+  | mat("sensor_lens", color=(0.08, 0.12, 0.2), metallic=0.3, roughness=0.25)
+
+_wingL = box(1800, 40, 700, at=(-1350, 0, 750))
+  | bevel(vertical, 10)
+  | mat("panel_blue", color=(0.08, 0.2, 0.55), metallic=0.65, roughness=0.3)
+
+_wingR = box(1800, 40, 700, at=(1350, 0, 750))
+  | bevel(vertical, 10)
+  | mat("panel_blue", color=(0.08, 0.2, 0.55), metallic=0.65, roughness=0.3)
+
+boom = _wingL | add(_wingR)
+  | mat("panel_blue", color=(0.08, 0.2, 0.55), metallic=0.65, roughness=0.3)
+
+dish = cone(320, 90, 260, segs=24, z0=1200)
+  | mat("dish_gold", color=(0.85, 0.65, 0.25), metallic=0.85, roughness=0.3)

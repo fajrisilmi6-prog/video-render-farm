@@ -1,0 +1,22 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Indonesia punya mata baru di langit. BRIN baru saja meluncurkan satelit cuaca Nusantara-satu."
+    },
+    {
+      "id": "sensor",
+      "text": "Sensornya memantau awan, suhu laut, sampai titik panas karhutla secara real time."
+    },
+    {
+      "id": "manfaat",
+      "text": "Datanya masuk ke BMKG untuk peringatan dini banjir dan longsor. Prioritasnya Jabodetabek, Sumatra, dan Kalimantan."
+    },
+    {
+      "id": "cta",
+      "text": "Satelit ini juga bantu petani dan nelayan membaca cuaca. Simpan beritanya, follow Instagram mh fajri silmi."
+    }
+  ]
+}
