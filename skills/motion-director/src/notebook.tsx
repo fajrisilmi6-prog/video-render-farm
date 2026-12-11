@@ -1,5 +1,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
+import {evolvePath} from '@remotion/paths';
+import {Circle, Highlight} from '@remotion/rough-notation';
 import {caveat, patrickHand} from './fonts';
 import {captionAt, cueFrame} from './notebookTimeline.cjs';
 import {clamp01, easeOut} from './primitives';
@@ -127,18 +129,24 @@ export const NotebookBubble: React.FC<{
   start: number;
 }> = ({bubble, frame, fps, start}) => {
   const p = drawIn(frame, fps, start);
+  // Draw the bubble outline stroke-by-stroke along its true path length (SketchAgent/Sketch2Diagram principle:
+  // stroke order + timing are the primitives), instead of fading a pre-drawn shape in.
+  const outline = bubble.type === 'thought'
+    ? 'M-178 -72 Q-184 -130 -108 -126 Q-62 -168 7 -129 Q95 -153 143 -111 Q218 -100 199 -30 Q237 31 176 70 Q146 121 70 100 Q8 146 -54 111 Q-146 131 -165 68 Q-224 37 -190 -21 Q-216 -49 -178 -72 Z'
+    : 'M-199 -97 Q0 -110 199 -95 L199 91 Q29 111 -110 96 L-235 160 L-170 93 L-199 91 Z';
+  const tail = bubble.type === 'thought'
+    ? 'M-290 140 m-14 0 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0 M-340 178 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0'
+    : 'M-196 92 L-322 206';
+  const evolved = evolvePath(p, outline);
+  const tailEvolved = evolvePath(Math.max(0, p - 0.25) / 0.75, tail);
   return (
-    <g transform={`translate(765 742) scale(${1.22 + p * 0.08})`} opacity={p}>
-      {bubble.type === 'thought' ? <>
-        <path d="M-178 -72 Q-184 -130 -108 -126 Q-62 -168 7 -129 Q95 -153 143 -111 Q218 -100 199 -30 Q237 31 176 70 Q146 121 70 100 Q8 146 -54 111 Q-146 131 -165 68 Q-224 37 -190 -21 Q-216 -49 -178 -72 Z"
-          fill="#FFFDF8" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-        <circle cx={-290} cy={140} r={14} fill="#FFFDF8" stroke={INK} strokeWidth={5} />
-        <circle cx={-340} cy={178} r={9} fill="#FFFDF8" stroke={INK} strokeWidth={4} />
-      </> : <>
-        <path d="M-199 -97 Q0 -110 199 -95 L199 91 Q29 111 -110 96 L-235 160 L-170 93 L-199 91 Z"
-          fill="#FFFDF8" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-        <path d="M-196 92 L-322 206" stroke={INK} strokeWidth={5} strokeLinecap="round" fill="none" />
-      </>}
+    <g transform={`translate(765 742) scale(${1.22 + p * 0.08})`}>
+      <path d={outline} fill="#FFFDF8" fillOpacity={p} stroke="none" />
+      <path d={outline} fill="none" stroke={INK} strokeWidth={6} strokeLinejoin="round"
+        strokeDasharray={evolved.strokeDasharray} strokeDashoffset={evolved.strokeDashoffset} />
+      <path d={tail} fill={bubble.type === 'thought' ? '#FFFDF8' : 'none'} fillOpacity={Math.max(0, p - 0.25) / 0.75}
+        stroke={INK} strokeWidth={5} strokeLinecap="round"
+        strokeDasharray={tailEvolved.strokeDasharray} strokeDashoffset={tailEvolved.strokeDashoffset} />
       {/* Children paint after the opaque bubble so embedded icons cannot disappear behind it. */}
       {bubble.icon ? (
         <g transform={`translate(0 ${bubble.lines.length ? -24 : 0}) scale(${bubble.lines.length ? 0.7 : 1})`}>
@@ -167,11 +175,13 @@ export const NotebookBox: React.FC<{
         stroke={INK} strokeWidth={5} strokeDasharray={1650} strokeDashoffset={1650 * (1 - p)} />
       <text x={-245} y={-56} fontFamily={patrickHand} fontSize={66} fill={INK}>{box.title}</text>
       {box.desc ? <text x={-245} y={20} fontFamily={patrickHand} fontSize={46} fill={MUTED}>{box.desc}</text> : null}
-      {box.circledWord ? <>
-        <text x={-245} y={96} fontFamily={patrickHand} fontSize={46} fill={INK}>{box.circledWord}</text>
-        <ellipse cx={-135} cy={81} rx={128} ry={37} fill="none" stroke="#3477C8" strokeWidth={5}
-          strokeDasharray={600} strokeDashoffset={600 * (1 - drawIn(frame, fps, start + fps * 0.45))} transform="rotate(-3 -135 81)" />
-      </> : null}
+      {box.circledWord ? (
+        <foreignObject x={-262} y={38} width={260} height={86}>
+          <div style={{fontFamily: patrickHand, fontSize: 46, color: INK, whiteSpace: 'nowrap'}}>
+            <Circle color="#3477C8" progress={drawIn(frame, fps, start + fps * 0.45)} seed={11}>{box.circledWord}</Circle>
+          </div>
+        </foreignObject>
+      ) : null}
     </g>
   );
 };
@@ -197,10 +207,9 @@ export const NotebookTitle: React.FC<{title: string; accentWord?: string; frame:
     <div style={{position: 'absolute', left: 196, right: 80, top: 220, opacity: p,
       transform: `translateY(${(1 - p) * 15}px)`, fontFamily: caveat, fontSize: title.length > 23 ? 84 : 92,
       fontWeight: 700, lineHeight: 1.15, color: INK}}>
-      <span style={{background: HIGHLIGHT, padding: '4px 14px 10px', boxDecorationBreak: 'clone',
-        WebkitBoxDecorationBreak: 'clone', borderRadius: '3px 8px 4px 7px'}}>
-        {parts ? <>{parts[0]}<span style={{color: INK}}>{accentWord}</span>{parts.slice(1).join(accentWord)}</> : title}
-      </span>
+      <Highlight color={HIGHLIGHT} progress={p} seed={7}>
+        <span style={{padding: '0 6px'}}>{parts ? <>{parts[0]}<span style={{color: INK}}>{accentWord}</span>{parts.slice(1).join(accentWord)}</> : title}</span>
+      </Highlight>
     </div>
   );
 };
