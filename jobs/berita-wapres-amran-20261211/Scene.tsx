@@ -2,7 +2,6 @@ import React, {useLayoutEffect} from 'react';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {interpolate, useCurrentFrame} from 'remotion';
-import BoneDryCharacter from './BoneDryCharacter';
 import ScultaModel from './ScultaModel';
 import assetManifest from '../public/job-assets/asset_manifest.json';
 import type {SceneTiming} from './types';
@@ -17,74 +16,58 @@ const findSceneIndex = (items: SceneTiming[], frame: number) => {
   return items.length - 1;
 };
 
+const cameraAnchors: Array<[number, number, number]> = [
+  [3.4, 4.3, 7.6],
+  [-4.0, 3.8, 7.0],
+  [4.0, 3.4, 6.7],
+  [-2.8, 4.5, 6.5],
+  [0.2, 5.3, 8.6],
+];
+
 const CameraRig: React.FC<{index: number; local: number}> = ({index, local}) => {
   const camera = useThree((state) => state.camera as THREE.PerspectiveCamera);
 
   useLayoutEffect(() => {
-    const dolly = interpolate(local, [0, 105], [0, 1], {
+    const anchor = cameraAnchors[Math.min(index, cameraAnchors.length - 1)];
+    const push = interpolate(local, [0, 90], [0, 1], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     });
-    if (index === 0) {
-      camera.position.set(3.0 - dolly * 0.35, 1.8, 8.2 - dolly * 0.8);
-    } else if (index === 1) {
-      camera.position.set(-2.5 + dolly * 0.65, 1.55, 7.4 - dolly * 0.55);
-    } else if (index === 2) {
-      camera.position.set(2.3 - dolly * 0.6, 2.0, 7.7 - dolly * 0.65);
-    } else if (index === 3) {
-      camera.position.set(-1.8 + dolly * 0.45, 1.65, 6.8 - dolly * 0.4);
-    } else {
-      camera.position.set(0.3, 2.5, 8.8 - dolly * 0.7);
-    }
-    camera.lookAt(0, 0.0, 0);
+    camera.position.set(
+      anchor[0] * (1 - 0.10 * push),
+      anchor[1] - 0.35 * push,
+      anchor[2] * (1 - 0.08 * push),
+    );
+    camera.lookAt(0, -0.72, 0);
     camera.updateProjectionMatrix();
   }, [camera, index, local]);
 
   return null;
 };
 
-const ThreeCartoonNews: React.FC<SceneProps> = ({sceneTimings}) => {
+const DioramaNewsScene: React.FC<SceneProps> = ({sceneTimings}) => {
   const frame = useCurrentFrame();
   const index = findSceneIndex(sceneTimings, frame);
-  const active = sceneTimings[index];
-  const start = active?.start_frame ?? 0;
-  const local = Math.max(0, frame - start);
-  const clipName = index === 0 ? 'idle' : index === 4 ? 'idle' : 'talk';
+  const start = sceneTimings[index]?.start_frame ?? 0;
 
   return (
     <>
-      <CameraRig index={index} local={local} />
-      <color attach="background" args={['#101d30']} />
-      <ambientLight intensity={0.78} />
-      <hemisphereLight args={['#e4efff', '#334155', 1.05]} />
-      <directionalLight position={[4, 7, 5]} intensity={2.0} castShadow />
-      <pointLight position={[-3, 2, 2]} intensity={7} color="#f2b35b" distance={15} />
-
-      <mesh position={[0, -1.38, 0]} receiveShadow>
-        <boxGeometry args={[13, 0.28, 12]} />
-        <meshStandardMaterial color="#243248" roughness={0.92} />
-      </mesh>
+      <CameraRig index={index} local={Math.max(0, frame - start)} />
+      <ambientLight intensity={1.15} />
+      <hemisphereLight args={['#FFF3D9', '#87745C', 1.1]} />
+      <directionalLight position={[4, 8, 5]} intensity={2.25} />
+      <directionalLight position={[-5, 4, -3]} intensity={0.8} color="#F5B46A" />
+      <pointLight position={[0, 2.5, 4]} intensity={4.5} color="#FFE1B3" distance={15} />
 
       {assetManifest.sculta_model ? (
         <ScultaModel
           src="job-assets/model.glb"
-          position={[-0.55, -1.18, -0.75]}
-          scale={0.62}
-        />
-      ) : null}
-
-      {assetManifest.bonedry_character ? (
-        <BoneDryCharacter
-          src="job-assets/character.glb"
-          clipName={clipName}
-          clipStartFrame={start}
-          position={[0.82, -1.18, 0.55]}
-          scale={1.15}
-          rotation={[0, -0.08, 0]}
+          position={[0, -1.16, 0]}
+          scale={0.98}
         />
       ) : null}
     </>
   );
 };
 
-export default ThreeCartoonNews;
+export default DioramaNewsScene;
