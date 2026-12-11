@@ -99,7 +99,7 @@ const renderNode = (node: SvgMotionNode, frame: number): React.ReactNode => {
     ...(node.children ?? []).map((child) => renderNode(child, frame)),
   ];
 
-  return createElement(node.type, props, ...children);
+  return createElement(node.type as React.ElementType, props as React.Attributes, ...children);
 };
 
 /**
