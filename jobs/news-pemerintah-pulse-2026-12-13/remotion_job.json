@@ -1,0 +1,100 @@
+{
+  "title": "Sandbox Kesehatan 2027 Dibuka: Inovasi AI Diuji Kemenkes?!",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Daftar Dibuka Hari Ini?!", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Fakta Inti Sandbox", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Punya Inovasi Kesehatan?!", "sky": "#FFD3A5"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-angka",
+      "title": "Daftar Dibuka Hari Ini?!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kemenkes buka Sandbox Kesehatan 2027, 60 inovasi sudah diuji?!",
+      "cards": [
+        {"id": "hook-angka", "label": "60 inovasi diuji!", "sub": "39 lolos Tanda Daftar ITK", "icon": "bolt", "primary": true, "burst": "DIBUKA!", "heroNumber": "60", "heroUnit": "inovasi diuji"}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-dibuka",
+      "title": "Fakta Inti Sandbox",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pendaftaran dibuka 12 Desember sampai 31 Januari, lewat sandbox.kemkes.go.id.",
+      "cards": [
+        {"id": "fakta-dibuka", "label": "12 Des – 31 Jan · daftar online", "sub": "sandbox.kemkes.go.id", "icon": "upload", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-rantai",
+      "title": "Tiga Skema Uji",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Produkmu masuk salah satu dari tiga skema uji, sesuai kesiapan teknologinya.",
+      "cards": [
+        {"id": "fakta-uji-coba", "label": "Uji coba awal", "sub": "Bukti konsep & piloting", "icon": "search", "primary": true},
+        {"id": "fakta-integrasi", "label": "Integrasi pasar", "sub": "Adopsi rumah sakit & klinik", "icon": "gear", "primary": false},
+        {"id": "fakta-regulasi", "label": "Dukungan regulasi", "sub": "Kebijakan berbasis inovasi", "icon": "shield", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-dampak",
+      "title": "Lolos Dapat Apa?",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lolos dapat sertifikat, Tanda Daftar ITK, dan akses investor. Chatbot AI mental wajib aman!",
+      "cards": [
+        {"id": "fakta-sertifikat", "label": "Sertifikat + Tanda Daftar ITK", "sub": "Tampil di Direktori Inovasi", "icon": "check", "primary": true},
+        {"id": "fakta-investor", "label": "Jejaring & investor", "sub": "Prioritas program Kemenkes", "icon": "star", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-inovasi",
+      "title": "Punya Inovasi Kesehatan?!",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kamu punya inovasi kesehatan? Ide, prototipe, atau chatbot AI? Ceritain di komentar!",
+      "cards": [
+        {"id": "tanya-inovasi", "label": "Inovasimu apa?", "sub": "Ceritain di komentar", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-follow",
+      "title": "Punya Inovasi Kesehatan?!",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi buat info daftarnya. Inovasi apa yang mau kamu uji?",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Klik link di bio", "icon": "star", "primary": true, "burst": "FOLLOW!"},
+        {"id": "cta-kreator", "label": "Kreator!", "sub": "Update kebijakan tiap hari", "icon": "thumbs-up", "primary": false}
+      ]
+    }
+  ],
+  "sources": [
+    "https://kemkes.go.id/id/sandbox-kesehatan-2027-dibuka-kemenkes-perkuat-pengujian-dan-pembinaan-inovasi-teknologi-kesehatan",
+    "https://www.kemkes.go.id/id/tiga-tahun-sandbox-kesehatan-kemenkes-perkuat-inovasi-digital-yang-aman-dan-inklusif"
+  ]
+}
