@@ -22,9 +22,9 @@
     -webkit-font-smoothing: antialiased;
     display: grid; place-items: center;
   }
-  #viewport { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 80% at 50% 0%, #171412 0%, #05060a 70%); }
+  #viewport { position: fixed; inset: 0; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, #171412 0%, #05060a 70%); }
   #stage {
-    position: relative; width: 1080px; height: 1920px;
+    position: absolute; left: 50%; top: 50%; width: 1080px; height: 1920px;
     transform-origin: center center;
     overflow: hidden; background: #0b0a09;
     box-shadow: 0 40px 120px rgba(0,0,0,0.7);
@@ -1537,7 +1537,7 @@ const CHAPTERS = {
 
 function fit() {
   const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
-  stage.style.transform = "scale(" + s + ")";
+  stage.style.transform = "translate(-50%,-50%) scale(" + s + ")";
 }
 fit();
 addEventListener("resize", fit);
