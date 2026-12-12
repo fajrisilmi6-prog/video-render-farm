@@ -11,9 +11,21 @@
   },
   "cta": "Follow @mhfajri_silmi",
   "chapters": [
-    {"id": 0, "title": "Rp54 Juta Terancam?!", "sky": "#8FD3F4"},
-    {"id": 1, "title": "Fakta Kata Menkeu", "sky": "#C3B1F0"},
-    {"id": 2, "title": "Gajimu Kena?!", "sky": "#FFD3A5"}
+    {
+      "id": 0,
+      "title": "Rp54 Juta Terancam?!",
+      "sky": "#8FD3F4"
+    },
+    {
+      "id": 1,
+      "title": "Fakta Kata Menkeu",
+      "sky": "#C3B1F0"
+    },
+    {
+      "id": 2,
+      "title": "Gajimu Kena?!",
+      "sky": "#FFD3A5"
+    }
   ],
   "sources": [
     "https://finance.detik.com/berita-ekonomi-bisnis/d-8794338/menkeu-suahasil-buka-suara-soal-kabar-ptkp-mau-dihapus",
@@ -28,9 +40,18 @@
       "pose": "surprised",
       "type": "flat_card",
       "theme": "light",
-      "narration": "Rp54 juta setahun bebas pajak, mau dihapus?! Warganet langsung heboh.",
+      "narration": "Rp54 juta bebas pajak, mau dihapus?! Langsung heboh!",
       "cards": [
-        {"id": "hero-ptkp", "label": "PTKP Rp54 Juta/Tahun", "sub": "Wacana penghapusan? simak faktanya!", "icon": "bolt", "primary": true, "burst": "HEBOH!", "heroNumber": "Rp54", "heroUnit": "JUTA/TAHUN BEBAS PAJAK"}
+        {
+          "id": "hero-ptkp",
+          "label": "PTKP Rp54 Juta/Tahun",
+          "sub": "Wacana penghapusan? simak faktanya!",
+          "icon": "bolt",
+          "primary": true,
+          "burst": "HEBOH!",
+          "heroNumber": "Rp54",
+          "heroUnit": "JUTA/TAHUN BEBAS PAJAK"
+        }
       ]
     },
     {
@@ -40,9 +61,15 @@
       "pose": "pointing",
       "type": "flat_card",
       "theme": "light",
-      "narration": "PTKP adalah batas penghasilan yang bebas pajak penghasilan. Untuk TK nol, batasnya Rp54 juta setahun.",
+      "narration": "PTKP adalah batas penghasilan bebas pajak. TK nol: Rp54 juta setahun.",
       "cards": [
-        {"id": "fakta-ptkp", "label": "Batas bebas pajak", "sub": "TK/0: Rp54 juta per tahun", "icon": "target", "primary": true}
+        {
+          "id": "fakta-ptkp",
+          "label": "Batas bebas pajak",
+          "sub": "TK/0: Rp54 juta per tahun",
+          "icon": "target",
+          "primary": true
+        }
       ]
     },
     {
@@ -52,9 +79,15 @@
       "pose": "pointing",
       "type": "flat_card",
       "theme": "light",
-      "narration": "Jumat 11 Desember, Menkeu Suahasil bilang: semua masukan masih dikaji, belum ada skema.",
+      "narration": "Jumat 11 Desember, Menkeu Suahasil bilang: masih dikaji, belum ada skema.",
       "cards": [
-        {"id": "fakta-kaji", "label": "\"Masih kajian\"", "sub": "Suahasil Nazara · 11 Des 2026", "icon": "search", "primary": true}
+        {
+          "id": "fakta-kaji",
+          "label": "\"Masih kajian\"",
+          "sub": "Suahasil Nazara · 11 Des 2026",
+          "icon": "search",
+          "primary": true
+        }
       ]
     },
     {
@@ -64,9 +97,15 @@
       "pose": "neutral",
       "type": "flat_card",
       "theme": "light",
-      "narration": "Bila dihapus, basis pajak meluas. Tapi rencana lama justru menaikkan PTKP mulai 2027.",
+      "narration": "Bila dihapus basis pajak meluas, padahal rencana lama menaikkan PTKP 2027.",
       "cards": [
-        {"id": "fakta-dampak", "label": "Basis pajak meluas?", "sub": "Rencana lama: naik mulai 2027", "icon": "folder", "primary": true}
+        {
+          "id": "fakta-dampak",
+          "label": "Basis pajak meluas?",
+          "sub": "Rencana lama: naik mulai 2027",
+          "icon": "folder",
+          "primary": true
+        }
       ]
     },
     {
@@ -76,9 +115,15 @@
       "pose": "inviting",
       "type": "flat_card",
       "theme": "light",
-      "narration": "Gajimu di bawah Rp4,5 juta sebulan? Senang atau waswas dengar wacana ini?",
+      "narration": "Gajimu di bawah Rp4,5 juta sebulan? Senang atau waswas?",
       "cards": [
-        {"id": "penutup-tanya", "label": "Di bawah Rp4,5 jt/bln?", "sub": "Tulis jawabanmu di komentar!", "icon": "message", "primary": true}
+        {
+          "id": "penutup-tanya",
+          "label": "Di bawah Rp4,5 jt/bln?",
+          "sub": "Tulis jawabanmu di komentar!",
+          "icon": "message",
+          "primary": true
+        }
       ]
     },
     {
@@ -88,9 +133,15 @@
       "pose": "thumb",
       "type": "flat_card",
       "theme": "light",
-      "narration": "Belum ada keputusan final. Follow @mhfajri_silmi buat update berikutnya.",
+      "narration": "Belum ada keputusan final. Follow @mhfajri_silmi!",
       "cards": [
-        {"id": "penutup-cta", "label": "@mhfajri_silmi", "sub": "Update berita viral, terverifikasi", "icon": "thumbs-up", "primary": true}
+        {
+          "id": "penutup-cta",
+          "label": "@mhfajri_silmi",
+          "sub": "Update berita viral, terverifikasi",
+          "icon": "thumbs-up",
+          "primary": true
+        }
       ]
     }
   ]
