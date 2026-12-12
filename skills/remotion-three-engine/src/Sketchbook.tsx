@@ -971,7 +971,9 @@ const Sketchbook: React.FC<SketchbookProps> = ({scenes, words, captions = true, 
   }
 
   // caption pill (white pill, active word highlighted)
-  if (captions) {
+  // Scene CTA: handle pill di tengah sudah jadi penutup; caption pill di bawah
+  // akan menduplikat handle dan menutup kaki tokoh, jadi dilewati.
+  if (captions && !isCTA) {
     const captionText = sceneWords.map((w) => w.text).join(' ');
     // activeWordIdx=-1 sebelum kata pertama: jangan sorot kata pertama terlalu dini.
     drawCaptionPill(ctx, W, H, captionText, activeWordIdx);
