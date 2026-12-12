@@ -1602,7 +1602,8 @@ try {
 let ctx = null;
 let buffer = null;
 let source = null;
-let startedAt = 0;
+let wallStart = 0;
+let audioStartedAt = null;
 let offset = 0;
 let playing = false;
 let muted = false;
@@ -1622,41 +1623,45 @@ async function ensureAudio() {
   return true;
 }
 
+// One transport clock, two anchors: the wall clock always works (silent autoplay on
+// load), the audio clock takes over once narration is actually sounding. ctx stays
+// null until the first user-gesture play(), so nowT() must never dereference it.
 function nowT() {
   if (!playing) return offset;
-  if (!HAS_AUDIO) return Math.min(DURATION, offset + (performance.now() - startedAt) / 1000);
-  return Math.min(DURATION, offset + (ctx.currentTime - startedAt));
-}
-
-function startAudio() {
-  if (!HAS_AUDIO) {
-    startedAt = performance.now();
-    playing = true;
-    return;
-  }
-  source = ctx.createBufferSource();
-  source.buffer = buffer;
-  source.connect(gain);
-  source.start(0, offset);
-  startedAt = ctx.currentTime;
-  playing = true;
-  source.onended = () => {
-    if (playing && nowT() >= DURATION - 0.15) finish();
-  };
+  let tt;
+  if (ctx && audioStartedAt !== null) tt = offset + (ctx.currentTime - audioStartedAt);
+  else tt = offset + (performance.now() - wallStart) / 1000;
+  return Math.max(0, Math.min(DURATION, tt));
 }
 
 function finish() {
   playing = false;
   offset = DURATION;
+  audioStartedAt = null;
   endEl.classList.add("show");
 }
 
 async function play() {
   if (!world) return;
+  const cur = nowT(); // silent autoplay may already be advancing
   await ensureAudio();
   if (ctx && ctx.state === "suspended") await ctx.resume();
-  if (offset >= DURATION - 0.05) offset = 0;
-  startAudio();
+  if (source) { try { source.stop(); } catch (e) {} source = null; }
+  offset = cur >= DURATION - 0.05 ? 0 : cur;
+  audioStartedAt = null;
+  if (HAS_AUDIO && buffer) {
+    source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(gain);
+    source.start(0, offset);
+    audioStartedAt = ctx.currentTime;
+    const mine = source;
+    mine.onended = () => {
+      if (source === mine && playing && nowT() >= DURATION - 0.15) finish();
+    };
+  }
+  wallStart = performance.now();
+  playing = true;
   startEl.classList.add("hide");
   endEl.classList.remove("show");
 }
@@ -1665,6 +1670,7 @@ function pause() {
   if (!playing) return;
   offset = nowT();
   playing = false;
+  audioStartedAt = null;
   if (source) { try { source.stop(); } catch (e) {} source = null; }
 }
 
@@ -1699,11 +1705,10 @@ addEventListener("keydown", (e) => {
 let last = 0;
 function frame(ts) {
   requestAnimationFrame(frame);
+  if (!world) return;
   const t = nowT();
-  if (world) {
-    world.update(t, SEG);
-    renderer.render(world.scene, world.camera);
-  }
+  world.update(t, SEG);
+  renderer.render(world.scene, world.camera);
   renderSubs(t);
   const mm = String(Math.floor(t / 60)).padStart(2, "0");
   const ss = String(Math.floor(t % 60)).padStart(2, "0");
@@ -1745,15 +1750,16 @@ if (q.has("t")) {
 if (!q.has("t")) {
   startEl.classList.add("hide");
   playing = true;
-  startedAt = performance.now();
+  wallStart = performance.now();
   window.__porongAutoplay = true;
 }
 
 window.__porong = {
   ready: () => !!world,
+  now: () => nowT(),
   stats: () => (world ? world.stats : null),
   seek: (tt) => {
-    offset = tt; playing = false;
+    offset = tt; playing = false; audioStartedAt = null;
     if (source) { try { source.stop(); } catch (e) {} source = null; }
     if (world) { world.update(tt, SEG); renderer.render(world.scene, world.camera); }
     renderSubs(tt);
