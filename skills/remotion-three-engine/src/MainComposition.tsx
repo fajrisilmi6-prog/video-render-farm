@@ -48,7 +48,7 @@ export const MainComposition: React.FC<ThreeProps> = () => {
     return <Cinematic3DVSCode />;
   }
   if (useSketchbookTemplate) {
-    return <Sketchbook scenes={scenes} words={words} />;
+    return <Sketchbook scenes={scenes} words={words} captions={captionsEnabled} renderMode={renderMode.mode} />;
   }
   if (renderMode.template === 'diorama_tekno_news') {
     return <DioramaTeknoNews />;

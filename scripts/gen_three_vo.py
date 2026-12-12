@@ -163,14 +163,32 @@ async def generate(job_dir, voice_override):
                     "scene_id": segment_id,
                 }
             )
-        scene_rows.append(
-            {
-                "id": segment_id,
-                "start_frame": round(cursor * FPS),
-                "end_frame": round(scene_end * FPS),
-                "duration_frames": round(seconds * FPS),
-            }
-        )
+        scene_row = {
+            "id": segment_id,
+            "start_frame": round(cursor * FPS),
+            "end_frame": round(scene_end * FPS),
+            "duration_frames": round(seconds * FPS),
+        }
+        # Metadata visual opsional untuk template sketchbook (generik).
+        # Field yang tidak diisi di narration.json tidak ditulis, supaya
+        # renderer dapat menurunkan judul/tag/doodle dari teks segmen itu sendiri.
+        for meta_key in (
+            "title",
+            "tag",
+            "page",
+            "kind",
+            "mood",
+            "doodles",
+            "bubble_lines",
+            "bubble_kind",
+            "cta_lines",
+            "checklist",
+            "handle",
+            "typed_text",
+        ):
+            if meta_key in segment and segment[meta_key] not in (None, "", []):
+                scene_row[meta_key] = segment[meta_key]
+        scene_rows.append(scene_row)
         timeline.append(
             {
                 "id": segment_id,

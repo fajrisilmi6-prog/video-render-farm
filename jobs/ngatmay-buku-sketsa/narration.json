@@ -6,9 +6,53 @@
   "caption_mode": "bottom",
   "caption_accent": "#FFDF2F",
   "segments": [
-    {"id": "p1", "text": "Bayangin kamu punya ide. Waktunya mepet banget. Tiba-tiba ada notifikasi. Klien minta video promo besok pagi harus tayang."},
-    {"id": "p2", "text": "Cara lama bikin video. Biasanya kamu harus buka editor cari aset, satu lalu nunggu render."},
-    {"id": "p4", "text": "Ngatmay AI: ceritakan ide, otomatis jadi video 9:16 siap pakai."},
-    {"id": "cta", "text": "Gak perlu repot edit manual. Coba sekarang. Follow @mhfajri_silmi."}
+    {
+      "id": "p1",
+      "title": "Ide mepet deadline",
+      "tag": "DEADLINE",
+      "page": 1,
+      "kind": "hook",
+      "mood": "thinking",
+      "doodles": ["clock", "filmstrip", "client", "notify"],
+      "bubble_lines": ["Bayangin", "kamu punya", "ide"],
+      "bubble_kind": "speech",
+      "typed_text": "waktunya mepet",
+      "text": "Bayangin kamu punya ide. Waktunya mepet banget. Tiba-tiba ada notifikasi. Klien minta video promo besok pagi harus tayang."
+    },
+    {
+      "id": "p2",
+      "title": "Cara lama bikin video",
+      "tag": "VIDEO",
+      "page": 2,
+      "kind": "oldway",
+      "mood": "neutral",
+      "doodles": ["laptop", "magnifier", "loader"],
+      "bubble_lines": ["Biasanya", "kamu harus"],
+      "bubble_kind": "speech",
+      "text": "Cara lama bikin video. Biasanya kamu harus buka editor cari aset, satu lalu nunggu render."
+    },
+    {
+      "id": "p4",
+      "title": "Ngatmay AI: video jadi",
+      "tag": "NGATMAY",
+      "page": 2,
+      "kind": "solution",
+      "mood": "surprised",
+      "doodles": ["checklist"],
+      "bubble_lines": ["ceritakan ide,", "otomatis jadi", "video 9:16"],
+      "bubble_kind": "speech",
+      "checklist": ["ceritakan ide", "otomatis jadi video", "siap pakai"],
+      "text": "Ngatmay AI: ceritakan ide, otomatis jadi video 9:16 siap pakai."
+    },
+    {
+      "id": "cta",
+      "tag": "CTA",
+      "page": 2,
+      "kind": "cta",
+      "mood": "neutral",
+      "cta_lines": ["Gak perlu repot", "edit manual.", "Coba sekarang."],
+      "handle": "@mhfajri_silmi",
+      "text": "Gak perlu repot edit manual. Coba sekarang. Follow @mhfajri_silmi."
+    }
   ]
 }

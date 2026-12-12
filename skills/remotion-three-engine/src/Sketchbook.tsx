@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
+import {AbsoluteFill, Audio, continueRender, delayRender, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {SceneTiming, WordTimestamp} from './types';
 
 const PAPER = '#FCF9F3';
@@ -19,7 +19,7 @@ const WHITE = '#FFFFFF';
 const FONT_H = '"Caveat", "Comic Sans MS", cursive';
 const FONT_MARK = '"Lato", "DejaVu Sans", Arial, sans-serif';
 
-type SketchbookProps = {scenes: SceneTiming[]; words: WordTimestamp[]};
+type SketchbookProps = {scenes: SceneTiming[]; words: WordTimestamp[]; captions?: boolean; renderMode?: string};
 
 // Font eksplisit: runner Linux tidak punya Caveat/Lato sistem, jadi dimuat
 // dari public/fonts/ (pola sama seperti Cinematic3DVSCode). Tanpa ini canvas
@@ -56,13 +56,12 @@ const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const easeOut = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
 const easeInOut = (t: number) => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-const springBump = (t: number, a = 0.45) => {
-  if (t <= 0) return 0;
-  if (t >= 1) return 1;
-  const overshoot = 1.08;
-  return interpolate(t, [0, 0.65, 1], [smallest(0, easeOut(t)), 1.14, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+const springBump = (t: number) => {
+  const x = clamp(t);
+  const c = 1.70158;
+  const c3 = c + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
 };
-function smallest(a: number, b: number) { return Math.min(a, b); }
 
 const findSceneIndex = (items: SceneTiming[], frame: number) => {
   if (!items.length) return 0;
@@ -572,6 +571,51 @@ function drawLoaderRing(ctx: CanvasRenderingContext2D, W: number, x: number, y: 
   ctx.restore();
 }
 
+// --- Generik: turunkan judul/tag/doodle dari teks segmen bila meta kosong ---
+// Kata kunci -> doodle. Urutan penting: yang paling spesifik lebih dulu.
+const DOODLE_KEYWORDS: Array<[RegExp, string]> = [
+  [/\b(deadline|mepet|telat|besok|pagi|tadi|kemarin|lupa)\b/i, 'clock'],
+  [/\b(notif|notifikasi|chat|pesan|masuk|bunyi|alert)\b/i, 'notify'],
+  [/\b(editor|edit|potong|montase|timeline)\b/i, 'laptop'],
+  [/\b(cari|aset|asset|gambar|foto|video|file|dokumen)\b/i, 'magnifier'],
+  [/\b(render|loading|tunggu|nunggu|proses|lama)\b/i, 'loader'],
+  [/\b(ide|cerita|ceritakan|konsep)\b/i, 'filmstrip'],
+  [/\b(klien|client|atasan|bos|guru|murid)\b/i, 'client'],
+  [/\b(otomatis|jadi|siap|tayang|posting|upload)\b/i, 'checklist'],
+];
+
+function sceneWordsText(sceneWords: WordTimestamp[]): string {
+  return sceneWords.map((w) => w.text).join(' ');
+}
+function keywordsFromWords(sceneWords: WordTimestamp[]): string[] {
+  const out: string[] = [];
+  for (const [re, key] of DOODLE_KEYWORDS) {
+    if (sceneWords.some((w) => re.test(w.text)) && !out.includes(key)) out.push(key);
+  }
+  return out;
+}
+function firstSentenceWords(sceneText: string, maxWords = 4): string {
+  const first = sceneText.split(/[.!?]/)[0] ?? sceneText;
+  const cleaned = first.replace(/[^A-Za-z0-9À-ÿ'’@:\- ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const parts = cleaned.split(' ').filter(Boolean);
+  return parts.slice(0, Math.max(1, maxWords)).join(' ');
+}
+function tagFromTitle(title: string): string {
+  const clean = title.replace(/[^A-Za-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const first = clean.split(' ')[0] ?? 'SKETSA';
+  return (first || 'SKETSA').toUpperCase().slice(0, 10);
+}
+function splitLines(text: string, perLine = 2): string[] {
+  const ws = text.split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  for (let i = 0; i < ws.length; i += perLine) lines.push(ws.slice(i, i + perLine).join(' '));
+  return lines.slice(0, 3);
+}
+function wordIndexOf(sceneWords: WordTimestamp[], re: RegExp): number {
+  const i = sceneWords.findIndex((w) => re.test(w.text));
+  return i < 0 ? 999 : i;
+}
+
 function drawGhostLabel(ctx: CanvasRenderingContext2D, W: number, x: number, y: number, text: string, size: number) {
   const cx = PosX(W, x);
   ctx.save();
@@ -587,21 +631,27 @@ function drawCaptionPill(ctx: CanvasRenderingContext2D, W: number, H: number, te
   if (!text) return;
   const wordsArr = text.split(/\s+/).filter(Boolean);
   const maxWords = 5;
-  const start = Math.max(0, Math.min(activeIdx - maxWords + 1, wordsArr.length - maxWords));
+  // Chunk tetap: jendela tidak bergeser per kata (DESIGN.md §3.3).
+  const chunkIdx = activeIdx < 0 ? 0 : Math.floor(activeIdx / maxWords);
+  // Partisi kata bersih per chunk; chunk terakhir boleh lebih pendek.
+  const start = chunkIdx * maxWords;
   const shown = wordsArr.slice(start, start + maxWords);
-  // font fits
-  let fontSize = 60;
+  // font fits, lantai 44px agar teks tidak menyusut jadi tak terbaca
+  let fontSize = 58;
   ctx.font = '700 ' + fontSize + 'px ' + FONT_H;
   const total = shown.reduce((s, w) => s + ctx.measureText(w + ' ').width, 0);
-  const maxW = W - 240;
+  const maxW = PosX(W, 760);
   if (total > maxW) {
-    fontSize = Math.floor(fontSize * maxW / total);
+    fontSize = Math.max(44, Math.floor(fontSize * maxW / total));
     ctx.font = '700 ' + fontSize + 'px ' + FONT_H;
   }
-  const padX = 42, padY = 26;
-  const pillW = Math.min(W - 140, total + padX * 2);
+  const padX = 42, padY = 24;
+  const totalW = shown.reduce((s, w) => s + ctx.measureText(w + ' ').width, 0);
+  const pillW = Math.min(PosX(W, 880), totalW + padX * 2);
   const pillH = fontSize + padY * 2;
-  const cx = W / 2, cy = H - 300;
+  const cx = W / 2;
+  // Referensi: pill di y≈77–82% H; bawah pill (≤~1580) di atas padding bawah 320.
+  const cy = PosX(H, 1525);
 
   ctx.save();
   ctx.translate(cx, cy);
@@ -635,10 +685,10 @@ function drawPageNum(ctx: CanvasRenderingContext2D, W: number, H: number, page: 
   ctx.font = '700 34px ' + FONT_H;
   ctx.textAlign = 'right';
   ctx.textBaseline = 'bottom';
-  ctx.fillText('hal. ' + page, W - 70, H - 80);
+  ctx.fillText('hal. ' + page, W - 70, PosX(H, 1635));
 }
 
-const Sketchbook: React.FC<SketchbookProps> = ({scenes, words}) => {
+const Sketchbook: React.FC<SketchbookProps> = ({scenes, words, captions = true, renderMode}) => {
   const frame = useCurrentFrame();
   const {fps, width} = useVideoConfig();
   // Tahan render sampai font Caveat/Lato selesai dimuat; tanpa ini frame
@@ -668,14 +718,40 @@ const Sketchbook: React.FC<SketchbookProps> = ({scenes, words}) => {
     sceneWords.forEach((w, i) => { if (tMs >= w.start_ms) a = i; });
     return a;
   })();
-  const spoken = sceneWords.slice(0, activeWordIdx + 1).map((w) => w.text).join(' ');
   const spokenCount = activeWordIdx + 1;
+  const sceneText = sceneWordsText(sceneWords);
+  const idxW = activeWordIdx;
 
-  // word-count progress fractions for overlays
-  const totalWords = Math.max(1, sceneWords.length);
-  const frac = spokenCount / totalWords;
-
-  const page = id === 'p1' ? 1 : id === 'cta' ? 2 : 2;
+  // --- Meta generik: dari narration.json bila ada, else turunkan dari teks ---
+  const kind = (active?.kind as string | undefined)
+    ?? (active?.doodles?.includes('checklist') ? 'solution'
+      : active?.handle ? 'cta'
+      : (idx === scenes.length - 1 && active?.handle ? 'cta' : 'explain'));
+  const isCTA = kind === 'cta' || scenes.length - 1 === idx && !!active?.handle;
+  const page = active?.page ?? (idx === 0 ? 1 : 2);
+  const title = active?.title ?? firstSentenceWords(sceneText, 4) ?? 'Sketchbook';
+  const tag = active?.tag ?? tagFromTitle(title);
+  const autoMood: Mood = active?.mood
+    ?? (/\b(banget|deadline|mepet|panik|stres|kaget)\b/i.test(sceneText) ? 'worried'
+      : /\b(ide|bayangin|cerita)\b/i.test(sceneText) ? 'thinking'
+      : /\b(otomatis|siap|jadi|tayang)\b/i.test(sceneText) ? 'surprised'
+      : 'neutral');
+  const doodleKeys: string[] = active?.doodles && active.doodles.length
+    ? active.doodles
+    : keywordsFromWords(sceneWords);
+  const has = (k: string) => doodleKeys.includes(k);
+  const bubbleKind = active?.bubble_kind ?? 'speech';
+  const bubbleLinesAll: string[] = active?.bubble_lines && active.bubble_lines.length
+    ? active.bubble_lines
+    : splitLines(sceneText, 2);
+  const typedText = active?.typed_text;
+  const checklistItems: string[] = active?.checklist && active.checklist.length
+    ? active.checklist
+    : has('checklist') ? splitLines(sceneText, 3).slice(0, 3) : [];
+  const handle = active?.handle;
+  const ctaLines: string[] = active?.cta_lines && active.cta_lines.length
+    ? active.cta_lines
+    : isCTA ? splitLines(sceneText, 2).slice(0, 3) : [];
 
   // canvas
   const W = 1080, H = 1920;
@@ -691,221 +767,24 @@ const Sketchbook: React.FC<SketchbookProps> = ({scenes, words}) => {
 
   const scaleX = (x: number) => PosX(W, x);
 
-  if (id === 'p1') {
-    drawTitle(ctx, W, 'Ide mepet deadline', easeOut(localSec / 0.7), 'deadline');
-    drawWasTag(ctx, W, 'DEADLINE');
-
-    // beat kata p1: Bayangin(0) kamu(1) punya(2) ide(3) Waktunya(4) mepet(5)
-    // banget(6) Tiba-tiba(7) ada(8) notifikasi(9) Klien(10) minta(11)
-    // video(12) promo(13) besok(14) pagi(15) harus(16) tayang(17)
-    const idxW = activeWordIdx;
-
-    // tokoh kecil kiri-tengah, mood per beat kata
-    const p1Mood: Mood = idxW <= 3 ? 'thinking' : idxW <= 6 ? 'worried' : idxW <= 9 ? 'surprised' : 'thinking';
-    drawStick(ctx, W, 324, 960, 0.72, p1Mood);
-
-    // jam alarm muncul pada kata "banget" (idx 6), menempel di kiri atas
-    const clockIn = clamp((idxW - 5.6) / 1.2);
-    if (clockIn > 0) {
-      const pop = springBump(clockIn) * (1 + Math.sin(localSec * 6) * 0.02 * clockIn);
-      ctx.save();
-      ctx.translate(scaleX(280), 548);
-      ctx.scale(pop, pop);
-      ctx.translate(-scaleX(280), -548);
-      drawClock(ctx, W, 280, 548, 1.15, -0.06 + Math.sin(localSec * 2.2) * 0.03);
-      ctx.restore();
-      // dua coretan stabilo miring di atas jam (referensi f_008)
-      ctx.save();
-      ctx.fillStyle = '#F9DC6B';
-      ctx.globalAlpha = 0.9 * clockIn;
-      const tx = scaleX(200), ty = 400;
-      ctx.translate(tx, ty); ctx.rotate(-0.5);
-      ctx.fillRect(-55, -10, 110, 22);
-      ctx.restore();
-      ctx.save();
-      ctx.fillStyle = '#F9DC6B';
-      ctx.globalAlpha = 0.9 * clockIn;
-      const tx2 = scaleX(300), ty2 = 400;
-      ctx.translate(tx2, ty2); ctx.rotate(0.5);
-      ctx.fillRect(-55, -10, 110, 22);
-      ctx.restore();
-      // sweat drops fade in
-      if (clockIn > 0.5) {
-        drawSweat(ctx, W, 160, 640, 0.9);
-        drawSweat(ctx, W, 340, 640, 0.9);
-      }
-    }
-
-    // tanda tanya di samping kepala saat worried (idx 4-6)
-    if (p1Mood === 'worried') {
-      ctx.fillStyle = INK;
-      ctx.font = '700 80px ' + FONT_H;
-      ctx.textAlign = 'center';
-      ctx.fillText('?', scaleX(430), 880);
-    }
-
-    // teks "waktunya mepet" terketik di bawah jam (kata idx 4-5)
-    if (idxW >= 4) {
-      const full = 'waktunya mepet';
-      const typed = idxW >= 5 ? full : 'waktunya ';
-      ctx.save();
-      ctx.fillStyle = INK;
-      ctx.font = '700 52px ' + FONT_H;
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText(typed, scaleX(108), 758);
-      ctx.restore();
-    }
-
-    // thought bubble + filmstrip pada kata "ide" (idx 3)
-    const bubbleIn = clamp((idxW - 2.6) / 1.2);
-    if (bubbleIn > 0) {
-      const pop = springBump(bubbleIn);
-      ctx.save();
-      ctx.translate(scaleX(626), 710);
-      ctx.scale(pop, pop);
-      ctx.translate(-scaleX(626), -710);
-      drawBubble(ctx, W, 626, 710, 214, 'thought');
-      // small trail circles to head
-      ctx.fillStyle = WHITE; ctx.strokeStyle = INK; ctx.lineWidth = 6;
-      ctx.beginPath(); ctx.arc(scaleX(400), 880, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.arc(scaleX(430), 830, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      drawFilmstrip(ctx, W, 626, 710, 1.45);
-      ctx.restore();
-    }
-
-    // kartu klien + notifikasi pada kata "Klien" (idx 10) s.d. akhir p1
-    const cardIn = clamp((idxW - 9.6) / 1.2);
-    if (cardIn > 0) {
-      const typedFull = 'Video promo';
-      const typed = typedFull.slice(0, Math.floor(clamp((idxW - 11.4) / 1.6) * typedFull.length));
-      drawClientCard(ctx, W, 500, 1180, 1, typed, clamp(cardIn * 2, 0, 1));
-      if (idxW >= 11) drawNotifyIcon(ctx, W, 875, 1020, 1, true);
-      drawGhostLabel(ctx, W, 330, 1470, 'notifikasi', 40);
-    }
-  } else if (id === 'p2' || id === 'p3') {
-    drawTitle(ctx, W, 'Cara lama bikin video', easeOut(localSec / 0.7));
-    drawWasTag(ctx, W, 'VIDEO');
-    const idxW = activeWordIdx;
-
-    // beat kata p2: Cara(0) lama(1) bikin(2) video(3) Biasanya(4) kamu(5)
-    // harus(6) buka(7) editor(8) cari(9) aset(10) satu(11) lalu(12)
-    // nunggu(13) render(14)
-    // doodle laptop "editor" samar muncul pada kata "editor" (idx 8)
-    const laptopIn = clamp((idxW - 7.6) / 1.2);
-    if (laptopIn > 0) {
-      ctx.save(); ctx.globalAlpha = 0.35 * laptopIn;
-      drawLaptopSketch(ctx, W, 266, 506, 1.1);
-      ctx.restore();
-      drawGhostLabel(ctx, W, 266, 660, 'editor', 44);
-    }
-    // kaca pembesar "cari aset" samar pada kata "cari" (idx 9)
-    const magIn = clamp((idxW - 8.6) / 1.2);
-    if (magIn > 0) {
-      ctx.save(); ctx.globalAlpha = 0.35 * magIn;
-      drawMagnifier(ctx, W, 600, 520, 1.6);
-      ctx.restore();
-      drawGhostLabel(ctx, W, 600, 690, 'cari aset', 44);
-    }
-
-    // bubble ucapan "Biasanya kamu harus" pada kata idx 4-6
-    const bubbleIn = clamp((idxW - 3.6) / 1.2);
-    if (bubbleIn > 0) {
-      const pop = springBump(bubbleIn);
-      const lines: string[] = idxW >= 6 ? ['Biasanya', 'kamu harus'] : idxW >= 4 ? ['Biasanya'] : [];
-      ctx.save();
-      ctx.translate(scaleX(762), 675);
-      ctx.scale(pop, pop);
-      ctx.translate(-scaleX(762), -675);
-      drawBubble(ctx, W, 762, 675, 220, 'speech');
-      // pointer line to character
-      ctx.strokeStyle = INK; ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.moveTo(scaleX(560), 730);
-      ctx.lineTo(scaleX(360), 920);
-      ctx.stroke();
-      if (lines.length) drawSpeechInside(ctx, W, 762, 672, lines, INK, 66);
-      ctx.restore();
-    }
-
-    // tokoh netral/bosan menunggu; loading arc pada kata "nunggu render" (idx 13-14)
-    drawStick(ctx, W, 324, 960, 0.72, 'neutral');
-    if (idxW >= 13) {
-      drawLoaderRing(ctx, W, 497, 920, 1.15, localSec);
-    }
-  } else if (id === 'p4') {
-    drawTitle(ctx, W, 'Ngatmay AI: video jadi', easeOut(localSec / 0.7));
-    drawWasTag(ctx, W, 'NGATMAY');
-    const idxW = activeWordIdx;
-
-    drawStick(ctx, W, 324, 960, 0.72, 'surprised');
-    // speech bubble with solution, per beat kata p4:
-    // Ngatmay(0) AI(1) ceritakan(2) ide(3) otomatis(4) jadi(5) video(6) 9:16(7) siap(8) pakai(9)
-    const bubbleIn = clamp((idxW - 1.6) / 1.2);
-    if (bubbleIn > 0) {
-      const pop = springBump(bubbleIn);
-      const lines: string[] = idxW >= 4 ? ['otomatis jadi', 'video 9:16'] : idxW >= 2 ? ['ceritakan ide,'] : [];
-      ctx.save();
-      ctx.translate(scaleX(762), 675);
-      ctx.scale(pop, pop);
-      ctx.translate(-scaleX(762), -675);
-      drawBubble(ctx, W, 762, 675, 220, 'speech');
-      ctx.strokeStyle = INK; ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.moveTo(scaleX(560), 730);
-      ctx.lineTo(scaleX(360), 920);
-      ctx.stroke();
-      if (lines.length) drawSpeechInside(ctx, W, 762, 672, lines, TEAL, 60);
-      ctx.restore();
-    }
-    // checklist ticks, per kata mulai idx 2/5/8
-    const items = ['ceritakan ide', 'otomatis jadi video', 'siap pakai'];
-    const starts = [2, 5, 8];
-    items.forEach((it, i) => {
-      const appear = clamp((idxW - (starts[i] - 0.4)) / 1.2);
-      if (appear <= 0) return;
-      const y = 1250 + i * 92;
-      ctx.save(); ctx.globalAlpha = appear;
-      ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(scaleX(180), y);
-      ctx.lineTo(scaleX(212), y + 28);
-      ctx.lineTo(scaleX(268), y - 26);
-      ctx.stroke();
-      ctx.fillStyle = INK; ctx.font = '700 56px ' + FONT_H;
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText(it, scaleX(300), y + 4);
-      ctx.restore();
-    });
-  } else if (id === 'cta') {
-    drawWasTag(ctx, W, 'CTA');
-    // centered title lines
+  if (isCTA) {
+    drawWasTag(ctx, W, tag);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = INK;
     ctx.font = '700 84px ' + FONT_H;
-    const l1 = easeOut(localSec / 0.8);
-    if (l1 > 0) {
-      ctx.save(); ctx.globalAlpha = l1;
-      ctx.fillText('Gak perlu repot', scaleX(540), 420);
-      ctx.restore();
-    }
-    const l2 = easeOut((localSec - 0.5) / 0.8);
-    if (l2 > 0) {
-      ctx.save(); ctx.globalAlpha = l2;
-      ctx.fillStyle = INK;
-      ctx.fillText('edit manual.', scaleX(540), 540);
-      ctx.restore();
-    }
-    const l3 = easeOut((localSec - 1.2) / 0.8);
-    if (l3 > 0) {
-      ctx.save(); ctx.globalAlpha = l3;
-      ctx.fillStyle = RED;
-      ctx.fillText('Coba sekarang.', scaleX(540), 700);
-      ctx.restore();
-    }
-    // handle pill (drawn in-canvas, grouped under CTA text)
+    const lines = ctaLines.length ? ctaLines : splitLines(sceneText, 2).slice(0, 3);
+    lines.forEach((ln, li) => {
+      const a = easeOut((localSec - li * 0.5) / 0.8);
+      if (a > 0) {
+        ctx.save(); ctx.globalAlpha = a;
+        ctx.fillStyle = li === lines.length - 1 && lines.length > 1 ? RED : INK;
+        ctx.fillText(ln, scaleX(540), 420 + li * 140);
+        ctx.restore();
+      }
+    });
     const handleIn = easeOut((localSec - 1.9) / 0.7);
-    if (handleIn > 0) {
-      const label = '@mhfajri_silmi';
+    if (handle && handleIn > 0) {
+      const label = handle;
       ctx.font = '700 62px ' + FONT_H;
       const tw = ctx.measureText(label).width + 90;
       const cx = scaleX(540), cy = 860;
@@ -922,20 +801,183 @@ const Sketchbook: React.FC<SketchbookProps> = ({scenes, words}) => {
       ctx.fillText(label, cx, cy + 4);
       ctx.restore();
     }
+    drawStick(ctx, W, 230, 1120, 1.1, autoMood === 'thinking' ? 'neutral' : autoMood);
+  } else {
+    drawTitle(ctx, W, title, easeOut(localSec / 0.7));
+    drawWasTag(ctx, W, tag);
+    drawStick(ctx, W, 324, 960, 0.72, autoMood);
 
-    drawStick(ctx, W, 230, 1120, 1.1, 'neutral');
+    // doodle generik: muncul saat kata kunci pertama disebut
+    if (has('clock')) {
+      const kw = wordIndexOf(sceneWords, /\b(deadline|mepet|besok|pagi|tadi|kemarin|lupa)\b/i);
+      const clockIn = clamp((idxW - (kw - 0.4)) / 1.2);
+      if (clockIn > 0) {
+        const pop = springBump(clockIn) * (1 + Math.sin(localSec * 6) * 0.02 * clockIn);
+        ctx.save();
+        ctx.translate(scaleX(280), 548); ctx.scale(pop, pop); ctx.translate(-scaleX(280), -548);
+        drawClock(ctx, W, 280, 548, 1.15, -0.06 + Math.sin(localSec * 2.2) * 0.03);
+        ctx.restore();
+        ctx.save();
+        ctx.fillStyle = '#F9DC6B'; ctx.globalAlpha = 0.9 * clockIn;
+        const tx = scaleX(200); ctx.translate(tx, 400); ctx.rotate(-0.5);
+        ctx.fillRect(-55, -10, 110, 22); ctx.restore();
+        ctx.save();
+        ctx.fillStyle = '#F9DC6B'; ctx.globalAlpha = 0.9 * clockIn;
+        const tx2 = scaleX(300); ctx.translate(tx2, 400); ctx.rotate(0.5);
+        ctx.fillRect(-55, -10, 110, 22); ctx.restore();
+        if (clockIn > 0.5) { drawSweat(ctx, W, 160, 640, 0.9); drawSweat(ctx, W, 340, 640, 0.9); }
+      }
+    }
+    if (has('filmstrip')) {
+      const kw = wordIndexOf(sceneWords, /\b(ide|cerita|konsep)\b/i);
+      const bubbleIn = clamp((idxW - (kw - 0.4)) / 1.2);
+      if (bubbleIn > 0) {
+        const pop = springBump(bubbleIn);
+        ctx.save();
+        ctx.translate(scaleX(626), 710); ctx.scale(pop, pop); ctx.translate(-scaleX(626), -710);
+        drawBubble(ctx, W, 626, 710, 214, 'thought');
+        ctx.fillStyle = WHITE; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(scaleX(400), 880, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(scaleX(430), 830, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        drawFilmstrip(ctx, W, 626, 710, 1.45);
+        ctx.restore();
+      }
+    }
+    if (has('laptop')) {
+      const kw = wordIndexOf(sceneWords, /\b(editor|edit|potong|timeline)\b/i);
+      const laptopIn = clamp((idxW - (kw - 0.4)) / 1.2);
+      if (laptopIn > 0) {
+        ctx.save(); ctx.globalAlpha = 0.35 * laptopIn;
+        drawLaptopSketch(ctx, W, 266, 506, 1.1);
+        ctx.restore();
+        drawGhostLabel(ctx, W, 266, 660, 'editor', 44);
+      }
+    }
+    if (has('magnifier')) {
+      const kw = wordIndexOf(sceneWords, /\b(cari|aset|asset)\b/i);
+      const magIn = clamp((idxW - (kw - 0.4)) / 1.2);
+      if (magIn > 0) {
+        ctx.save(); ctx.globalAlpha = 0.35 * magIn;
+        drawMagnifier(ctx, W, 600, 520, 1.6);
+        ctx.restore();
+        drawGhostLabel(ctx, W, 600, 690, 'cari aset', 44);
+      }
+    }
+    if (has('loader')) {
+      const kw = wordIndexOf(sceneWords, /\b(render|nunggu|tunggu|loading)\b/i);
+      if (idxW >= kw - 1) drawLoaderRing(ctx, W, 497, 920, 1.15, localSec);
+    }
+    if (has('client')) {
+      const kw = wordIndexOf(sceneWords, /\b(klien|client|atasan|bos)\b/i);
+      const cardIn = clamp((idxW - (kw - 0.4)) / 1.2);
+      if (cardIn > 0) {
+        const typedFull = typedText ?? 'Video promo';
+        const typed = typedFull.slice(0, Math.floor(clamp((idxW - kw) / 1.6) * typedFull.length));
+        drawClientCard(ctx, W, 500, 1180, 1, typed, clamp(cardIn * 2, 0, 1));
+        if (idxW >= kw + 1) drawNotifyIcon(ctx, W, 875, 1020, 1, true);
+      }
+    }
+    if (has('notify')) {
+      const kw = wordIndexOf(sceneWords, /\b(notif|notifikasi|chat|pesan)\b/i);
+      const nIn = clamp((idxW - (kw - 0.4)) / 1.2);
+      if (nIn > 0) {
+        const pop = springBump(nIn);
+        ctx.save();
+        ctx.translate(scaleX(875), 1020); ctx.scale(pop, pop); ctx.translate(-scaleX(875), -1020);
+        drawNotifyIcon(ctx, W, 875, 1020, 1, true);
+        ctx.restore();
+        drawGhostLabel(ctx, W, 330, 1470, 'notifikasi', 40);
+      }
+    }
+
+    // bubble: bertumbuh mengikuti kata yang sudah terucap
+    if (bubbleLinesAll.length) {
+      const spokenBubble = sceneWords.slice(0, Math.max(0, spokenCount)).map((w) => w.text).join(' ');
+      const shownLines = bubbleKind === 'thought' ? bubbleLinesAll
+        : (() => {
+            const firstWords = bubbleLinesAll.join(' ').split(/\s+/);
+            const spokenWords = spokenBubble.split(/\s+/).filter(Boolean);
+            const n = Math.min(firstWords.length, Math.max(1, spokenWords.length));
+            // batasi baris yang sudah terucap: tampilkan baris utuh sampai kata terakhir baris itu lewat
+            let count = 0;
+            let acc = 0;
+            for (const ln of bubbleLinesAll) {
+              acc += ln.split(/\s+/).filter(Boolean).length;
+              if (n >= acc) count += 1; else break;
+            }
+            return bubbleLinesAll.slice(0, Math.max(1, count));
+          })();
+      const startAt = Math.max(0, wordIndexOf(sceneWords, /\b(bayangin|biasanya|ceritakan|ide|kamu)\b/i) - 1);
+      const bubbleIn = clamp((idxW - (startAt - 0.4)) / 1.2);
+      if (bubbleIn > 0 && shownLines.length) {
+        const pop = springBump(bubbleIn);
+        const fade = bubbleKind === 'thought' ? 1 : 1;
+        ctx.save();
+        ctx.globalAlpha = fade;
+        ctx.translate(scaleX(762), 675); ctx.scale(pop, pop); ctx.translate(-scaleX(762), -675);
+        drawBubble(ctx, W, 762, 675, 220, bubbleKind);
+        ctx.strokeStyle = INK; ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(scaleX(560), 730);
+        ctx.lineTo(scaleX(360), 920);
+        ctx.stroke();
+        const col = kind === 'solution' ? TEAL : INK;
+        drawSpeechInside(ctx, W, 762, 672, shownLines, col, 62);
+        ctx.restore();
+      }
+    }
+
+    // checklist solution
+    if (checklistItems.length) {
+      checklistItems.forEach((it, i) => {
+        const appear = clamp((idxW - (i * 3 - 0.4)) / 1.2);
+        if (appear <= 0) return;
+        const y = 1250 + i * 92;
+        ctx.save(); ctx.globalAlpha = appear;
+        ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(scaleX(180), y);
+        ctx.lineTo(scaleX(212), y + 28);
+        ctx.lineTo(scaleX(268), y - 26);
+        ctx.stroke();
+        ctx.fillStyle = INK; ctx.font = '700 56px ' + FONT_H;
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(it, scaleX(300), y + 4);
+        ctx.restore();
+      });
+    }
+
+    // tanda tanya saat worried
+    if (autoMood === 'worried') {
+      ctx.fillStyle = INK;
+      ctx.font = '700 80px ' + FONT_H;
+      ctx.textAlign = 'center';
+      ctx.fillText('?', scaleX(430), 880);
+    }
+    // teks terketik generik (typed_text dari meta)
+    if (typedText && idxW >= wordIndexOf(sceneWords, /\b(klien|minta)\b/i)) {
+      ctx.save();
+      ctx.fillStyle = INK;
+      ctx.font = '700 52px ' + FONT_H;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(typedText, scaleX(108), 758);
+      ctx.restore();
+    }
   }
 
   // caption pill (white pill, active word highlighted)
-  const captionText = sceneWords.map((w) => w.text).join(' ');
-  drawCaptionPill(ctx, W, H, captionText, Math.max(0, activeWordIdx));
+  if (captions) {
+    const captionText = sceneWords.map((w) => w.text).join(' ');
+    // activeWordIdx=-1 sebelum kata pertama: jangan sorot kata pertama terlalu dini.
+    drawCaptionPill(ctx, W, H, captionText, activeWordIdx);
+  }
   drawPageNum(ctx, W, H, page);
 
   const dataUrl = tex.toDataURL('image/png');
   return (
     <AbsoluteFill style={{backgroundColor: PAPER}}>
-      <Audio src={staticFile('vo.mp3')} />
-      <img src={dataUrl} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'}} alt="" />
+      {renderMode === 'sketchbook-preview' ? <Audio src={staticFile('vo.mp3')} /> : null}
+      <Img src={dataUrl} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'}} />
     </AbsoluteFill>
   );
 };
