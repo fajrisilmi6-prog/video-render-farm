@@ -140,6 +140,13 @@
   }
   #controls button:hover { background: rgba(244,236,223,0.1); }
   #controls .sep { width: 1px; background: rgba(244,236,223,0.16); margin: 6px 2px; }
+  #sound-on {
+    position: absolute; z-index: 45; left: 50%; bottom: 168px; transform: translateX(-50%);
+    background: var(--amber); color: #1a1208; border: 0; cursor: pointer;
+    font-family: inherit; font-size: 24px; font-weight: 700; letter-spacing: 0.04em;
+    padding: 20px 34px; box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  }
+  #sound-on:hover { background: var(--amber-hot); }
   #fatal {
     position: absolute; inset: 0; z-index: 50; display: none; place-items: center; text-align: center;
     background: #0a0908; color: var(--paper); padding: 80px; font-size: 24px; line-height: 1.5;
@@ -197,6 +204,8 @@
       <button id="c-mute">Bisukan</button>
       <button id="c-fs">Layar penuh</button>
     </div>
+
+    <button id="sound-on">🔊 Hidupkan suara</button>
 
     <div id="fatal"><div>Tidak bisa memulai WebGL di perangkat ini.<br>Coba buka dengan Chrome atau Edge terbaru.</div></div>
   </div>
@@ -1523,6 +1532,8 @@ const endEl = document.getElementById("end");
 const startEl = document.getElementById("start");
 const statusEl = document.getElementById("status");
 const fatalEl = document.getElementById("fatal");
+const soundBtn = document.getElementById("sound-on");
+const cPlayBtn = document.getElementById("c-play");
 const TL = JSON.parse(document.getElementById("timeline").textContent);
 const SEG = TL.segments;
 const DURATION = TL.duration;
@@ -1674,6 +1685,21 @@ function pause() {
   if (source) { try { source.stop(); } catch (e) {} source = null; }
 }
 
+const audioOn = () => !!(ctx && source);
+let lastSoundKey = "";
+function refreshSoundUI() {
+  const key = (playing ? "p" : "-") + (audioOn() ? "a" : "-");
+  if (key === lastSoundKey) return;
+  lastSoundKey = key;
+  if (HAS_AUDIO) {
+    soundBtn.style.display = audioOn() ? "none" : "";
+    soundBtn.textContent = playing ? "🔊 Hidupkan suara" : "🔊 Putar dengan suara";
+  } else {
+    soundBtn.style.display = "none";
+  }
+  cPlayBtn.textContent = !playing ? "Lanjut" : audioOn() ? "Jeda" : "🔊 Suara";
+}
+
 function restart() {
   pause();
   offset = 0;
@@ -1682,9 +1708,16 @@ function restart() {
 }
 
 document.getElementById("play").addEventListener("click", () => play().catch((e) => { statusEl.textContent = "Audio gagal: " + e.message; }));
-document.getElementById("c-play").addEventListener("click", (e) => {
-  if (playing) { pause(); e.target.textContent = "Lanjut"; }
-  else { play(); e.target.textContent = "Jeda"; }
+cPlayBtn.addEventListener("click", () => {
+  if (playing && !audioOn()) { play().catch(() => {}); return; }
+  if (playing) pause(); else play().catch(() => {});
+  refreshSoundUI();
+});
+soundBtn.addEventListener("click", () => {
+  play().catch((e) => { soundBtn.textContent = "Audio gagal: " + e.message; });
+});
+canvas.addEventListener("click", () => {
+  if (playing && !audioOn()) play().catch(() => {});
 });
 document.getElementById("c-restart").addEventListener("click", restart);
 document.getElementById("c-mute").addEventListener("click", (e) => {
@@ -1697,7 +1730,7 @@ document.getElementById("c-fs").addEventListener("click", () => {
   else document.documentElement.requestFullscreen().catch(() => {});
 });
 addEventListener("keydown", (e) => {
-  if (e.code === "Space") { e.preventDefault(); if (playing) pause(); else play(); }
+  if (e.code === "Space") { e.preventDefault(); if (playing && !audioOn()) play().catch(() => {}); else if (playing) pause(); else play().catch(() => {}); }
   if (e.code === "KeyR") restart();
 });
 
@@ -1707,6 +1740,7 @@ function frame(ts) {
   requestAnimationFrame(frame);
   if (!world) return;
   const t = nowT();
+  refreshSoundUI();
   world.update(t, SEG);
   renderer.render(world.scene, world.camera);
   renderSubs(t);
@@ -1757,6 +1791,8 @@ if (!q.has("t")) {
 window.__porong = {
   ready: () => !!world,
   now: () => nowT(),
+  audio: () => ({ ctx: !!ctx, source: !!source, playing, muted }),
+  enableSound: () => play(),
   stats: () => (world ? world.stats : null),
   seek: (tt) => {
     offset = tt; playing = false; audioStartedAt = null;
