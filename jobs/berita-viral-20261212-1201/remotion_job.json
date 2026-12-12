@@ -1,0 +1,97 @@
+{
+  "title": "257 Juta Serangan Siber ke Indonesia, Naik 93%!",
+  "template": "flat_vector",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "persona": "fajri",
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "257 Juta Serangan!", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Fakta Ancaman Digital", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Akunmu Aman?", "sky": "#FFD3A5"}
+  ],
+  "sources": [
+    "https://inet.detik.com/security/d-8794422/serangan-siber-di-indonesia-tembus-257-juta-pada-semester-i-2026",
+    "https://tekno.kompas.com/read/2026/12/11/11310047/serangan-siber-di-indonesia-naik-93-persen-perusahaan-diminta-waspada?page=1",
+    "https://www.medcom.id/teknologi/news-teknologi/ybDyJVXk-ancaman-siber-melonjak-dua-kali-lipat-pada-semester-i-2026-mfa-makin-perlu"
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-257juta",
+      "title": "257 Juta Serangan!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "257 juta serangan siber menggempur Indonesia hanya dalam enam bulan!",
+      "cards": [
+        {"id": "hero-257", "label": "257 Juta Serangan", "sub": "Januari–Juni 2026 · naik 93,33%", "icon": "shield", "primary": true, "heroNumber": "257", "heroUnit": "JUTA SERANGAN"}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-angka",
+      "title": "Fakta Ancaman Digital",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Laporan AwanPintar.id catat 257.976.333 aktivitas serangan sepanjang semester pertama 2026.",
+      "cards": [
+        {"id": "fakta-total", "label": "257.976.333 serangan", "sub": "Laporan AwanPintar.id · Semester I 2026", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-kenaikan",
+      "title": "Fakta Ancaman Digital",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Naik 93,33% dari periode sama 2025, rata-rata 16 serangan tiap detik.",
+      "cards": [
+        {"id": "fakta-naik", "label": "+93,33% YoY", "sub": "Rata-rata 16 serangan per detik", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-admin",
+      "title": "Fakta Ancaman Digital",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Paling mendominasi: upaya rebut akses administrator, melonjak dari 2,76% menjadi 43,65%.",
+      "cards": [
+        {"id": "fakta-admin", "label": "Rebut akses admin 43,65%", "sub": "Naik dari 2,76% tahun 2025", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-mfa",
+      "title": "Akunmu Aman?",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Akun kerjamu sudah pakai MFA, atau masih satu kata sandi saja? Ceritakan di komentar!",
+      "cards": [
+        {"id": "tanya-mfa", "label": "MFA sudah aktif?", "sub": "Jawab di komentar", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-follow",
+      "title": "Akunmu Aman?",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi buat update teknologi dan keamanan siber berikutnya.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Klik follow untuk lanjutannya", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}
