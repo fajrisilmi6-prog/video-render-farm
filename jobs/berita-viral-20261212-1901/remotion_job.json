@@ -61,7 +61,7 @@
       "pose": "pointing",
       "type": "flat_card",
       "theme": "light",
-      "narration": "PTKP: batas bebas pajak. TK nol Rp54 juta setahun.",
+      "narration": "PTKP: batas bebas pajak. TK nol Rp54 juta.",
       "cards": [
         {
           "id": "fakta-ptkp",
@@ -97,7 +97,7 @@
       "pose": "neutral",
       "type": "flat_card",
       "theme": "light",
-      "narration": "Dihapus, basis pajak meluas. Padahal rencana lama: naik 2027.",
+      "narration": "Dihapus, basis pajak meluas. Rencana lama malah naik 2027.",
       "cards": [
         {
           "id": "fakta-dampak",
