@@ -651,7 +651,8 @@ function drawCaptionPill(ctx: CanvasRenderingContext2D, W: number, H: number, te
   const pillH = fontSize + padY * 2;
   const cx = W / 2;
   // Referensi: pill di y≈77–82% H; bawah pill (≤~1580) di atas padding bawah 320.
-  const cy = PosX(H, 1525);
+  // Skala dari referensi 1920, BUKAN PosX (basis 1080) — PosX(H,...) overshoot frame.
+  const cy = (1525 / 1920) * H;
 
   ctx.save();
   ctx.translate(cx, cy);
@@ -685,7 +686,7 @@ function drawPageNum(ctx: CanvasRenderingContext2D, W: number, H: number, page: 
   ctx.font = '700 34px ' + FONT_H;
   ctx.textAlign = 'right';
   ctx.textBaseline = 'bottom';
-  ctx.fillText('hal. ' + page, W - 70, PosX(H, 1635));
+  ctx.fillText('hal. ' + page, W - 70, (1635 / 1920) * H);
 }
 
 const Sketchbook: React.FC<SketchbookProps> = ({scenes, words, captions = true, renderMode}) => {
@@ -911,7 +912,11 @@ const Sketchbook: React.FC<SketchbookProps> = ({scenes, words, captions = true, 
       const bubbleIn = clamp((idxW - (startAt - 0.4)) / 1.2);
       if (bubbleIn > 0 && shownLines.length) {
         const pop = springBump(bubbleIn);
-        const fade = bubbleKind === 'thought' ? 1 : 1;
+        // Speech bubble pembuka memudar saat thought bubble filmstrip ambil alih (hindari dua awan bertumpuk).
+        const filmKw2 = has('filmstrip') ? wordIndexOf(sceneWords, /\b(ide|cerita|konsep)\b/i) : 999;
+        const fade = bubbleKind === 'speech' && filmKw2 < 900
+          ? 1 - clamp((idxW - (filmKw2 + 0.6)) / 1.2)
+          : 1;
         ctx.save();
         ctx.globalAlpha = fade;
         ctx.translate(scaleX(762), 675); ctx.scale(pop, pop); ctx.translate(-scaleX(762), -675);
