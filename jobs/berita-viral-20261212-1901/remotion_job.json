@@ -1,0 +1,97 @@
+{
+  "title": "PTKP Rp54 Juta Mau Dihapus? Ini Kata Menkeu!",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Rp54 Juta Terancam?!", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Fakta Kata Menkeu", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Gajimu Kena?!", "sky": "#FFD3A5"}
+  ],
+  "sources": [
+    "https://finance.detik.com/berita-ekonomi-bisnis/d-8794338/menkeu-suahasil-buka-suara-soal-kabar-ptkp-mau-dihapus",
+    "https://ekonomi.bisnis.com/read/20261211/259/2028968/menkeu-suahasil-buka-suara-soal-wacana-penghapusan-ptkp-masih-dikaji",
+    "https://news.ddtc.co.id/berita/nasional/1816033"
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-ptkp",
+      "title": "Rp54 Juta Terancam?!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Rp54 juta setahun bebas pajak, mau dihapus?! Warganet langsung heboh.",
+      "cards": [
+        {"id": "hero-ptkp", "label": "PTKP Rp54 Juta/Tahun", "sub": "Wacana penghapusan? simak faktanya!", "icon": "bolt", "primary": true, "burst": "HEBOH!", "heroNumber": "Rp54", "heroUnit": "JUTA/TAHUN BEBAS PAJAK"}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-definisi",
+      "title": "Fakta Kata Menkeu",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "PTKP adalah batas penghasilan yang bebas pajak penghasilan. Untuk TK nol, batasnya Rp54 juta setahun.",
+      "cards": [
+        {"id": "fakta-ptkp", "label": "Batas bebas pajak", "sub": "TK/0: Rp54 juta per tahun", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-kata-menkeu",
+      "title": "Fakta Kata Menkeu",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jumat 11 Desember, Menkeu Suahasil bilang: semua masukan masih dikaji, belum ada skema.",
+      "cards": [
+        {"id": "fakta-kaji", "label": "\"Masih kajian\"", "sub": "Suahasil Nazara · 11 Des 2026", "icon": "search", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-dampak",
+      "title": "Fakta Kata Menkeu",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Bila dihapus, basis pajak meluas. Tapi rencana lama justru menaikkan PTKP mulai 2027.",
+      "cards": [
+        {"id": "fakta-dampak", "label": "Basis pajak meluas?", "sub": "Rencana lama: naik mulai 2027", "icon": "folder", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "penutup-pertanyaan",
+      "title": "Gajimu Kena?!",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Gajimu di bawah Rp4,5 juta sebulan? Senang atau waswas dengar wacana ini?",
+      "cards": [
+        {"id": "penutup-tanya", "label": "Di bawah Rp4,5 jt/bln?", "sub": "Tulis jawabanmu di komentar!", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "penutup-cta",
+      "title": "Gajimu Kena?!",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Belum ada keputusan final. Follow @mhfajri_silmi buat update berikutnya.",
+      "cards": [
+        {"id": "penutup-cta", "label": "@mhfajri_silmi", "sub": "Update berita viral, terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}
