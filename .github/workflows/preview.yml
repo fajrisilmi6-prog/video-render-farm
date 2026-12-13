@@ -62,6 +62,12 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Install dependensi sistem (ffmpeg untuk ffprobe VO)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-color-emoji
+          ffmpeg -version | head -n 1
+
       - name: Install dependensi Python (edge-tts + Pillow)
         run: pip install --quiet edge-tts pillow
 
