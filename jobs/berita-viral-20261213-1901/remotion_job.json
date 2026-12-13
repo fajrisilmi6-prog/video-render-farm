@@ -1,0 +1,100 @@
+{
+  "title": "Dolar Palsu Rp28 Miliar di Jaksel, 1 DPO Diburu!",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Rp28 Miliar Palsu?!", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Modus Black Dollar", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Satu Orang Masih Buron", "sky": "#FFD3A5"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-angka",
+      "title": "Rp28 Miliar Palsu?!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Rp28 miliar dolar AS palsu digagalkan polisi di Jaksel!",
+      "cards": [
+        {"id": "hook-angka", "label": "\"15.573 lembar!\"", "sub": "Disita di Kebayoran Baru", "icon": "bolt", "primary": true, "burst": "PALSU!", "heroNumber": "28", "heroUnit": "miliar rupiah, nilai nominal dolar palsu"}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-disita",
+      "title": "Modus Black Dollar",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "873 lembar siap edar, 14.700 masih hitam belum disemprot cairannya.",
+      "cards": [
+        {"id": "fakta-siap", "label": "873 lembar siap edar", "sub": "USD 100, sekitar Rp1,6 M", "icon": "target", "primary": true},
+        {"id": "fakta-hitam", "label": "14.700 black dollar", "sub": "Belum disemprot, Rp27 M", "icon": "search", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-modus",
+      "title": "Modus Black Dollar",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Lembar hitam disemprot cairan khusus sampai mirip dolar asli.",
+      "cards": [
+        {"id": "fakta-spray", "label": "Disemprot cairan khusus", "sub": "Muncul gambar dan warna dolar", "icon": "spark", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-harga",
+      "title": "Dijual Murah Banget",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Satu lembar USD 100 ditawarkan Rp400 ribu, jauh di bawah kurs aslinya.",
+      "cards": [
+        {"id": "fakta-harga", "label": "Rp400 ribu per lembar", "sub": "Kurs asli Rp18 ribu per dolar", "icon": "star", "primary": true},
+        {"id": "fakta-tempat", "label": "Transaksi di Barito", "sub": "Kebayoran Baru, 28 November", "icon": "check", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "status-hukum",
+      "title": "Satu Orang Masih Buron",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tiga tersangka dijerat ancaman maksimal 15 tahun. Satu pemasok masih diburu polisi.",
+      "cards": [
+        {"id": "status-15", "label": "3 tersangka, maks 15 tahun", "sub": "Pasal 374 dan 375 KUHP baru", "icon": "shield", "primary": true},
+        {"id": "status-dpo", "label": "1 DPO diburu", "sub": "Diduga pemasok, inisial R", "icon": "search", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-follow",
+      "title": "Satu Orang Masih Buron",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kamu pernah ditawari dolar super murah seperti ini nggak? Follow @mhfajri_silmi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Berita viral tiap hari", "icon": "star", "primary": true, "burst": "FOLLOW!"},
+        {"id": "cta-tanya", "label": "Pernah ditawari?", "sub": "Ceritakan di komentar", "icon": "message", "primary": false}
+      ]
+    }
+  ],
+  "sources": [
+    "https://news.detik.com/berita/d-8793973/polisi-ungkap-black-dollar-palsu-rp-28-miliar-di-jaksel",
+    "https://www.kompas.tv/nasional/707549/polisi-ungkap-peredaran-dolar-as-palsu-senilai-rp28-miliar-di-jaksel-3-pelaku-ditangkap-borgol"
+  ]
+}
