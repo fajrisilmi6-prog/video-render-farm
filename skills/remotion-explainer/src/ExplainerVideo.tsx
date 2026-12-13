@@ -156,7 +156,7 @@ const WindowTopBar: React.FC<{
           borderRadius: 999,
           color: COLORS.ink,
           fontFamily: jetbrainsMono,
-          fontWeight: 900,
+          fontWeight: 800,
           fontSize: 15,
           letterSpacing: '0.02em',
         }}
@@ -254,7 +254,7 @@ const KineticSubtitle: React.FC<{
           marginTop: 10,
           fontFamily: jakarta,
           fontSize: 48,
-          fontWeight: 900,
+          fontWeight: 800,
           letterSpacing: '-0.025em',
           textTransform: 'none',
           lineHeight: 1.15,

@@ -180,3 +180,44 @@ Engine: `skills/remotion-three-engine/src/SvgMotionScene.tsx` dengan kontrak job
 8. **Validasi:** `npx tsc --noEmit` di workflow render memeriksa komponen SVG bersama engine; render visual pertama tetap wajib direview untuk safe zone, clipping, font, kontras, dan timing.
 
 Skill Hermes: `skills/svg-motion-maker/SKILL.md`; contoh: `templates/svg-motion/example.svg_scene.json`.
+
+## 11. Registry GitHub Actions (SSOT routing & gate)
+
+Semua encode MP4 1080x1920 30fps WAJIB lahir dari GitHub Actions. Workflow yang sah hanya tiga; skill/workflow lain tidak boleh menjalankan encode sendiri di homeserver.
+
+### 11.1 Workflow & kind
+
+| Workflow | Trigger | Kind yang ditangani | Engine |
+|---|---|---|---|
+| `render.yml` | `workflow_dispatch` (`job_name` wajib) | semua kind di bawah | sesuai marker job |
+| `preview.yml` | `workflow_dispatch` (`job_name` wajib, `frames` opsional) | explainer saja | `skills/remotion-explainer` (stills + `sheet.jpg`, tanpa encode MP4) |
+| `analyze-ref.yml` | `workflow_dispatch` | analisis video referensi → patch blok `REA-VIDEO-PATCH` | `rea-video-cloud` |
+
+Deteksi kind di `render.yml` dari marker file di `jobs/<job_name>/` (urutan prioritas):
+
+1. `sing` (`song_config.json`) / `narration.json` → `three_dynamic` (`skills/remotion-three-engine`)
+2. `motion_director` (`director_request.json`/`director_plan.json`) → `skills/motion-director`
+3. `ui_lyric` (`ui_plan.json`) → `skills/ui-lyric-engine`
+4. `cartoon_3d_short` (`cartoon_job.json`) → `skills/cartoon-3d-short`
+5. `remotion_job.json` → `explainer` (`skills/remotion-explainer`, template `flat_vector`/`news_pulse`/`explainer`)
+6. `shorts_id.json` → `skills/remotion-shorts-id`; `shorts_skill.json` → `skills/remotion-shorts-skill`; sisanya `legacy` (`scripts/`)
+
+Skill Hermes `video-render-actions` adalah router masuknya; skill per-lane (`remotion-explainer`, `remotion-motion-craft`, `remotion-three-dynamic`, `ui-lyric-motion`, `rea-video-cloud`) hanya aturan lane, bukan jalur render alternatif.
+
+### 11.2 Skill non-produksi (arsip, bukan jalur farm)
+
+`cartoon-video-maker` (Pillow lokal) dan `kinetic-lyric-video` (Pillow+ffmpeg lokal) **bukan jalur produksi farm** — encode lokalnya melanggar §0 di homeserver 1,8 GiB. Keduanya boleh dibaca untuk referensi tema/mekanik, tetapi output produksi wajib lewat kind di §11.1. `ascii-video` dan `manim-video` hanya eksplorasi dokumentasi, tidak terdaftar sebagai kind mana pun.
+
+### 11.3 Gate kualitas (blocking, di runner — jangan di-bypass)
+
+1. **Validator pre-push lokal:** `python3 scripts/validate_news_job.py jobs/<nama>` — skema, `triggerWord` kartu multi, estimasi durasi dari jumlah kata (WARN >33 dtk, ERROR >40 dtk), handle `@mhfajri_silmi`. ERROR = jangan push.
+2. **Gate anti-beku:** `scripts/freeze_gate.py` di `render.yml` sebelum upload `final.mp4` — jendela beku >=2,0 dtk atau share >25% membuat run gagal dan final tidak di-upload.
+3. **QC platform:** `vendor/ffmpeg-skill/scripts/check.py --platform shorts` (loudness/codec/pixfmt) — blocking.
+4. **QA sheet:** `scripts/qa_and_audio_tools.py sheet+metrics` selalu dibuat dan di-upload sebagai artefak `-qa`.
+5. **Determinisme:** grep melarang `useFrame`, `requestAnimationFrame`, `Date.now`, `Math.random`, timer di kode render.
+
+Loop kerja baku: tulis job → validator → (opsional) `preview.yml` → commit/push → `render.yml` → verifikasi artefak (`render-<job>`, `render-<job>-qa`, `freeze_report.txt`, `platform_check.json`) → unduh + `ffprobe`. Klaim selesai hanya dari angka terukur, bukan status run semata.
+
+### 11.4 Safe zone tunggal
+
+Satu definisi yang menang untuk semua engine explainer 1080x1920: `skills/remotion-explainer/src/theme.ts` → `SAFE_ZONE` (x 48..880, y 180..1600) + `SUBTITLE_TOP`/`TOP_PILL_*`. Angka safe zone di skill mana pun (termasuk `remotion-motion-craft` 96/192/288/672) diganti rujuk ke konstanta ini. Handle/CTA tidak boleh diletakkan di y>1600 (zona UI TikTok/Reels).

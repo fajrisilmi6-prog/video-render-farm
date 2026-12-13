@@ -8,7 +8,7 @@ export const {fontFamily: jakarta} = loadJakarta('normal', {
 });
 
 export const {fontFamily: manrope} = loadManrope('normal', {
-  weights: ['400', '600'],
+  weights: ['400', '600', '800'],
   subsets: ['latin'],
 });
 

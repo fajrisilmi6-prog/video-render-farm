@@ -1,0 +1,158 @@
+name: preview-stills
+
+# Pratinjau murah SEBELUM render penuh: VO dibuat edge-tts, lalu beberapa frame
+# di-render sebagai still (bukan encode MP4). User/agent memeriksa komposisi
+# dari sheet.jpg, baru putuskan trigger render.yml penuh.
+# Semua beban berat tetap di runner; filepath lokal (JID/NPC) tidak disentuh.
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_name:
+        description: 'Nama subfolder di jobs/ yang di-preview (wajib punya remotion_job.json)'
+        required: true
+        type: string
+      voice:
+        description: 'Suara VO (auto = voice dari file job / default Ardi)'
+        required: false
+        default: auto (dari job / default Ardi)
+        type: choice
+        options:
+          - auto (dari job / default Ardi)
+          - id-ID-ArdiNeural
+          - id-ID-GadisNeural
+      frames:
+        description: 'Daftar frame koma-pisah, mis. 0,90,240 (kosong = 15 frame setelah tiap scene mulai)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ inputs.job_name }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate job (explainer/flat_vector saja)
+        run: |
+          JOB="${{ inputs.job_name }}"
+          case "$JOB" in
+            ""|*..*|*/*|.*) echo "::error::job_name tidak valid: $JOB"; exit 1 ;;
+          esac
+          if [ ! -f "jobs/$JOB/remotion_job.json" ]; then
+            echo "::error::jobs/$JOB/remotion_job.json tidak ditemukan (preview hanya untuk kind explainer)"
+            exit 1
+          fi
+          ls -la "jobs/$JOB"
+
+      - name: Setup Python & Node
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependensi Python (edge-tts + Pillow)
+        run: pip install --quiet edge-tts pillow
+
+      - name: Generate VO + word timestamps
+        run: |
+          JOB="${{ inputs.job_name }}"
+          VOICE="${{ inputs.voice }}"
+          EXTRA=""
+          case "$VOICE" in auto*) ;; *) EXTRA="--voice $VOICE" ;; esac
+          python3 scripts/gen_vo_remotion.py --job "jobs/$JOB/remotion_job.json" $EXTRA
+          ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 \
+            skills/remotion-explainer/public/vo.mp3
+          python3 scripts/validate_news_job.py "jobs/$JOB"
+
+      - name: Install Remotion (explainer)
+        working-directory: skills/remotion-explainer
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check Remotion (explainer)
+        working-directory: skills/remotion-explainer
+        run: npx tsc --noEmit
+
+      - name: Render stills + contact sheet
+        working-directory: skills/remotion-explainer
+        env:
+          FRAMES_INPUT: ${{ inputs.frames }}
+        run: |
+          set -euo pipefail
+          JOB="${{ inputs.job_name }}"
+          TEMPLATE="$(python3 -c "import json;print(json.load(open('public/job_props.json')).get('template') or 'explainer')")"
+          case "$TEMPLATE" in
+            flat_vector) COMP_ID="FlatVectorVideo" ;;
+            news_pulse)  COMP_ID="NewsPulseVideo" ;;
+            explainer)   COMP_ID="ExplainerVideo" ;;
+            *) echo "::error::template '$TEMPLATE' tidak dikenal"; exit 1 ;;
+          esac
+          echo "Template: $TEMPLATE -> komposisi $COMP_ID"
+          if [ -d "../../jobs/$JOB/job-assets" ] && [ -n "$(ls -A ../../jobs/$JOB/job-assets 2>/dev/null)" ]; then
+            mkdir -p public/job-assets
+            cp -a "../../jobs/$JOB/job-assets/." public/job-assets/
+          fi
+          FRAMES="$(python3 - <<'PY'
+          import json, os
+          props = json.load(open("public/job_props.json"))
+          fps = props.get("fps") or 30
+          raw = (os.environ.get("FRAMES_INPUT") or "").strip()
+          if raw:
+              frames = [int(x) for x in raw.split(",") if x.strip()]
+          else:
+              frames = []
+              for s in props.get("scenes", []):
+                  f = int(round((s.get("startMs", 0) / 1000) * fps)) + 15
+                  frames.append(f)
+          total = int(round((props.get("audioDuration") or 0) * fps))
+          frames = sorted({min(max(f, 0), max(0, total - 1)) for f in frames})
+          print(",".join(str(f) for f in frames))
+          PY
+          )"
+          echo "Render stills pada frame: $FRAMES"
+          mkdir -p ../../work/preview/stills
+          IFS=',' read -ra FRAME_ARR <<< "$FRAMES"
+          for f in "${FRAME_ARR[@]}"; do
+            printf -v OUT "%05d" "$f"
+            npx remotion still src/index.ts "$COMP_ID" \
+              "../../work/preview/stills/frame-$OUT.png" \
+              --frame="$f" --props=public/job_props.json --scale=0.5
+            echo "still frame $f -> frame-$OUT.png"
+          done
+          python3 - <<'PY'
+          import glob
+          from PIL import Image
+          files = sorted(glob.glob("../../work/preview/stills/frame-*.png"))
+          imgs = [Image.open(f) for f in files]
+          cols = min(3, len(imgs))
+          rows = (len(imgs) + cols - 1) // cols
+          w, h = imgs[0].size
+          sheet = Image.new("RGB", (cols * w, rows * h), (17, 17, 17))
+          for i, im in enumerate(imgs):
+              sheet.paste(im, ((i % cols) * w, (i // cols) * h))
+          sheet.save("../../work/preview/sheet.jpg", quality=82)
+          print(f"sheet.jpg: {len(imgs)} still, {cols}x{rows}")
+          PY
+
+      - name: Upload preview (stills + sheet)
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ inputs.job_name }}
+          path: |
+            work/preview/stills/*.png
+            work/preview/sheet.jpg
+            skills/remotion-explainer/public/job_props.json
+            skills/remotion-explainer/public/word_timestamps.json
+          if-no-files-found: error
+          retention-days: 7

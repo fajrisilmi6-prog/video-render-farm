@@ -29,3 +29,5 @@ skills/remotion-shorts-id/.cache/
 skills/remotion-shorts-id/temp/
 skills/remotion-shorts-skill/skills/remotion-shorts-skill/template/out/
 skills/remotion-shorts-skill/skills/remotion-shorts-skill/template/public/assets/
+# Klon upstream besar (referensi saja; yang masuk repo hanya vendor/ terkurasi MIT)
+skills-import/

@@ -11,6 +11,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import {jakarta} from './fonts';
+import {SAFE_ZONE, SUBTITLE_TOP, TOP_PILL_TOP, TOP_PILL_LEFT, TOP_PILL_RIGHT} from './theme';
 import type {WordTimestamp} from './types';
 
 export type FlatChapterId = 0 | 1 | 2 | 3 | 4 | 5;
@@ -258,26 +259,42 @@ const Icon: React.FC<{name: CardIconName; size?: number}> = ({name, size = 52}) 
   }
 };
 
+const hairColorForPersona = (persona?: string): string => {
+  switch (persona) {
+    case 'budi':
+      return '#3B2416';
+    case 'sari':
+      return '#2B1A12';
+    default:
+      return '#141414';
+  }
+};
+
 const Mascot: React.FC<{
   pose: FlatPose;
+  prevPose: FlatPose;
+  poseAge: number;
   frame: number;
   fps: number;
   speaking: boolean;
+  /** 0..1 kesiapan bicara untuk frame ini (dari word timestamps). */
+  speechAmount: number;
   width?: number;
   /** Identitas maskot tetap semua video berita (2026-12-09): "fajri" = satu persona. */
   persona?: string;
-}> = ({pose, frame, fps, speaking, width = 380, persona}) => {
+}> = ({pose, prevPose, poseAge, frame, fps, speaking, speechAmount, width = 380, persona}) => {
   const isFajri = persona === 'fajri';
   // Palet persona Fajri: kulit sawo matang, rambut hitam pekat, jas navy, kemeja putih, dasi lime.
   const skin = isFajri ? '#B07A4E' : '#C9976B';
-  const hair = '#141414';
+  const hair = isFajri ? '#141414' : hairColorForPersona(persona);
   const suit = isFajri ? '#1B2A49' : '#17171F';
   const shirt = '#FFFFFF';
   const tie = isFajri ? '#B8F266' : '#FFD23F';
   const breath = Math.sin((frame / fps) * Math.PI * 2 * 0.9) * 2;
   const blinkCycle = Math.floor(frame / (fps * 3.5));
   const inBlink = (frame % (fps * 3.5)) < 4 && blinkCycle % 2 === 0;
-  const mouthOpen = speaking ? 6 + (Math.sin(frame * 0.9) > 0 ? 4 : 0) : 0;
+  // Mulut mengikuti edge-tts: speechAmount naik turun per kata, bukan sinus bebas.
+  const mouthOpen = speaking ? Math.round(3 + speechAmount * 7) : 0;
 
   const browY = pose === 'surprised' ? -4 : pose === 'crossed' ? 2 : 0;
   const browTilt = pose === 'crossed' ? 'rotate(-6 100 92)' : '';
@@ -292,6 +309,16 @@ const Mascot: React.FC<{
     crossed: {left: 'M78 250 Q110 320 168 326 Q206 328 224 306', right: 'M222 250 Q192 320 134 326 Q100 328 82 306', leftHand: [166, 334], rightHand: [136, 334]},
   };
   const poseArm = arms[pose];
+  const poseBlend = prevPose !== pose ? clamp01(poseAge / 10) : 1;
+  const prevArm = prevPose !== pose ? arms[prevPose] : poseArm;
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const lerpHand = (a: [number, number], b: [number, number]): [number, number] => [
+    Math.round(lerp(a[0], b[0], poseBlend)),
+    Math.round(lerp(a[1], b[1], poseBlend)),
+  ];
+  const blendLeftHand = lerpHand(prevArm.leftHand, poseArm.leftHand);
+  const blendRightHand = lerpHand(prevArm.rightHand, poseArm.rightHand);
+  const poseScale = prevPose !== pose ? interpolate(clamp01(poseAge / 12), [0, 1], [0.96, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
 
   return (
     <svg width={width} height={width * 1.32} viewBox="0 0 300 396" aria-hidden="true" style={{overflow: 'visible'}}>
@@ -318,12 +345,14 @@ const Mascot: React.FC<{
         <path d="M204 224 Q190 260 196 320" fill="none" stroke="#3A3A4A" strokeWidth="3.5" strokeLinecap="round" />
         <rect x="182" y="248" width="24" height="14" rx="4" fill="#FFFFFF" stroke="#1B2A49" strokeWidth="3" />
 
-        {/* lengan dinamis */}
-        <path d={poseArm.left} fill="none" stroke={suit} strokeWidth="34" strokeLinecap="round" />
-        <path d={poseArm.right} fill="none" stroke={suit} strokeWidth="34" strokeLinecap="round" />
-        <path d={poseArm.left} fill="none" stroke="#1B2A49" strokeWidth="38" strokeLinecap="round" opacity="0.12" />
-        <circle cx={poseArm.leftHand[0]} cy={poseArm.leftHand[1]} r="15" fill="#C68863" stroke="#1B2A49" strokeWidth="4" />
-        <circle cx={poseArm.rightHand[0]} cy={poseArm.rightHand[1]} r="15" fill="#C68863" stroke="#1B2A49" strokeWidth="4" />
+        {/* lengan dinamis: tangan interpolasi antar pose, path lengan tetap per pose */}
+        <path d={prevPose !== pose && poseBlend < 1 ? prevArm.left : poseArm.left} fill="none" stroke={suit} strokeWidth="34" strokeLinecap="round" />
+        <path d={prevPose !== pose && poseBlend < 1 ? prevArm.right : poseArm.right} fill="none" stroke={suit} strokeWidth="34" strokeLinecap="round" />
+        <path d={prevPose !== pose && poseBlend < 1 ? prevArm.left : poseArm.left} fill="none" stroke="#1B2A49" strokeWidth="38" strokeLinecap="round" opacity="0.12" />
+        <g transform={`scale(${poseScale}) translate(${150 - 150 * poseScale} 380)`}>
+          <circle cx={blendLeftHand[0]} cy={blendLeftHand[1]} r="15" fill="#C68863" stroke="#1B2A49" strokeWidth="4" />
+          <circle cx={blendRightHand[0]} cy={blendRightHand[1]} r="15" fill="#C68863" stroke="#1B2A49" strokeWidth="4" />
+        </g>
         {pose === 'thumb' && (
           <path d="M278 210 q10 -18 2 -26 q-8 6 -8 16" fill="#C68863" stroke="#1B2A49" strokeWidth="4" strokeLinecap="round" />
         )}
@@ -412,9 +441,9 @@ const TopPill: React.FC<{title: string; chapter: number; totalChapters: number}>
   <div
     style={{
       position: 'absolute',
-      left: 64,
-      right: 64,
-      top: 185,
+      left: TOP_PILL_LEFT,
+      right: TOP_PILL_RIGHT,
+      top: TOP_PILL_TOP,
       height: 92,
       display: 'flex',
       alignItems: 'center',
@@ -513,7 +542,7 @@ const Card: React.FC<{
               style={{
                 fontFamily: jakarta,
                 fontSize: 92,
-                fontWeight: 900,
+                fontWeight: 800,
                 lineHeight: 0.95,
                 color: '#1B2A49',
                 letterSpacing: '-0.02em',
@@ -581,7 +610,7 @@ const Card: React.FC<{
             padding: '8px 16px',
             fontFamily: jakarta,
             fontSize: 22,
-            fontWeight: 900,
+            fontWeight: 800,
             letterSpacing: '0.02em',
             transform: 'rotate(8deg)',
           }}
@@ -617,9 +646,11 @@ const Subtitle: React.FC<{
         position: 'absolute',
         left: 56,
         right: 56,
-        top: 1462,
+        top: SUBTITLE_TOP,
         zIndex: 5,
         minHeight: 128,
+        maxHeight: SAFE_ZONE.bottom - SUBTITLE_TOP - 8,
+        overflow: 'hidden',
         background: 'rgba(17,23,38,0.88)',
         border: '4px solid #1B2A49',
         borderRadius: 34,
@@ -707,9 +738,25 @@ export const FlatVectorVideo: React.FC<FlatExplainerProps> = (props) => {
 
   const sceneWords = props.wordTimestamps.filter((w) => w.scene_index === sceneIndex);
   const speaking = sceneWords.some((w) => tMs >= w.start_ms && tMs <= w.end_ms);
+  // Mulut mengikuti kata aktif: speechAmount 0..1 dari posisi tMs di dalam kata.
+  const activeWord = sceneWords.find((w) => tMs >= w.start_ms && tMs <= w.end_ms);
+  const speechAmount = activeWord
+    ? clamp01((tMs - activeWord.start_ms) / Math.max(1, activeWord.end_ms - activeWord.start_ms))
+    : 0;
+  const prevPose: FlatPose = sceneIndex > 0 ? props.scenes[sceneIndex - 1].pose : scene.pose;
+  const poseAge = Math.max(0, Math.round(((tMs - scene.startMs) / 1000) * fps));
 
   const localFrame = Math.max(0, Math.round(((tMs - scene.startMs) / 1000) * fps));
-  const cardDelay = scene.cards.length > 1 ? 14 : 0;
+  // Kartu multi muncul saat kata triggernya diucapkan (fallback: delay tetap).
+  const cardLocalFrame = (cardIndex: number, card: FlatCard): number => {
+    const trigger = card.triggerWord
+      ? sceneWords.find((w) => w.text.toLowerCase() === card.triggerWord!.toLowerCase())
+      : undefined;
+    if (trigger) {
+      return Math.max(0, Math.round(((tMs - trigger.start_ms) / 1000) * fps));
+    }
+    return localFrame - cardIndex * (scene.cards.length > 1 ? 14 : 0);
+  };
 
   const mascotLeft = 64;
   // Ground contact per job: sepatu maskot (viewBox y≈394, skala 380/300 ≈ +499px
@@ -747,7 +794,17 @@ export const FlatVectorVideo: React.FC<FlatExplainerProps> = (props) => {
         >
           <ellipse cx="152" cy="18" rx="128" ry="13" fill="#1B2A49" opacity="0.28" />
         </svg>
-        <Mascot pose={scene.pose} frame={frame} fps={fps} speaking={speaking} width={380} persona={props.persona ?? 'fajri'} />
+        <Mascot
+          pose={scene.pose}
+          prevPose={prevPose}
+          poseAge={poseAge}
+          frame={frame}
+          fps={fps}
+          speaking={speaking}
+          speechAmount={speechAmount}
+          width={380}
+          persona={props.persona ?? 'fajri'}
+        />
       </div>
 
       <TopPill title={chapter.title} chapter={scene.chapter} totalChapters={chapters.length} />
@@ -755,7 +812,7 @@ export const FlatVectorVideo: React.FC<FlatExplainerProps> = (props) => {
       <div style={{position: 'absolute', left: 470, top: 575, width: 540}}>
         {scene.cards.map((card, i) => (
           <div key={card.id} style={{marginBottom: i < scene.cards.length - 1 ? 22 : 0}}>
-            <Card card={card} localFrame={localFrame - i * cardDelay} frame={frame} fps={fps} hero={sceneIndex === 0 && i === 0} />
+            <Card card={card} localFrame={cardLocalFrame(i, card)} frame={frame} fps={fps} hero={sceneIndex === 0 && i === 0} />
           </div>
         ))}
 
@@ -806,8 +863,8 @@ export const FlatVectorVideo: React.FC<FlatExplainerProps> = (props) => {
       <div
         style={{
           position: 'absolute',
-          right: 48,
-          top: 1618,
+          right: SAFE_ZONE.left,
+          top: SAFE_ZONE.bottom - 64,
           zIndex: 6,
           fontFamily: jakarta,
           fontSize: 28,

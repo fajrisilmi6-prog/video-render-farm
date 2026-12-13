@@ -250,7 +250,7 @@ const ChecklistCard: React.FC<{
                   boxShadow: checkedNow ? '2px 2px 0px #1A1A1A' : undefined,
                   fontFamily: jakarta,
                   fontSize: 26,
-                  fontWeight: 900,
+                  fontWeight: 800,
                   color: COLORS.ink,
                   flexShrink: 0,
                 }}
@@ -346,7 +346,7 @@ const DarkImpact: React.FC<{scene: RemotionScene; localFrame: number}> = ({scene
           marginTop: 36,
           fontFamily: jakarta,
           fontSize: 72,
-          fontWeight: 900,
+          fontWeight: 800,
           letterSpacing: '-0.03em',
           color: dt.mainText,
           lineHeight: 1.08,
@@ -542,7 +542,7 @@ const ChatThreadCard: React.FC<{
               }}
             >
               <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12}}>
-                <div style={{fontFamily: manrope, fontWeight: 900, fontSize: 22, color: COLORS.ink}}>
+                <div style={{fontFamily: manrope, fontWeight: 800, fontSize: 22, color: COLORS.ink}}>
                   {m.sender}
                 </div>
                 {m.reaction ? (
@@ -553,7 +553,7 @@ const ChatThreadCard: React.FC<{
                       border: '1.5px solid #1A1A1A',
                       background: '#FFFFFF',
                       fontFamily: jetbrainsMono,
-                      fontWeight: 900,
+                      fontWeight: 800,
                       fontSize: 15,
                       color: COLORS.ink,
                       whiteSpace: 'nowrap',
@@ -634,7 +634,7 @@ const ProfileCTA: React.FC<{scene: RemotionScene; localFrame: number}> = ({scene
             justifyContent: 'center',
             fontFamily: jakarta,
             fontSize: 54,
-            fontWeight: 900,
+            fontWeight: 800,
             color: COLORS.ink,
             flexShrink: 0,
             overflow: 'hidden',
@@ -656,7 +656,7 @@ const ProfileCTA: React.FC<{scene: RemotionScene; localFrame: number}> = ({scene
             style={{
               fontFamily: jakarta,
               fontSize: 34,
-              fontWeight: 900,
+              fontWeight: 800,
               color: dt.mainText,
               letterSpacing: '-0.02em',
               lineHeight: 1.15,
@@ -711,7 +711,7 @@ const ProfileCTA: React.FC<{scene: RemotionScene; localFrame: number}> = ({scene
           style={{
             fontFamily: jakarta,
             fontSize: 28,
-            fontWeight: 900,
+            fontWeight: 800,
             color: COLORS.ink,
             letterSpacing: '-0.01em',
             wordWrap: 'break-word',
@@ -722,7 +722,7 @@ const ProfileCTA: React.FC<{scene: RemotionScene; localFrame: number}> = ({scene
         <div
           style={{
             fontFamily: jetbrainsMono,
-            fontWeight: 900,
+            fontWeight: 800,
             fontSize: 16,
             letterSpacing: '0.06em',
             textTransform: 'uppercase',
@@ -875,7 +875,7 @@ const PhoneMockup: React.FC<{
             marginTop: 24,
             fontFamily: jakarta,
             fontSize: 34,
-            fontWeight: 900,
+            fontWeight: 800,
             color: dt.mainText,
             textAlign: 'center',
           }}

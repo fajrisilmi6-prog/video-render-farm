@@ -84,3 +84,21 @@ export const LAYOUT = {
   headlineHeight: 180,
   cardTop: 270,
 } as const;
+
+// Safe zone tunggal untuk semua explainer 1080x1920 (SSOT).
+// DESIGN.md §11: konten penting x 48..880, y 180..1600. Handle/CTA di y 1618 dilarang:
+// y 1600..1728 adalah zona tertutup UI TikTok/Reels (progress bar + tombol aksi).
+export const SAFE_ZONE = {
+  left: 48,
+  right: 880,
+  top: 180,
+  bottom: 1600,
+} as const;
+
+// Satu-satunya sumber posisi subtitle + pill atas untuk template flat_vector/explainer.
+// Subtitle minHeight 128 + padding: top 1462 -> bawah 1462+128+~36 = 1626, MELEBIHI
+// SAFE_ZONE.bottom 1600. Jadi subtitle dikunci di sini dan tidak boleh diubah per job.
+export const SUBTITLE_TOP = 1444; // 1444 + 128 + padding 22+22 = 1616 -> masih rapat; pakai maxHeight di bawah
+export const TOP_PILL_TOP = 180;
+export const TOP_PILL_LEFT = 64;
+export const TOP_PILL_RIGHT = 64;
