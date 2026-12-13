@@ -1,0 +1,86 @@
+{
+  "title": "Render Kini Jalan di Cloud",
+  "template": "notebook",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.25,
+  "profile": {
+    "handle": "@mhfajri_silmi"
+  },
+  "scenes": [
+    {
+      "tape": "RENDER",
+      "title": "Render kini di cloud",
+      "narration": "Dulu render video selalu nunggu di laptop sampai selesai.",
+      "pose": "bored",
+      "stickers": [
+        {
+          "id": "nb1-hourglass",
+          "kind": "hourglass",
+          "triggerWord": "nunggu"
+        },
+        {
+          "id": "nb1-clock",
+          "kind": "clock",
+          "triggerWord": "laptop"
+        }
+      ]
+    },
+    {
+      "tape": "CARA KERJA",
+      "title": "Kirim, tunggu, jadi",
+      "narration": "Sekarang cukup kirim perintah, cloud yang mengerjakan render-nya.",
+      "pose": "point",
+      "stickers": [
+        {
+          "id": "nb2-server",
+          "kind": "server",
+          "triggerWord": "cloud",
+          "label": "cloud ngerjain"
+        },
+        {
+          "id": "nb2-arrow",
+          "kind": "arrow",
+          "triggerWord": "kirim"
+        }
+      ]
+    },
+    {
+      "tape": "HASIL",
+      "title": "Satu menit jadi video",
+      "narration": "Persen progres naik terus sampai video selesai tinggal unduh.",
+      "pose": "happy",
+      "stickers": [
+        {
+          "id": "nb3-progress",
+          "kind": "progress_bar",
+          "triggerWord": "Persen",
+          "label": "Rendering…"
+        },
+        {
+          "id": "nb3-thumb",
+          "kind": "thumbs_up",
+          "triggerWord": "selesai"
+        }
+      ]
+    },
+    {
+      "tape": "FOLLOW",
+      "title": "Update tiap hari",
+      "narration": "Follow mhfajri_silmi buat update render berikutnya.",
+      "pose": "point",
+      "stickers": [
+        {
+          "id": "nb4-bubble",
+          "kind": "speech_bubble",
+          "triggerWord": "Follow",
+          "highlightWord": "Follow"
+        },
+        {
+          "id": "nb4-play",
+          "kind": "play_button",
+          "triggerWord": "berikutnya"
+        }
+      ]
+    }
+  ]
+}

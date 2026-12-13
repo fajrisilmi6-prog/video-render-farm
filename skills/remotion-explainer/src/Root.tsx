@@ -6,6 +6,8 @@ import type {FlatExplainerProps} from './FlatVectorVideo';
 import type {ExplainerProps} from './types';
 import {NewsPulseVideo, calculateNewsMetadata} from './news/NewsPulse';
 import type {NewsJobProps} from './news/NewsPulse';
+import {NotebookVideo, calculateNotebookMetadata} from './NotebookVideo';
+import type {NotebookProps} from './types';
 
 const defaultProps: ExplainerProps = {
   title: 'Video Explainer',
@@ -43,6 +45,17 @@ const defaultFlatProps: FlatExplainerProps = {
   wordTimestamps: [],
 };
 
+const defaultNotebookProps: NotebookProps = {
+  title: 'Notebook Explainer',
+  handle: '@mhfajri_silmi',
+  fps: 30,
+  width: 1080,
+  height: 1920,
+  audioDuration: 1,
+  scenes: [],
+  wordTimestamps: [],
+};
+
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition
@@ -74,6 +87,16 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={defaultFlatProps}
       calculateMetadata={calculateFlatMetadata}
+    />
+    <Composition
+      id="NotebookVideo"
+      component={NotebookVideo}
+      durationInFrames={30}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={defaultNotebookProps}
+      calculateMetadata={calculateNotebookMetadata}
     />
   </>
 );

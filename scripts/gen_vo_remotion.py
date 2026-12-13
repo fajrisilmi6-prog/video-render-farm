@@ -145,6 +145,12 @@ async def generate(config, voice):
         "cta": config.get("cta"),
         # Maskot tetap + hook angka raksasa (flat_vector). Default persona fajri bila job tidak menyebut.
         "persona": config.get("persona", "fajri"),
+        # Notebook: handle watermark engine; ambil dari profile.handle bila job tidak menyebut handle langsung.
+        "handle": (
+            config.get("handle")
+            or (config.get("profile") or {}).get("handle")
+            or "@mhfajri_silmi"
+        ),
     }
 
     write_json(PUBLIC_DIR / "word_timestamps.json", words)

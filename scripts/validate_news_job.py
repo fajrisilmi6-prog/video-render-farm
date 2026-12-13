@@ -66,6 +66,13 @@ def main() -> int:
 
     gap = float(job.get("gap_seconds", 0.25))
     total_words = 0
+    template = (job.get("template") or "explainer").strip().lower()
+    NOTEBOOK_STICKERS = {
+        "speech_bubble", "progress_bar", "percent", "clock", "notification",
+        "error_x", "checklist", "gear", "folder", "search", "play_button",
+        "filmstrip", "code_terminal", "lightbulb", "question", "arrow",
+        "star_burst", "thumbs_up", "hourglass", "server",
+    }
     for i, scene in enumerate(scenes):
         narration = (scene.get("narration") or scene.get("voice") or scene.get("text") or "").strip()
         if not narration:
@@ -99,6 +106,40 @@ def main() -> int:
             hero = card.get("heroNumber")
             if hero is not None and len(str(hero)) > 8:
                 warns.append(f"scene {i + 1} kartu '{cid}': heroNumber panjang ({hero})")
+
+        # ---- Notebook: stiker wajib terikat kata di narasi scene-nya ----
+        if template == "notebook":
+            stickers = scene.get("stickers") or []
+            sids: set[str] = set()
+            for st in stickers:
+                sid = st.get("id") or ""
+                if not sid:
+                    errors.append(f"scene {i + 1}: stiker tanpa id")
+                elif sid in sids:
+                    errors.append(f"scene {i + 1}: id stiker duplikat '{sid}'")
+                sids.add(sid)
+                kind = st.get("kind") or ""
+                if kind not in NOTEBOOK_STICKERS:
+                    errors.append(f"scene {i + 1} stiker '{sid}': kind '{kind}' bukan katalog notebook")
+                trigger = (st.get("triggerWord") or "").strip()
+                if not trigger:
+                    errors.append(
+                        f"scene {i + 1} stiker '{sid}': triggerWord wajib diisi "
+                        "(stiker notebook hanya muncul saat kata itu diucapkan)"
+                    )
+                elif normalize(trigger) not in norm_narration:
+                    errors.append(
+                        f"scene {i + 1} stiker '{sid}': triggerWord '{trigger}' "
+                        "tidak muncul di narration scene ini"
+                    )
+                hl = st.get("highlightWord")
+                if hl and normalize(hl) not in norm_narration:
+                    warns.append(
+                        f"scene {i + 1} stiker '{sid}': highlightWord '{hl}' tidak ada di narasi "
+                        "(bubble akan tampil tanpa sorotan)"
+                    )
+            if not stickers:
+                warns.append(f"scene {i + 1}: scene notebook tanpa stiker (visual hanya figur + judul)")
 
     estimate = total_words / WORDS_PER_SECOND + gap * max(0, len(scenes) - 1) + 0.5
     if estimate > ERROR_SECONDS:

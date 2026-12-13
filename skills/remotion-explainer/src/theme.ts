@@ -109,3 +109,27 @@ export const TOP_PILL_RIGHT = 64;
 export const CARD_LEFT = 452;
 export const CARD_WIDTH = SAFE_ZONE.right - CARD_LEFT;
 export const CARD_TOP = 575;
+
+// Notebook palette (SSOT mode notebook, gaya Buku Sketsa).
+// Kertas krem + tinta hitam + highlighter kuning adalah satu-satunya aksen.
+export const NOTEBOOK = {
+  paper: '#F6F2E9',
+  ink: '#111111',
+  highlighter: '#FDE27A',
+  ruledLine: '#C5CBD1',
+  marginLine: '#E5A3A3',
+  hairRed: '#E0632A',
+  grey: '#8A8D93',
+} as const;
+
+// Posisi notebook: semua elemen di dalam SAFE_ZONE, subtitle persis sama
+// dengan flat_vector (SUBTITLE_TOP) agar satu kontrak layout untuk dua engine.
+export const NOTEBOOK_LAYOUT = {
+  marginX: 86, // garis margin merah dari tepi kiri (referensi notebook)
+  tapeTop: 200,
+  titleTop: 252,
+  figureTop: 1010,
+  figureLeft: 110,
+  pageNumberRight: 880,
+  pageNumberBottom: 1420, // di bawah subtitle? tidak — di atas bar subtitle, tetap di dalam zona aman
+} as const;

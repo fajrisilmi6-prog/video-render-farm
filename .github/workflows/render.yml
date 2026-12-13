@@ -409,7 +409,8 @@ jobs:
             explainer)  COMP_ID="ExplainerVideo" ;;
             news_pulse) COMP_ID="NewsPulseVideo" ;;
             flat_vector) COMP_ID="FlatVectorVideo" ;;
-            *) echo "::error::template '$TEMPLATE' tidak dikenal (explainer|news_pulse|flat_vector)"; exit 1 ;;
+            notebook) COMP_ID="NotebookVideo" ;;
+            *) echo "::error::template '$TEMPLATE' tidak dikenal (explainer|news_pulse|flat_vector|notebook)"; exit 1 ;;
           esac
           echo "Template: $TEMPLATE -> komposisi $COMP_ID"
           # Salin aset job (mis. flat_vector landscape) ke public/ engine sebelum render.

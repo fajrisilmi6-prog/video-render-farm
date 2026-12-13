@@ -119,6 +119,71 @@ export interface WordTimestamp {
   scene_end_ms: number;
 }
 
+// ---- Mode notebook (doodle render-themed, gaya Buku Sketsa) ----
+// Narasi BEBAS per job (berita apa pun); katalog stiker/animasi di bawah adalah
+// TEMA RENDER. Setiap stiker WAJIB punya triggerWord yang muncul persis di
+// narasi scene-nya — validator menolak stiker yatim. Posisi diisi engine.
+
+export type NotebookPose = 'idle' | 'shrug' | 'bored' | 'point' | 'surprised' | 'happy';
+
+export type NotebookStickerKind =
+  | 'speech_bubble'
+  | 'progress_bar'
+  | 'percent'
+  | 'clock'
+  | 'notification'
+  | 'error_x'
+  | 'checklist'
+  | 'gear'
+  | 'folder'
+  | 'search'
+  | 'play_button'
+  | 'filmstrip'
+  | 'code_terminal'
+  | 'lightbulb'
+  | 'question'
+  | 'arrow'
+  | 'star_burst'
+  | 'thumbs_up'
+  | 'hourglass'
+  | 'server';
+
+export type NotebookSticker = {
+  id: string;
+  kind: NotebookStickerKind;
+  /** Kata persis di narration scene ini; stiker muncul saat kata itu diucapkan. */
+  triggerWord: string;
+  /** Teks kecil di stiker (label, angka persen, kode error, dll). */
+  label?: string;
+  /** Kata kunci yang disorot highlighter di dalam bubble (mis. kata kunci kalimat). */
+  highlightWord?: string;
+};
+
+export type NotebookScene = {
+  /** Tape label seri di pojok kanan atas, mis. "RENDER" / "DEADLINE". */
+  tape?: string;
+  /** Judul marker besar di bawah tape; default = title job. */
+  title?: string;
+  narration: string;
+  pose?: NotebookPose;
+  stickers: NotebookSticker[];
+  /** startMs/endMs disuntik generator VO. */
+  startMs: number;
+  endMs: number;
+};
+
+export type NotebookProps = {
+  title: string;
+  /** Handle watermark + CTA. Default @mhfajri_silmi dari engine. */
+  handle?: string;
+  fps: number;
+  width: number;
+  height: number;
+  audioDuration: number;
+  scenes: NotebookScene[];
+  wordTimestamps: WordTimestamp[];
+};
+
 export type ExplainerTopBar = {
   title: string;
   badge: string;
