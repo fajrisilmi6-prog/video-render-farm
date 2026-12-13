@@ -1,0 +1,99 @@
+{
+  "title": "Final BWF: Alwi Bidik US$280 Ribu, Lawan Antonsen!",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Lima Miliar di Depan Mata?!", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Fakta Final BWF", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Prediksimu Apa?!", "sky": "#FFD3A5"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-angka",
+      "title": "Lima Miliar di Depan Mata?!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Rp5 miliar menanti Alwi Farhan di final BWF World Tour Finals!",
+      "cards": [
+        {"id": "hook-angka", "label": "\"Let's go! 5 M!\"", "sub": "Teriakan Alwi ke kamera", "icon": "bolt", "primary": true, "burst": "FINAL!", "heroNumber": "280", "heroUnit": "ribu dolar AS, hadiah juara"}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-semifinal",
+      "title": "Fakta Final BWF",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Semifinal tiga set: 17-21, 21-12, 21-15 atas Chou Tien-chen.",
+      "cards": [
+        {"id": "fakta-semifinal", "label": "17-21 · 21-12 · 21-15", "sub": "1 jam 23 menit, 3 set", "icon": "target", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-hadiah",
+      "title": "Hadiahnya Berapa?",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Juara US$280 ribu. Runner-up tetap US$140 ribu, setengah hadiah sang juara!",
+      "cards": [
+        {"id": "fakta-juara", "label": "US$280 ribu · juara", "sub": "Kata Alwi: 5 miliar", "icon": "star", "primary": true},
+        {"id": "fakta-runnerup", "label": "US$140 ribu · runner-up", "sub": "Setengah hadiah juara", "icon": "check", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-lawan",
+      "title": "Lawan di Final",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Final lawan Anders Antonsen, Denmark. Rekor pertemuan sementara 1-2.",
+      "cards": [
+        {"id": "fakta-antonsen", "label": "vs Anders Antonsen", "sub": "Denmark, unggulan kedua", "icon": "target", "primary": true},
+        {"id": "fakta-h2h", "label": "Head-to-head 1-2", "sub": "Final keempat keduanya", "icon": "search", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-prediksi",
+      "title": "Prediksimu Apa?!",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Balas skor akhirnya: dua set langsung, atau rubber game?",
+      "cards": [
+        {"id": "tanya-prediksi", "label": "Prediksi skormu?", "sub": "Dua set atau rubber?", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-follow",
+      "title": "Prediksimu Apa?!",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi buat recap finalnya. Siapa jagoanmu?",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Klik link di bio", "icon": "star", "primary": true, "burst": "FOLLOW!"},
+        {"id": "cta-kreator", "label": "Kreator!", "sub": "Update viral tiap hari", "icon": "thumbs-up", "primary": false}
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.cnnindonesia.com/olahraga/20261213055350-170-1438179/alwi-farhan-bagaimana-bisa-lelah-bila-lihat-hadiah-rp51-miliar",
+    "https://www.idntimes.com/sport/arena/kelakar-alwi-farhan-incar-5-m-dari-world-tour-finals-2026-00-l8swn-p6mbmd"
+  ]
+}
