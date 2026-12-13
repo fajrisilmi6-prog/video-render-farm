@@ -1168,12 +1168,14 @@ jobs:
         if: env.JOB_KIND == 'explainer'
         run: |
           set -euo pipefail
+          mkdir -p work/qa
           python3 scripts/freeze_gate.py work/final.mp4 --max-freeze 2.0 --max-share 0.25 | tee work/qa/freeze_report.txt
 
       - name: 'QC kepatuhan platform Shorts/Reels (loudness, codec, pixfmt)'
         if: env.JOB_KIND == 'explainer' || env.JOB_KIND == 'motion_director'
         run: |
           set -euo pipefail
+          mkdir -p work/qa
           python3 vendor/ffmpeg-skill/scripts/check.py work/final.mp4 \
             --platform shorts --lufs -16 --tp -1 --json-brief | tee work/qa/platform_check.json
 
