@@ -199,7 +199,7 @@ Deteksi kind di `render.yml` dari marker file di `jobs/<job_name>/` (urutan prio
 2. `motion_director` (`director_request.json`/`director_plan.json`) → `skills/motion-director`
 3. `ui_lyric` (`ui_plan.json`) → `skills/ui-lyric-engine`
 4. `cartoon_3d_short` (`cartoon_job.json`) → `skills/cartoon-3d-short`
-5. `remotion_job.json` → `explainer` (`skills/remotion-explainer`, template `flat_vector`/`news_pulse`/`explainer`)
+5. `remotion_job.json` → `explainer` (`skills/remotion-explainer`, template `flat_vector`/`news_pulse`/`explainer`/`notebook`)
 6. `shorts_id.json` → `skills/remotion-shorts-id`; `shorts_skill.json` → `skills/remotion-shorts-skill`; sisanya `legacy` (`scripts/`)
 
 Skill Hermes `video-render-actions` adalah router masuknya; skill per-lane (`remotion-explainer`, `remotion-motion-craft`, `remotion-three-dynamic`, `ui-lyric-motion`, `rea-video-cloud`) hanya aturan lane, bukan jalur render alternatif.
@@ -221,3 +221,12 @@ Loop kerja baku: tulis job → validator → (opsional) `preview.yml` → commit
 ### 11.4 Safe zone tunggal
 
 Satu definisi yang menang untuk semua engine explainer 1080x1920: `skills/remotion-explainer/src/theme.ts` → `SAFE_ZONE` (x 48..880, y 180..1600) + `SUBTITLE_TOP`/`TOP_PILL_*`. Angka safe zone di skill mana pun (termasuk `remotion-motion-craft` 96/192/288/672) diganti rujuk ke konstanta ini. Handle/CTA tidak boleh diletakkan di y>1600 (zona UI TikTok/Reels).
+
+### 11.5 Mode notebook (template `notebook`, gaya Buku Sketsa)
+
+Komposisi `NotebookVideo` di `skills/remotion-explainer/src/NotebookVideo.tsx`, dispatch template `notebook` → `NotebookVideo` di `render.yml` dan `preview.yml`. Kontraknya fleksibel per job, tetapi katalog visualnya bertema RENDER:
+
+1. **Narasi bebas.** `remotion_job.json` dengan `"template": "notebook"`, scene berisi `narration`, `pose`, `tape`, `title`, dan `stickers[]`. Berita apa pun boleh; tidak ada teks wajib selain handle `@mhfajri_silmi`.
+2. **Stiker wajib terikat kata.** Setiap stiker WAJIB punya `triggerWord` yang muncul persis di `narration` scene-nya (validator menolak stiker yatim). Stiker tampil samar 0.22 sebelum kata itu diucapkan, lalu penuh + pop spring saat kata lewat. Kind yang sah adalah katalog render di `NotebookStickerKind` (`speech_bubble`, `progress_bar`, `percent`, `clock`, `hourglass`, `gear`, `server`, `code_terminal`, `filmstrip`, `play_button`, `folder`, `search`, `checklist`, `notification`, `error_x`, `lightbulb`, `question`, `arrow`, `star_burst`, `thumbs_up`).
+3. **Sistem visual terkunci.** Kertas krem bergaris + margin merah (`NOTEBOOK`/`NOTEBOOK_LAYOUT` di `theme.ts`), font Caveat 400/600/700 (hanya weight itu yang tersedia di sumbernya), stick figure 6 pose, subtitle karaoke pill putih highlighter kuning di `SUBTITLE_TOP`, nomor halaman `hal. N`, ghost hanya pada figur scene sebelumnya (ghost title dilarang — bertabrakan dengan title aktif).
+4. **Pilot:** `jobs/berita-render-notebook-20261213` — berita tentang render di cloud, semua stikernya katalog render dan terikat kata. Preview terverifikasi run `49099282331`.
