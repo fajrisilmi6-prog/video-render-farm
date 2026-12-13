@@ -11,7 +11,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import {jakarta} from './fonts';
-import {SAFE_ZONE, SUBTITLE_TOP, TOP_PILL_TOP, TOP_PILL_LEFT, TOP_PILL_RIGHT} from './theme';
+import {SAFE_ZONE, SUBTITLE_TOP, TOP_PILL_TOP, TOP_PILL_LEFT, TOP_PILL_RIGHT, CARD_LEFT, CARD_WIDTH, CARD_TOP} from './theme';
 import type {WordTimestamp} from './types';
 
 export type FlatChapterId = 0 | 1 | 2 | 3 | 4 | 5;
@@ -541,17 +541,18 @@ const Card: React.FC<{
             <div
               style={{
                 fontFamily: jakarta,
-                fontSize: 92,
+                fontSize: 72,
                 fontWeight: 800,
                 lineHeight: 0.95,
                 color: '#1B2A49',
                 letterSpacing: '-0.02em',
-                whiteSpace: 'nowrap',
+                whiteSpace: 'normal',
+                overflowWrap: 'anywhere',
               }}
             >
               {card.heroNumber}
               {card.heroUnit ? (
-                <span style={{fontSize: 40, fontWeight: 800, marginLeft: 12}}>{card.heroUnit}</span>
+                <span style={{fontSize: 30, fontWeight: 800, marginLeft: 10}}>{card.heroUnit}</span>
               ) : null}
             </div>
             <div
@@ -651,7 +652,8 @@ const Subtitle: React.FC<{
         minHeight: 128,
         maxHeight: SAFE_ZONE.bottom - SUBTITLE_TOP - 8,
         overflow: 'hidden',
-        background: 'rgba(17,23,38,0.88)',
+        // Solid (bukan 88%): landscape di belakang tidak boleh membayang menembus teks subtitle.
+        background: '#111726',
         border: '4px solid #1B2A49',
         borderRadius: 34,
         padding: '22px 28px',
@@ -809,7 +811,7 @@ export const FlatVectorVideo: React.FC<FlatExplainerProps> = (props) => {
 
       <TopPill title={chapter.title} chapter={scene.chapter} totalChapters={chapters.length} />
 
-      <div style={{position: 'absolute', left: 470, top: 575, width: 540}}>
+      <div style={{position: 'absolute', left: CARD_LEFT, top: CARD_TOP, width: CARD_WIDTH}}>
         {scene.cards.map((card, i) => (
           <div key={card.id} style={{marginBottom: i < scene.cards.length - 1 ? 22 : 0}}>
             <Card card={card} localFrame={cardLocalFrame(i, card)} frame={frame} fps={fps} hero={sceneIndex === 0 && i === 0} />
@@ -863,9 +865,11 @@ export const FlatVectorVideo: React.FC<FlatExplainerProps> = (props) => {
       <div
         style={{
           position: 'absolute',
-          right: SAFE_ZONE.left,
-          top: SAFE_ZONE.bottom - 64,
-          zIndex: 6,
+          right: SAFE_ZONE.right,
+          // Di atas kotak subtitle (bawah 1444), bukan z>6 melayang di atas subtitle.
+          // right: SAFE_ZONE.right menahan handle tetap di dalam safe zone x 48..880.
+          top: SUBTITLE_TOP - 64,
+          zIndex: 4,
           fontFamily: jakarta,
           fontSize: 28,
           fontWeight: 800,
