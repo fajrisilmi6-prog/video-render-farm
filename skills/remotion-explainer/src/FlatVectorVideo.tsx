@@ -865,16 +865,20 @@ export const FlatVectorVideo: React.FC<FlatExplainerProps> = (props) => {
       <div
         style={{
           position: 'absolute',
-          right: SAFE_ZONE.right,
-          // Di atas kotak subtitle (bawah 1444), bukan z>6 melayang di atas subtitle.
-          // right: SAFE_ZONE.right menahan handle tetap di dalam safe zone x 48..880.
-          top: SUBTITLE_TOP - 64,
+          left: SAFE_ZONE.left,
+          // Tepat di bawah sepatu maskot (berakhir y1391), di atas kotak subtitle
+          // (mulai 1444). right:880 sebelumnya memotong teks di tepi kiri frame.
+          top: SUBTITLE_TOP - 48,
           zIndex: 4,
           fontFamily: jakarta,
-          fontSize: 28,
+          fontSize: 24,
           fontWeight: 800,
           color: '#1B2A49',
-          opacity: 0.8,
+          // Pill putih: navy polos tenggelam di atas bukit hijau landscape.
+          background: '#FFFFFF',
+          border: '3px solid #1B2A49',
+          borderRadius: 999,
+          padding: '5px 16px',
         }}
       >
         {handle}
