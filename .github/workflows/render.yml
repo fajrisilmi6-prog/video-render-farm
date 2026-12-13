@@ -1093,6 +1093,19 @@ jobs:
           fi
           echo "FINAL_VOICE=$VO" >> "$GITHUB_ENV"
 
+      # Normalisasi final 2-pass ke target platform Shorts (-16 LUFS).
+      # Tanpa step ini mix hasil stitch lolos di -13.9 LUFS dan QC platform gagal.
+      # loudnorm_two_pass linear=true: aman untuk VO+BGM bed (bukan lagu /lirik).
+      - name: 'Normalisasi loudness final (explainer: -16 LUFS)'
+        if: env.JOB_KIND == 'explainer' || env.JOB_KIND == 'motion_director'
+        run: |
+          set -euo pipefail
+          mkdir -p work/qa
+          python3 scripts/qa_and_audio_tools.py loudness work/final.mp4 | tee work/qa/loudness_before.txt || true
+          python3 scripts/qa_and_audio_tools.py loudnorm work/final.mp4 work/final_norm.mp4 --i -16 --tp -1.5 --lra 11
+          mv work/final_norm.mp4 work/final.mp4
+          python3 scripts/qa_and_audio_tools.py loudness work/final.mp4 | tee work/qa/loudness_after.txt
+
       - name: 'QC final video (three_dynamic: resolution, fps, audio, duration)'
         if: env.JOB_KIND == 'three_dynamic'
         env:
