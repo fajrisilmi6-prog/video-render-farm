@@ -171,17 +171,22 @@ const StickFigure: React.FC<{
 };
 
 // --- Satu stiker katalog render ---
+// typewriter: jumlah huruf label yang sudah "diketik" (0..full). Label pada
+// speech_bubble memakai narration persis; stiker lain memakai label sendiri.
 const StickerBody: React.FC<{
   kind: NotebookStickerKind;
   label?: string;
   highlightWord?: string;
   narration: string;
   progress: number; // 0..1 untuk progress_bar / percent
+  typedChars: number; // huruf label yang sudah diketik (typewriter)
   frame: number;
-}> = ({kind, label, highlightWord, narration, progress, frame}) => {
+}> = ({kind, label, highlightWord, narration, progress, typedChars, frame}) => {
   const ink = NOTEBOOK.ink;
   const hl = NOTEBOOK.highlighter;
   const font = caveat;
+  const typed = (text: string) =>
+    text.slice(0, Math.max(0, Math.min(text.length, typedChars)));
   const wrap: React.CSSProperties = {
     background: '#FFFFFF',
     border: `5px solid ${ink}`,
@@ -193,11 +198,13 @@ const StickerBody: React.FC<{
   };
   switch (kind) {
     case 'speech_bubble': {
-      const text = narration.trim();
+      // Bubble meniru narasi persis, diketik huruf per huruf saat kata
+      // trigger diucapkan (gaya referensi: 'Video pror' -> 'Video promo').
+      const full = typed(narration.trim());
       const parts =
-        highlightWord && text.toLowerCase().includes(highlightWord.toLowerCase())
-          ? text.split(new RegExp(`(${highlightWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'))
-          : [text];
+        highlightWord && full.toLowerCase().includes(highlightWord.toLowerCase())
+          ? full.split(new RegExp(`(${highlightWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'))
+          : [full];
       return (
         <div style={{...wrap, maxWidth: 560, fontSize: 44, lineHeight: 1.15, textAlign: 'center'}}>
           {parts.map((part, i) =>
@@ -216,7 +223,7 @@ const StickerBody: React.FC<{
       const pct = Math.round(progress * 100);
       return (
         <div style={{...wrap, width: 460}}>
-          <div style={{fontSize: 36, fontWeight: 700, marginBottom: 8}}>{label ?? `Rendering… ${pct}%`}</div>
+          <div style={{fontSize: 36, fontWeight: 700, marginBottom: 8}}>{typed(label ?? `Rendering… ${pct}%`)}</div>
           <svg width={420} height={34} viewBox="0 0 420 34" aria-hidden>
             <rect x={3} y={3} width={414} height={28} rx={14} fill="#FFFFFF" stroke={ink} strokeWidth={4} />
             <rect x={6} y={6} width={Math.max(0, (408 * progress) | 0)} height={22} rx={11} fill={hl} />
@@ -227,7 +234,7 @@ const StickerBody: React.FC<{
     case 'percent':
       return (
         <div style={{...wrap, fontSize: 64, fontWeight: 700, lineHeight: 1}}>
-          {label ?? `${Math.round(progress * 100)}%`}
+          {typed(label ?? `${Math.round(progress * 100)}%`)}
         </div>
       );
     case 'clock':
@@ -261,7 +268,7 @@ const StickerBody: React.FC<{
             <path d="M32 8 a18 18 0 0 1 18 18 v10 l6 10 H8 l6 -10 V26 a18 18 0 0 1 18 -18 Z" fill={hl} stroke={ink} strokeWidth={4} strokeLinejoin="round" />
             <circle cx={32} cy={54} r={6} fill={ink} />
           </svg>
-          {label ?? 'notifikasi!'}
+          {typed(label ?? 'notifikasi!')}
         </div>
       );
     case 'error_x':
@@ -271,23 +278,31 @@ const StickerBody: React.FC<{
             <circle cx={32} cy={32} r={27} fill="#FFFFFF" stroke={ink} strokeWidth={5} />
             <path d="M21 21 L43 43 M43 21 L21 43" stroke={NOTEBOOK.hairRed} strokeWidth={7} strokeLinecap="round" />
           </svg>
-          {label ?? 'error!'}
+          {typed(label ?? 'error!')}
         </div>
       );
-    case 'checklist':
+    case 'checklist': {
+      // Label multi-baris diketik berurutan: baris 1 selesai, baru baris 2.
+      const fullCheck = label ?? '';
+      const shownCheck = typed(fullCheck);
       return (
         <div style={{...wrap, fontSize: 38, lineHeight: 1.35}}>
-          {(label ?? '').split('\n').map((line, i) => (
-            <div key={i} style={{display: 'flex', gap: 10, alignItems: 'center'}}>
-              <svg width={34} height={34} viewBox="0 0 64 64" aria-hidden>
-                <rect x={8} y={8} width={48} height={48} rx={10} fill="#FFFFFF" stroke={ink} strokeWidth={5} />
-                {i === 0 ? <path d="M22 34 l8 8 l14 -16" fill="none" stroke={ink} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" /> : null}
-              </svg>
-              <span>{line}</span>
-            </div>
-          ))}
+          {fullCheck.split('\n').map((line, i) => {
+            const before = fullCheck.split('\n').slice(0, i).join('\n').length + (i > 0 ? 1 : 0);
+            const lineShown = shownCheck.slice(before);
+            return (
+              <div key={i} style={{display: 'flex', gap: 10, alignItems: 'center'}}>
+                <svg width={34} height={34} viewBox="0 0 64 64" aria-hidden>
+                  <rect x={8} y={8} width={48} height={48} rx={10} fill="#FFFFFF" stroke={ink} strokeWidth={5} />
+                  {i === 0 ? <path d="M22 34 l8 8 l14 -16" fill="none" stroke={ink} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" /> : null}
+                </svg>
+                <span>{lineShown}</span>
+              </div>
+            );
+          })}
         </div>
       );
+    }
     case 'gear': {
       const rot = (frame * 2) % 360;
       return (
@@ -303,7 +318,7 @@ const StickerBody: React.FC<{
           <svg width={54} height={54} viewBox="0 0 64 64" aria-hidden>
             <path d="M6 14 h18 l6 8 h28 v28 H6 Z" fill={hl} stroke={ink} strokeWidth={4} strokeLinejoin="round" />
           </svg>
-          {label ?? 'folder'}
+          {typed(label ?? 'folder')}
         </div>
       );
     case 'search':
@@ -343,7 +358,7 @@ const StickerBody: React.FC<{
             minWidth: 380,
           }}
         >
-          {(label ?? '$ render').split('\n').map((line, i) => (
+          {typed(label ?? '$ render').split('\n').map((line, i) => (
             <div key={i}>{line}</div>
           ))}
         </div>
@@ -356,7 +371,7 @@ const StickerBody: React.FC<{
             <path d="M50 100 h30 l4 16 h-38 Z M48 122 h34" fill="#FFFFFF" stroke={ink} strokeWidth={5} strokeLinejoin="round" />
             <path d="M52 58 q13 -14 26 0" fill="none" stroke={ink} strokeWidth={5} strokeLinecap="round" />
           </svg>
-          {label ? <div style={{fontFamily: font, fontSize: 36, fontWeight: 700, color: ink}}>{label}</div> : null}
+          {label ? <div style={{fontFamily: font, fontSize: 36, fontWeight: 700, color: ink}}>{typed(label)}</div> : null}
         </div>
       );
     case 'question':
@@ -381,7 +396,7 @@ const StickerBody: React.FC<{
             transform: 'rotate(-4deg)',
           }}
         >
-          {label ?? 'BAM!'}
+          {typed(label ?? 'BAM!')}
         </div>
       );
     case 'thumbs_up':
@@ -407,7 +422,7 @@ const StickerBody: React.FC<{
             </svg>
           ))}
           {label ? (
-            <div style={{fontFamily: font, fontSize: 34, fontWeight: 700, color: ink, textAlign: 'center'}}>{label}</div>
+            <div style={{fontFamily: font, fontSize: 34, fontWeight: 700, color: ink, textAlign: 'center'}}>{typed(label)}</div>
           ) : null}
         </div>
       );
@@ -456,6 +471,21 @@ const StickerLayer: React.FC<{
         const progress = sticker.kind === 'progress_bar' || sticker.kind === 'percent'
           ? clamp01(local / (scene.endMs - trigger.start_ms > 0 ? ((scene.endMs - trigger.start_ms) / 1000) * fps : 1))
           : 0;
+        // Typewriter: huruf label diketik selama kata trigger diucapkan,
+        // lalu lengkap. speech_bubble memakai narasi persis; yang lain label
+        // (fallback per-kind tetap di StickerBody). Selama masih samar
+        // (pre-trigger) label kosong agar tidak terlihat setengah jadi.
+        const typedFull =
+          sticker.kind === 'speech_bubble'
+            ? scene.narration.trim()
+            : sticker.label ?? '';
+        const triggerDurMs = Math.max(1, trigger.end_ms - trigger.start_ms);
+        const typedChars =
+          tMs < trigger.start_ms
+            ? 0
+            : tMs <= trigger.end_ms
+              ? Math.floor(clamp01((tMs - trigger.start_ms) / triggerDurMs) * typedFull.length)
+              : typedFull.length;
         return (
           <div
             key={sticker.id}
@@ -474,6 +504,7 @@ const StickerLayer: React.FC<{
               highlightWord={sticker.highlightWord}
               narration={scene.narration}
               progress={progress}
+              typedChars={typedChars}
               frame={frame}
             />
           </div>
@@ -483,7 +514,10 @@ const StickerLayer: React.FC<{
   );
 };
 
-// --- Subtitle karaoke: kata aktif hitam di atas highlighter, sisanya abu ---
+// --- Subtitle karaoke: jendela 4 kata berjalan (gaya referensi Buku Sketsa) ---
+// Selalu tampil tepat 4 kata penuh. Kata aktif kuning highlighter, kata yang
+// sudah lewat hitam, kata berikutnya (belum diucapkan) abu. Begitu kata ke-5
+// mulai diucapkan, jendela bergeser 4 kata sekaligus.
 const KaraokeSubtitle: React.FC<{
   scene: NotebookScene;
   sceneIndex: number;
@@ -492,6 +526,11 @@ const KaraokeSubtitle: React.FC<{
 }> = ({scene, sceneIndex, tMs, wordTimestamps}) => {
   const words = wordTimestamps.filter((w) => w.scene_index === sceneIndex);
   if (words.length === 0) return null;
+  const activeIdx = words.findIndex((w) => tMs >= w.start_ms && tMs <= w.end_ms);
+  const lastIdx = words.length - 1;
+  const anchor = activeIdx >= 0 ? activeIdx : tMs < words[0].start_ms ? 0 : lastIdx;
+  const windowStart = Math.min(words.length - Math.min(4, words.length), Math.floor(anchor / 4) * 4);
+  const windowWords = words.slice(windowStart, windowStart + 4);
   return (
     <div
       style={{
@@ -521,12 +560,13 @@ const KaraokeSubtitle: React.FC<{
           textAlign: 'center',
         }}
       >
-        {words.map((w, i) => {
+        {windowWords.map((w, i) => {
+          const gi = windowStart + i;
           const active = tMs >= w.start_ms && tMs <= w.end_ms;
           const done = tMs > w.end_ms;
           return (
             <span
-              key={i}
+              key={gi}
               style={{
                 color: active || done ? NOTEBOOK.ink : NOTEBOOK.grey,
                 background: active ? NOTEBOOK.highlighter : 'transparent',
