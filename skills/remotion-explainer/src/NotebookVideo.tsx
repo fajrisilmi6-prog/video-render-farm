@@ -435,6 +435,10 @@ const StickerLayer: React.FC<{
   wordTimestamps: NotebookProps['wordTimestamps'];
 }> = ({scene, frame, fps, tMs, sceneIndex, wordTimestamps}) => {
   const sceneWords = wordTimestamps.filter((w) => w.scene_index === sceneIndex);
+  // Stiker samar sebelum triggernya diucapkan (prop halaman yang belum
+  // disorot), penuh + pop sesudahnya. Juga membuat preview sheet
+  // (sceneStart+15) menunjukkan katalog stiker scene itu.
+  const localT = tMs;
   return (
     <>
       {scene.stickers.map((sticker: NotebookSticker, i) => {
@@ -444,6 +448,10 @@ const StickerLayer: React.FC<{
         if (!trigger) return null;
         const local = Math.max(0, Math.round(((tMs - trigger.start_ms) / 1000) * fps));
         const pop = spring({frame: local, fps, config: {damping: 12, stiffness: 160}});
+        // Sebelum kata trigger: stiker tampil samar (0.22) seperti prop di
+        // halaman yang belum disorot. Saat trigger lewat: penuh + pop spring.
+        // Ini juga membuat preview sheet (sceneStart+15) menunjukkan katalog.
+        const preOpacity = tMs < trigger.start_ms ? 0.22 : 0;
         const slot = SLOTS[i % SLOTS.length];
         const progress = sticker.kind === 'progress_bar' || sticker.kind === 'percent'
           ? clamp01(local / (scene.endMs - trigger.start_ms > 0 ? ((scene.endMs - trigger.start_ms) / 1000) * fps : 1))
@@ -456,7 +464,7 @@ const StickerLayer: React.FC<{
               left: slot.left,
               top: slot.top,
               transform: `scale(${0.5 + pop * 0.5}) rotate(${[-3, 2, -1, 3, -2, 1][i % 6]}deg)`,
-              opacity: pop,
+              opacity: Math.max(pop, preOpacity),
               zIndex: 3,
             }}
           >
@@ -625,10 +633,11 @@ export const NotebookVideo: React.FC<NotebookProps> = (props) => {
       <Audio src={staticFile('vo.mp3')} />
       <Paper />
 
-      {/* Scene sebelumnya memudar jadi ghost (bukan hilang mendadak) */}
+      {/* Scene sebelumnya memudar jadi ghost pada FIGUR saja.
+          Title/tape sengaja tidak di-ghost: ghost title bertabrakan langsung
+          dengan title aktif (terlihat sebagai huruf hantu menumpuk). */}
       {sceneIndex > 0 ? (
         <div style={{position: 'absolute', left: 0, top: 0, opacity: ghostAlpha, zIndex: 1}}>
-          <TapeAndTitle scene={prevScene} title={props.title} />
           <div style={{position: 'absolute', left: NOTEBOOK_LAYOUT.figureLeft, top: NOTEBOOK_LAYOUT.figureTop}}>
             <StickFigure pose={prevScene.pose ?? 'idle'} stressed={false} speaking={false} speechAmount={0} pop={1} />
           </div>
