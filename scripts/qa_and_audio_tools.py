@@ -101,17 +101,25 @@ def loudnorm_two_pass(in_path: str, out_path: str, target_i=-16.0, target_tp=-1.
     Jangan dipakai pada mix berisi lagu (mode /lirik): pump keseluruhan lagu.
     """
     base = f"loudnorm=I={target_i}:TP={target_tp}:LRA={target_lra}"
+    # Audio-only pass 1: decode video ikut membuang waktu, dan ffmpeg newer
+    # hanya menulis blok JSON loudnorm saat stream audio diproses penuh.
     proc = subprocess.run(
-        ["ffmpeg", "-i", in_path, "-af", f"{base}:print_format=json", "-f", "null", "-"],
+        ["ffmpeg", "-vn", "-i", in_path, "-af", f"{base}:print_format=json", "-f", "null", "-"],
         capture_output=True, text=True, check=True,
     )
-    match = re.search(r'"input_i".*?"output_i".*?"target_offset".*?\}', proc.stderr, re.S)
-    if not match:
-        raise RuntimeError("loudnorm pass-1: statistik JSON tidak ditemukan di stderr ffmpeg")
     def grab(key):
         m = re.search(rf'"{key}"\s*:\s*"([^"]+)"', proc.stderr)
         return m.group(1) if m else None
-    measured = {k: grab(k) for k in ("measured_I", "measured_LRA", "measured_TP", "measured_thresh", "offset")}
+    # ffmpeg loudnorm JSON memakai input_*/output_*, BUKAN measured_*.
+    # measured_* adalah nama parameter pass-2; membaca measured_* dari pass-1
+    # selalu None -> RuntimeError. offset pass-2 = target_offset pass-1.
+    measured = {
+        "measured_I": grab("input_i"),
+        "measured_LRA": grab("input_lra"),
+        "measured_TP": grab("input_tp"),
+        "measured_thresh": grab("input_thresh"),
+        "offset": grab("target_offset"),
+    }
     if any(v is None for v in measured.values()):
         raise RuntimeError(f"loudnorm pass-1: field hilang {measured}")
     filt = (
