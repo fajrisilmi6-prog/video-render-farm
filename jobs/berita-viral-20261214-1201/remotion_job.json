@@ -1,0 +1,135 @@
+{
+  "title": "Dana APBN Rp14,69 Miliar ke RANS, Ini Kata Nagita!",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {"id": 0, "title": "Rp14,69 Miliar APBN?!", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Fakta & Klarifikasi", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Wajar atau Mahal?", "sky": "#FFD3A5"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-angka",
+      "title": "Rp14,69 Miliar APBN?!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Empat belas koma enam sembilan miliar APBN masuk ke RANS!",
+      "cards": [
+        {
+          "id": "hook-angka",
+          "label": "8 paket pengadaan",
+          "sub": "Temuan ICW 2024–2026",
+          "icon": "bolt",
+          "primary": true,
+          "burst": "VIRAL!",
+          "heroNumber": "14,69",
+          "heroUnit": "miliar rupiah dana APBN ke RANS"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-1-kementerian",
+      "title": "Fakta & Klarifikasi",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "ICW mencatat delapan paket dari Kemendikbudristek dan KKP.",
+      "cards": [
+        {
+          "id": "fakta-kementerian",
+          "label": "Dua kementerian",
+          "sub": "Kemendikbudristek Rp3,9M & KKP Rp10,79M",
+          "icon": "folder",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-2-bantahan",
+      "title": "Fakta & Klarifikasi",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Nagita Slavina membantah isu tarif Story lima ratus juta per detik.",
+      "cards": [
+        {
+          "id": "fakta-bantahan",
+          "label": "Bantah Rp500 Juta/Detik",
+          "sub": "Bukan cuma satu unggahan medsos",
+          "icon": "shield",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-3-output",
+      "title": "Fakta & Klarifikasi",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dana itu mencakup produksi, acara, dan seratus lima puluh lebih output.",
+      "cards": [
+        {
+          "id": "fakta-output",
+          "label": "150+ Output Kerja",
+          "sub": "Promosi museum hingga Pulau Natuna",
+          "icon": "check",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "penutup-tanya",
+      "title": "Wajar atau Mahal?",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dengan seratus lima puluh output, menurutmu anggaran ini wajar atau kemahalan?",
+      "cards": [
+        {
+          "id": "penutup-tanya",
+          "label": "Wajar atau Kemahalan?",
+          "sub": "Tulis pendapatmu di kolom komentar!",
+          "icon": "message",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "penutup-cta",
+      "title": "Wajar atau Mahal?",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi biar nggak ketinggalan berita penting lainnya!",
+      "cards": [
+        {
+          "id": "penutup-cta",
+          "label": "Follow @mhfajri_silmi",
+          "sub": "Update berita & fakta tiap hari",
+          "icon": "star",
+          "primary": true
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://nasional.kompas.com/read/2026/12/13/22193941/nagita-slavina-bantah-tarif-instagram-rans-rp-500-juta-per-detik-ini",
+    "https://wartakota.tribunnews.com/seleb/910103/tarif-fantastis-rp-500-juta-per-detik-untuk-satu-kali-instagram-story-rans-ini-kata-nagita-slavina"
+  ]
+}
