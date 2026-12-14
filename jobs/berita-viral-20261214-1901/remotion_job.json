@@ -1,0 +1,148 @@
+{
+  "title": "Rp150 Juta Per Bulan Dibagi Bandar Narkoba Maboy!",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    {
+      "id": 0,
+      "title": "Rp150 Juta Sebulan?!",
+      "sky": "#8FD3F4"
+    },
+    {
+      "id": 1,
+      "title": "Fakta Kasus Maboy",
+      "sky": "#C3B1F0"
+    },
+    {
+      "id": 2,
+      "title": "Dana Haram atau Bantuan?",
+      "sky": "#FFD3A5"
+    }
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-angka",
+      "title": "Rp150 Juta Sebulan?!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Seratus lima puluh juta rupiah dibagi setiap bulan oleh bandar narkoba Maboy!",
+      "cards": [
+        {
+          "id": "hook-angka",
+          "label": "Dibagi ke warga sekitar loket",
+          "sub": "Agar bisnis narkoba terlindungi",
+          "icon": "bolt",
+          "primary": true,
+          "burst": "VIRAL!",
+          "heroNumber": "150",
+          "heroUnit": "juta rupiah per bulan ke warga"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-1-mulai-parkir",
+      "title": "Fakta Kasus Maboy",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Faturahman mulai sebagai tukang parkir pada dua ribu enam belas.",
+      "cards": [
+        {
+          "id": "fakta-parkir",
+          "label": "Mulai dari tukang parkir",
+          "sub": "Samarinda, tahun 2016",
+          "icon": "target",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-2-tiga-triliun",
+      "title": "Fakta Kasus Maboy",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jaringannya mengedarkan seribu enam ratus delapan puluh kilogram sabu!",
+      "cards": [
+        {
+          "id": "fakta-sabu",
+          "label": "1,68 ton sabu diedarkan",
+          "sub": "Perputaran Rp2,95 triliun (2020–2026)",
+          "icon": "shield",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-3-adly",
+      "title": "Fakta Kasus Maboy",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Adly Fairuz diduga melobi petugas, Rp10,5 miliar masih didalami BNN.",
+      "cards": [
+        {
+          "id": "fakta-adly",
+          "label": "Adly Fairuz diduga melobi",
+          "sub": "Hapus DPO Maboy, masih didalami BNN",
+          "icon": "search",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "penutup-tanya",
+      "title": "Dana Haram atau Bantuan?",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Bukan Robin Hood kata Kapolri. Warga terima dana itu, salah siapa?",
+      "cards": [
+        {
+          "id": "penutup-tanya",
+          "label": "Salah warga atau bandar?",
+          "sub": "Kapolri tegaskan: bukan Robin Hood",
+          "icon": "message",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "penutup-cta",
+      "title": "Dana Haram atau Bantuan?",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi biar nggak ketinggalan kabar penting Indonesia!",
+      "cards": [
+        {
+          "id": "penutup-cta",
+          "label": "@mhfajri_silmi",
+          "sub": "Kabar penting tiap hari",
+          "icon": "thumbs-up",
+          "primary": true
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.liputan6.com/news/read/8354073/kapolri-faturahman-dianggap-robin-hood-padahal-uang-yang-dibagikan-hasil-narkoba",
+    "https://hot.detik.com/celeb/d-8797804/penjelasan-polisi-soal-adly-fairuz-lakukan-suap-rp-10-5-m",
+    "https://kabar24.bisnis.com/read/20261214/16/2029436/adly-fairuz-ditangkap-dalam-kasus-bandar-narkoba-bad-boy-di-kaltim"
+  ]
+}
