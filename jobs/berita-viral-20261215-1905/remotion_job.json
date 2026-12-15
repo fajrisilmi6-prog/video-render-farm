@@ -1,0 +1,144 @@
+{
+  "title": "Rp63,56 T Anggaran Bencana, Sumatera Terbesar!",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    { "id": 0, "title": "Anggaran Melonjak!", "sky": "#8FD3F4" },
+    { "id": 1, "title": "Sumatera Terbesar", "sky": "#FFD3A5" },
+    { "id": 2, "title": "Tepat Sasaran Belum?", "sky": "#C3B1F0" }
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-angka",
+      "title": "Rp63,56 Triliun?!", 
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Enam puluh tiga koma lima enam triliun rupiah anggaran bencana APBN!",
+      "cards": [
+        {
+          "id": "hook-bencana",
+          "label": "Anggaran bencana APBN 2026",
+          "sub": "Naik dari Rp59,35 triliun",
+          "icon": "shield",
+          "primary": true,
+          "burst": "VIRAL!",
+          "heroNumber": "63,56",
+          "heroUnit": "triliun rupiah anggaran bencana"
+        }
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "fakta-naik",
+      "title": "Naik Lagi!",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Naik dari lima puluh sembilan koma tiga lima triliun sebelumnya.",
+      "cards": [
+        {
+          "id": "fakta-naik",
+          "label": "Naik dari Rp59,35 triliun",
+          "sub": "Diumumkan Kemenkeu 15 Desember",
+          "icon": "bolt",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-sumatera",
+      "title": "Sumatera Terbesar",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Terbesar untuk Sumatera, lima puluh koma dua enam triliun!",
+      "cards": [
+        {
+          "id": "fakta-sumatera",
+          "label": "Rp50,26 T rehab rekon Sumatera",
+          "sub": "Porsi terbesar dari semua pos",
+          "icon": "target",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-realisasi",
+      "title": "Sudah 66,4% Cair",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sampai tujuh Desember sudah terealisasi 66,4 persen dari pagu.",
+      "cards": [
+        {
+          "id": "fakta-realisasi",
+          "label": "66,4% sudah terealisasi",
+          "sub": "Rp42,22 triliun sampai 7 Desember",
+          "icon": "check",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-sasaran",
+      "title": "Tepat Sasaran Belum?",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Anggaran sebesar itu, sudah tepat sasaran di daerahmu belum?",
+      "cards": [
+        {
+          "id": "tanya-sasaran",
+          "label": "Sudah tepat sasaran?",
+          "sub": "Ceritakan kondisi daerahmu",
+          "icon": "message",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-follow",
+      "title": "Ikuti Update Anggaran",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tulis daerahmu di komentar, follow @mhfajri_silmi buat lanjutannya!",
+      "cards": [
+        {
+          "id": "cta-daerah",
+          "label": "Tulis daerahmu",
+          "sub": "Di komentar bawah",
+          "icon": "message",
+          "primary": false
+        },
+        {
+          "id": "cta-follow",
+          "label": "@mhfajri_silmi",
+          "sub": "Follow buat lanjutannya",
+          "icon": "thumbs-up",
+          "primary": true,
+          "burst": "FOLLOW!"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://finance.detik.com/berita-ekonomi-bisnis/d-8798949/pemerintah-tambah-anggaran-bencana-jadi-rp-63-56-t-sumatera-dapat-terbesar",
+    "https://www.cnnindonesia.com/ekonomi/20261214153919-532-1438681/pemerintah-tambah-anggaran-penanggulangan-bencana-rp6356-t",
+    "https://www.viva.co.id/bisnis/1950840-anggaran-bencana-2026-naik-jadi-rp6356-triliun-ini-rincian-penggunaannya"
+  ]
+}
