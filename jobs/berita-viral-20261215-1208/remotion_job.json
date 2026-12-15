@@ -1,0 +1,145 @@
+{
+  "title": "2.233 Km Rel Mati, 6 Jalur Hidup Lagi 2027",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    { "id": 0, "title": "Rel Mati Mendadak Hidup", "sky": "#8FD3F4" },
+    { "id": 1, "title": "Kenapa Baru Sekarang?", "sky": "#FFD3A5" },
+    { "id": 2, "title": "Kotamu Kapan?", "sky": "#C3B1F0" }
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-angka",
+      "title": "2.233 Km Rel Mati?!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Dua ribu dua ratus tiga puluh tiga kilometer rel kereta mati di Indonesia!",
+      "cards": [
+        {
+          "id": "hook-rel",
+          "label": "6 jalur hidup lagi mulai 2027",
+          "sub": "Menhub pastikan reaktivasi dimulai",
+          "icon": "bolt",
+          "primary": true,
+          "burst": "VIRAL!",
+          "heroNumber": "2.233",
+          "heroUnit": "km rel kereta nganggur"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-angka",
+      "title": "Sejak Kapan Mati?",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jalur mati itu ditinggalkan sejak zaman kolonial Belanda dulu.",
+      "cards": [
+        {
+          "id": "fakta-kolonial",
+          "label": "Warisan zaman Belanda",
+          "sub": "Ribuan km dibiarkan nganggur",
+          "icon": "folder",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-2027",
+      "title": "Mulai 2027 Berarti Berubah",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Mulai dua ribu dua puluh tujuh, enam jalur kereta dihidupkan kembali.",
+      "cards": [
+        {
+          "id": "fakta-2027",
+          "label": "6 jalur mulai 2027",
+          "sub": "Termasuk Rangkasbitung Pandeglang",
+          "icon": "check",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-dampak",
+      "title": "Dampaknya Nyata",
+      "pose": "happy",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kota yang dulu terputus rel bisa terhubung lagi ke jaringan kereta.",
+      "cards": [
+        {
+          "id": "fakta-hubung",
+          "label": "Kota terputus tersambung",
+          "sub": "Perjalanan jadi lebih cepat",
+          "icon": "target",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-kota",
+      "title": "Kota Kamu Termasuk?",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Jalur kereta di kotamu termasuk yang dihidupkan lagi nggak?",
+      "cards": [
+        {
+          "id": "tanya-kota",
+          "label": "Kotamu termasuk?",
+          "sub": "Cek daftar 6 jalurnya",
+          "icon": "search",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-follow",
+      "title": "Ikuti Update Reaktivasi",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tulis kotamu di komentar, lalu follow @mhfajri_silmi buat update berikutnya!",
+      "cards": [
+        {
+          "id": "cta-kota",
+          "label": "Tulis kotamu",
+          "sub": "Di komentar bawah",
+          "icon": "message",
+          "primary": false
+        },
+        {
+          "id": "cta-follow",
+          "label": "@mhfajri_silmi",
+          "sub": "Follow buat lanjutannya",
+          "icon": "thumbs-up",
+          "primary": true,
+          "burst": "FOLLOW!"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://news.detik.com/berita/d-7840945/6-jalur-kereta-akan-dihidupkan-pada-2027-rangkasbitung-pandeglang-termasuk",
+    "https://www.antaranews.com/berita/5545921/menhub-pastikan-reaktivasi-6-jalur-kereta-api-dimulai-2027",
+    "https://www.cnbcindonesia.com/news/20250927214927-4-670762/jalur-kereta-api-mati-mau-dihidupkan-lagi-ini-daftarnya",
+    "https://regional.kompas.com/read/2026/10/28/070100978/reaktivasi-rel-kereta-api-mulai-2027-kai-minta-forkopimda-sumbar-tertibkan"
+  ]
+}
