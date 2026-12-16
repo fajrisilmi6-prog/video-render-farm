@@ -1,0 +1,145 @@
+{
+  "title": "3 Tersangka Baru Makar, Total 9 Orang Tersangka!",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "chapters": [
+    { "id": 0, "title": "Tiga Nama Baru!", "sky": "#8FD3F4" },
+    { "id": 1, "title": "45 Senpi Disita", "sky": "#FFD3A5" },
+    { "id": 2, "title": "Prosesnya Belum Selesai", "sky": "#C3B1F0" }
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-angka",
+      "title": "Total 9 Tersangka?!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Sembilan tersangka, tiga perwira baru resmi ditetapkan tersangka makar!",
+      "cards": [
+        {
+          "id": "hook-makar",
+          "label": "3 tersangka baru kasus makar",
+          "sub": "Ditetapkan 15 Desember, total kini 9 orang",
+          "icon": "target",
+          "primary": true,
+          "burst": "VIRAL!",
+          "heroNumber": "9",
+          "heroUnit": "orang tersangka kasus dugaan makar"
+        }
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "fakta-nama",
+      "title": "Dipatsus Hari Ini",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Irjen Dedy Murti, Kombes Rio, Kombes Eko dipatsus, diperiksa hari ini.",
+      "cards": [
+        {
+          "id": "fakta-nama",
+          "label": "Dedy Murti, Rio, Eko Prasetyo",
+          "sub": "Dipatsus, diperiksa Rabu 16 Desember",
+          "icon": "shield",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-senpi",
+      "title": "45 Senpi Disita!",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "45 pucuk senjata api dan 11 ponsel disita dari ketiganya.",
+      "cards": [
+        {
+          "id": "fakta-senpi",
+          "label": "45 senpi, 11 ponsel disita",
+          "sub": "Disita dari tiga tersangka baru",
+          "icon": "bolt",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "fakta-peran",
+      "title": "Diduga Intai Istana",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Diduga mengintai dari lingkaran dekat presiden, polisi masih mendalami.",
+      "cards": [
+        {
+          "id": "fakta-peran",
+          "label": "Diduga kumpulkan info lingkar Istana",
+          "sub": "Polisi masih mendalami perkara ini",
+          "icon": "search",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-dampak",
+      "title": "Sepercaya Itu?",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tiga perwira sekaligus, kepercayaanmu ke institusi turun atau tetap?",
+      "cards": [
+        {
+          "id": "tanya-dampak",
+          "label": "Turun atau tetap percaya?",
+          "sub": "Tiga perwira aktor internal Polri",
+          "icon": "message",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-follow",
+      "title": "Ikuti Prosesnya",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tulis komentarmu, follow @mhfajri_silmi buat update sidangnya nanti!",
+      "cards": [
+        {
+          "id": "cta-komentar",
+          "label": "Tulis komentarmu",
+          "sub": "Di komentar bawah",
+          "icon": "message",
+          "primary": false
+        },
+        {
+          "id": "cta-follow",
+          "label": "@mhfajri_silmi",
+          "sub": "Follow buat lanjutannya",
+          "icon": "thumbs-up",
+          "primary": true,
+          "burst": "FOLLOW!"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://news.detik.com/berita/d-8799860/irjen-dedy-murti-kombes-rio-dan-kombes-eko-tersangka-kasus-makar-dipatsus",
+    "https://nasional.kompas.com/read/2026/12/16/09433691/3-tersangka-baru-kasus-makar-sudah-dipatsus-hari-ini-diperiksa",
+    "https://news.detik.com/berita/d-8799828/45-senpi-11-ponsel-hingga-valas-disita-dari-3-tersangka-baru-kasus-makar",
+    "https://tirto.id/bareskrim-polri-ungkap-peran-3-tersangka-baru-kasus-dugaan-makar-ieS6"
+  ]
+}
