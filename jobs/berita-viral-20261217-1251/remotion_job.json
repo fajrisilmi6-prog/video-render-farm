@@ -1,0 +1,108 @@
+{
+  "title": "12 Polisi Diduga Balas Bandar Narkoba 'Bad Boy' di Kaltim",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "hook_style": "pattern_interrupt_label",
+  "hook_frame_budget_frames": 45,
+  "no_intro_card": true,
+  "high_point_interval_s": 13,
+  "high_points": [1.5, 13, 26],
+  "allow_extended_60s": false,
+  "caption": "12 polisi Kaltim diduga balas Bad Boy — tag teman peduli?",
+  "yt_title": "\"12 Polisi Ini Diduga Balas Bandar 'Bad Boy'\" — Siapa Lagi?",
+  "sources": [
+    "https://nasional.kompas.com/read/2026/12/16/21075831/12-polisi-backing-bandar-narkoba-bad-boy-bakom-tak-ada-yang-kebal-hukum",
+    "https://news.detik.com/berita/d-8799509/bareskrim-12-polisi-dipatsus-diduga-bekingi-kartel-narkoba-maboy",
+    "https://www.tribunnews.com/nasional/7925219/12-polisi-diduga-terlibat-bantu-jaringan-bandar-narkoba-faturahman-bad-boy"
+  ],
+  "chapters": [
+    {"id": 0, "title": "12 Polisi Tersangka", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Jaringan Bad Boy di Kaltim", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Tak Ada yang Kebal Hukum", "sky": "#FFD3A5"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-12-polisi",
+      "title": "12 Polisi Tersangka",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "12 polisi di Kaltim diduga balas bandar Bad Boy, dipatsus Bareskrim.",
+      "cards": [
+        {"id": "hook-12", "label": "Diduga Balas Bad Boy", "sub": "12 polisi ditangkap", "heroNumber": 12, "heroUnit": "polisi", "icon": "shield", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "konteks-11-satu",
+      "title": "Jaringan Bad Boy di Kaltim",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "11 dari mereka Polda Kaltim, satu Polda Papua, bintara hingga pamen.",
+      "cards": [
+        {"id": "kaltim", "label": "11 Orang Kaltim", "sub": "Polda Kalimantan Timur", "icon": "target", "triggerWord": "Kaltim", "primary": true},
+        {"id": "papua", "label": "1 Orang Papua", "sub": "Polda Papua", "icon": "folder", "triggerWord": "Papua", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "bukti-tangkap",
+      "title": "Jaringan Bad Boy di Kaltim",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Tangkap Selasa siang, baju tahanan Propam, tangan borgol di Bareskrim.",
+      "cards": [
+        {"id": "baju", "label": "Baju Tahanan Pat Sus", "sub": "Divisi Propam Polri", "icon": "folder", "triggerWord": "Propam", "primary": true},
+        {"id": "kapan", "label": "Tangkap 15 Des", "sub": "siang di Bareskrim", "icon": "check", "triggerWord": "Bareskrim", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "konsekuensi-hukum",
+      "title": "Jaringan Bad Boy di Kaltim",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Bakom: tak ada aparat kebal hukum, perputaran jaringan Rp 4,52 T.",
+      "cards": [
+        {"id": "duit", "label": "Rp 4,52 Triliun", "sub": "jaringan Muzammil + Bad Boy", "icon": "bolt", "triggerWord": "Rp", "primary": true},
+        {"id": "kebal", "label": "Tak Kebal Hukum", "sub": "tegas Bakom", "icon": "shield", "triggerWord": "hukum", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-warga",
+      "title": "Tak Ada yang Kebal Hukum",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kalau polisi yang pelanggar, hukuman lebih berat atau sama warga?",
+      "cards": [
+        {"id": "tanya", "label": "Hukum Sama untuk Semua?", "sub": "Apa pendapat kalian?", "icon": "message", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-follow",
+      "title": "Tak Ada yang Kebal Hukum",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi buat update sidang dan lanjutnya.",
+      "cards": [
+        {"id": "cta", "label": "@mhfajri_silmi", "sub": "Follow update sidangnya", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}
