@@ -1,0 +1,108 @@
+{
+  "title": "SPBU Bandar Lampung Disetop 14 Hari karena QR Code Salah Nopol",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "hook_style": "pattern_interrupt_label",
+  "hook_frame_budget_frames": 45,
+  "no_intro_card": true,
+  "high_point_interval_s": 13,
+  "high_points": [1.5, 8.0, 15.9],
+  "allow_extended_60s": false,
+  "caption": "Biosolar SPBU Lampung disetop 14 hari, tag sopir langganan?",
+  "yt_title": "\"SPBU Ini Disetop 14 Hari\" — Cuma Gegara QR Code Salah Nopol",
+  "sources": [
+    "https://berita.liputan6.com/regional/read/8355948/pelanggaran-qr-code-terbongkar-spbu-di-lampung-disetop-14-hari",
+    "https://lampung.tribunnews.com/lampung/1224580/pertamina-sanksi-spbu-lembah-hijau-bandar-lampung-hentikan-pasokan-biosolar-14-hari",
+    "https://radarlampung.co.id/read/rlo-4391/penyaluran-biosolar-di-spbu-lembah-hijau-bandar-lampung-disetop-dua-pekan-akibat-salah-qr-code"
+  ],
+  "chapters": [
+    {"id": 0, "title": "14 Hari Biosolar Mati", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Sebabnya QR Code", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Kuota Kamu Aman?", "sky": "#FFD3A5"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-14-hari",
+      "title": "14 Hari Biosolar Mati",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "14 hari, satu SPBU di Bandar Lampung stop jual Biosolar.",
+      "cards": [
+        {"id": "hook-14", "label": "SPBU Lampung disetop", "sub": "Biosolar dihentikan dua pekan", "heroNumber": "14", "heroUnit": "hari", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "sebab-qr",
+      "title": "Sebabnya QR Code",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Operatornya pakai QR code, tapi tidak cocok nopol kendaraan pengisi.",
+      "cards": [
+        {"id": "qr", "label": "QR code tak cocok", "sub": "beda dari nopol kendaraan", "icon": "search", "triggerWord": "QR", "primary": true},
+        {"id": "nopol", "label": "Nopol beda", "sub": "yang isi bukan pemilik kode", "icon": "file", "triggerWord": "nopol", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "bukti-cctv",
+      "title": "Sebabnya QR Code",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kasus mencuat dari video viral, lalu CCTV diperiksa Dinas ESDM Lampung.",
+      "cards": [
+        {"id": "cctv", "label": "CCTV diperiksa", "sub": "cocokkan QR dan transaksi", "icon": "video", "triggerWord": "CCTV", "primary": true},
+        {"id": "viral", "label": "Mula dari video warga", "sub": "video beredar, warga lapor", "icon": "message", "triggerWord": "viral", "primary": false}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "sanksi-pertamina",
+      "title": "Sebabnya QR Code",
+      "pose": "crossed",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Pertamina hentikan pasokan 13 sampai 26 Desember, pengisian pindah ke Imam Bonjol.",
+      "cards": [
+        {"id": "sanksi", "label": "Pasokan stop 14 hari", "sub": "13 sampai 26 Desember", "icon": "gear", "triggerWord": "pasokan", "primary": true},
+        {"id": "spbu-alt", "label": "Pindah SPBU lain", "sub": "SPBU 24.351.131 Imam Bonjol", "icon": "target", "triggerWord": "Imam", "primary": false}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-kuota",
+      "title": "Kuota Kamu Aman?",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kalau kuota Biosolar kamu dipakai orang lain, apa yang kamu lakukan?",
+      "cards": [
+        {"id": "tanya", "label": "Kuota kamu aman?", "sub": "lapor kalau ada keanehan", "icon": "message", "triggerWord": "kuota", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-follow",
+      "title": "Kuota Kamu Aman?",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi buat update kasus BBM subsidi.",
+      "cards": [
+        {"id": "cta", "label": "@mhfajri_silmi", "sub": "Follow update kasus BBM subsidi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}

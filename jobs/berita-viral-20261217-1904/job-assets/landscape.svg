@@ -1,0 +1,38 @@
+<!--
+  ponytail: landscape statis untuk FlatVectorVideo.
+  Matahari berputar dan awan melayang digambar sebagai React/SVG dinamis di FlatVectorVideo.tsx.
+  Piagam: semua elemen vektor, outline #1B2A49 tebal, tanpa gradien.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-label="Latar bukit datar">
+  <path
+    d="M0 1450 C 180 1380, 360 1330, 540 1385 C 720 1440, 900 1410, 1080 1365 L1080 1920 L0 1920 Z"
+    fill="#7BC043"
+    stroke="#1B2A49"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M0 1600 C 260 1545, 520 1570, 1080 1520 L1080 1920 L0 1920 Z"
+    fill="#68AC39"
+  />
+  <g stroke="#1B2A49" stroke-width="4" stroke-linecap="round">
+    <!-- pohon pertama kiri -->
+    <path d="M120 1450 L120 1365" fill="none" />
+    <circle cx="120" cy="1335" r="42" fill="#3F8E2E" />
+    <circle cx="93" cy="1358" r="34" fill="#7BC043" />
+    <circle cx="120" cy="1310" r="10" fill="#3F8E2E" />
+    <!-- pohon kedua kanan bawah -->
+    <path d="M940 1505 L940 1425" fill="none" />
+    <circle cx="940" cy="1398" r="38" fill="#7BC043" />
+    <circle cx="915" cy="1418" r="30" fill="#3F8E2E" />
+    <circle cx="963" cy="1418" r="30" fill="#3F8E2E" />
+  </g>
+  <!-- rumah kecil kanan -->
+  <g stroke="#1B2A49" stroke-width="4" stroke-linejoin="round">
+    <rect x="800" y="1438" width="170" height="115" rx="14" fill="#FFFFFF" />
+    <path d="M782 1442 L885 1376 L988 1442 Z" fill="#F5A623" />
+    <rect x="855" y="1482" width="58" height="72" rx="10" fill="#1B2A49" />
+    <rect x="815" y="1462" width="27" height="27" rx="8" fill="#FFE48A" />
+    <rect x="928" y="1462" width="27" height="27" rx="8" fill="#FFE48A" />
+  </g>
+</svg>
