@@ -1,0 +1,105 @@
+{
+  "title": "12 Motor Ditabrak Mercy, Pengemudi Diamuk Massa di Bulungan",
+  "template": "flat_vector",
+  "persona": "fajri",
+  "voice": "id-ID-ArdiNeural",
+  "gap_seconds": 0.15,
+  "profile": {
+    "name": "Muhammad Al-Fajri Silmi",
+    "handle": "@mhfajri_silmi",
+    "bio": "AI Engineer · mhfajrisilmi.my.id"
+  },
+  "cta": "Follow @mhfajri_silmi",
+  "hook_style": "pattern_interrupt_label",
+  "hook_frame_budget_frames": 45,
+  "no_intro_card": true,
+  "high_point_interval_s": 13,
+  "high_points": [4.38, 13.53, 20.37],
+  "allow_extended_60s": false,
+  "caption": "12 motor di Bulungan ditabrak Mercy; pantas sopirnya dihakimi?",
+  "yt_title": "\"12 Motor Terparkir Ditabrak Mercy\" — Sopir Diamuk Massa",
+  "sources": [
+    "https://megapolitan.kompas.com/read/2026/12/19/09203691/mercy-tabrak-12-motor-di-bulungan-jaksel-sopir-diamuk-massa-mobil",
+    "https://news.okezone.com/amp/2026/12/19/338/3260837/mercy-tabrak-12-motor-di-bulungan-jaksel-pengemudi-diamuk-massa-dan-mobilnya-dihancurkan",
+    "https://www.tvonenews.com/berita/484503-pengemudi-mobil-mewah-tabrak-12-motor-hingga-dikeroyok-massa-di-bulungan-jaksel-ini-kronologi-lengkapnya"
+  ],
+  "chapters": [
+    {"id": 0, "title": "12 Motor Ditabrak Mercy", "sky": "#8FD3F4"},
+    {"id": 1, "title": "Kronologi dan Dampak", "sky": "#C3B1F0"},
+    {"id": 2, "title": "Hakim Massa atau Hukum", "sky": "#FFD3A5"}
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "chunkId": "hook-12-motor",
+      "title": "12 Motor Ditabrak Mercy",
+      "pose": "surprised",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Satu Mercedes C300 menabrak 12 sepeda motor terparkir dini hari ini.",
+      "cards": [
+        {"id": "hook-12-motor", "label": "12 motor terparkir ditabrak satu Mercy", "sub": "Jakarta Selatan, dini hari", "heroNumber": "12", "heroUnit": "motor", "icon": "bolt", "primary": true}
+      ]
+    },
+    {
+      "chapter": 0,
+      "chunkId": "waktu-lokasi",
+      "title": "Kapan dan Di Mana",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Peristiwa terjadi sekitar pukul 00.30 WIB di Kramat Pela, Jakarta Selatan.",
+      "cards": [
+        {"id": "waktu-lokasi", "label": "Terjadi 00.30 WIB di Kramat Pela", "sub": "Sabtu, 19 Desember 2026", "icon": "target", "triggerWord": "00.30", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "gz-kabur-bulungan",
+      "title": "Diduga Panik Lalu Kabur",
+      "pose": "neutral",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Diduga panik dikejar massa, GZ kabur ke Bulungan dan menabrak 12 motor.",
+      "cards": [
+        {"id": "gz-kabur", "label": "GZ (25) diduga panik lalu kabur", "sub": "Masuk Bulungan, tabrak 12 motor", "icon": "bolt", "triggerWord": "Bulungan", "primary": true}
+      ]
+    },
+    {
+      "chapter": 1,
+      "chunkId": "dampak-diselidiki",
+      "title": "Luka dan Mobil Hancur",
+      "pose": "pointing",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Satu orang luka, mobil hancur, penyebabnya masih diselidiki polisi.",
+      "cards": [
+        {"id": "dampak", "label": "1 orang luka, mobil hancur", "sub": "Penyebab masih diselidiki polisi", "icon": "shield", "triggerWord": "diselidiki", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "tanya-hakim-massa",
+      "title": "Pantas Dihakimi Massa?",
+      "pose": "inviting",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Kalau mobil mewah tabrak motor, pantas dihakimi massa?",
+      "cards": [
+        {"id": "tanya-publik", "label": "Pantas dihakimi massa?", "sub": "Tulis pendapatmu di komentar", "icon": "message", "triggerWord": "massa", "primary": true}
+      ]
+    },
+    {
+      "chapter": 2,
+      "chunkId": "cta-follow",
+      "title": "Update Berita Terverifikasi",
+      "pose": "thumb",
+      "type": "flat_card",
+      "theme": "light",
+      "narration": "Follow @mhfajri_silmi buat update berita terverifikasi.",
+      "cards": [
+        {"id": "cta-follow", "label": "@mhfajri_silmi", "sub": "Update berita terverifikasi", "icon": "thumbs-up", "primary": true}
+      ]
+    }
+  ]
+}
